@@ -1,256 +1,222 @@
-NetHack History file for release 3.6
+NetHack 3.6 版本历史文件
 
-Behold, mortal, the origins of NetHack...
+看吧，凡人，这就是 NetHack 的起源……
 
-Jay Fenlason wrote the original Hack with help from Kenny Woodland,
-Mike Thome, and Jon Payne.
+Jay Fenlason 在 Kenny Woodland、Mike Thome 和 Jon Payne 的帮助下
+编写了最初的 Hack。
 
-Andries Brouwer did a major re-write, transforming Hack into a very different
-game, and published (at least) three versions (1.0.1, 1.0.2, and 1.0.3) for
-UNIX(tm) machines to the Usenet.
+Andries Brouwer 进行了一次大规模重写，将 Hack 变成了一个截然不同
+的游戏，并在 Usenet 上为 UNIX(tm) 机器发布了（至少）三个版本
+（1.0.1、1.0.2 和 1.0.3）。
 
-Don G. Kneller ported Hack 1.0.3 to Microsoft(tm) C and MS-DOS(tm), producing
-PC HACK 1.01e, added support for DEC Rainbow graphics in version 1.03g, and
-went on to produce at least four more versions (3.0, 3.2, 3.51, and 3.6;
-note that these are old Hack version numbers, not contemporary NetHack ones).
+Don G. Kneller 将 Hack 1.0.3 移植到 Microsoft(tm) C 和 MS-DOS(tm)，
+制作了 PC HACK 1.01e，在 1.03g 版本中增加了对 DEC Rainbow 图形的
+支持，并继续制作了至少四个更多版本（3.0、3.2、3.51 和 3.6；
+注意这些是旧的 Hack 版本号，不是同时期的 NetHack 版本号）。
 
-R. Black ported PC HACK 3.51 to Lattice(tm) C and the Atari 520/1040ST,
-producing ST Hack 1.03.
+R. Black 将 PC HACK 3.51 移植到 Lattice(tm) C 和 Atari 520/1040ST，
+制作了 ST Hack 1.03。
 
-Mike Stephenson merged these various versions back together, incorporating
-many of the added features, and produced NetHack version 1.4 in 1987.  He
-then coordinated a cast of thousands in enhancing and debugging NetHack 1.4
-and released NetHack versions 2.2 and 2.3.
+Mike Stephenson 将这些不同版本重新合并在一起，加入了许多新增功能，
+并于 1987 年推出了 NetHack 1.4 版。随后他协调了成千上万的人一起
+增强和调试 NetHack 1.4，并发布了 NetHack 2.2 和 2.3 版。
 
-Later, Mike coordinated a major rewrite of the game, heading a team which
-included Ken Arromdee, Jean-Christophe Collet, Steve Creps, Eric Hendrickson,
-Izchak Miller, Eric S. Raymond, John Rupley, Mike Threepoint, and Janet Walz,
-to produce NetHack 3.0c.  The same group subsequently released ten patch-
-level revisions and updates of 3.0.
+后来，Mike 协调了对游戏的一次重大重写，领导了一个包括 Ken Arromdee、
+Jean-Christophe Collet、Steve Creps、Eric Hendrickson、Izchak Miller、
+Eric S. Raymond、John Rupley、Mike Threepoint 和 Janet Walz 在内的团队，
+制作了 NetHack 3.0c。同一个团队随后发布了 3.0 的十个补丁级别修订版
+和更新。
 
-NetHack 3.0 was ported to the Atari by Eric R. Smith, to OS/2 by Timo
-Hakulinen, and to VMS by David Gentzel.  The three of them and Kevin Darcy
-later joined the main NetHack Development Team to produce subsequent
-revisions of 3.0.
+NetHack 3.0 被 Eric R. Smith 移植到 Atari，被 Timo Hakulinen 移植到
+OS/2，被 David Gentzel 移植到 VMS。他们三人以及 Kevin Darcy 后来加入了
+主要的 NetHack 开发团队，制作了 3.0 的后续修订版。
 
-Olaf Seibert ported NetHack 2.3 and 3.0 to the Amiga.  Norm Meluch, Stephen
-Spackman and Pierre Martineau designed overlay code for PC NetHack 3.0.
-Johnny Lee ported NetHack 3.0 to the Macintosh.  Along with various other
-Dungeoneers, they continued to enhance the PC, Macintosh, and Amiga ports
-through the later revisions of 3.0.
+Olaf Seibert 将 NetHack 2.3 和 3.0 移植到 Amiga。Norm Meluch、
+Stephen Spackman 和 Pierre Martineau 为 PC NetHack 3.0 设计了覆盖代码。
+Johnny Lee 将 NetHack 3.0 移植到 Macintosh。与其他各种地下城探险者一起，
+他们在 3.0 的后续修订版中继续改进 PC、Macintosh 和 Amiga 的移植版本。
 
-Headed by Mike Stephenson and coordinated by Izchak Miller and Janet Walz,
-the NetHack Development Team which now included Ken Arromdee, David Cohrs,
-Jean-Christophe Collet, Kevin Darcy, Matt Day, Timo Hakulinen, Steve Linhart,
-Dean Luick, Pat Rankin, Eric Raymond, and Eric Smith undertook a radical
-revision of 3.0.  They re-structured the game's design, and re-wrote major
-parts of the code.  They added multiple dungeons, a new display, special
-individual character quests, a new endgame and many other new features, and
-produced NetHack 3.1.
+在 Mike Stephenson 的领导下，由 Izchak Miller 和 Janet Walz 协调，
+NetHack 开发团队此时包括 Ken Arromdee、David Cohrs、
+Jean-Christophe Collet、Kevin Darcy、Matt Day、Timo Hakulinen、
+Steve Linhart、Dean Luick、Pat Rankin、Eric Raymond 和 Eric Smith，
+他们对 3.0 进行了彻底的修订。他们重组了游戏设计，重写了大部分代码。
+他们添加了多个地牢、新的显示方式、特殊个人角色任务、新的残局游戏和
+许多其他新功能，制作了 NetHack 3.1。
 
-Ken Lorber, Gregg Wonderly and Greg Olson, with help from Richard Addison,
-Mike Passaretti, and Olaf Seibert, developed NetHack 3.1 for the Amiga.
+Ken Lorber、Gregg Wonderly 和 Greg Olson 在 Richard Addison、
+Mike Passaretti 和 Olaf Seibert 的帮助下，开发了 Amiga 版的 NetHack 3.1。
 
-Norm Meluch and Kevin Smolkowski, with help from Carl Schelin, Stephen
-Spackman, Steve VanDevender, and Paul Winner, ported NetHack 3.1 to the PC.
+Norm Meluch 和 Kevin Smolkowski 在 Carl Schelin、Stephen Spackman、
+Steve VanDevender 和 Paul Winner 的帮助下，将 NetHack 3.1 移植到 PC。
 
-Jon W{tte and Hao-yang Wang, with help from Ross Brown, Mike Engber, David
-Hairston, Michael Hamel, Jonathan Handler, Johnny Lee, Tim Lennan, Rob Menke,
-and Andy Swanson developed NetHack 3.1 for the Macintosh, porting it for
-MPW.  Building on their development, Bart House added a Think C port.
+Jon W{tte 和 Hao-yang Wang 在 Ross Brown、Mike Engber、David Hairston、
+Michael Hamel、Jonathan Handler、Johnny Lee、Tim Lennan、Rob Menke 和
+Andy Swanson 的帮助下，开发了 Macintosh 版的 NetHack 3.1，并将其移植到
+MPW。在此基础上，Bart House 添加了 Think C 移植版本。
 
-Timo Hakulinen ported NetHack 3.1 to OS/2.  Eric Smith ported NetHack 3.1
-to the Atari.  Pat Rankin, with help from Joshua Delahunty, is responsible
-for the VMS version of NetHack 3.1.  Michael Allison ported NetHack 3.1 to
-Windows NT.
+Timo Hakulinen 将 NetHack 3.1 移植到 OS/2。Eric Smith 将 NetHack 3.1
+移植到 Atari。Pat Rankin 在 Joshua Delahunty 的帮助下，负责 VMS 版的
+NetHack 3.1。Michael Allison 将 NetHack 3.1 移植到 Windows NT。
 
-Dean Luick, with help from David Cohrs, developed NetHack 3.1 for X11.
-Warwick Allison wrote a tiled version of NetHack for the Atari;
-he later contributed the tiles to the NetHack Development Team and tile
-support was then added to other platforms.
+Dean Luick 在 David Cohrs 的帮助下，开发了 X11 版的 NetHack 3.1。
+Warwick Allison 为 Atari 编写了一个瓦片版本的 NetHack；他后来将这些
+瓦片贡献给了 NetHack 开发团队，随后瓦片支持被添加到了其他平台。
 
-The 3.2 NetHack Development Team, comprised of Michael Allison, Ken Arromdee, 
-David Cohrs, Jessie Collet, Steve Creps, Kevin Darcy, Timo Hakulinen, Steve
-Linhart, Dean Luick, Pat Rankin, Eric Smith, Mike Stephenson, Janet Walz,
-and Paul Winner, released version 3.2 in April of 1996.
+3.2 版 NetHack 开发团队由 Michael Allison、Ken Arromdee、David Cohrs、
+Jessie Collet、Steve Creps、Kevin Darcy、Timo Hakulinen、Steve Linhart、
+Dean Luick、Pat Rankin、Eric Smith、Mike Stephenson、Janet Walz 和
+Paul Winner 组成，于 1996 年 4 月发布了 3.2 版。
 
-Version 3.2 marked the tenth anniversary of the formation of the development
-team.  In a testament to their dedication to the game, all thirteen members
-of the original NetHack Development Team remained on the team at the start of
-work on that release.  During the interval between the release of 3.1.3 and
-3.2, one of the founding members of the NetHack Development Team, 
-Dr. Izchak Miller, passed away.  That release of the game was dedicated to
-him by the development and porting teams.
+3.2 版标志着开发团队成立十周年。作为他们对游戏奉献的见证，
+最初的 NetHack 开发团队全部十三名成员在 3.2 版开发开始时仍然在队。
+在 3.1.3 版和 3.2 版发布之间，NetHack 开发团队的创始成员之一、
+Izchak Miller 博士去世了。该版本的游戏由开发和移植团队共同献给
+他。
 
-Version 3.2 proved to be more stable than previous versions.  Many bugs
-were fixed, abuses eliminated, and game features tuned for better game
-play.
+3.2 版被证明比之前的版本更稳定。许多错误被修复，滥用被消除，
+游戏特性也被调整以获得更好的游戏体验。
 
-During the lifespan of NetHack 3.1 and 3.2, several enthusiasts of the game
-added their own modifications to the game and made these "variants" publicly
-available:
+在 NetHack 3.1 和 3.2 的生命周期中，一些游戏爱好者为游戏添加了自己的
+修改，并将这些"变体"公开发布：
 
-Tom Proudfoot and Yuval Oren created NetHack++, which was quickly renamed
-NetHack--.  Working independently, Stephen White wrote NetHack Plus.
-Tom Proudfoot later merged NetHack Plus and his own NetHack-- to produce
-SLASH.  Larry Stewart-Zerba and Warwick Allison improved the spellcasting
-system with the Wizard Patch.  Warwick Allison also ported NetHack to use
-the Qt interface.
+Tom Proudfoot 和 Yuval Oren 创建了 NetHack++，随后很快更名为
+NetHack--。Stephen White 独立编写了 NetHack Plus。Tom Proudfoot 后来
+将 NetHack Plus 和他自己的 NetHack-- 合并，制作了 SLASH。Larry
+Stewart-Zerba 和 Warwick Allison 通过 Wizard Patch 改进了法术施放系统。
+Warwick Allison 还将 NetHack 移植到 Qt 界面。
 
-Warren Cheung combined SLASH with the Wizard Patch to produce Slash'em, and
-with the help of Kevin Hugo, added more features.  Kevin later joined the
-NetHack Development Team and incorporated the best of these ideas in 
-NetHack 3.3.
+Warren Cheung 将 SLASH 与 Wizard Patch 合并制作了 Slash'em，并在
+Kevin Hugo 的帮助下添加了更多功能。Kevin 后来加入了 NetHack 开发团队，
+并将这些想法中最优秀的部分融入了 NetHack 3.3。
 
-The final update to 3.2 was the bug fix release 3.2.3, which was released
-simultaneously with 3.3.0 in December 1999 just in time for the Year 2000.
+3.2 的最终更新是错误修复版本 3.2.3，它与 3.3.0 于 1999 年 12 月同时
+发布，赶在千禧年之际。
 
-The 3.3 NetHack Development Team, consisting of Michael Allison, Ken Arromdee,
-David Cohrs, Jessie Collet, Steve Creps, Kevin Darcy, Timo Hakulinen,
-Kevin Hugo, Steve Linhart, Ken Lorber, Dean Luick, Pat Rankin, Eric Smith,
-Mike Stephenson, Janet Walz, and Paul Winner, released 3.3.0 in
-December 1999 and 3.3.1 in August of 2000.
+3.3 版 NetHack 开发团队由 Michael Allison、Ken Arromdee、David Cohrs、
+Jessie Collet、Steve Creps、Kevin Darcy、Timo Hakulinen、Kevin Hugo、
+Steve Linhart、Ken Lorber、Dean Luick、Pat Rankin、Eric Smith、
+Mike Stephenson、Janet Walz 和 Paul Winner 组成，于 1999 年 12 月发布了
+3.3.0，并于 2000 年 8 月发布了 3.3.1。
 
-Version 3.3 offered many firsts.  It was the first version to separate race
-and profession.  The Elf class was removed in preference to an elf race,
-and the races of dwarves, gnomes, and orcs made their first appearance in
-the game alongside the familiar human race.  Monk and Ranger roles joined
-Archeologists, Barbarians, Cavemen, Healers, Knights, Priests, Rogues,
-Samurai, Tourists, Valkyries and of course, Wizards.  It was also the first
-version to allow you to ride a steed, and was the first version to have a
-publicly available web-site listing all the bugs that had been discovered.
-Despite that constantly growing bug list, 3.3 proved stable enough to last
-for more than a year and a half.
+3.3 版带来了许多首次。它是第一个将种族和职业分开的版本。精灵职业被
+移除，取而代之的是精灵种族，矮人、侏儒和兽人种族首次在游戏中与熟悉的
+人类种族一起登场。僧侣和游侠职业加入了考古学家、野蛮人、穴居人、治疗师、
+骑士、牧师、盗贼、武士、游客、女武神，当然还有巫师。它也是第一个允许
+你骑乘坐骑的版本，并且是第一个拥有公开网站列出所有已发现错误的版本。
+尽管那个不断增长的错误列表存在，3.3 被证明足够稳定，持续了一年半以上。
 
-The 3.4 NetHack Development Team initially consisted of Michael Allison, 
-Ken Arromdee, David Cohrs, Jessie Collet, Kevin Hugo, Ken Lorber, Dean Luick,
-Pat Rankin, Mike Stephenson, Janet Walz, and Paul Winner, with Warwick Allison
-joining just before the release of NetHack 3.4.0 in March 2002.
+3.4 版 NetHack 开发团队最初由 Michael Allison、Ken Arromdee、David Cohrs、
+Jessie Collet、Kevin Hugo、Ken Lorber、Dean Luick、Pat Rankin、
+Mike Stephenson、Janet Walz 和 Paul Winner 组成，Warwick Allison 在 2002 年
+3 月 NetHack 3.4.0 发布前加入了团队。
 
-As with version 3.3, various people contributed to the game as a whole as
-well as supporting ports on the different platforms that NetHack runs on:
+与 3.3 版一样，各种人为整个游戏以及 NetHack 运行的不同平台的移植版本
+做出了贡献：
 
-Pat Rankin maintained 3.4 for VMS.
+Pat Rankin 维护 VMS 版的 3.4。
 
-Michael Allison maintained NetHack 3.4 for the MS-DOS platform.
-Paul Winner and Yitzhak Sapir provided encouragement.
+Michael Allison 维护 MS-DOS 平台的 NetHack 3.4。Paul Winner 和
+Yitzhak Sapir 提供了支持。
 
-Dean Luick, Mark Modrall, and Kevin Hugo maintained and enhanced the
-Macintosh port of 3.4.
+Dean Luick、Mark Modrall 和 Kevin Hugo 维护并增强了 Macintosh 版的 3.4。
 
-Michael Allison, David Cohrs, Alex Kompel, Dion Nicolaas, and Yitzhak Sapir
-maintained and enhanced 3.4 for the Microsoft Windows platform.  Alex Kompel
-contributed a new graphical interface for the Windows port.  Alex Kompel also
-contributed a Windows CE port for 3.4.1.
+Michael Allison、David Cohrs、Alex Kompel、Dion Nicolaas 和 Yitzhak Sapir
+维护并增强了 Microsoft Windows 平台的 3.4。Alex Kompel 为 Windows 移植版
+贡献了一个新的图形界面。Alex Kompel 还为 3.4.1 贡献了 Windows CE 移植版。
 
-Ron Van Iwaarden maintained 3.4 for OS/2.
+Ron Van Iwaarden 维护 OS/2 版的 3.4。
 
-Janne Salmijarvi and Teemu Suikki maintained and enhanced the
-Amiga port of 3.4 after Janne Salmijarvi resurrected it for 3.3.1.
+Janne Salmijarvi 和 Teemu Suikki 在 Janne Salmijarvi 为 3.3.1 复活了
+Amiga 移植版之后，维护并增强了 Amiga 版的 3.4。
 
-Christian `Marvin' Bressler maintained 3.4 for the Atari after he
-resurrected it for 3.3.1.
+Christian `Marvin' Bressler 在它为 3.3.1 复活之后，维护 Atari 版的 3.4。
 
-The release of NetHack 3.4.3 in December 2003 marked the beginning of a
-long release hiatus.  3.4.3 proved to be a remarkably stable version that
-provided continued enjoyment by the community for more than a decade.  The
-NetHack Development Team slowly and quietly continued to work on the game behind the scenes
-during the tenure of 3.4.3.  It was during that same period that several
-new variants emerged within the NetHack community.  Notably sporkhack by
-Derek S. Ray, unnethack by Patric Mueller, nitrohack and its successors
-originally by Daniel Thaler and then by Alex Smith, and
-Dynahack by Tung Nguyen.  Some of those variants continue to be developed,
-maintained, and enjoyed by the community to this day.
+NetHack 3.4.3 于 2003 年 12 月发布，标志着一个漫长发布间歇期的开始。
+3.4.3 被证明是一个非常稳定的版本，为社区提供了超过十年的持续享受。
+NetHack 开发团队在 3.4.3 的整个任期内缓慢而安静地在幕后继续开发游戏。
+正是在同一时期，几个新的变体在 NetHack 社区中出现。值得注意的是 Derek S. Ray
+的 sporkhack、Patric Mueller 的 unnethack、最初由 Daniel Thaler 然后由
+Alex Smith 制作的 nitrohack 及其后继者，以及 Tung Nguyen 的 Dynahack。
+其中一些变体至今仍在被社区开发、维护和享受。
 
-In September 2014, an interim snapshot of the code under development was
-released publicly by other parties.  Since that code was a work-in-progress
-and had not gone through a period of debugging, it was decided that the
-version numbers present on that code snapshot would be retired and never
-used in an official NetHack release.  An announcement was posted on the
-NetHack Development Team's official nethack.org website to that effect, 
-stating that there would never be a 3.4.4, 3.5, or 3.5.0 official release
-version.
+2014 年 9 月，一份正在开发中的代码临时快照被其他方公开发布。由于该代码
+是正在进行中的工作，尚未经过调试期，因此决定该代码快照上的版本号将被
+退役，永远不会在官方 NetHack 发布中使用。NetHack 开发团队在其官方
+nethack.org 网站上发布了公告，说明将永远不会发布官方的 3.4.4、3.5 或
+3.5.0 版本。
 
-In January 2015, preparation began for the release of NetHack 3.6.
+2015 年 1 月，NetHack 3.6 的发布准备工作开始。
 
-At the beginning of development for what would eventually get released
-as 3.6.0, the NetHack Development Team consisted of Warwick Allison,
-Michael Allison, Ken Arromdee, David Cohrs, Jessie Collet, Ken Lorber,
-Dean Luick, Pat Rankin, Mike Stephenson, Janet Walz, and Paul Winner.
-Leading up to the release of 3.6.0 in early 2015, new members Sean Hunt,
-Pasi Kallinen, and Derek S. Ray joined the NetHack Development Team.
+在最终作为 3.6.0 发布的开发工作开始时，NetHack 开发团队由 Warwick Allison、
+Michael Allison、Ken Arromdee、David Cohrs、Jessie Collet、Ken Lorber、
+Dean Luick、Pat Rankin、Mike Stephenson、Janet Walz 和 Paul Winner 组成。
+在 2015 年初 3.6.0 发布之前，新成员 Sean Hunt、Pasi Kallinen 和 Derek S. Ray
+加入了 NetHack 开发团队。
 
-Near the end of the development of 3.6.0, one of the significant inspirations
-for many of the humorous and fun features found in the game, author
-Terry Pratchett, passed away.  NetHack 3.6.0 introduced a tribute to him.
+在 3.6.0 开发接近尾声时，游戏中许多幽默有趣功能的重要灵感来源之一、
+作家 Terry Pratchett 去世了。NetHack 3.6.0 引入了对他的致敬。
 
-3.6.0 was released in December 2015, and merged work done by the development
-team since the release of 3.4.3 with some of the beloved community patches.
-Many bugs were fixed and some code was restructured.
+3.6.0 于 2015 年 12 月发布，整合了自 3.4.3 发布以来开发团队的工作以及
+一些深受喜爱的社区补丁。许多错误被修复，部分代码被重构。
 
-The NetHack Development Team, as well as Steve VanDevender and 
-Kevin Smolkowski ensured that NetHack 3.6 continued to operate on various
-Unix flavors as well as maintaining the X11 interface.
+NetHack 开发团队以及 Steve VanDevender 和 Kevin Smolkowski 确保 NetHack 3.6
+继续在各种 Unix 版本上运行，并维护 X11 界面。
 
-Ken Lorber, Haoyang Wang, Pat Rankin, and Dean Luick maintained the port
-of NetHack 3.6.1 for Mac OSX.
+Ken Lorber、Haoyang Wang、Pat Rankin 和 Dean Luick 维护 Mac OSX 版的
+NetHack 3.6.1。
 
-Michael Allison, David Cohrs, Bart House, Pasi Kallinen, Alex Kompel,
-Dion Nicolaas, Derek S. Ray and Yitzhak Sapir maintained the port of
-NetHack 3.6 for Microsoft Windows.
+Michael Allison、David Cohrs、Bart House、Pasi Kallinen、Alex Kompel、
+Dion Nicolaas、Derek S. Ray 和 Yitzhak Sapir 维护 Microsoft Windows 版的
+NetHack 3.6。
 
-Pat Rankin attempted to keep the VMS port running for NetHack 3.6,
-hindered by limited access.  Kevin Smolkowski has updated and tested it
-for the most recent version of OpenVMS (V8.4 as of this writing) on Alpha
-and Integrity (aka Itanium aka IA64) but not VAX.
+Pat Rankin 努力为 NetHack 3.6 维护 VMS 移植版，但受限于访问权限。
+Kevin Smolkowski 已为最新版本的 OpenVMS（撰写本文时为 V8.4）在 Alpha 和
+Integrity（又称 Itanium 或 IA64）上更新并测试了它，但不在 VAX 上。
 
-Ray Chason resurrected the msdos port for 3.6 and contributed the
-necessary updates to the community at large.
+Ray Chason 为 3.6 复活了 msdos 移植版，并向广大社区贡献了必要的更新。
 
-In late April 2018, several hundred bug fixes for 3.6.0 and some new
-features were assembled and released as NetHack 3.6.1.
-The NetHack Development Team at the time of release of 3.6.1 consisted of
-Warwick Allison, Michael Allison, Ken Arromdee, David Cohrs, Jessie Collet,
-Pasi Kallinen, Ken Lorber, Dean Luick, Patric Mueller, Pat Rankin,
-Derek S. Ray, Alex Smith, Mike Stephenson, Janet Walz and Paul Winner.
+2018 年 4 月下旬，数百个针对 3.6.0 的错误修复和一些新功能被整合发布为
+NetHack 3.6.1。3.6.1 发布时的 NetHack 开发团队由 Warwick Allison、
+Michael Allison、Ken Arromdee、David Cohrs、Jessie Collet、Pasi Kallinen、
+Ken Lorber、Dean Luick、Patric Mueller、Pat Rankin、Derek S. Ray、
+Alex Smith、Mike Stephenson、Janet Walz 和 Paul Winner 组成。
 
-In early May 2019, another 320 bug fixes along with some enhancements and 
-the adopted curses window port, were released as 3.6.2.
+2019 年 5 月初，另外 320 个错误修复以及一些增强功能和被采纳的 curses
+窗口移植版被发布为 NetHack 3.6.2。
 
-Bart House, who had contributed to the game as a porting team participant 
-for decades, joined the NetHack Development Team in late May 2019.
+Bart House 作为移植团队参与者为游戏贡献了数十年，于 2019 年 5 月下旬
+加入了 NetHack 开发团队。
 
-NetHack 3.6.3 was released on December 5, 2019 containing over 190 bug
-fixes to NetHack 3.6.2.
+NetHack 3.6.3 于 2019 年 12 月 5 日发布，包含了对 NetHack 3.6.2 的
+超过 190 个错误修复。
 
-NetHack 3.6.4 was released on December 18, 2019 containing a security
-fix and a few bug fixes.
+NetHack 3.6.4 于 2019 年 12 月 18 日发布，包含了一个安全修复和
+少量错误修复。
 
-NetHack 3.6.5 was released on January 27, 2020 containing some security fixes
-and a small number of bug fixes.
+NetHack 3.6.5 于 2020 年 1 月 27 日发布，包含了一些安全修复和
+少量错误修复。
 
-NetHack 3.6.6 was released on March 8, 2020 containing a security fix and 
-some bug fixes.
+NetHack 3.6.6 于 2020 年 3 月 8 日发布，包含了一个安全修复和
+一些错误修复。
 
-NetHack 3.6.7 was released in February 2023 containing a security fix and
-some bug fixes.
+NetHack 3.6.7 于 2023 年 2 月发布，包含了一个安全修复和
+一些错误修复。
 
-The official NetHack web site is maintained by Ken Lorber at
-http://www.nethack.org/.
+官方 NetHack 网站由 Ken Lorber 维护，网址为
+http://www.nethack.org/。
 
-On behalf of the NetHack community, thank you very much once again  to
-M.  Drew  Streib and Pasi Kallinen for providing a public NetHack server
-at nethack.alt.org. Thanks to  Keith  Simpson  and Andy Thomson for
-hardfought.org. Thanks to all those unnamed dungeoneers who invest their
-time and  effort  into  annual  NetHack tournaments  such as Junethack
-and in days past, devnull.net (gone for now, but not forgotten).
+代表 NetHack 社区，再次非常感谢 M. Drew Streib 和 Pasi Kallinen
+在 nethack.alt.org 提供公共 NetHack 服务器。感谢 Keith Simpson 和
+Andy Thomson 的 hardfought.org。感谢所有那些默默无名的地下城探险者，
+他们将时间和精力投入到年度 NetHack 锦标赛（如 Junethack）以及过去的
+devnull.net（暂时消失，但不会被遗忘）中。
 
                            - - - - - - - - - -
 
-From time to time, some depraved individual out there in netland sends a
-particularly intriguing modification to help out with the game.  The
-NetHack Development Team sometimes makes note of the names of the worst
-of these miscreants in this, the list of Dungeoneers:
+时不时，网络世界中某个堕落的家伙会发送一个特别有趣的修改来帮助
+改进游戏。NetHack 开发团队有时会记下这些恶棍中最糟糕的名单，
+这就是地下城探险者名单：
 
     Adam Aronow               J. Ali Harlow             Mikko Juola
     Alex Kompel               Janet Walz                Nathan Eady

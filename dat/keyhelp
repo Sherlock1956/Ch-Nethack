@@ -1,58 +1,47 @@
-	Depending upon hardware or operating system or NetHack's interface,
-	some keystrokes may be off-limits.
+	根据硬件、操作系统或 NetHack 的界面不同，
+	某些按键可能会受到限制。
 
-	For example, ^S and ^Q are often used for XON/XOFF flow-control,
-	meaning that ^S suspends output and subsequent ^Q resumes suspended
-	output.  When that is the case, neither of those characters will
-	reach NetHack when it is waiting for a command keystroke.  So they
-	aren't used as commands, but 'whatdoes' might not be able to tell
-	you that if they don't get passed through to NetHack.
+	例如，^S 和 ^Q 通常用于 XON/XOFF 流控制，
+	这意味着 ^S 会暂停输出，随后的 ^Q 会恢复被暂停的
+	输出。在这种情况下，当 NetHack 等待命令按键时，这两个字符都
+	无法传达到 NetHack。因此它们没有被用作命令，但如果它们没有被
+	传递给 NetHack，'whatdoes' 可能无法告诉你这一点。
 
-	^M or <return> or <enter> is likely to be transformed into ^J or
-	<linefeed> or 'newline' before being passed to NetHack for handling.
-	So it isn't used as a command, and 'whatdoes' might seem as if it
-	is reporting the wrong character but will be operating correctly if
-	it describes ^J when you type ^M.
+	^M 或 <return> 或 <enter> 很可能会在被传递给 NetHack 处理之前
+	被转换为 ^J 或 <linefeed> 或 'newline'。
+	因此它没有被用作命令，当你输入 ^M 时，'whatdoes' 可能看起来
+	报告了错误的字符，但如果它描述的是 ^J，那么它的运行是正确的。
 
-	A NUL character, which is typed as ^<space> on some keyboards,
-	^@ on others, and maybe not typeable at all on yet others, is not
-	used as a command, and will be converted into ESC before reaching
-	'whatdoes'.  Unlike ^M, this transformation is performed within
-	NetHack.  But like ^M, if you type NUL and get feedback about ESC,
-	the situation is expected.
+	NUL 字符在某些键盘上输入为 ^<space>，
+	在其他键盘上为 ^@，在另一些键盘上可能完全无法输入，它没有被
+	用作命令，并且在到达 'whatdoes' 之前会被转换为 ESC。
+	与 ^M 不同，这个转换是在 NetHack 内部执行的。但和 ^M 一样，
+	如果你输入 NUL 却得到关于 ESC 的反馈，这种情况是符合预期的。
 
-	ESC itself is a synonym for ^[, and is another source of oddity.
-	Various function keys, including cursor arrow keys, may transmit
-	an "escape sequence" of ESC + [ + other stuff, confusing NetHack
-	as to what command was intended since the ESC will be processed
-	and then whatever follows will seem to NetHack like--and be used
-	as--something typed by the user.  (If you press a function key and
-	a menu of the armor your hero is wearing appears, what happened
-	was that an escape sequence was sent to NetHack, its ESC aborted
-	any pending key operation, its '[' was then treated as a command
-	to show worn armor, and the "other stuff" probably got silently
-	discarded as invalid choices while you dismissed the menu.)
+	ESC 本身就是 ^[ 的同义词，这是另一个奇怪的来源。
+	各种功能键，包括光标方向键，可能会发送一个由 ESC + [ + 其他内容
+	组成的"转义序列"，这会让 NetHack 对预期的命令感到困惑，因为 ESC
+	会被处理，然后后续内容对 NetHack 来说就像——并且会被当作——
+	用户输入的内容。（如果你按了一个功能键，然后出现了你英雄穿着的
+	防具菜单，发生的情况是一个转义序列被发送到了 NetHack，它的 ESC
+	中止了任何待处理的按键操作，它的 '[' 随后被当作显示穿着防具的
+	命令，而"其他内容"很可能在你关闭菜单时被当作无效选择默默地
+	丢弃了。）
 
-	If you have NetHack's 'altmeta' option enabled, meaning that the
-	<alt> or <option> key, when used as shift while typing some other
-	character, transmits ESC and then the other character so NetHack
-	should treat that other character as a meta-character, then ESC
-	takes on added potential for confusion.  Implicit in the handling
-	of a two character sequence ESC + something is the fact that when
-	NetHack sees ESC, it needs to wait for another character before
-	it can decide what to do.  So if you type ESC manually, you'll
-	need to type it a second time or NetHack will sit there waiting.
-	(It will then be treated as if you typed ESC rather than M-ESC.)
+	如果你启用了 NetHack 的 'altmeta' 选项，这意味着当 <alt> 或
+	<option> 键作为 Shift 键与其他字符一起使用时，会发送 ESC 和该
+	字符，NetHack 应将后者视为 meta 字符，那么 ESC 就增加了潜在的
+	混淆可能性。处理 ESC + 某个字符 这个两字符序列时隐含的事实是，
+	当 NetHack 看到 ESC 时，它需要等待另一个字符才能决定做什么。
+	所以如果你手动输入 ESC，你需要再输入一次，否则 NetHack 会停在那
+	里等待。（它随后会被当作你输入了 ESC，而不是 M-ESC。）
 
-	On some systems, typing ^\ will send a QUIT signal to the current
-	process, probably killing it and possibly causing it to save a
-	core dump.  It is not used for any NetHack command, so don't type
-	that character.
+	在某些系统上，输入 ^\ 会向当前进程发送一个 QUIT 信号，这很可能
+	会杀死它，并可能导致保存一个核心转储文件。它没有被用于任何
+	NetHack 命令，所以不要输入那个字符。
 
-	One last note:  characters shown as ^x mean that you should hold
-	down the <control> or <ctrl> key as a shift and then type 'x'.
-	Control characters are all implicitly uppercase, but you don't
-	need to press the shift key while typing them.  The opposite is
-	true for meta-characters:  they can be either case, so you need
-	to use shift as well as <meta> or <alt> to generate an uppercase
-	letter meta-character.
+	最后说明：显示为 ^x 的字符意味着你应该像按 Shift 键一样按住
+	<control> 或 <ctrl> 键，然后输入 'x'。控制字符本身都是大写的，
+	但你不需要在输入时按 Shift 键。meta 字符则相反：它们可以是大写
+	或小写，所以你需要同时使用 Shift 和 <meta> 或 <alt> 来生成一个大
+	写字母的 meta 字符。

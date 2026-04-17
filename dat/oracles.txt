@@ -1,104 +1,85 @@
 -----
-If thy wand hath run out of charges, thou mayst zap it again and again; though
-naught will happen at first, verily, thy persistence shall be rewarded, as
-one last charge may yet be wrested from it!
+若汝之魔杖已耗尽充能，可反复激发之；虽初时无事发生，
+然 persistence 终将有报，因最后一丝充能或可从中榨取！
 -----
-Though the shopkeepers be wary, thieves have nevertheless stolen much by using
-their digging wands to hasten exits through the pavement.
+虽店主谨慎，盗贼仍借挖掘魔杖穿地而逃，窃走无数财物。
 -----
-If thou hast had trouble with rust on thine armor or weapons, thou shouldst
-know that thou canst prevent this by, while in a confused state, reading the
-magical parchments which normally are used to cause their enchantment.
-Unguents of lubrication may provide similar protection, albeit of a
-transitory nature.
+若汝之盔甲或武器受锈蚀之苦，当知可于混乱状态时阅读
+通常用于 enchant 之魔法羊皮卷以预防之。润滑膏药亦可
+提供类似保护， albeit 为暂时之性。
 -----
-Behold the cockatrice, whose diminutive stature belies its hidden might.  The
-cockatrice can petrify any ordinary being it contacts--save those wise
-adventurers who eat a dead lizard or blob of acid when they feel themselves
-slowly turning to stone.
+且看鸡蛇兽，其矮小身躯掩盖了隐藏之力。鸡蛇兽可石化
+任何与其接触之凡俗生灵——唯有那些 wise 冒险者，于
+感觉自身缓缓石化时，食一死蜥或酸液团以避之。
 -----
-While some wayfarers rely on scrounging finished armour in the dungeon, the
-resourceful know the mystical means by which mail may be fashioned out of
-scales from a dragon's hide.
+虽有些旅人倚赖在地牢中拾取成品盔甲，然足智多谋者
+知神秘之法，可以龙之鳞片制成铠甲。
 -----
-It is customarily known among travelers that extra-healing draughts may clear
-thy senses when thou art addled by delusory visions.  But never forget, the
-lowly potion which makes one sick may be used for the same purpose.
+旅人间常知 extra-healing 药水可于汝被幻视迷惑时
+清醒汝之神志。然切莫忘记，卑微的致病药水亦可用于
+同一目的。
 -----
-While the consumption of lizard flesh or water beloved of the gods may clear
-the muddled head, the application of the horn of a creature of utmost purity
-can alleviate many other afflictions as well.
+虽食蜥肉或诸神所眷之圣水可清混沌之脑，然使用至纯
+生灵之角亦可缓解诸多 other afflictions。
 -----
-If thou wouldst travel quickly between distant locations, thou must be
-able to control thy teleports, and in a confused state misread the scroll
-which usually teleports thyself locally.  Daring adventurers have also
-performed the same feat sans need for scrolls or potions by stepping into
-a particular ambuscade.
+若汝欲快速往返于遥远之地，必须能控制汝之传送，
+并于混乱状态时误读通常用于自身 local 传送之卷轴。
+大胆冒险者亦曾无需卷轴或药水，踏足特定 ambuscade 而
+达成同样壮举。
 -----
-Almost all adventurers who come this way hope to pass the dread Medusa.  To
-do this, the best advice is to keep thine eyes blindfolded and to cause the
-creature to espy its own reflection in a mirror.
+几乎所有经此之路的冒险者皆希望能通过可怕的美杜莎。
+最佳建议是蒙住双眼，并使其于镜中见其自身之 reflection。
 -----
-And where it is written "ad aerarium", diligent searching will often reveal
-the way to a trap which sends one to the Magic Memory Vault, where the riches
-of Croesus are stored; however, escaping from the vault with its gold is much
-harder than getting in.
+凡见"ad aerarium"之处，勤奋搜寻往往可揭示通往
+Magic Memory Vault 之陷阱，Croesus 之财富储于其中；
+然携金逃离金库远比进入更难。
 -----
-It is well known that wily shopkeepers raise their prices whene'er they
-espy the garish apparel of the approaching tourist or the countenance of a
-disfavored patron.  They favor the gentle of manner and the fair of face.
-The boor may expect unprofitable transactions.
+众所周知，狡猾的店主每当瞥见 approaching 游客之
+俗丽衣着或不受宠顾客之面容时便会提价。他们青睐
+举止温文、面容公正者。粗鲁者可期无利之交易。
 -----
-The cliche of the kitchen sink swallowing any unfortunate rings that contact
-its pernicious surface reflecteth greater truth than many homilies, yet
-even so, few have developed the skill to identify enchanted rings by the
-transfigurations effected upon the voracious device's frame.
+厨房水槽吞没不幸接触其恶毒表面之戒指，此等陈词滥调
+反映的真理胜过诸多说教，然即便如此，亦少有人练就
+以 voracious 器物之形变来识别 enchanted 戒指之技艺。
 -----
-The meat of enchanted creatures ofttimes conveyeth magical properties
-unto the consumer.  A fresh corpse of floating eye doth fetch a high
-price among wizards for its utility in conferring Telepathy, by which
-the sightless may locate surrounding minds.
+ enchanted 生灵之肉往往将其魔力传于食者。新鲜
+浮空眼之尸身在巫师间价格高昂，因其可赋予心灵感应，
+使失明者得以定位周围之心灵。
 -----
-The detection of blessings and curses is in the domain of the gods.  They will
-make this information available to mortals who request it at their places of
-worship, or elsewhere for those mortals who devote themselves to the service
-of the gods.
+祝福与诅咒之探测属于诸神之域。他们会在其礼拜之所
+应凡人之请求而提供此等信息，或于那些献身诸神服务之
+凡人处 elsewhere 提供。
 -----
-At times, the gods may favor worthy supplicants with named blades whose
-powers echo throughout legend.  Learned wayfarers can reproduce blades of
-elven lineage, hated of the orcs, without the need for such intervention.
+有时，诸神会以 named blades 眷顾 worthy 祈求者，
+其力量回响于传说之中。博学旅人无需此等 intervention
+即可复制精灵血统之刃，为兽人所憎恨。
 -----
-There are many stories of a mighty amulet, the origins of which are said
-to be ancient Yendor.  This amulet doth have awesome power, and the gods
-desire it greatly.  Mortals mayst tap only portions of its terrible
-abilities.  The stories tell of mortals seeing what their eyes cannot
-see and seeking places of magical transportation, while having this
-amulet in their possession.  Others say a mortal must wear the amulet to
-obtain these powers.  But verily, such power comes at great cost, to
-preserve the balance.
+关于一强大护身符之传说甚多，据说其起源为古老之
+Yendor。此护身符拥有可怕之力，诸神渴求之甚切。
+凡人仅能 tap 其可怕能力之一部分。传说有凡人持此
+护身符时，可见双目所不能见之物，并寻得魔法传送之
+所在。又有人说凡人必须佩戴此护身符方能获得这些
+力量。然诚然，如此力量代价巨大，以维持平衡。
 -----
-It is said that thou mayst gain entry to Moloch's sanctuary, if thou
-darest, from a place where the ground vibrateth in the deepest depths of
-Gehennom.  Thou needs must have the aid of three magical items.  The
-pure sound of a silver bell shall announce thee.  The terrible runes,
-read from Moloch's book, shall cause the earth to tremble mightily.  The
-light of an enchanted candelabrum shall show thee the way.
+据说若汝 dare，可从 Gehennom 最深处地面震动之所
+进入 Moloch 之 sanctuary。汝需三件魔法物品之助。
+银铃之 pure sound 将为汝通报。Moloch 之书上的
+可怕符文，将使大地 mighty 震动。 enchanted
+烛台之光将为汝引路。
 -----
-In the deepest recesses of the Dungeons of Doom, guarding access to the
-nether regions, there standeth a castle, wherein lieth a wand of wishes.
-If thou wouldst gain entry, bear with thee an instrument of music, for the
-pontlevis may be charmed down with the proper melody.  What notes comprise
-it only the gods know, but a musical mastermind may yet succeed by witful
-improvisation.  However, the less perspicacious are not without recourse,
-should they be prepared to circumambulate the castle to the postern.
+在末日地牢最深处，守卫通往 nether regions 之处，
+矗立着一座城堡，其中藏有一根许愿魔杖。若汝欲进入，
+请携带乐器，因吊桥可被 proper 旋律所魅惑而降下。
+何等音符构成之，唯有诸神知晓，然音乐 mastermind
+或可凭机智 improvisation 成功。然，less perspicacious
+者亦非无计可施，若其 prepared 绕城堡至 postern。
 -----
-The gods are said to be pleased when offerings are given to the
-priests who attend their temples, and they may grant various favors to
-those who do so.  But beware!  To be young and frugal is better than to
-be old and miserly.
+据说向 temple 中侍奉诸神之祭司献祭可取悦诸神，
+他们可能会赐予 various favors。然 beware！
+年轻而节俭胜于年老而吝啬。
 -----
-The name of Elbereth may strike fear into the hearts of thine enemies, if
-thou dost write it upon the ground at thy feet.  If thou maintainest the
-utmost calm, thy safety will be aided greatly, but beware lest thy clumsy
-feet scuff the inscription, cancelling its potence.
+Elbereth 之名可使汝之敌人心生恐惧，若汝将其书于
+脚下之地面。若汝保持 utmost 平静，汝之安全将大受
+裨益，然 beware  lest 汝笨拙之脚擦去 inscription，
+取消其效力。
 -----

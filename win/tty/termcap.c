@@ -92,7 +92,7 @@ int *wid, *hgt;
     if (!term)
 #endif
 #ifndef ANSI_DEFAULT
-        error("Can't get TERM.");
+        error("无法获取 TERM。");
 #else
 #ifdef TOS
     {
@@ -189,19 +189,19 @@ int *wid, *hgt;
         (void) strncpy(buf, term,
                        (BUFSZ - 1) - (sizeof("Unknown terminal type: .  ")));
         buf[BUFSZ - 1] = '\0';
-        error("Unknown terminal type: %s.", term);
+        error("未知终端类型：%s。", term);
     }
     if ((pc = Tgetstr("pc")) != 0)
         PC = *pc;
 
     if (!(BC = Tgetstr("le"))) /* both termcap and terminfo use le */
 #ifdef TERMINFO
-        error("Terminal must backspace.");
+        error("终端必须支持退格。");
 #else
         if (!(BC = Tgetstr("bc"))) { /* termcap also uses bc/bs */
 #ifndef MINIMAL_TERM
             if (!tgetflag("bs"))
-                error("Terminal must backspace.");
+                error("终端必须支持退格。");
 #endif
             BC = tbufptr;
             tbufptr += 2;
@@ -243,7 +243,7 @@ int *wid, *hgt;
 #endif
     nh_ND = Tgetstr("nd");
     if (tgetflag("os"))
-        error("NetHack can't have OS.");
+        error("NetHack 不支持 OS 终端标志。");
     if (tgetflag("ul"))
         ul_hack = TRUE;
     CE = Tgetstr("ce");
@@ -256,8 +256,8 @@ int *wid, *hgt;
     /* not:             XD = Tgetstr("do"); */
     if (!(nh_CM = Tgetstr("cm"))) {
         if (!UP && !HO)
-            error("NetHack needs CM or UP or HO.");
-        tty_raw_print("Playing NetHack on terminals without CM is suspect.");
+            error("NetHack 需要 CM、UP 或 HO 终端能力。");
+        tty_raw_print("在没有 CM 能力的终端上运行 NetHack 可能不可靠。");
         tty_wait_synch();
     }
     SO = Tgetstr("so");
@@ -312,9 +312,9 @@ int *wid, *hgt;
     *wid = CO;
     *hgt = LI;
     if (!(CL = Tgetstr("cl"))) /* last thing set */
-        error("NetHack needs CL.");
+        error("NetHack 需要 CL 终端能力。");
     if ((int) (tbufptr - tbuf) > (int) (sizeof tbuf))
-        error("TERMCAP entry too big...\n");
+        error("TERMCAP 条目太大……\n");
     free((genericptr_t) tptr);
 #endif /* TERMLIB */
 }

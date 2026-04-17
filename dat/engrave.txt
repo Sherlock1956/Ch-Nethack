@@ -1,92 +1,92 @@
 # NetHack 3.6  engrave.txt       $NHDT-Date: 1524689579 2018/04/25 20:52:59 $  $NHDT-Branch: NetHack-3.6.0 $:$NHDT-Revision: 1.2 $
 # Copyright (c) 2015 by Pasi Kallinen
 # NetHack may be freely redistributed.  See license for details.
-# Random engravings on the floor
+# 随机地面刻字
 #
 Elbereth
-# trap engravings
-Vlad was here
+# 陷阱刻字
+Vlad 到此一游
 ad aerarium
 
-# take-offs and other famous engravings
+# 仿作与其他著名刻字
 Owlbreath
 Galadriel
-Kilroy was here
-Frodo lives
+Kilroy 到此一游
+Frodo 万岁
 
-# Journey to the Center of the Earth
+# 《地心历险记》
 A.S. ->
 <- A.S.
-# Adventure
-You won't get it up the steps
-# Inferno
-Lasciate ogni speranza o voi ch'entrate.
-# Prisoner
+# 《冒险》
+你没法把它搬上台阶
+# 《神曲·地狱篇》
+进来的人们，放弃一切希望吧。
+# 《囚徒》
 Well Come
-# So Long...
-We apologize for the inconvenience.
-# Thriller
-See you next Wednesday
+# 《再会……》
+我们为带来的不便深表歉意。
+# 《Thriller》
+下周三见
 # Smokey Stover
 notary sojak
 
-For a good time call 8?7-5309
-# Various zoos around the world
-Please don't feed the animals.
-# A palindrome
-Madam, in Eden, I'm Adam.
+想找乐子请拨 8?7-5309
+# 世界各地的动物园
+请勿投喂动物。
+# 回文
+夫人，我在伊甸园，我是亚当。
 # Siskel & Ebert
-Two thumbs up!
-# The First C Program
+两个大拇指向上！
+# 第一个C程序
 Hello, World!
 ^?MAIL
-# AOL
-You've got mail!
+# 美国在线
+你有邮件！
 ^.
-# Clueless
+# 《独领风骚》
 As if!
-# 200x incarnation of Dr.Who
+# 200x版《神秘博士》
 BAD WOLF
 
-# Gang tag
-Arooo!  Werewolves of Yendor!
+# 帮派标记
+嗷呜！Yendor 的狼人！
 
-# Strategy and pun
-Dig for Victory here
+# 策略与双关
+在此挖掘求胜利
 
-# Pompeii
-Gaius Julius Primigenius was here.  Why are you late?
+# 庞贝
+盖乌斯·尤利乌斯·普里米吉尼乌斯到此一游。你怎么迟到了？
 
-# Helpful guiding
-Don't go this way
-Go left --->
-<--- Go right
-X marks the spot
-X <--- You are here.
-Here be dragons
-Save now, and do your homework!
-There was a hole here.  It's gone now.
-The Vibrating Square
-This is a pit!
-This is not the dungeon you are looking for.
-Watch out, there's a gnome with a wand of death behind that door!
+#  helpful 指引
+别走这边
+向左走 --->
+<--- 向右走
+X 标记地点
+X <--- 你在这里。
+此处有龙
+现在保存，然后去做作业！
+这里曾经有个洞。现在已经没有了。
+振动方格
+这是个坑！
+这不是你要找的地牢。
+小心，那扇门后有个拿死亡魔杖的侏儒！
 
-# Misc fun
-This square deliberately left blank.
+# 其他乐趣
+此方格故意留白。
 
-# Viking graffiti
-Haermund Hardaxe carved these runes
+# 维京涂鸦
+Haermund Hardaxe 刻下这些符文
 
-# Advertising
-Need a light?  Come visit the Minetown branch of Izchak's Lighting Store!
-Snakes on the Astral Plane - Soon in a dungeon near you
-You are the one millionth visitor to this place!  Please wait 200 turns for your wand of wishing.
+# 广告
+需要光明？欢迎光临矿镇 Izchak 灯具店分店！
+星界位面的蛇——即将登陆附近的地牢
+你是这个地方的第一百万位访客！请等待200回合以领取你的许愿魔杖。
 
 # DnD
-Warning, Exploding runes!
+警告，爆炸符文！
 
-# "Whispers Underground" Ben Aaronovitch
-If you can read these words then you are not only a nerd but probably dead.
+# 《地下低语》Ben Aaronovitch
+如果你能读到这些字，那么你不仅是个书呆子，而且可能已经死了。
 
-# Portal
-The cake is a lie
+# 《传送门》
+蛋糕是个谎言

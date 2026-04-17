@@ -1,399 +1,399 @@
 # NetHack 3.6  epitaph.txt       $NHDT-Date: 1524689580 2018/04/25 20:53:00 $  $NHDT-Branch: NetHack-3.6.0 $:$NHDT-Revision: 1.3 $
 # Copyright (c) 2015 by Pasi Kallinen
 # NetHack may be freely redistributed.  See license for details.
-# Epitaphs for random headstones
+# 随机墓碑铭文
 #
 #
-Rest in peace
-R.I.P.
-Rest In Pieces
-Note -- there are NO valuable items in this grave
-1994-1995. The Longest-Lived Hacker Ever
-The Grave of the Unknown Hacker
-We weren't sure who this was, but we buried him here anyway
-Sparky -- he was a very good dog
-Beware of Electric Third Rail
-Made in Taiwan
-Og friend. Og good dude. Og died. Og now food.
-Beetlejuice Beetlejuice Beetlejuice
-Look out below!
-Please don't dig me up.  I'm perfectly happy down here. -- Resident
-Postman, please note forwarding address: Gehennom, Asmodeus's Fortress, fifth lemure on the left
-Mary had a little lamb/Its fleece was white as snow/When Mary was in trouble/The lamb was first to go
-Be careful, or this could happen to you!
-Soon you'll join this fellow in hell! -- the Wizard of Yendor
-Caution! This grave contains toxic waste
-Sum quod eris
-Here lies an Atheist, all dressed up and no place to go
-Here lies Ezekiel, age 102.  The good die young.
-Here lies my wife: Here let her lie! Now she's at rest and so am I.
-Here lies Johnny Yeast.  Pardon me for not rising.
-He always lied while on the earth and now he's lying in it
-I made an ash of myself
-Soon ripe.  Soon rotten.  Soon gone.  But not forgotten.
-Here lies the body of Jonathan Blake.  Stepped on the gas instead of the brake.
-Go away!
-Alas fair Death, 'twas missed in life - some peace and quiet from my wife
-Applaud, my friends, the comedy is finished.
-At last... a nice long sleep.
-Audi Partem Alteram
-Basil, assaulted by bears
-Burninated
-Confusion will be my epitaph
-Do not open until Christmas
-Don't be daft, they couldn't hit an elephant at this dist-
-Don't forget to stop and smell the roses
-Don't let this happen to you!
-Dulce et decorum est pro patria mori
-Et in Arcadia ego
-Fatty and skinny went to bed.  Fatty rolled over and skinny was dead.  Skinny Smith 1983-2000.
-Finally I am becoming stupider no more
-Follow me to hell
-...for famous men have the whole earth as their memorial
-Game over, man.  Game over.
-Go away!  I'm trying to take a nap in here!  Bloody adventurers...
-Gone fishin'
-Good night, sweet prince: And flights of angels sing thee to thy rest!
-Go Team Ant!
-He farmed his way here
-Here lies a programmer.  Killed by a fatal error.
-Here lies Bob - decided to try an acid blob
-Here lies Dudley, killed by another %&#@#& newt.
-Here lies Gregg, choked on an egg
-Here lies Lies.  It's True.
-Here lies The Lady's maid, died of a Vorpal Blade
-Here lies the left foot of Jack, killed by a land mine.  Let us know if you find any more of him
-He waited too long
-I'd rather be sailing
-If a man's deeds do not outlive him, of what value is a mark in stone?
-I'm gonna make it!
-I took both pills!
-I will survive!
-Killed by a black dragon -- This grave is empty
-Let me out of here!
-Lookin' good, Medusa.
-Mrs. Smith, choked on an apple.  She left behind grieving husband, daughter, and granddaughter.
-Nobody believed her when she said her feet were killing her
-No!  I don't want to see my damn conduct!
-One corpse, sans head
-On the whole, I'd rather be in Minetown
-On vacation
-Oops.
-Out to Lunch
-SOLD
-Someone set us up the bomb!
-Take my stuff, I don't need it anymore
-Taking a year dead for tax reasons
-The reports of my demise are completely accurate
-(This space for sale)
-This was actually just a pit, but since there was a corpse, we filled it
-This way to the crypt
-Tu quoque, Brute?
-VACANCY
-Welcome!
-Wish you were here!
-Yea, it got me too
-You should see the other guy
-...and they made me engrave my own headstone too!
-...but the blood has stopped pumping and I am left to decay...
-<Expletive Deleted>
-A masochist is never satisfied.
-Ach, 'twas a wee monster in the loch
-Adapt.  Enjoy.  Survive.
-Adventure, hah!  Excitement, hah!
-After all, what are friends for...
-After this, nothing will shock me
-After three days, fish and guests stink
-Age and treachery will always overcome youth and skill
-Ageing is not so bad.  The real killer is when you stop.
-Ain't I a stinker?
-Algernon
-All else failed...
-All hail RNG
-All right, we'll call it a draw!
-All's well that ends well
-Alone at last!
-Always attack a floating eye from behind!
-Am I having fun yet?
-And I can still crawl, I'm not dead yet!
-And all I wanted was a free lunch
-And all of the signs were right there on your face
-And don't give me that innocent look either!
-And everyone died.  Boo hoo hoo.
-And here I go again...
-And nobody cares until somebody famous dies...
-And so it ends?
-And so... it begins.
-And sometimes the bear eats you.
-And then 'e nailed me 'ead to the floor!
-And they said it couldn't be done!
-And what do I look like?  The living?
-And yes, it was ALL his fault!
-And you said it was pretty here...
-Another lost soul
-Any day above ground is a good day!
-Any more of this and I'll die of a stroke before I'm 30.
-Anybody seen my head?
-Anyone for deathmatch?
-Anything for a change.
-Anything that kills you makes you ... well, dead
-Anything worth doing is worth overdoing.
-Are unicorns supposedly peaceful if you're a virgin?  Hah!
-Are we all being disintegrated, or is it just me?
-At least I'm good at something
-Attempted suicide
-Auri sacra fames
-Auribus teneo lupum
-Be prepared
-Beauty survives
-Been Here.  Now Gone.  Had a Good Time.
-Been through Hell, eh?  What did you bring me?
-Beg your pardon, didn't recognize you, I've changed a lot.
-Being dead builds character
-Beloved daughter, a treasure, buried here.
-Best friends come and go....  Mine just die.
-Better be dead than a fat slave
-Better luck next time
-Beware of Discordians bearing answers
-Beware the ...
-Bloody Hell...
-Bloody barbarians!
-Blown upward out of sight: He sought the leak by candlelight
-Brains... Brains... Fresh human brains...
-Buried the cat.  Took an hour.  Damn thing kept fighting.
-But I disarmed the trap!
-CONNECT 1964 - NO CARRIER 1994
-Call me if you need my phone number!
-Can YOU fly?
-Can you believe that thing is STILL moving?
-Can you come up with some better ending for this?
-Can you feel anything when I do this?
-Can you give me mouth to mouth, you just took my breath away.
-Can't I just have a LITTLE peril?
-Can't eat, can't sleep, had to bury the husband here.
-Can't you hit me?!
-Chaos, panic and disorder.  My work here is done.
-Check enclosed.
-Check this out!  It's my brain!
-Chivalry is only reasonably dead
-Coffin for sale.  Lifetime guarantee.
-Come Monday, I'll be all right.
-Come and see the violence inherent in the system
-Come back here!  I'll bite your bloody knees off!
-Commodore Business Machines, Inc.  Died for our sins.
-Complain to one who can help you
-Confess my sins to god?  Which one?
-Confusion will be my epitaph
-Cooties?  Ain't no cooties on me!
-Could somebody get this noose off me?
-Could you check again?  My name MUST be there.
-Could you please take a breath mint?
-Couldn't I be sedated for this?
-Courage is looking at your setbacks with serenity
-Cover me, I'm going in!
-Crash course in brain surgery
-Cross my fingers for me.
-Curse god and die
-Cut to fit
-De'Ath
-Dead Again?  Pardon me for not getting it right the first time!
-Dead and loving every moment!
-Dear wife of mine.  Died of a broken heart, after I took it out of her.
-Don't tread on me!
-Dragon? What dragon?
-Drawn and quartered
-Either I'm dead or my watch has stopped.
-Eliza -- Was I really alive, or did I just think I was?
-Elvis
-Enter not into the path of the wicked
-Eris?  I don't need Eris
-Eternal Damnation, Come and stay a long while!
-Even The Dead pay taxes (and they aren't Grateful).
-Even a tomb stone will say good things when you're down!
-Ever notice that live is evil backwards?
-Every day is starting to look like Monday
-Every day, in every way, I am getting better and better.
-Every survival kit should include a sense of humor
-Evil I did dwell;  lewd did I live
-Ex post fucto
-Excellent day to have a rotten day.
-Excuse me for not standing up.
-Experience isn't everything.  First, you've got to survive.
-First shalt thou pull out the Holy Pin
-For a Breath, I Tarry...
-For recreational use only.
-For sale: One soul, slightly used.  Asking for 3 wishes.
-For some moments in life, there are no words.
-Forget Disney World, I'm going to Hell!
-Forget about the dog, Beware of my wife.
-Funeral - Real fun.
-Gawd, it's depressing in here, isn't it?
-Genuine Exploding Gravestone.  (c)Acme Gravestones Inc.
-Get back here!  I'm not finished yet...
-Go ahead, I dare you to!
-Go ahead, it's either you or him.
-Goldilocks -- This casket is just right
-Gone But Not Forgotten
-Gone Underground For Good
-Gone away owin' more than he could pay.
-Gone, but not forgiven
-Got a life.  Didn't know what to do with it.
-Grave?  But I was cremated!
-Greetings from Hell - Wish you were here.
-HELP! It's dark in here....  Oh, my eyes are closed - sorry
-Ha! I NEVER pay income tax!
-Have you come to raise the dead?
-Having a good time can be deadly.
-Having a great time.  Where am I exactly??
-He died of the flux.
-He died today....  May we rest in peace!
-He got the upside, I got the downside.
-He lost his face when he was beheaded.
-He missed me first.
-He's not dead, he just smells that way.
-Help! I've fallen and I can't get up!
-Help, I can't wake up!
-Here lies Pinocchio
-Here lies the body of John Round.  Lost at sea and never found.
-Here there be dragons
-Hey, I didn't write this stuff!
-Hodie mihi, cras tibi
-Hold my calls
-Home Sweet Hell
-Humpty Dumpty, a Bad Egg.  He was pushed off the wall.
-I KNEW this would happen if I lived long enough.
-I TOLD you I was sick!
-I ain't broke but I am badly bent.
-I ain't old.  I'm chronologically advantaged.
-I am NOT a vampire.  I just like to bite..nibble, really!
-I am here.  Wish you were fine.
-I am not dead yet, but watch for further reports.
-I believe them bones are me.
-I broke his brain.
-I can feel it.  My mind.  It's going.  I can feel it.
-I can't go to Hell.  They're afraid I'm gonna take over!
-I can't go to hell, they don't want me.
-I didn't believe in reincarnation the last time, either.
-I didn't mean it when I said 'Bite me'
-I died laughing
-I disbelieved in reincarnation in my last life, too.
-I hacked myself to death
-I have all the time in the world
-I knew I'd find a use for this gravestone!
-I know my mind.  And it's around here someplace.
-I lied!  I'll never be alright!
-I like it better in the dark.
-I like to be here when I can.
-I may rise but I refuse to shine.
-I never get any either.
-I said hit HIM with the fireball, not me!
-I told you I would never say goodbye.
-I used to be amusing.  Now I'm just disgusting.
-I used up all my sick days, so now I'm calling in dead.
-I was killed by <illegible scrawl>
-I was somebody.  Who, is no business of yours.
-I will not go quietly.
-I'd give you a piece of my mind... but I can't find it.
-I'd rather be breathing
-I'll be back!
-I'll be mellow when I'm dead.  For now, let's PARTY!
-I'm doing this only for tax purposes.
-I'm not afraid of Death!  What's he gonna do? Kill me?
-I'm not getting enough money, so I'm not going to engrave anything useful here.
-I'm not saying anything.
-I'm weeth stupeed --->
-If you thought you had problems...
-Ignorance kills daily.
-Ignore me... I'm just here for my looks!
-Ilene Toofar -- Fell off a cliff
-Is that all?
-Is there life before Death?
-Is this a joke, or a grave matter?
-It happens sometimes.  People just explode.
-It must be Thursday.  I never could get the hang of Thursdays.
-It wasn't a fair fight
-It wasn't so easy.
-It's Loot, Pillage and THEN Burn...
-Just doing my job here
-Killed by diarrhea of mouth and constipation of brain.
-Let her RIP
-Let it be; I am dead.
-Let's play Hide the Corpse
-Life is NOT a dream
-Madge Ination -- It wasn't all in my head
-Meet me in Heaven
-Move on, there's nothing to see here.
-Mr. Flintstone -- Yabba-dabba-done
-My heart is not in this
-No one ever died from it
-No, you want room 12A, next door.
-Nope.  No trap on that chest.  I swear.
-Not again!
-Not every soil can bear all things
-Now I have a life
-Now I lay thee down to sleep... wanna join me?
-OK, here is a question: Where ARE your tanlines?
-Obesa Cantavit
-Oh! An untimely death.
-Oh, by the way, how was my funeral?
-"Oh, honey... I missed you!" she said, and fired again.
-Ok, so the light does go off.  Now let me out of here.
-One stone brain
-Ooh! Somebody STOP me!
-Oops!
-Out for the night.  Leave a message.
-Ow!  Do that again!
-Pardon my dust.
-Part of me still works.
-Please, not in front of those orcs!
-Prepare to meet me in Heaven
-R2D2 -- Rest, Tin Piece
-Relax.  Nothing ever happens on the first level.
-Res omnia mea culpa est
-Rest In Pieces
-Rest, rest, perturbed spirit.
-Rip Torn
-She always said her feet were killing her but nobody believed her.
-She died of a chest cold.
-So let it be written, so let it be done!
-So then I says, How do I know you're the real angel of death?
-Some patients insist on dying.
-Some people have it dead easy, don't they?
-Some things are better left buried.
-Sure, trust me, I'm a lawyer...
-Thank God I wore my corset, because I think my sides have split.
-That is all
-The Gods DO have a sense of humor: I'm living proof!
-The frog's dead.  He Kermitted suicide.
-This dungeon is a pushover
-This elevator doesn't go to Heaven
-This gravestone is shareware.  To register, please send me 10 zorkmids
-This gravestone provided by The Yendorian Grave Services Inc.
-This is not an important part of my life.
-This one's on me.
-This side up
-Tim Burr -- Smashed by a tree
-Tone it down a bit, I'm trying to get some rest here.
-Virtually Alive
-We Will Meet Again.
-Weep not, he is at rest
-Welcome to Dante's.  What level please?
-Well, at least they listened to my sermon...
-Went to be an angel.
-What are you doing over there?
-What are you smiling at?
-What can you say, Death's got appeal...!
-What health care?
-What pit?
-When the gods want to punish you, they answer your prayers.
-Where e'er you be let your wind go free.  Keeping it in was the death of me!
-Where's my refund?
-Will let you know for sure in a day or two...
-Wizards are wimps
-Worms at work, do not disturb!
-Would you mind moving a bit?  I'm short of breath down here.
-Would you quit being evil over my shoulder?
-Ya really had me going baby, but now I'm gone.
-Yes Dear, just a few more minutes...
-You said it wasn't poisonous!
-You set my heart aflame.  You gave me heartburn.
+安息吧
+愿安息
+碎成块安息吧
+注意——这座坟墓里没有值钱的东西
+1994-1995。有史以来活得最长的黑客
+无名黑客之墓
+我们不确定这是谁，但还是把他埋在这里了
+火花——他是条非常好的狗
+小心带电第三轨
+台湾制造
+阿格是朋友。阿格是好人。阿格死了。阿格现在是食物。
+阴间大法师 阴间大法师 阴间大法师
+小心脚下！
+请不要挖我上来。我在这里很开心。——居民
+邮差，请注意转寄地址：Gehennom，Asmodeus要塞，左边第五只 lemure
+玛丽有只小羊羔/它的毛像雪一样白/当玛丽遇到麻烦/小羊羔第一个走
+小心点，否则你也会这样！
+很快你就会和这个家伙在地狱里见面！——Yendor巫师
+注意！这座坟墓含有有毒废料
+我即你将成为之人
+这里躺着一个无神论者，穿戴整齐却无处可去
+这里躺着以西结，102岁。好人英年早逝。
+这里躺着我的妻子：让她躺这儿吧！现在她安息了，我也是。
+这里躺着约翰尼·伊斯特。请原谅我无法起身。
+他在世时总是撒谎，现在他躺在这里继续撒谎
+我把自己烧成了灰
+早熟。早烂。早去。但不会被遗忘。
+这里躺着乔纳森·布莱克的尸体。踩了油门而不是刹车。
+走开！
+唉，公平的死神，在世时错过了——远离妻子的些许安宁与清静
+鼓掌吧，朋友们，喜剧结束了。
+终于……可以好好睡一觉了。
+也听听另一边的说法
+巴兹尔，被熊袭击
+ Burninated
+混乱将是我的墓志铭
+圣诞前请勿开启
+别傻了，他们不可能在这么远的距离打中一头大象——
+别忘了停下来闻闻玫瑰
+别让这事发生在你身上！
+为国捐躯是甜蜜而光荣的
+阿卡迪亚亦有我
+胖子和瘦子去睡觉。胖子翻身，瘦子死了。瘦子史密斯 1983-2000。
+终于我不再变得更蠢了
+跟我去地狱
+……因为名人拥有整个地球作为他们的纪念碑
+游戏结束，伙计。游戏结束了。
+走开！我想在这里打个盹！该死的冒险者……
+钓鱼去了
+晚安，甜蜜的王子：愿天使的歌声送你入眠！
+蚂蚁队加油！
+他一路种田种到这里
+这里躺着一个程序员。死于致命错误。
+这里躺着鲍勃——决定试试酸液团
+这里躺着达德利，死于又一只该死的蝾螈。
+这里躺着格雷格，噎死在蛋上
+这里躺着谎言。这是真的。
+这里躺着女士的侍女，死于斩首剑
+这里躺着杰克的左脚，死于地雷。如果你找到他的其他部分请告诉我们
+他等得太久了
+我更想去航海
+如果一个人的事迹不能比他长寿，那石碑上的记号又有何价值？
+我会成功的！
+我把两片药都吃了！
+我会活下来的！
+死于黑龙——这座坟墓是空的
+让我出去！
+看起来不错，美杜莎。
+史密斯夫人，噎死在苹果上。留下了悲痛的丈夫、女儿和孙女。
+当她说她的脚要了她的命时，没人相信她
+不！我不想看我的 conduct！
+一具尸体，没有头
+总的来说，我宁愿在矿镇
+度假中
+哎呀。
+出去吃午饭了
+已售出
+有人给我们安了炸弹！
+拿走我的东西吧，我不再需要它们了
+为了避税而死去一年
+关于我死亡的报道完全准确
+（此空间待售）
+这其实只是个坑，但既然有具尸体，我们就把它填了
+这边通往墓穴
+也有你吗，布鲁图？
+招聘中
+欢迎！
+真希望你也在这里！
+是的，它也抓住了我
+你应该看看另一个家伙
+……他们还让我自己刻自己的墓碑！
+……但血液已停止泵送，我只能 decay……
+<脏话已删除>
+受虐狂永远不会满足。
+唉，那只是个湖里的 wee 怪物
+适应。享受。生存。
+冒险，哈！刺激，哈！
+毕竟，朋友是干什么用的……
+在这之后，没有什么能震惊我了
+三天后，鱼和客人都发臭
+年龄和狡诈总能战胜年轻和技巧
+变老没那么糟。真正的杀手是当你停止时。
+我不是个讨厌鬼吗？
+阿尔吉侬
+其他一切都失败了……
+向 RNG 致敬
+好吧，我们就算平手吧！
+终成眷属
+终于一个人了！
+永远从背后攻击浮空眼！
+我玩得开心吗？
+我还能爬，我还没死！
+我只想要一顿免费的午餐
+而你脸上所有的迹象都在那里
+别跟我装无辜！
+然后所有人都死了。呜呜呜。
+然后我又来了……
+而且没人在乎，直到某个名人死去……
+就这样结束了？
+那么……开始了。
+有时熊会吃了你。
+然后他把我的头钉到了地板上！
+他们说过这不可能做到！
+我看起来像什么？活人吗？
+是的，这全是他的错！
+你还说这里很漂亮……
+又一个迷失的灵魂
+地面上的任何一天都是好日子！
+再这样下去我30岁前就会死于中风。
+有人看到我的头了吗？
+有人来场死亡竞赛吗？
+为了改变什么都行。
+任何杀死你的东西都会让你……嗯，死掉
+任何值得做的事都值得做过头。
+如果你是处女，独角兽应该是和平的吗？哈！
+我们都被瓦解了，还是只有我一个？
+至少我擅长某件事
+自杀未遂
+诅咒的黄金之欲
+我抓着狼的耳朵（进退两难）
+做好准备
+美长存
+来过。走了。玩得开心。
+去过地狱，是吧？你给我带了什么？
+请原谅，没认出你，我变了很多。
+死亡塑造性格
+心爱的女儿，珍宝，葬于此。
+最好的朋友来来去去……我的只是死了。
+宁死不做肥胖的奴隶
+祝下次好运
+小心带着答案的 Discordians
+小心……
+ bloody hell……
+ bloody 野蛮人！
+被炸得不见踪影：他借着烛光寻找漏洞
+大脑……大脑……新鲜的人脑……
+埋了那只猫。花了一个小时。该死的东西一直在挣扎。
+但我拆除了陷阱！
+1964年连接——1994年断线
+需要我电话号码的话打电话给我！
+你能飞吗？
+你能相信那东西还在动吗？
+你能想出一个更好的结局吗？
+我这样做你能感觉到什么吗？
+你能给我做人工呼吸吗，你刚才让我窒息了。
+我就不能有一点点危险吗？
+吃不下，睡不着，不得不把丈夫埋在这里。
+你能打我吗？！
+混乱、恐慌和无序。我在这里的工作完成了。
+支票随函附上。
+看看这个！这是我的大脑！
+骑士精神只是合理地死了
+棺材出售。终身保修。
+到周一我就好了。
+来看看体制固有的暴力
+回来！我要咬掉你的 bloody 膝盖！
+康懋达商业机器公司，为我们的罪而死。
+向能帮你的人抱怨
+向神忏悔我的罪？哪一个？
+混乱将是我的墓志铭
+虱子？我身上没有虱子！
+有人能帮我把这个绞索拿掉吗？
+你能再检查一下吗？我的名字肯定在上面。
+你能吃颗薄荷糖吗？
+我就不能镇静一下吗？
+勇气是以 serenity 看待挫折
+掩护我，我要进去了！
+脑部手术速成班
+为我交叉手指。
+诅咒神然后死去
+量身裁剪
+戴斯（谐音“死”）
+又死了？请原谅我第一次没死对！
+死了并且享受每一刻！
+我亲爱的妻子。死于心碎，在我把它从她胸中取出之后。
+别踩我！
+龙？什么龙？
+四马分尸
+要么我死了，要么我的表停了。
+伊丽莎——我真的活着吗，还是我以为我活着？
+猫王埃尔维斯
+不要踏入恶人的道路
+厄里斯？我不需要厄里斯
+永恒的诅咒，来住很久吧！
+即使是死人也缴税（而且他们并不感恩）。
+即使是墓碑，当你倒下时也会说好话！
+注意到"活着"倒过来就是"邪恶"吗？
+每一天都开始看起来像星期一
+每一天，在每一方面，我都变得越来越好。
+每个生存工具包都应该包含幽默感
+我住邪恶中，我活放荡里
+事后（那啥）
+今天是糟糕一天的好日子
+请原谅我无法起身
+经验不是一切。首先，你得活下来。
+首先你要拔出圣别针
+为了呼吸，我驻足……
+仅供娱乐使用。
+出售：一个灵魂，轻微使用过。要价三个愿望。
+生命中的某些时刻，无言以对。
+去他的迪士尼，我要去地狱！
+别管那条狗，小心我老婆。
+葬礼——真好玩。
+天哪，这里真压抑，不是吗？
+正宗爆炸墓碑。（c）Acme 墓碑公司
+回来！我还没完……
+来吧，我敢打赌你不敢！
+来吧，不是你死就是他亡。
+金发姑娘——这个棺材刚刚好
+逝而未忘
+永埋地下
+走了，欠的债比他能付的还多
+走了，但未被原谅
+有了生命。不知道该怎么用它。
+坟墓？但我是火化的！
+来自地狱的问候——真希望你也在。
+救命！这里好黑……哦，我闭着眼睛——抱歉
+哈！我从不交所得税！
+你是来复活死者的吗？
+玩得开心可能是致命的。
+玩得很开心。我到底在哪里？？
+他死于痢疾。
+他今天死了……愿我们安息！
+他得到了好处，我得到了坏处。
+他被斩首时丢了脸。
+他先打我的。
+他没死，只是闻起来像死了。
+救命！我摔倒了，站不起来！
+救命，我醒不过来！
+这里躺着匹诺曹
+这里躺着约翰·朗德的尸体。在海上失踪，从未找到。
+此处有龙
+嘿，这些不是我写的！
+今日是我，明日是你
+别给我打电话
+甜蜜的地狱之家
+蛋头先生，一个坏蛋。他是从墙上被推下来的。
+我就知道活久了会发生这种事。
+我告诉过你我不舒服！
+我没破产，但我弯得很厉害。
+我不老。我只是 chronologically advantaged。
+我不是吸血鬼。我只是喜欢咬……啃，真的！
+我在这里。希望你也好。
+我还没死，但请关注后续报道。
+我相信那些骨头就是我。
+我弄坏了他的大脑。
+我能感觉到。我的大脑。它在消失。我能感觉到。
+我不能去地狱。他们怕我会接管！
+我不能去地狱，他们不想要我。
+上一次我也不相信转世。
+我说"咬我"的时候不是认真的
+我笑死了
+我上一次也不相信转世。
+我把自己砍死了
+我有世界上所有的时间
+我就知道我会找到这块墓碑的用途！
+我了解我的头脑。它就在这附近的某个地方。
+我撒谎了！我永远不会好的！
+我更喜欢黑暗。
+我喜欢在这里，当我在这里的时候。
+我可能会升起，但我拒绝发光。
+我也从没得到过。
+我说用火球打*他*，不是我！
+我告诉过你我不会说再见的。
+我曾经很有趣。现在我只是令人厌恶。
+我用完了所有的病假，所以现在我要请死亡假。
+我被<潦草难辨的字迹>杀死了
+我曾经是某个人。是谁，不关你的事。
+我不会安静地离开。
+我会给你一块我的大脑……但我找不到它。
+我宁愿呼吸
+我会回来的！
+等我死了再 mellow 吧。现在，让我们 PARTY！
+我这么做只是为了避税。
+我不怕死！他能把我怎么样？杀了我？
+我挣的钱不够多，所以我不打算在这里刻任何有用的东西。
+我什么都不说。
+我跟傻瓜在一其——→
+如果你以为你有问题……
+无知每日杀人。
+无视我……我只是在这里靠长相吃饭！
+伊琳·图法尔——坠崖身亡（靠太远了）
+就这些吗？
+死亡之前有生命吗？
+这是玩笑，还是坟墓 matter？
+有时会这样。人就是会爆炸。
+一定是星期四。我永远搞不懂星期四。
+这不是一场公平的战斗
+没那么容易。
+先抢劫，再掠夺，然后才烧……
+只是在这里做我的工作
+死于嘴碎和脑便秘。
+让她安息吧
+随它去吧；我死了。
+我们来玩藏尸体
+人生不是梦
+玛姬·内申——并不全是我脑子里想的（谐音“想象”）
+天堂见
+继续走，这里没什么可看的。
+弗林斯通先生——亚巴达巴完蛋了
+我的心不在这里
+从来没人因此死过
+不，你要的是12A房间，隔壁。
+没。那个箱子上没有陷阱。我发誓。
+不要再来了！
+并非所有土壤都能承载一切
+现在我有了生命
+现在我让你躺下睡觉……想加入我吗？
+好吧，问题来了：你的晒痕在哪里？
+胖女人唱了（剧终）
+哦！英年早逝。
+哦，顺便问一下，我的葬礼怎么样？
+"哦，亲爱的……我想你了！"她说，又开了一枪。
+好吧，灯确实灭了。现在让我出去。
+一块石头大脑
+哦！有人阻止我！
+哎呀！
+今晚外出。请留言。
+嗷！再来一次！
+原谅我的灰尘。
+我的某部分还能工作。
+请不要在那些兽人面前！
+准备好在天堂见我
+R2D2——安息吧，锡块
+放松。第一层从不会发生什么。
+一切都是我的错
+碎成块安息吧
+安息吧，不安的灵魂。
+里普·托恩
+她总说她的脚要了她的命，但没人相信她。
+她死于胸部感冒。
+就这样写吧，就这样做吧！
+然后我说，我怎么知道你是真正的死亡天使？
+有些病人坚持要死。
+有些人死得很容易，不是吗？
+有些东西最好埋着。
+当然，相信我，我是个律师……
+感谢上帝我穿了紧身衣，因为我的腰裂开了。
+就这样
+诸神确实有幽默感：我就是活证明！
+青蛙死了。他 Kermitted 自杀。
+这个地牢是小菜一碟
+这部电梯不去天堂
+这块墓碑是共享软件。要注册，请寄给我10个zorkmid
+这块墓碑由Yendorian Grave Services Inc.提供
+这不是我生命中重要的部分。
+这个算我的。
+此面朝上
+蒂姆·伯尔——被树砸扁（谐音“木材倒下”）
+小声点，我想在这里休息。
+虚拟存活
+我们会再见的。
+不要哭泣，他安息了
+欢迎来到Dante's。请问要几层？
+好吧，至少他们听了我的布道……
+去当天使了。
+你在那边干什么？
+你在笑什么？
+你能说什么，死亡有吸引力……！
+什么医保？
+什么坑？
+当诸神想惩罚你时，他们会回应你的祈祷。
+无论你在哪里，都要让风自由。憋着它要了我的命！
+我的退款呢？
+一两天内会确切通知你……
+巫师都是懦夫
+虫子工作中，请勿打扰！
+你能挪一下吗？我在下面有点喘不过气。
+你能别在我肩后作恶了吗？
+你真的把我骗到了宝贝，但现在我走了。
+是的亲爱的，再几分钟……
+你说它没毒的！
+你让我的心燃烧。你让我胃灼热。

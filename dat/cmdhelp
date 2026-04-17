@@ -1,224 +1,224 @@
 &# cmdhelp
-&	Tell what command a keystroke invokes
-^	Show the type of an adjacent trap
-^[	Cancel command (same as ESCape key)
+&	告诉你某个按键调用什么命令
+^	显示相邻陷阱的类型
+^[	取消命令（与 ESCape 键相同）
 &? debug
-^E	Search for nearby traps, secret doors, and unseen monsters
-^F	Map level; reveals traps and secret corridors but not secret doors
-^G	Create a monster by name or class
-^I	View inventory with all items identified
-^O	List special level locations
-^V	Teleport between levels
-^W	Wish for something
-&: #!debug
-^E	unavailable debugging command
-^F	unavailable debugging command
-^G	unavailable debugging command
-^I	unavailable debugging command
-^O	Shortcut for '#overview': list interesting levels you have visited
-^V	unavailable debugging command
-^W	unavailable debugging command
+^E	搜索附近的陷阱、隐藏的门和看不见的怪物
+^F	地图层级；显示陷阱和秘密走廊，但不显示隐藏的门
+^G	按名称或类别创建怪物
+^I	查看物品栏，所有物品已被鉴定
+^O	列出特殊层级位置
+^V	在层级之间传送
+^W	许愿
+&:	 #!debug
+^E	不可用的调试命令
+^F	不可用的调试命令
+^G	不可用的调试命令
+^I	不可用的调试命令
+^O	'#overview' 的快捷方式：列出你访问过的有趣层级
+^V	不可用的调试命令
+^W	不可用的调试命令
 &. #?debug
 &? number_pad=0,-1
-b	Go southwest 1 space
-B	Go southwest until you are on top of something
-h	Go west 1 space
-H	Go west until you are on top of something
-j	Go south 1 space
-J	Go south until you are on top of something
-k	Go north 1 space
-K	Go north until you are on top of something
-l	Go east 1 space
-L	Go east until you are on top of something
-n	Go southeast 1 space
-N	Go southeast until you are on something
-u	Go northeast 1 space
-U	Go northeast until you are on top of something
+b	向西南移动 1 格
+B	向西南移动，直到你位于某物之上
+h	向西移动 1 格
+H	向西移动，直到你位于某物之上
+j	向南移动 1 格
+J	向南移动，直到你位于某物之上
+k	向北移动 1 格
+K	向北移动，直到你位于某物之上
+l	向东移动 1 格
+L	向东移动，直到你位于某物之上
+n	向东南移动 1 格
+N	向东南移动，直到你位于某物之上
+u	向东北移动 1 格
+U	向东北移动，直到你位于某物之上
 &# y,Y handled below
-&: #number_pad=1,2,3,4
-h	Help: synonym for '?'
-j	Jump: shortcut for '#jump'
-k	Kick: synonym for '^D'
-l	Loot: shortcut for '#loot'
-n	Start a count; continue with digit(s)
-N	Name: shortcut for '#name'
-u	Untrap: shortcut for '#untrap'
+&:	 #number_pad=1,2,3,4
+h	帮助：'?' 的同义词
+j	跳跃：'#jump' 的快捷方式
+k	踢：'^D' 的同义词
+l	搜刮：'#loot' 的快捷方式
+n	开始计数；继续输入数字
+N	命名：'#name' 的快捷方式
+u	解除陷阱：'#untrap' 的快捷方式
 &. #0,-1 vs 1,2,3,4
-a	Apply (use) a tool or break a wand
-A	Remove all armor and/or all accessories and/or unwield weapons
-^A	Redo the previous command
-^B	Go southwest until you are near something
-c	Close a door
-C	Call (name) a monster, an individual object, or a type of object
-^C	Interrupt: quit the game
-d	Drop an item
-D	Drop specific item types
-^D	Kick something (usually a door, chest, or box)
-e	Eat something
-E	Engrave writing on the floor
-f	Fire ammunition from quiver
-F	Followed by direction, fight a monster (even if you don't sense it)
-g	Followed by direction, move until you are near something
-G	Followed by direction, same as control-direction
-^H	Go west until you are near something
-i	Show your inventory
-I	Inventory specific item types
-^J	Go south until you are near something
-^K	Go north until you are near something
-^L	Go east until you are near something
-m	Followed by direction, move without picking anything up or fighting
-M	Followed by direction, move a distance without picking anything up
-^N	Go southeast until you are near something
-o	Open a door
-O	Show option settings, possibly change them
-p	Pay your shopping bill
-P	Put on an accessory (ring, amulet, etc; will work for armor too)
-^P	Toggle through previously displayed game messages
-q	Quaff (drink) something (potion, water, etc)
-Q	Select ammunition for quiver (use '#quit' to quit)
-r	Read a scroll or spellbook
-R	Remove an accessory (ring, amulet, etc; will work for armor too)
-^R	Redraw screen
-s	Search all immediately adjacent locations for traps and secret doors
-S	Save the game (and exit; there is no "save and keep going")
-t	Throw something (choose an item, then a direction--not a target)
-T	Take off one piece of armor (will work for accessories too)
-^T	Teleport around level
-^U	Go northeast until you are near something
-v	Show version ('#version' shows more information)
-V	Show history of game's development
-w	Wield a weapon (for dual weapons: 'w' secondary, 'x', 'w' primary, 'X')
-W	Wear a piece of armor (will work for accessories too)
-x	Swap wielded and secondary weapons
-X	Toggle two-weapon combat
-^X	Show your attributes (shows more in debug or explore mode)
+a	使用（apply）工具或折断魔杖
+A	脱下所有防具和/或所有配饰和/或解除手持武器
+^A	重复上一个命令
+^B	向西南移动，直到你靠近某物
+c	关门
+C	称呼（命名）怪物、单个物品或某类物品
+^C	中断：退出游戏
+d	丢弃一个物品
+D	丢弃特定类型的物品
+^D	踢某物（通常是门、箱子或盒子）
+e	吃点东西
+E	在地上刻写文字
+f	从箭袋中发射弹药
+F	接着输入方向，与怪物战斗（即使未感知到它）
+g	接着输入方向，移动直到你靠近某物
+G	接着输入方向，与控制+方向相同
+^H	向西移动，直到你靠近某物
+i	显示你的物品栏
+I	显示特定类型的物品
+^J	向南移动，直到你靠近某物
+^K	向北移动，直到你靠近某物
+^L	向东移动，直到你靠近某物
+m	接着输入方向，移动但不捡起任何东西或战斗
+M	接着输入方向，移动一段距离但不捡起任何东西
+^N	向东南移动，直到你靠近某物
+o	开门
+O	显示选项设置，可能更改它们
+p	支付你的购物账单
+P	戴上配饰（戒指、护身符等；对防具也有效）
+^P	切换先前显示的游戏消息
+q	喝下（quaff）某物（药水、水等）
+Q	为箭袋选择弹药（用 '#quit' 退出）
+r	阅读卷轴或法术书
+R	摘下配饰（戒指、护身符等；对防具也有效）
+^R	重绘屏幕
+s	搜索所有直接相邻的位置，寻找陷阱和隐藏的门
+S	保存游戏（并退出；没有"保存并继续"功能）
+t	投掷某物（选择一个物品，然后一个方向——不是目标）
+T	脱下一件防具（对配饰也有效）
+^T	在层级内传送
+^U	向东北移动，直到你靠近某物
+v	显示版本号（'#version' 显示更多信息）
+V	显示游戏开发历史
+w	手持武器（双武器时：'w' 副手，'x'，'w' 主手，'X'）
+W	穿一件防具（对配饰也有效）
+x	交换手持武器和副手武器
+X	切换双武器战斗
+^X	显示你的属性（在调试或探索模式下显示更多）
 &? number_pad=0,1,2,3,4
 &? number_pad=0
-y	Go northwest 1 space
-Y	Go northwest until you are on top of something
+y	向西北移动 1 格
+Y	向西北移动，直到你位于某物之上
 &.
-^Y	Go northwest until you are near something
-z	Zap a wand
-Z	Zap (cast) a spell
+^Y	向西北移动，直到你靠近某物
+z	发射魔杖
+Z	发射（施放）法术
 &? suspend
-^Z	Suspend game; 'fg' (foreground) to resume
+^Z	挂起游戏；用 'fg'（前台）恢复
 &:
-^Z	unavailable command: suspend
+^Z	不可用命令：挂起
 &.
-&: number_pad=-1
-y	Zap a wand
-Y	Zap (cast) a spell
+&:	 number_pad=-1
+y	发射魔杖
+Y	发射（施放）法术
 &? suspend
-^Y	Suspend game; 'fg' (foreground) to resume
+^Y	挂起游戏；用 'fg'（前台）恢复
 &:
-^Y	unavailable command: suspend
+^Y	不可用命令：挂起
 &.
-z	Go northwest 1 space
-Z	Go northwest until you are on top of something
-^Z	Go northwest until you are near something
+z	向西北移动 1 格
+Z	向西北移动，直到你位于某物之上
+^Z	向西北移动，直到你靠近某物
 &. #0,1..4 vs -1
-<	Go up a staircase
->	Go down a staircase
-/	Show what type of thing a symbol corresponds to
-?	Give a help message
+<	上楼梯
+>	下楼梯
+/	显示某个符号对应什么类型的事物
+?	给出帮助信息
 &? shell
-!	Do a shell escape; 'exit' shell to come back
+!	执行 shell 转义；用 'exit' 返回 shell
 &:
-!	unavailable command: shell
+!	不可用命令：shell
 &.
-\	Show what object types have been discovered
-`	Show discovered types for one class of objects
-_	Travel via a shortest-path algorithm to a point on the map
-.	Rest one move while doing nothing
+\	显示已发现的物品类型
+`	显示某类物品中已发现的类型
+_	通过最短路径算法移动到地图上的某一点
+.	休息一回合，什么都不做
 &? rest_on_space
- 	Rest one move while doing nothing
+ 	休息一回合，什么都不做
 &.
-:	Look at what is on the floor
-;	Show what type of thing a map symbol on the level corresponds to
-,	Pick up things at the current location
-@	Toggle the pickup option on/off
-)	Show the weapon(s) currently wielded or readied
-[	Show the armor currently worn
-=	Show the ring(s) currently worn
-"	Show the amulet currently worn
-(	Show the tools currently in use
-*	Show all equipment in use (combination of the ),[,=,",( commands)
-$	Count your gold
-+	List known spells
-#	Perform an extended command (use '#?' to list choices)
+:	查看地板上有什么
+;	显示地图上某个符号对应什么类型的事物
+,	捡起当前位置的东西
+@	切换自动拾取选项的开/关
+)	显示当前手持或准备好的武器
+[	显示当前穿着的防具
+=	显示当前戴着的戒指
+"	显示当前戴着的护身符
+(	显示当前正在使用的工具
+*	显示正在使用的所有装备（综合了 ),[,=,",( 命令）
+$	数你的金币
++	列出已知的法术
+#	执行一个扩展命令（用 '#?' 列出可选命令）
 &# number_pad:
-&#  -1 = numpad off, swap y with z (including Y with Z, ^Y with ^Z, M-y &c)
-&#   0 = numpad off (default)
-&#   1 = numpad on, normal keypad layout, '5'->'g'
-&#   2 = numpad on, normal keypad layout, '5'->'G'
-&#   3 = numpad on, phone keypad layout, '5'->'g'
-&#   4 = numpad on, phone keypad layout, '5'->'G'
+&#  -1 = 小键盘关闭，交换 y 和 z（包括 Y 与 Z，^Y 与 ^Z，M-y 等）
+&#   0 = 小键盘关闭（默认）
+&#   1 = 小键盘开启，正常小键盘布局，'5'->'g'
+&#   2 = 小键盘开启，正常小键盘布局，'5'->'G'
+&#   3 = 小键盘开启，电话小键盘布局，'5'->'g'
+&#   4 = 小键盘开启，电话小键盘布局，'5'->'G'
 &? number_pad = 1,2,3,4
-0	Show inventory
-4	Move west
-6	Move east
--	'F' prefix; force fight
-&: #-1,0
-0	Continue a count
-4	Start or continue a count
-6	Start or continue a count
+0	显示物品栏
+4	向西移动
+6	向东移动
+-	'F' 前缀；强制战斗
+&:	 #-1,0
+0	继续计数
+4	开始或继续计数
+6	开始或继续计数
 &. #1,2,3,4 vs -1,0
 &? number_pad=1,2
-7	Move northwest
-8	Move north
-9	Move northeast
-1	Move southwest
-2	Move south
-3	Move southeast
-&: number_pad=3,4
-1	Move northwest
-2	Move north
-3	Move northeast
-7	Move southwest
-8	Move south
-9	Move southeast
-&: #-1,0
-1	Start or continue a count
-2	Start or continue a count
-3	Start or continue a count
-7	Start or continue a count
-8	Start or continue a count
-9	Start or continue a count
+7	向西北移动
+8	向北移动
+9	向东北移动
+1	向西南移动
+2	向南移动
+3	向东南移动
+&:	 number_pad=3,4
+1	向西北移动
+2	向北移动
+3	向东北移动
+7	向西南移动
+8	向南移动
+9	向东南移动
+&:	 #-1,0
+1	开始或继续计数
+2	开始或继续计数
+3	开始或继续计数
+7	开始或继续计数
+8	开始或继续计数
+9	开始或继续计数
 &. #1,2 vs 3,4 vs -1,0
 &? number_pad=1,3
-5	'g' movement prefix
-M-5	'G' movement prefix
-&: number_pad=2,4
-5	'G' movement prefix
-M-5	'g' movement prefix
-M-0	Inventory specific item types
-&: #-1,0
-5	Start or continue a count
-M-2	Toggle two-weapon combat
+5	'g' 移动前缀
+M-5	'G' 移动前缀
+&:	 number_pad=2,4
+5	'G' 移动前缀
+M-5	'g' 移动前缀
+M-0	显示特定类型的物品栏
+&:	 #-1,0
+5	开始或继续计数
+M-2	切换双武器战斗
 &. #1,3 vs 2,4 vs -1,0
-M-?	Display extended command help (if the platform allows this)
-M-a	Adjust inventory letters
-M-A	Annotate: supply a name for the current dungeon level
-M-c	Chat: talk to an adjacent creature
-M-C	Conduct: list voluntary challenges you have maintained
-M-d	Dip an object into something
-M-e	Enhance: check weapons skills, advance them if eligible
-M-f	Force a lock
-M-i	Invoke an object's special powers
-M-j	Jump to a nearby location
-M-l	Loot a box on the floor
-M-m	When polymorphed, use a monster's special ability
-M-n	Name a monster, an individual object, or a type of object
-M-N	Name a monster, an individual object, or a type of object
-M-o	Offer a sacrifice to the gods
-M-O	Overview: show a summary of the explored dungeon
-M-p	Pray to the gods for help
-M-q	Quit (exit without saving)
-M-r	Rub a lamp or a touchstone
-M-R	Ride: mount or dismount a saddled steed
-M-s	Sit down
-M-t	Turn undead
-M-T	Tip: empty a container
-M-u	Untrap something (trap, door, or chest)
-M-v	Print compile time options for this version of NetHack
-M-w	Wipe off your face
+M-?	显示扩展命令帮助（如果平台允许）
+M-a	调整物品栏字母
+M-A	注释：为当前地牢层提供一个名称
+M-c	聊天：与相邻的生物交谈
+M-C	挑战：列出你保持的自愿挑战
+M-d	将物品浸入某物中
+M-e	增强：检查武器技能，如果符合条件则提升
+M-f	强行开锁
+M-i	祈愿/激活一件物品的特殊能力
+M-j	跳跃到附近位置
+M-l	搜刮地上的箱子
+M-m	变形后，使用怪物的特殊能力
+M-n	命名怪物、单个物品或某类物品
+M-N	命名怪物、单个物品或某类物品
+M-o	向神灵献祭
+M-O	概览：显示已探索地牢的摘要
+M-p	向神灵祈祷求助
+M-q	退出（不保存即退出）
+M-r	摩擦神灯或试金石
+M-R	骑乘：骑上或下鞍具坐骑
+M-s	坐下
+M-t	超度亡灵
+M-T	倾倒：清空容器
+M-u	解除某物上的陷阱（陷阱、门或箱子）
+M-v	打印此版本 NetHack 的编译时选项
+M-w	擦脸

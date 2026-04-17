@@ -1029,8 +1029,8 @@ NON_DIGGABLE:(53,14,61,14)
 NON_DIGGABLE:(61,15,61,16)
 # The Gnome King's wine cellar.
 # the Trespassers sign is a long-running joke
-ENGRAVING:(12,03),engrave,"You are now entering the Gnome King's wine cellar."
-ENGRAVING:(12,04),engrave,"Trespassers will be persecuted!"
+ENGRAVING:(12,03),engrave,"你现在正进入侏儒王的酒窖。"
+ENGRAVING:(12,04),engrave,"入侵者将被迫害！"
 OBJECT:('!',"booze"),(10,07)
 OBJECT:('!',"booze"),(10,07)
 OBJECT:'!',(10,07)

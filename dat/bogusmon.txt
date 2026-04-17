@@ -2,393 +2,393 @@
 # Copyright (c) 2016 by Pasi Kallinen
 # NetHack may be freely redistributed.  See license for details.
 #
-# Hallucinatory monsters
+# 幻觉怪物
 #
 #
-# prefix codes:
-# dash          -  female, personal name
-# underscore    _  female, general name
-# plus          +  male, personal name
-# vertical bar  |  male, general name
-# equals        =  gender not specified, personal name
+# 前缀代码：
+# 减号         -  女性，个人名字
+# 下划线       _  女性，通用名字
+# 加号         +  男性，个人名字
+# 竖线         |  男性，通用名字
+# 等号         =  性别未指定，个人名字
 
-# misc.
-jumbo shrimp
-giant pigmy
-gnu
-killer penguin
-giant cockroach
-giant slug
-maggot
-pterodactyl
-tyrannosaurus rex
-basilisk
-beholder
-nightmare
-efreeti
-marid
-rot grub
-bookworm
-master lichen
-shadow
-hologram
-jester
-attorney
-sleazoid
-killer tomato
-amazon
-robot
-battlemech
-rhinovirus
-harpy
-lion-dog
-rat-ant
-Y2K bug
-angry mariachi
-arch-pedant
-bluebird of happiness
-cardboard golem
-duct tape golem
-diagonally moving grid bug
-evil overlord
-newsgroup troll
-ninja pirate zombie robot
-octarine dragon
-gonzo journalist
-lag monster
-loan shark
-possessed waffle iron
-poultrygeist
-stuffed raccoon puppet
-viking
-wee green blobbie
-wereplatypus
-hag of bolding
-blancmange
-raging nerd
-spelling bee
-land octopus
-frog prince
-pigasus
+# 其他
+巨型小虾
+巨型侏儒
+ gnu 
+杀手企鹅
+巨型蟑螂
+巨型鼻涕虫
+蛆虫
+翼龙
+霸王龙
+鸡蛇兽
+眼魔
+梦魇
+火巨灵
+水巨灵
+腐肉蛆
+书虫
+苔藓主宰
+暗影
+全息图
+小丑
+律师
+卑鄙小人
+杀手番茄
+亚马逊女战士
+机器人
+战斗机甲
+鼻病毒
+鹰身女妖
+石狮
+鼠蚁
+千年虫
+愤怒的流浪乐队
+拱形学究
+幸福蓝鸟
+纸板魔像
+胶带魔像
+斜向移动的网格虫
+邪恶霸主
+新闻组巨魔
+忍者海盗僵尸机器人
+八色龙
+荒诞记者
+延迟怪
+高利贷鲨鱼
+附身华夫饼机
+家禽幽灵
+填充浣熊木偶
+维京人
+ wee 绿色小 blob 
+鸭嘴兽兽人
+粗体女巫
+奶冻
+狂暴书呆子
+拼字蜂
+陆地章鱼
+青蛙王子
+飞天猪
 _Semigorgon
-conventioneer
-large microbat
-small megabat
-uberhulk
-tofurkey
+与会者
+大微型蝙蝠
+小巨型蝙蝠
+超级穴居巨怪
+豆腐火鸡
 +Dudley
-shrinking violet
-shallow one
-spherical cow
-electric giraffe
-steam dragon
-omnibus
-slinky
+害羞紫罗兰
+浅海族
+球形牛
+电动长颈鹿
+蒸汽龙
+公共汽车
+弹簧玩具
 maxotaur
-octahedron
-dungeon core
+八面体
+地牢核心
 quale
 holloway
 
-# Quendor (Zork, &c.)
+# Quendor (Zork, 等)
 grue
-Christmas-tree monster
-luck sucker
+圣诞树怪物
+运气吸盘
 paskald
 brogmoid
 dornbeast
 
 # Moria
-Ancient Multi-Hued Dragon
-+Evil Iggy
+远古多彩龙
++邪恶伊基
 
 # Rogue V5 http://rogue.rogueforge.net/vade-mecum/
-rattlesnake
-ice monster
-phantom
-quagga
+响尾蛇
+冰怪
+幻影
+斑驴
 aquator
-griffin
-emu
-kestrel
+狮鹫
+鸸鹋
+红隼
 xeroc
-venus flytrap
+捕蝇草
 
 # Wizardry
-creeping coins
+爬行硬币
 
-# Greek legend
-hydra
-siren
+# 希腊传说
+九头蛇
+塞壬
 
-# Monty Python
-killer bunny
+# 蒙提·派森
+杀手兔
 
-# The Princess Bride
-rodent of unusual size
+# 公主新娘
+异常大小的啮齿动物
 
-# Wallace & Gromit
-were-rabbit
+# 超级无敌掌门狗
+兔狼人
 
 # "Only you can prevent forest fires!
-+Smokey Bear
++斯莫基熊
 
-# Discworld
-Luggage
-vampiric watermelon
+# 碟形世界
+行李
+吸血西瓜
 
-# Lord of the Rings
-Ent
+# 魔戒
+树须
 
 # Xanth
-tangle tree
-nickelpede
-wiggle
+纠缠树
+镍蜈蚣
+扭动虫
 
-# Lewis Carroll
-white rabbit
-snark
+# 刘易斯·卡罗尔
+白兔
+蛇鲨
 
-# Dr. Dolittle
-pushmi-pullyu
+# 杜立德医生
+推米-pull you
 
-# The Smurfs
-smurf
+# 蓝精灵
+蓝精灵
 
-# Star Trek
+# 星际迷航
 tribble
-Klingon
-Borg
+克林贡人
+博格人
 
-# Star Wars
-Ewok
+# 星球大战
+伊沃克人
 
-# Tonari no Totoro
-Totoro
+# 龙猫
+龙猫
 
-# Nausicaa
-ohmu
+# 风之谷
+王虫
 
-# Sailor Moon
-youma
+# 美少女战士
+妖魔
 
-# Pokemon (Meowth)
+# 宝可梦（喵喵）
 nyaasu
 
-# monster movies
--Godzilla
-+King Kong
+# 怪兽电影
+-哥斯拉
++金刚
 
-# old L of SH
-earthquake beast
+# 旧 SH 的 L
+地震兽
 
-# Robotech
-Invid
+# 太空堡垒
+因维德人
 
-# The Terminator
-Terminator
+# 终结者
+终结者
 
-# Bubblegum Crisis
-boomer
+# 泡泡糖危机
+回旋者
 
-# Dr. Who ("Exterminate!")
-Dalek
+# 神秘博士（"Exterminate!"）
+戴立克
 
-# HGttG
-microscopic space fleet
-Ravenous Bugblatter Beast of Traal
+# 银河系漫游指南
+微观太空舰队
+Traal 贪婪辩舌兽
 
-# The Tough Guide to Fantasyland
-leathery-winged avian
+# 奇幻国度硬核指南
+皮革羽翼鸟类
 
-# TMNT
-teenage mutant ninja turtle
+# 忍者神龟
+ teenage mutant ninja turtle 
 
-# Usagi Yojimbo
-samurai rabbit
+# 兔用心棒
+武士兔
 
-# Cerebus
-aardvark
+# 西拉伯斯
+土豚
 
-# Little Shop of Horrors
-=Audrey II
+# 恐怖小店
+=奥黛丽二世
 
-# 50's rock 'n' roll
-witch doctor
-one-eyed one-horned flying purple people eater
+# 50年代摇滚
+巫医
+独眼独角飞天紫皮人食怪
 
-# saccharine kiddy TV
-+Barney the dinosaur
+# 甜腻儿童电视
++巴尼恐龙
 
 # Angband
-+Morgoth
++魔苟斯
 
-# Babylon 5
-Vorlon
+# 巴比伦5号
+沃隆人
 
-# King Arthur
+# 亚瑟王
 questing beast
 
-# Movie
-Predator
+# 电影
+铁血战士
 
-# common pest
-mother-in-law
+# 常见害虫
+岳母
 
-# Actual creatures
-praying mantis
-beluga whale
-chicken
-coelacanth
-star-nosed mole
-lungfish
-slow loris
-sea cucumber
-tapeworm
-liger
-velociraptor
-corpulent porpoise
-quokka
-potoo
-lemming
-dhole
+# 真实生物
+螳螂
+白鲸
+鸡
+腔棘鱼
+星鼻鼹
+肺鱼
+慢 loris
+海参
+绦虫
+狮虎兽
+迅猛龙
+肥海豚
+短尾矮袋鼠
+ potoo 
+旅鼠
+豺
 
-# european cryptids
+# 欧洲神秘生物
 wolpertinger
 elwedritsche
 skvader
-+Nessie
++尼斯湖水怪
 tatzelwurm
 dahu
 
-# fictitious beasts
+# 虚构野兽
 dropbear
-wild haggis
-jackalope
-flying pig
-hippocampus
-hippogriff
+野生 haggis
+鹿角兔
+飞天猪
+海马兽
+鹰头马身有翼兽
 kelpie
 catoblepas
-phoenix
-amphisbaena
+凤凰
+双头蛇
 
-# Unusually animate body parts
-bouncing eye
-floating nose
-wandering eye
+# 异常活跃的身体部位
+弹跳眼
+漂浮鼻
+漫游眼
 
-# Computerese
-buffer overflow
-dangling pointer
-walking disk drive
-floating point
-regex engine
-netsplit
-wiki
-peer
+# 计算机术语
+缓冲区溢出
+悬空指针
+行走硬盘驱动器
+浮点数
+正则引擎
+网络分裂
+维基
+对等节点
 COBOL
-wire shark
+ wire shark 
 
-# bugs
+# 漏洞
 bohrbug
 mandelbug
 schroedinbug
 heisenbug
 
-# DooM
+# 毁灭战士
 cacodemon
 scrag
 
-# MST3K
+# 神秘科学剧场3000
 +Crow T. Robot
 
-# Items and stuff
-chess pawn
-chocolate pudding
+# 物品及其他
+国际象棋兵
+巧克力布丁
 ooblecks
-terracotta warrior
-hearse
-roomba
-miniature blimp
-dust speck
+兵马俑
+灵车
+ roomba 
+微型飞艇
+灰尘微粒
 
-# DnD monster
-gazebo
+# DnD 怪物
+凉亭
 
-# SciFi elements
-gray goo
-magnetic monopole
-first category perpetual motion device
-big dumb object
+# 科幻元素
+灰蛊
+磁单极子
+第一类永动机
+大笨物
 
-# Ultima
-+Lord British
+# 创世纪
++不列颠之王
 
-# They Might Be Giants
-particle man
+# 他们可能是巨人
+粒子人
 
-# Robot Finds Kitten
-kitten prospecting robot
+# 机器人找小猫
+探矿机器猫
 
-# Typography
-guillemet
-solidus
-obelus
-dingbat
-bold face
-boustrophedon
-ligature
-rebus
-dinkus
+# 字体排版
+ guillemet 
+斜线
+除号
+装饰符号
+粗体
+ boustrophedon 
+连字
+ rebus 
+ dinkus 
 
-# Their actual character
-apostrophe golem
-voluptuous ampersand
+# 它们的实际字符
+撇号魔像
+ voluptuous 与号
 
-# Web comics and animation
-+Bob the angry flower
+# 网络漫画与动画
++愤怒的鲍勃花
 +Strong Bad
-+Magical Trevor
++魔法特雷弗
 
-# Girl Genius
+# 天才女孩
 smakken
 mimmoth
 
 # KoL
-one-winged dewinged stab-bat
+单翼去翼刺蝙蝠
 
-# deities
-Invisible Pink Unicorn
-Flying Spaghetti Monster
+# 神明
+隐形粉红独角兽
+飞天面条怪物
 
-# Monkey Island
-three-headed monkey
-+El Pollo Diablo
+# 猴岛小英雄
+三头猴
++恶魔鸡
 
-# modern folklore
-little green man
+# 现代民间传说
+小绿人
 
-# Portal
-weighted Companion Cube
+# 传送门
+ weighted Companion Cube
 
 # /b/
 /b/tard
 
-# South Park
-manbearpig
+# 南方公园
+ manbearpig
 
-# internet memes
-bonsai-kitten
-tie-thulu
+# 网络迷因
+盆景小猫
+ tie-thulu 
 +Domo-kun
-looooooooooooong cat
-nyan cat
+ looooooooooooong cat
+彩虹猫
 
-# the Internet is made for cat pix
-ceiling cat
-basement cat
-monorail cat
+# 互联网为猫图而生
+天花板猫
+地下室猫
+单轨猫
 
 # POWDER
 tridude
@@ -402,132 +402,132 @@ quylthulg
 Greater Hell Beast
 
 # Souljazz
-+Vendor of Yizard
++Yizard 小贩
 
 # Dungeon Crawl Stone Soup
 +Sigmund
-lernaean hydra
+勒拿九头蛇
 +Ijyb
 +Gloorx Vloq
 +Blork the orc
 
 # Wil Wheaton, John Scalzi
-unicorn pegasus kitten
+独角兽飞马小猫
 
-# Minecraft
-enderman
+# 我的世界
+末影人
 
-# Pun
-wight supremacist
+# 双关
+ wight 至上主义者
 
-# Starcraft 2
-zergling
+# 星际争霸2
+小狗
 
-# Feelings
-existential angst
-figment of your imagination
-flash of insight
+# 感觉
+存在焦虑
+你想象的产物
+灵光一闪
 
-# Fish
+# 鱼
 ghoti
 
-# Roald Dahl
-vermicious knid
+# 罗尔德·达尔
+ vermicious knid
 
-# Carcassonne
-meeple
+# 卡卡颂
+ meeple
 
 # The Wombles
-womble
+ womble
 
 # Fraggle Rock
 fraggle
 
 # Harry Harrison
-stainless steel rat
+不锈钢鼠
 
-# Spoonerism
-mock role
+# 斯普纳现象
+ mock role
 
-# Truly scary things
-clown
-mime
-peddler
-haggler
+# 真正可怕的东西
+小丑
+哑剧演员
+小贩
+讨价还价者
 
-# soundex and typos of monsters
-gloating eye
-flush golem
-martyr orc
-mortar orc
-acid blog
-acute blob
-aria elemental
-aliasing priest
-aligned parasite
-aligned parquet
-aligned proctor
-baby balky dragon
-baby blues dragon
-baby caricature
-baby crochet
-baby grainy dragon
-baby bong worm
-baby long word
-baby parable worm
-barfed devil
-beer wight
-boor wight
-brawny mold
-rave spider
-clue golem
-bust vortex
-errata elemental
-elastic eel
-electrocardiogram eel
-fir elemental
-tire elemental
-flamingo sphere
-fallacy golem
-frizzed centaur
-forest centerfold
-fierceness sphere
-frosted giant
-geriatric snake
-gnat ant
-giant bath
-grant beetle
-greater snake
-grind bug
-giant mango
-glossy golem
-gnome laureate
-gnome dummy
-gooier ooze
-green slide
-guardian nacho
-hell hound pun
-high purist
-hairnet devil
-ice trowel
-killer beet
-feather golem
-lounge worm
-mountain lymph
-pager golem
-pie fiend
-prophylactic worm
-sock mole
-rogue piercer
-seesawing sphere
-simile mimic
-moldier ant
-stain vortex
-scone giant
-umbrella hulk
-vampire mace
-verbal jabberwock
-water lemon
-water melon
-winged grizzly
-yellow wight
+# 怪物名的 soundex 和拼写错误
+ gloating eye
+ flush golem
+ martyr orc
+ mortar orc
+ acid blog
+ acute blob
+ aria elemental
+ aliasing priest
+ aligned parasite
+ aligned parquet
+ aligned proctor
+ baby balky dragon
+ baby blues dragon
+ baby caricature
+ baby crochet
+ baby grainy dragon
+ baby bong worm
+ baby long word
+ baby parable worm
+ barfed devil
+ beer wight
+ boor wight
+ brawny mold
+ rave spider
+ clue golem
+ bust vortex
+ errata elemental
+ elastic eel
+ electrocardiogram eel
+ fir elemental
+ tire elemental
+ flamingo sphere
+ fallacy golem
+ frizzed centaur
+ forest centerfold
+ fierceness sphere
+ frosted giant
+ geriatric snake
+ gnat ant
+ giant bath
+ grant beetle
+ greater snake
+ grind bug
+ giant mango
+ glossy golem
+ gnome laureate
+ gnome dummy
+ gooier ooze
+ green slide
+ guardian nacho
+ hell hound pun
+ high purist
+ hairnet devil
+ ice trowel
+ killer beet
+ feather golem
+ lounge worm
+ mountain lymph
+ pager golem
+ pie fiend
+ prophylactic worm
+ sock mole
+ rogue piercer
+ seesawing sphere
+ simile mimic
+ moldier ant
+ stain vortex
+ scone giant
+ umbrella hulk
+ vampire mace
+ verbal jabberwock
+ water lemon
+ water melon
+ winged grizzly
+ yellow wight

@@ -318,7 +318,7 @@ tty_get_ext_cmd()
     }
 
     if (extcmdlist[i].ef_txt == (char *) 0) {
-        pline("%s: unknown extended command.", buf);
+        pline("%s：未知扩展命令。", buf);
         i = -1;
     }
 

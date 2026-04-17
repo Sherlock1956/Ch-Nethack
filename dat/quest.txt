@@ -2,17 +2,17 @@
 #	Copyright (c) 1991 by M. Stephenson
 # NetHack may be freely redistributed.  See license for details.
 #
-#	The quest text file for NetHack 3.4
+#	NetHack 3.4 的任务文本文件
 #
-#	These are the "standard" message numbers from qtext.h.  All class
-#	dialogue must have at least these entries.
+#	这些是来自 qtext.h 的"标准"消息编号。所有职业的
+#	对话必须至少包含这些条目。
 #
 #	QT_FIRSTTIME	 1
 #	QT_NEXTTIME	 2
 #	QT_OTHERTIME	 3
 #
-#	QT_GUARDTALK	 5	/* 5 random things guards say before quest */
-#	QT_GUARDTALK2	10	/* 5 random things guards say after quest */
+#	QT_GUARDTALK	 5	/* 任务前守卫说的5句随机话 */
+#	QT_GUARDTALK2	10	/* 任务后守卫说的5句随机话 */
 #
 #	QT_FIRSTLEADER	15
 #	QT_NEXTLEADER	16
@@ -22,3462 +22,3422 @@
 #	QT_BADALIGN	20
 #	QT_ASSIGNQUEST	21
 #
-#	QT_ENCOURAGE	25	/* 1-10 random encouragement messages */
+#	QT_ENCOURAGE	25	/* 1-10句随机鼓励消息 */
 #
 #	QT_FIRSTLOCATE	35
 #	QT_NEXTLOCATE	36
 #
-#	QT_FIRSTGOAL	40	/* %n (nemesis) and %o (artifact) will always
-#				   be present on first visit in normal play */
-#	QT_NEXTGOAL	41	/* subsequent visits to goal level */
-#	QT_ALTGOAL	42	/* alternate to NEXTGOAL if quest artifact
-#				   is absent from the level (optional) */
+#	QT_FIRSTGOAL	40	/* %n（宿敌）和 %o（神器）在正常游戏的
+#					   首次访问时总会出现 */
+#	QT_NEXTGOAL	41	/* 后续访问目标层 */
+#	QT_ALTGOAL	42	/* 如果任务神器不在该层时替代 NEXTGOAL（可选） */
 #	QT_FIRSTNEMESIS	50
 #	QT_NEXTNEMESIS	51
 #	QT_OTHERNEMESIS	52
-#	QT_NEMWANTSIT	53	/* you somehow got the artifact */
+#	QT_NEMWANTSIT	53	/* 你以某种方式拿到了神器 */
 #
-#	QT_DISCOURAGE	60	/* 1-10 random maledictive messages */
+#	QT_DISCOURAGE	60	/* 1-10句随机诅咒消息 */
 #
 #	QT_GOTIT	70
 #
 #	QT_KILLEDNEM	80
 #	QT_OFFEREDIT	81
-#	QT_OFFEREDIT2	82	/* if you throw artifact to leader after #81 */
+#	QT_OFFEREDIT2	82	/* 如果你在 #81 后将神器扔给领袖 */
 #
 #	QT_POSTHANKS	90
 #	QT_HASAMULET	91
 #
 #
-#	Archeologist
+#	考古学家
 #
 %Cc Arc 00001
-You are suddenly in familiar surroundings.  The buildings in the distance
-seem to be those of your old alma mater, but something is wrong.  It feels
-as if there has been a riot recently, or %H has
-been under siege.
+你突然置身于熟悉的环境中。远处的建筑似乎是你母校的，
+但有些地方不对劲。感觉这里最近刚发生过暴动，或者 %H
+曾被围攻。
 
-All of the windows are boarded up, and there are objects scattered around
-the entrance.
+所有的窗户都被封死了，入口处散落着各种物品。
 
-Strange forbidding shapes seem to be moving in the distance.
-%E [You arrive at %H, but all is not well.]
+远处似乎有令人不安的可怕身影在移动。
+%E [你抵达了 %H，但一切都不对劲。]
 %Cp Arc 00002
-Once again, you are back at %H.
+你再次回到了 %H。
 %E
 %Cp Arc 00003
-You are back at %H.
-You have an odd feeling this may be the last time you ever come here.
+你回到了 %H。
+你有一种奇怪的感觉，这可能是你最后一次来这里。
 %E
 %Cp Arc 00005
-"Did you see Lash LaRue in 'Song of Old Wyoming' the other night?"
+"你前几天晚上看拉什·拉鲁的《老怀俄明的歌》了吗？"
 %E
 %Cp Arc 00006
-"Hey man, got any potions of hallucination for sale?"
+"嘿伙计，有幻觉药水卖吗？"
 %E
 %Cp Arc 00007
-"Did you see the artifact %l brought back from the last dig?"
+"你看到 %l 从上一次挖掘中带回来的神器了吗？"
 %E
 %Cp Arc 00008
-"So what species do *you* think we evolved from?"
+"那么你认为我们是从什么物种进化来的？"
 %E
 %Cp Arc 00009
-"So you're %ls prize pupil!  I don't know what he sees in you."
+"原来你就是 %l 的得意门生！真不知道他看上你什么了。"
 %E
 %Cp Arc 00010
-"Did you see Lash LaRue in 'Song of Old Wyoming' the other night?"
+"你前几天晚上看拉什·拉鲁的《老怀俄明的歌》了吗？"
 %E
 %Cp Arc 00011
-"Hey man, got any potions of hallucination for sale?"
+"嘿伙计，有幻觉药水卖吗？"
 %E
 %Cp Arc 00012
-"I guess you are guaranteed to make full professor now."
+"我想你现在肯定能评上正教授了。"
 %E
 %Cp Arc 00013
-"So, what was worse, %n or your entrance exams?"
+"那么，哪个更可怕，%n 还是你的入学考试？"
 %E
 %Cp Arc 00014
-"%oC is impressive, but nothing like the bones I dug up!"
+"%oC 很 impressive，但跟我挖出的骨头没法比！"
 %E
 %Cc Arc 00015
-"Finally you have returned, %p.  You were always
-my most promising student.  Allow me to see if you are ready for the
-most difficult task of your career."
-%E ["You have returned, %p, to a difficult task."]
+"你终于回来了，%p。你一直是我最有前途的学生。
+让我看看你是否准备好了迎接你职业生涯中最困难的任务。"
+%E ["你回来了，%p，面对一个困难的任务。"]
 %Cp Arc 00016
-"Again, %p, you stand before me.
-Let me see if you have gained experience in the interim."
+"又来了，%p，你站在我面前。
+让我看看这段时间你是否增长了经验。"
 %E
 %Cp Arc 00017
-"Once more, %p, you have returned from the field.
-Are you finally ready for the task that must be accomplished?"
+"又一次，你从野外回来了。
+你终于准备好完成这个必须完成的任务了吗？"
 %E
 %Cc Arc 00018
-"%p, you have failed us.  All of my careful training has been in
-vain.  Begone!  Your tenure at this college has been revoked!
+"%p，你让我们失望了。我所有的精心训练都白费了。
+滚开！你在这所学院的终身教职被撤销了！
 
-"You are a disgrace to the profession!"
-%E ["%pC, you have failed us.  Begone!"]
+"你是这个行业的耻辱！"
+%E ["%pC，你让我们失望了。滚开！"]
 %Cc Arc 00019
-"%p, you are yet too inexperienced to undertake such a demanding
-quest.  A mere %r could not possibly face the rigors demanded and
-survive.  Go forth, and come here again when your adventures have further
-taught you."
-%E [%pC, a mere %r is too inexperienced.]
+"%p，你还太缺乏经验，无法承担如此艰巨的任务。
+一个 mere %r 不可能面对要求的艰苦并生存下来。
+去吧，当你的冒险进一步教导你之后，再回来。"
+%E [%pC，一个 mere %r 太缺乏经验了。]
 %Cc Arc 00020
-"%pC!  I've heard that you've been using sloppy techniques.  Your
-results lately can hardly be called suitable for %ra!
+"%pC！我听说你一直在使用 sloppy 技术。你最近的结果
+很难被称为适合 %ra！
 
-"How could you have strayed from the %a path?  Go from here, and come
-back only when you have purified yourself."
-%E ["%pC, you have strayed from the %a path.  Purify yourself!"]
+"你怎么能偏离 %a 的道路？离开这里，只有在你净化了自己之后
+才能回来。"
+%E ["%pC，你偏离了 %a 的道路。净化你自己！"]
 %Cc Arc 00021
-"Grave times have befallen the college, for %na has
-stolen %o.  Without it, the board of directors of
-the university will soon have no choice but to revoke our research grants.
+"艰难的时刻降临了学院，因为 %na
+偷走了 %o。没有它，大学董事会很快将别无选择，
+只能撤销我们的研究经费。
 
-"You must locate the entrance to %i.  Within it,
-you will find %n.
+"你必须找到 %i 的入口。在其中，
+你会找到 %n。
 
-"You must then defeat %n and return %o
-to me.
+"然后你必须击败 %n 并将 %o
+带回给我。
 
-"Only in this way will we be able to prevent the budget cuts that could
-close this college.
+"只有这样，我们才能阻止可能导致学院关闭的预算削减。
 
-"May the wisdom of %d be your guide."
-%E [%nC has stolen %o.  Locate %i, defeat %ni, and return %O.]
+"愿 %d 的智慧成为你的指引。"
+%E [%nC 偷走了 %o。找到 %i，击败 %ni，并带回 %O。]
 %Cp Arc 00025
-"Beware, for %n is powerful and cunning."
+"小心，因为 %n 强大而狡猾。"
 %E
 %Cp Arc 00026
-"To locate the entrance to %i, you must pass
-many traps."
+"要找到 %i 的入口，你必须经过许多陷阱。"
 %E
 %Cp Arc 00027
-"A %nt may be vulnerable to attacks by magical cold."
+"%nt 可能容易受到魔法寒冷攻击。"
 %E
 %Cp Arc 00028
-"Call upon %d when you encounter %n."
+"当你遇到 %n 时，召唤 %d。"
 %E
 %Cp Arc 00029
-"You must destroy %n.  It will pursue you otherwise."
+"你必须摧毁 %n。否则它会一直追击你。"
 %E
 %Cp Arc 00030
-"%oC is a mighty talisman.  With it you
-can destroy %n."
+"%oC 是一件强大的护身符。有了它，你
+可以摧毁 %n。"
 %E
 %Cp Arc 00031
-"Go forth with the blessings of %d."
+"带着 %d 的祝福去吧。"
 %E
 %Cp Arc 00032
-"I will have my %gP watch for your return."
+"我会让我的 %gP 守望你的归来。"
 %E
 %Cp Arc 00033
-"Remember not to stray from the true %a path."
+"记住不要偏离真正的 %a 道路。"
 %E
 %Cp Arc 00034
-"You may be able to sense %o when you are near."
+"当你靠近时，你可能能够感应到 %o。"
 %E
 %Cc Arc 00035
-A plain opens before you.  Beyond the plain lies a foreboding edifice.
+一片平原在你面前展开。平原之外是一座阴森的建筑。
 
-You have the feeling that you will soon find the entrance to
-%i.
-%E [This foreboding edifice must hide the entrance to %i.]
+你有一种感觉，你很快就会找到
+%i 的入口。
+%E [这座阴森的建筑一定隐藏着 %i 的入口。]
 %Cp Arc 00036
-Once again, you are near the entrance to %i.
+又一次，你靠近了 %i 的入口。
 %E
 %Cc Arc 00040
-A strange feeling washes over you, and you think back to things you
-learned during the many lectures of %l.
+一种奇怪的感觉涌上你心头，你回想起 %l
+许多讲座中教给你的东西。
 
-You realize the feeling must be the presence of %o.
-%E [This strange feeling must be the presence of %o.]
+你意识到这种感觉一定是 %o 的存在。
+%E [这种奇怪的感觉一定是 %o 的存在。]
 %Cp Arc 00041
-The familiar presence of %o is in the ether.
+%o 的熟悉气息弥漫在以太中。
 %E
-# delivered instead of 00041 if %o is not on the level anymore;
-# hero might already be carrying it, so don't say anything like
-# "%o's presence can't be felt"
+# 如果 %o 已不在该层，则替代 00041 发送；
+# 英雄可能已经在携带它，所以不要说类似
+# "%o 的气息无法感受到"的话
 %Cp Arc 00042
-The have returned to %ns lair.
+你回到了 %ns 巢穴。
 %E
 %Cc Arc 00050
-"So, %p, you think that you can succeed in recovering
-%o, when your teacher, %l, has already failed.
+"那么，%p，你以为你能成功夺回
+%o，当你的老师 %l 已经失败的时候。
 
-"Come, try your best!  I shall destroy you, and gnaw on your bones."
-%E ["Come, %p, I shall destroy you!"]
+"来吧，尽你所能！我要毁灭你，啃食你的骨头。"
+%E ["来吧，%p，我要毁灭你！"]
 %Cc Arc 00051
-"Again you try to best me, eh %p?  Well, you shall fail again.
+"你又想胜过我，是吗 %p？好吧，你会再次失败。
 
-"You shall never recover %o.
+"你永远夺不回 %o。
 
-"I shall bear your soul to the Plane of Origins for my master's pleasure."
-%E ["Again you try to best me, %p?  You shall never recover %o."]
+"我要把你的灵魂带到起源位面，供我的主人享乐。"
+%E ["你又想胜过我，%p？你永远不会夺回 %o。"]
 %Cp Arc 00052
-"You persist yet %p!  Good.  Now, you shall die!"
+"你还坚持不懈，%p！很好。现在，你要死在这里！"
 %E
 %Cp Arc 00053
-"I shall have %o from you, %p, then feast
-upon your entrails!"
+"我要从你手中夺回 %o，%p，然后
+享用你的内脏！"
 %E
 %Cp Arc 00060
-"Try your best, %p.  You cannot defeat me."
+"尽你所能吧，%p。你无法击败我。"
 %E
 %Cp Arc 00061
-"I shall rend the flesh from your body whilst you still breathe!"
+"我要在你还在呼吸的时候撕下你的皮肉！"
 %E
 %Cp Arc 00062
-"First you, %p, then I shall destroy your mentor, %l."
+"先是你，%p，然后我要毁灭你的导师 %l。"
 %E
 %Cp Arc 00063
-"Tiring yet, %p?  I draw my power from my master and cannot
-falter!"
+"累了吗，%p？我从我的主人那里汲取力量，绝不会
+动摇！"
 %E
 %Cp Arc 00064
-"I shall rend thy soul from thy body and consume it!"
+"我要把你的灵魂从你的身体里撕出来并吞噬它！"
 %E
 %Cp Arc 00065
-"You are far too %a -- it weakens you.  You shall die in this place."
+"你太 %a 了——这让你变弱了。你会死在这里。"
 %E
 %Cp Arc 00066
-"%d has forsaken you!  You are lost now!"
+"%d 抛弃了你！你现在迷失了！"
 %E
 %Cp Arc 00067
-"A mere %r cannot hope to defeat me!"
+"一个 mere %r 不可能希望击败我！"
 %E
 %Cp Arc 00068
-"If you are the best %l can send, I have nothing to fear."
+"如果你是 %l 能派出的最好人选，我没什么好怕的。"
 %E
 %Cp Arc 00069
-"Die %c!  I shall exhibit your carcass as a trophy."
+"去死吧 %c！我要把你的尸体作为战利品展示。"
 %E
 %Cc Arc 00070
-The power of %o flows through your body!  You feel
-as if you could now take on the Wizard of Yendor himself and win, but
-you know you must return %o to %l.
-%E [The power of %o flows through your body!  You must return it to %l.]
+%o 的力量流过你的身体！你感觉
+仿佛现在可以与 Yendor 巫师本人一决高下并获胜，但
+你知道你必须将 %o 归还给 %l。
+%E [%o 的力量流过你的身体！你必须将它归还给 %l。]
 %Cp Arc 00080
-The body of %n dissipates in a cloud of noxious fumes.
+%n 的尸体在一团有毒烟雾中消散了。
 %E
 %Cc Arc 00081
-%lC touches %o briefly, gazes into it,
-then smiles at you and says:
+%lC  briefly 触碰 %o，凝视着它，
+然后微笑着对你说：
 
-"Well done, %p.  You have defeated %n and
-recovered %o.  But I fear that it shall never be safe
-here.
+"干得好，%p。你击败了 %n 并
+夺回了 %o。但我担心它在这里永远不会安全。
 
-Please take %o with you.  You, %p, can
-guard it now far better than I.
+请带上 %o 离开。你，%p，现在
+能比我更好地守护它。
 
-May the blessings of %d follow you and guard you."
-%E [%lC instructs you to guard %o from now on.]
-# assumes Orb of Detection (glass object)
+愿 %d 的祝福跟随你并守护你。"
+%E [%lC 指示你从现在开始守护 %o。]
+# 假设是探测宝珠（玻璃物品）
 %Cc Arc 00082
-"Careful, %p!  %oC might break, and that would be
-a tragic loss.  You are its keeper now, and the time has come to
-resume your search for the Amulet.  %Z await your
-return through the magic portal that brought you here."
-%E ["Resume your search for the Amulet beyond the magic portal to %Z."]
+"小心，%p！%oC 可能会碎，那将是
+一个悲惨的损失。你现在是它的守护者，是时候
+恢复你对护身符的搜寻了。%Z 在
+把你带到这里的魔法传送门另一端等待你的
+归来。"
+%E ["恢复你对护身符的搜寻，穿过通往 %Z 的魔法传送门。"]
 %Cc Arc 00090
-"Welcome back, %p.  Have you progressed with your quest to
-regain the Amulet of Yendor for %d?"
-%E ["Have you progressed with your quest to regain the Amulet of Yendor for %d?"]
+"欢迎回来，%p。你在为 %d
+夺回 Yendor 护身符的任务上进展如何？"
+%E ["你在为 %d 夺回 Yendor 护身符的任务上进展如何？"]
 %Cc Arc 00091
-"Congratulations, %p.  I wondered if anyone could prevail against
-the Wizard and the minions of Moloch.  Now, you must embark on one
-final adventure.
+"恭喜你，%p。我曾想知道是否有人能战胜
+巫师和 Moloch 的爪牙。现在，你必须踏上最后一次
+冒险。
 
-"Take the Amulet, and find your way onto the Astral Plane.
-There you must find the altar of %d and sacrifice the
-Amulet on that altar to fulfill your destiny.
+"带上护身符，找到通往星界位面的路。
+在那里你必须找到 %d 的祭坛，并在那个祭坛上献祭
+护身符，以完成你的命运。
 
-"Remember, your path now should always be upwards."
-%E [Take the Amulet to the Astral Plane and sacrifice it at the altar of %d.]
+"记住，你现在的路应该一直向上。"
+%E [带上护身符前往星界位面，在 %d 的祭坛上献祭它。]
 #
-#	Barbarian
+#	野蛮人
 #
 %Cc Bar 00001
-Warily you scan your surroundings, all of your senses alert for signs
-of possible danger.  Off in the distance, you can %x the familiar shapes
-of %H.
+你警惕地扫视四周，所有感官都在警觉可能的危险迹象。
+在远处，你可以 %x %H 熟悉的
+轮廓。
 
-But why, you think, should %l be there?
+但你心想，为什么 %l 会在那里？
 
-Suddenly, the hairs on your neck stand on end as you detect the aura of
-evil magic in the air.
+突然，你脖子上的汗毛竖了起来，因为你察觉到空气中有
+邪恶魔法的气息。
 
-Without thought, you ready your weapon, and mutter under your breath:
+不假思索，你握紧武器，低声自语道：
 
-    "By %d, there will be blood spilt today."
-%E [You reach the vicinity of %H, but sense evil magic nearby.]
+    "以 %d 之名，今天必将流血。"
+%E [你到达了 %H 附近，但察觉到附近邪恶魔法的气息。]
 %Cp Bar 00002
-Once again, you near %H.  You know that %l
-will be waiting.
+又一次，你靠近了 %H。你知道 %l
+会在那里等待。
 %E
 %Cp Bar 00003
-Again, and you think possibly for the last time, you approach
-%H.
+又一次，你认为这可能是最后一次，你接近了
+%H。
 %E
 %Cp Bar 00005
-"The battles here have been good -- our enemies' blood soaks the soil!"
+"这里的战斗很棒——敌人的鲜血浸透了土壤！"
 %E
 %Cp Bar 00006
-"Remember that glory is crushing your enemies beneath your feet!"
+"记住，荣耀就是把敌人踩在脚下碾碎！"
 %E
 %Cp Bar 00007
-"There has been little treasure to loot, since the horde arrived."
+"自从那支 Horde 到来后，就没什么财宝可抢了。"
 %E
 %Cp Bar 00008
-"The horde is mighty in numbers, but they have little courage."
+"那支 Horde 数量众多，但他们没什么勇气。"
 %E
 %Cp Bar 00009
-"%lC is a strange one, but he has helped defend us."
+"%lC 是个奇怪的人，但他帮助我们防守。"
 %E
 %Cp Bar 00010
-"The battles here have been good -- our enemies' blood soaks the soil!"
+"这里的战斗很棒——敌人的鲜血浸透了土壤！"
 %E
 %Cp Bar 00011
-"Remember that glory is crushing your enemies beneath your feet!"
+"记住，荣耀就是把敌人踩在脚下碾碎！"
 %E
 %Cp Bar 00012
-"Times will be good again, now that the horde is vanquished."
+"现在 Horde 被征服了，好日子会回来的。"
 %E
 %Cp Bar 00013
-"You have brought our clan much honor in defeating %n."
+"你在击败 %n 这件事上为我们的部落带来了很大的荣誉。"
 %E
 %Cp Bar 00014
-"You will be a worthy successor to %l."
+"你会是 %l  worthy 的继承人。"
 %E
 %Cc Bar 00015
-"Ah, %p.  You have returned at last.  The world is in dire
-need of your help.  There is a great quest you must undertake.
+"啊，%p。你终于回来了。这个世界急需
+你的帮助。有一项伟大的任务你必须承担。
 
-"But first, I must see if you are ready to take on such a challenge."
-%E ["At last you have returned.  There is a great quest you must undertake."]
+"但首先，我必须看看你是否有能力接受这样的挑战。"
+%E ["你终于回来了。有一项伟大的任务你必须承担。"]
 %Cp Bar 00016
-"%p, you are back.  Are you ready now for the challenge?"
+"%p，你回来了。你现在准备好接受挑战了吗？"
 %E
 %Cp Bar 00017
-"Again, you stand before me, %p.  Surely you have prepared yourself."
+"又一次，你站在我面前，%p。想必你已经
+准备好了。"
 %E
 %Cc Bar 00018
-"Pah!  You have betrayed the gods, %p.  You will never attain
-the glory which you aspire to.  Your failure to follow the true path has
-closed this future to you.
+"呸！你背叛了诸神，%p。你永远无法获得
+你所渴望的荣耀。你未能遵循真正的道路，这关闭了你
+的这个未来。
 
-"I will protect these people as best I can, but soon %n will overcome
-me and destroy all who once called you %s.  Now begone!"
-%E ["You have betrayed %d; soon %n will destroy us.  Begone!"]
+"我会尽我所能保护这些人，但很快 %n 就会
+战胜我，毁灭所有曾经称你为 %s 的人。现在滚开！"
+%E ["你背叛了 %d；很快 %n 就会毁灭我们。滚开！"]
 %Cc Bar 00019
-"%p, I fear that you are as yet too inexperienced to face
-%n.  Only %Ra with the help of %d could ever hope to
-defeat %ni."
-%E ["You are too inexperienced.  Come back when you are %Ra."]
+"%p，我担心你还太缺乏经验，无法面对
+%n。只有 %Ra 在 %d 的帮助下
+才有可能击败 %ni。"
+%E ["你太缺乏经验了。当你成为 %Ra 时再回来。"]
 %Cc Bar 00020
-"%pC!  You have wandered from the path of the %a!
-If you attempt to overcome %n in this state, he will surely
-enslave your soul.  Your only hope, and ours, lies in your purification.
-Go forth, and return when you feel ready."
-%E ["You have wandered from the path of the %a.  Come back when you have atoned."]
+"%pC！你已经偏离了 %a 的道路！
+如果你以这种状态试图战胜 %n，他肯定会
+奴役你的灵魂。你唯一的希望，也是我们的希望，在于
+你的净化。去吧，当你感觉准备好了再回来。"
+%E ["你偏离了 %a 的道路。赎罪后再回来。"]
 %Cc Bar 00021
-"The world is in great need of your assistance, %p.
+"世界非常需要你的帮助，%p。
 
-"About six months ago, I learned that a mysterious sorcerer, known
-as %n, had begun to gather a large group of cutthroats and brigands
-about %ni.
+"大约六个月前，我得知一个神秘的巫师， known
+as %n，开始在他的据点周围聚集大量的
+亡命之徒和强盗。
 
-"At about the same time, these people you once rode with `liberated' a
-potent magical talisman, %o, from a Turanian caravan.
+"大约同一时间，你曾经与之同行的这些人从一支
+图兰商队手中'解放'了一件强大的魔法护身符 %o。
 
-"%nC and %nj Black Horde swept down upon %i and defeated
-the people there, driving them out into the desert.  He has taken
-%o, and seeks to bend it to %nj will.  I detected the
-subtle changes in the currents of fate, and joined these people.
-Then I sent forth a summons for you.
+"%nC 和他的 %nj 黑色 Horde 席卷了 %i，
+击败了那里的人民，将他们赶入沙漠。他夺走了
+%o，并试图将其 bending 到 %nj 的意志。我察觉到
+命运之流中的微妙变化，加入了这些人。
+然后我发出了召唤你的信号。
 
-"If %n can bend %o to %nj will, he will become
-almost indestructible.  He will then be able to enslave the minds of
-men across the world.  You are the only hope.  The gods smile upon you,
-and with %d behind you, you alone can defeat %n.
+"如果 %n 能将 %o  bending 到 %nj 的意志，
+他将变得几乎不可战胜。然后他就能奴役世界各地
+人们的心灵。你是唯一的希望。诸神眷顾你，
+有了 %d 在你身后，只有你能够击败 %n。
 
-"You must go to %i.  From there, you can track down
-%n, defeat %ni, and return %o to us.  Only
-then will the world be safe."
-%E ["Find %n, defeat %ni, and return %o to us."]
+"你必须前往 %i。从那里，你可以追踪
+%n，击败 %ni，并将 %o 带回给我们。只有
+这样世界才会安全。"
+%E ["找到 %n，击败 %ni，将 %o 带回给我们。"]
 %Cp Bar 00025
-"%nC is strong in the dark arts, but not immune to cold steel."
+"%nC 在黑暗艺术上很强大，但并非对冷钢免疫。"
 %E
 %Cp Bar 00026
-"Remember that %n is a great sorcerer.  He lived in the time
-of Atlantis."
+"记住 %n 是一位伟大的巫师。他生活在
+亚特兰蒂斯的时代。"
 %E
 %Cp Bar 00027
-"If you fail, %p, I will not be able to protect these people long."
+"如果你失败了，%p，我将无法长期保护这些人。"
 %E
 %Cp Bar 00028
-"To enter %i, you must be very stealthy.  The horde will be on
-guard."
+"要进入 %i，你必须非常 stealthy。Horde 会
+戒备森严。"
 %E
 %Cp Bar 00029
-"Call upon %d in your time of need."
+"在你需要的时候召唤 %d。"
 %E
 %Cp Bar 00030
-"May %d protect you, and guide your steps."
+"愿 %d 保护你，指引你的脚步。"
 %E
 %Cp Bar 00031
-"If you can lay hands upon %o, carry it for good fortune."
+"如果你能拿到 %o，带着它求好运。"
 %E
 %Cp Bar 00032
-"I cannot stand against %ns sorcery.  But %d will help you."
+"我无法抵挡 %ns 的巫术。但 %d 会帮助你。"
 %E
 %Cp Bar 00033
-"Do not fear %n.  I know you can defeat %ni."
+"不要害怕 %n。我知道你能击败 %ni。"
 %E
 %Cp Bar 00034
-"You have a great road to travel, %p, but only after you defeat
-%n."
+"你有一条漫长的路要走，%p，但那只有在击败
+%n 之后。"
 %E
 %Cc Bar 00035
-The scent of water comes to you in the desert breeze.  You know that
-you have located %i.
-%E [You have located %i.]
+沙漠微风带来了水的气息。你知道
+你已经定位到了 %i。
+%E [你定位到了 %i。]
 %Cp Bar 00036
-Yet again you have a chance to infiltrate %i.
+又一次，你有机会潜入 %i。
 %E
 %Cc Bar 00040
-The hairs on the nape of your neck lift as you sense an energy in the
-very air around you.  You fight down a primordial panic that seeks to
-make you turn and run.  This is surely the lair of %n.
-%E [This is surely the lair of %n.]
+你脖子后面的汗毛竖了起来，因为你感觉到周围的
+空气中弥漫着一股能量。你压制住一种原始的恐慌，
+那种恐慌试图让你转身逃跑。这一定是 %n 的巢穴。
+%E [这一定是 %n 的巢穴。]
 %Cp Bar 00041
-Yet again you feel the air around you heavy with malevolent magical energy.
+又一次，你感觉到周围的空气中充满了恶意的魔法能量。
 %E
 %Cc Bar 00050
-"So.  This is what that second rate sorcerer %l sends to do %lj bidding.
-I have slain many before you.  You shall give me little sport.
+"那么。这就是那个二流巫师 %l 派来执行
+%lj 命令的人。
+我已经杀了无数像你这样的人。你给我带来的乐趣不会太多。
 
-"Prepare to die, %c."
-%E [%nC boasts that %nh has slain many.  "Prepare to die, %c."]
+"准备受死吧，%c。"
+%E [%nC 吹嘘 %nh 杀了很多人。"准备受死吧，%c。"]
 %Cp Bar 00051
-"I have wasted too much time on you already.  Now, you shall die."
+"我已经在你身上浪费了太多时间。现在，你要死在这里。"
 %E
 %Cp Bar 00052
-"You return yet again, %c!  Are you prepared for death now?"
+"你又回来了，%c！你现在准备好死了吗？"
 %E
 %Cp Bar 00053
-"I shall have %o back, you pitiful excuse for %ca.
-And your life as well."
+"我要夺回 %o，你这个可怜的 %ca 借口。
+还有你的命。"
 %E
 %Cp Bar 00060
-"My pets will dine on your carcass tonight!"
+"我的宠物今晚将以你的尸体为食！"
 %E
 %Cp Bar 00061
-"You are a sorry excuse for %ra."
+"你是 %ra 的可怜借口。"
 %E
 %Cp Bar 00062
-"Run while you can, %c.  My next spell will be your last."
+"趁你还能跑，%c。我的下一个法术将是你的终结。"
 %E
 %Cp Bar 00063
-"I shall use your very skin to bind my next grimoire."
+"我要用你的皮来装订我的下一本魔典。"
 %E
 %Cp Bar 00064
-"%d cannot protect you now.  Here, you die."
+"%d 现在无法保护你了。这里，就是你的死地。"
 %E
 %Cp Bar 00065
-"Your %a nature makes you weak.  You cannot defeat me."
+"你的 %a 本性让你变弱。你无法击败我。"
 %E
 %Cp Bar 00066
-"Come, %c.  I shall kill you, then unleash the horde on your tribe."
+"来吧，%c。我要杀了你，然后释放 Horde 进攻你的部落。"
 %E
 %Cp Bar 00067
-"Once you are dead, my horde shall finish off %l, and your tribe."
+"一旦你死了，我的 Horde 就会消灭 %l 和你的部落。"
 %E
 %Cp Bar 00068
-"Fight, %c, or are you afraid of the mighty %n?"
+"战斗吧，%c，难道你害怕强大的 %n 吗？"
 %E
 %Cp Bar 00069
-"You have failed, %c.  Now, my victory is complete."
+"你失败了，%c。现在，我的胜利是完整的。"
 %E
 %Cc Bar 00070
-As you pick up %o, you feel the power of it
-flowing through your hands.  It seems to be in two or more places
-at once, even though you are holding it.
-%E [You feel the power of %o flowing through your hands.]
+当你拿起 %o 时，你感觉到它的力量
+流过你的双手。它似乎同时存在于两个或更多地方，
+即使你正握着它。
+%E [你感觉到 %o 的力量流过你的双手。]
 %Cc Bar 00080
-%nC falls to the ground, and utters a last curse at you.  Then %nj
-body fades slowly, seemingly dispersing into the air around you.  You
-slowly become aware that the overpowering aura of magic in the air has
-begun to fade.
-%E [%nC curses you, but you feel the overpowering aura of magic fading.]
+%nC 倒在地上，对你发出最后的诅咒。然后 %nj
+身体慢慢消散，似乎消散在你周围的空气中。你
+慢慢意识到空气中压倒性的魔法气息已经开始
+消退。
+%E [%nC 诅咒你，但你感觉到压倒性的魔法气息正在消退。]
 %Cc Bar 00081
-When %l sees %o, he smiles, and says:
+当 %l 看到 %o 时，他微笑着说：
 
-    Well done, %p.  You have saved the world from certain doom.
-    What, now, should be done with %o?
+    干得好，%p。你把世界从确定的厄运中拯救了回来。
+    那么，现在该怎么处置 %o 呢？
 
-    These people, brave as they are, cannot hope to guard it from
-    other sorcerers who will detect it, as surely as %n did.
+    这些人，虽然勇敢，但无法希望从其他
+    像 %n 一样察觉到它的巫师手中守护它。
 
-    Take %o with you, %p.  It will guard you in
-    your adventures, and you can best guard it.  You embark on a
-    quest far greater than you realize.
+    带上 %o 走吧，%p。它会在你的
+    冒险中守护你，而你能最好地守护它。你踏上了一段
+    比你意识到的更伟大的 quest。
 
-    Remember me, %p, and return when you have triumphed.  I
-    will tell you then of what you must do.  You will understand when the
-    time comes.
-%E [%lC tells you to guard %o, and to return when you have triumphed.]
+    记住我，%p，在你凯旋时回来。届时我会
+    告诉你必须做什么。时机到时你会明白的。
+%E [%lC 告诉你守护 %o，并在凯旋时回来。]
 %Cc Bar 00082
-%l gazes reverently at %o, then back at you.
+%l 崇敬地凝视着 %o，然后回头看着你。
 
-"You are its keeper now, and the time has come to resume your search
-for the Amulet.  %Z await your return through the
-magic portal which brought you here."
-%E ["You keep %o.  Return to %Z to search for the Amulet."]
+"你现在是它的守护者，是时候恢复你对
+护身符的搜寻了。%Z 在把你带到这里来的
+魔法传送门另一端等待你的归来。"
+%E ["你保管 %o。回到 %Z 寻找护身符。"]
 %Cp Bar 00090
-"Tell us, %p, have you fared well on your great quest?"
+"告诉我们，%p，你在伟大的 quest 上进展如何？"
 %E
 %Cc Bar 00091
-"This is wondrous, %p.  I feared that you could not possibly
-succeed in your quest, but here you are in possession of the Amulet
-of Yendor!
+"这真是奇妙，%p。我曾担心你不可能在
+任务中成功，但你就在这里，拥有了 Yendor 护身符！
 
-"I have studied the texts of the magi constantly since you left.  In
-the Book of Skelos, I found this:
+"自从你离开后，我不断研究法师的文本。在
+《Skelos 之书》中，我找到了这段：
 
-    %d will cause a child to be sent into the world.  This child is to
-    be made strong by trial of battle and magic, for %d has willed it so.
-    It is said that the child of %d will recover the Amulet of Yendor
-    that was stolen from the Creator at the beginning of time.
+    %d 将使一个孩子被送到世界上。这个孩子将通过
+    战斗和魔法的试炼变得强大，因为 %d 如此旨意。
+    据说 %d 的孩子将夺回在时间之初从造物主那里
+    被偷走的 Yendor 护身符。
 
-"As you now possess the amulet, %p, I suspect that the Book
-speaks of you.
+"由于你现在拥有了护身符，%p，我怀疑这本书
+说的就是你。
 
-    The child of %d will take the Amulet, and travel to the Astral
-    Plane, where the Great Temple of %d is to be found.  The Amulet
-    will be sacrificed to %d, there on %dJ altar.  Then the child will
-    stand by %d as champion of all %cP for eternity.
+    %d 的孩子将带上护身符，前往星界位面，那里可以找到
+    %d 的大神庙。护身符将在 %dJ 祭坛上献祭给 %d。
+    然后这个孩子将作为所有 %cP 的永恒冠军站在 %d 身边。
 
-"This is all I know, %p.  I hope it will help you."
-%E ["Take the Amulet to the altar of %d on the Astral Plane and offer it."]
+"这就是我所知道的一切，%p。希望它能帮助你。"
+%E ["带上护身符前往星界位面的 %d 祭坛并献祭它。"]
 #
-#	Cave(wo)man
+#	穴居人
 #
 %Cc Cav 00001
-You descend through a barely familiar stairwell that you remember
-%l showing you when you embarked upon your vision quest.
+你沿着一段你记得 %l 在你开始
+vision quest 时给你看过的勉强熟悉的楼梯下降。
 
-You arrive back at %H, but something seems
-wrong here.  The usual smoke and glowing light of the fires of the
-outer caves are absent, and an uneasy quiet fills the damp air.
-%E [You arrive back at %H, but something is wrong here.]
+你回到了 %H，但这里似乎
+有些不对劲。外洞通常的烟雾和火光都消失了，
+潮湿的空气中弥漫着不安的寂静。
+%E [你回到了 %H，但这里有些不对劲。]
 %Cp Cav 00002
-Once again, you arrive back at %H.
+又一次，你回到了 %H。
 %E
 %Cp Cav 00003
-For some reason, you think that this may be the last time you will
-enter %H.
+出于某种原因，你认为这可能是你最后一次
+进入 %H。
 %E
 %Cp Cav 00005
-"We have not been able to gather as much food since the Giants sealed
-off our access to the outer world."
+"自从巨人封锁了我们通往外部世界的通道后，
+我们就无法收集到足够的食物。"
 %E
 %Cp Cav 00006
-"Since %n sent her minions, we have been constantly fighting."
+"自从 %n 派遣她的爪牙以来，我们一直在不断战斗。"
 %E
 %Cp Cav 00007
-"I have heard your vision quest was successful.  Is this so?"
+"我听说你的 vision quest 成功了。是这样吗？"
 %E
 %Cp Cav 00008
-"So, tell me, %p, how have you fared?"
+"那么，告诉我，%p，你过得怎么样？"
 %E
 %Cp Cav 00009
-"%lC grows old.  We know not who will guide us after he ascends."
+"%lC 老了。我们不知道他升天之后谁会指引我们。"
 %E
 %Cp Cav 00010
-"The rains have returned and the land grows lush again."
+"雨水回来了，大地再次变得郁郁葱葱。"
 %E
 %Cp Cav 00011
-"Peace has returned, give thanks to %d!"
+"和平已经回归，感谢 %d！"
 %E
 %Cp Cav 00012
-"Welcome back!  Did you find %o?"
+"欢迎回来！你找到 %o 了吗？"
 %E
 %Cp Cav 00013
-"So, %p, tell us the story of your fight with %n."
+"那么，%p，给我们讲讲你与 %n 战斗的故事吧。"
 %E
 %Cp Cav 00014
-"%lC grows old.  Perhaps you will guide us after he ascends."
+"%lC 老了。也许在他升天之后你会指引我们。"
 %E
 %Cc Cav 00015
-"You have returned from your vision quest, %p.  Thank %d.
+"你从 vision quest 回来了，%p。感谢 %d。
 
-"We are in dire need of your help, my %S.
+"我们急需你的帮助，我的 %S。
 
-"But first, I must see if you are yet capable of the quest I would
-ask you to undertake."
-%E ["You have returned.  We are in dire need of your help."]
+"但首先，我必须看看你是否还有能力承担
+我要你承担的任务。"
+%E ["你回来了。我们急需你的帮助。"]
 %Cp Cav 00016
-"Again, you return to us, %p.  Let me see if you are ready now."
+"又一次，你回到了我们身边，%p。让我看看
+你现在是否准备好了。"
 %E
 %Cp Cav 00017
-"Ah, %p.  Are you finally ready?"
+"啊，%p。你终于准备好了吗？"
 %E
 %Cc Cav 00018
-"%pC!  You have sealed our fate.  You seem unable to reform yourself,
-so I must select another to take your place.
+"%pC！你 sealed 了我们的命运。你似乎无法
+改过自新，所以我必须选择另一个人来取代你。
 
-"Begone from %H!  You have betrayed us by choosing
-the path of the %C over the true path of the %L.
+"从 %H 滚出去！你通过选择 %C
+的道路背叛了我们，而不是 %L 的真正道路。
 
-"You no longer live in our eyes."
-%E ["You have betrayed the %L.  Begone!"]
+"你在我们的眼中已经死了。"
+%E ["你背叛了 %L。滚开！"]
 %Cc Cav 00019
-"Alas, %p, you are as yet too inexperienced to embark upon such
-a difficult quest as that I propose to give you.
+"唉，%p，你还太缺乏经验，无法承担我 proposed
+给你的如此困难的任务。
 
-"%rA could not possibly survive the rigors demanded to find
-%i, never mind to confront %n herself.
+"%rA 不可能在找到 %i 所需的
+艰苦中生存下来，更不用说面对 %n 本人了。
 
-"Adventure some more, and you will learn the skills you will require.
-%d decrees it."
-%E ["%rA is too inexperienced.  Come back when you have progressed."]
+"多去冒险，你会学到你需要的技能。
+%d 如此旨意。"
+%E ["%rA 太缺乏经验了。等你有所进步后再回来。"]
 %Cc Cav 00020
-"%pC!  You have deviated from my teachings.  You no longer follow
-the path of the %a as you should.  I banish you from these caves, to
-go forth and purify yourself.  Then, you might be able to accomplish this
-quest."
-%E ["You no longer follow the path of the %a.  Go, and purify yourself."]
+"%pC！你偏离了我的教导。你不再遵循
+%a 的道路。我将把你从这些人中驱逐出去，
+让你去净化自己。然后，你也许能够完成这个
+任务。"
+%E ["你不再遵循 %a 的道路。去吧，净化你自己。"]
 %Cc Cav 00021
-"You are indeed ready now, %p.  I shall tell you a tale of
-great suffering among your people:
+"你确实已经准备好了，%p。我要给你讲一个
+关于你的人民所遭受的巨大苦难的故事：
 
-"Shortly after you left on your vision quest, the caves were invaded by
-the creatures sent against us by %n.
+"你离开后不久，这些人就被 %n 派遣来
+攻击我们的生物入侵了。
 
-"She, herself, could not attack us due to her great size, but her minions
-have harassed us ever since.  In the first attacks, many died, and the
-minions of %n managed to steal %o.
-They took it to %i and there, none of our
-%g warriors have been able to go.
+"她自己由于体型巨大无法攻击我们，但她的爪牙
+从那时起就一直在骚扰我们。在最初的攻击中，许多人
+死亡，%n 的爪牙设法偷走了 %o。
+他们把它带到了 %i，在那里，我们的
+%g 战士没有一个能够前往。
 
-"You must find %i, and within it wrest
-%o from %n.  She guards it as
-jealously as she guards all treasures she attains.  But with it,
-we can make our caves safe once more.
+"你必须找到 %i，并在其中从
+%n 手中夺回 %o。她像守护她
+获得的所有财宝一样嫉妒地守护着它。但有了它，
+我们可以再次使我们的洞穴安全。
 
-"Please, %p, recover %o for us, and return it here."
-%E [Find and defeat %n, recover %o, and return with it.]
+"求你了，%p，为我们夺回 %o，并将它
+带回来。"
+%E [找到并击败 %n，夺回 %o，并带回来。]
 %Cp Cav 00025
-"%nC is immune to her own breath weapons.
-You should use magic upon her that she does not use herself."
+"%nC 对她自己的 breath weapons 免疫。
+你应该使用她自己不使用的魔法来对付她。"
 %E
 %Cp Cav 00026
-"When you encounter %n, call upon %d for assistance."
+"当你遇到 %n 时，召唤 %d 寻求帮助。"
 %E
 %Cp Cav 00027
-"There will be nowhere to hide inside %ns inner sanctum."
+"在 %ns 的内殿中将无处可藏。"
 %E
 %Cp Cav 00028
-"Your best chance with %n will be to keep moving."
+"你对付 %n 最好的机会就是保持移动。"
 %E
 %Cp Cav 00029
-"Do not be distracted by the great treasures in %ns lair.
-Concentrate on %o."
+"不要被 %ns 巢穴中的巨大财宝分心。
+专注于 %o。"
 %E
 %Cp Cav 00030
-"%oC is the only object that %n truly fears."
+"%oC 是 %n 真正害怕的唯一物品。"
 %E
 %Cp Cav 00031
-"Do not be fooled by %ns size.  She is fast, and it is
-rumored that she uses magic."
+"不要被 %ns 的体型所欺骗。她很快，而且
+有传言说她使用魔法。"
 %E
 %Cp Cav 00032
-"I would send a party of %gP with you, but we will need all
-of our strength to defend ourselves."
+"我想派一队 %gP 与你同行，但我们需要所有
+的力量来保卫自己。"
 %E
 %Cp Cav 00033
-"Remember, be %a at all times.  This is your strength."
+"记住，要始终保持 %a。这是你的力量。"
 %E
 %Cp Cav 00034
-"If only we had an amulet of reflection, this would not have happened."
+"如果我们有一件反射护身符，这一切就不会发生了。"
 %E
 %Cc Cav 00035
-You %x many large claw marks on the ground.  The tunnels ahead
-of you are larger than most of those in any cave complex you have
-ever been in before.
+你 %x 地面上有许多巨大的爪痕。你面前的
+隧道比你以前去过的任何洞穴系统中的大多数隧道
+都要大。
 
-Your nose detects the smell of carrion from within, and bones litter
-the sides of the tunnels.
-%E [You %x many large claw marks, smell carrion, and notice bones.]
+你的鼻子从里面闻到了腐肉的气味，骨头散落在
+隧道两侧。
+%E [你 %x 许多巨大的爪痕，闻到腐肉味，并注意到骨头。]
 %Cp Cav 00036
-Once again, you approach %i.
+又一次，你接近了 %i。
 %E
 %Cc Cav 00040
-You find yourself in a large cavern, with neatly polished walls, that
-nevertheless show signs of being scorched by fire.
+你发现自己在一个巨大的洞穴中，墙壁整齐光滑，
+但 nevertheless 显示出被火烧焦的痕迹。
 
-Bones litter the floor, and there are objects scattered everywhere.
-The air is close with the stench of sulphurous fumes.
+骨头散落在地板上，到处都是物品。空气中弥漫着
+硫磺的恶臭。
 
-%nC is clearly visible, but %nh seems to be asleep.
-%E [You enter a large cavern.  %nC is present.]
+%nC 清晰可见，但 %nh 似乎在睡觉。
+%E [你进入了一个巨大的洞穴。%nC 在场。]
 %Cp Cav 00041
-Once again, you find yourself in the lair of %n.
+又一次，你发现自己身处 %n 的巢穴。
 %E
 %Cc Cav 00050
-"So, follower of %l, you seek to invade the lair of
-%n.  Only my meals are allowed down here.  Prepare
-to be eaten!"
-%E [%nC threatens to eat you.]
+"那么，%l 的追随者，你试图入侵
+%n 的巢穴。只有我的食物才被允许下来这里。准备
+被吃掉吧！"
+%E [%nC 威胁要吃掉你。]
 %Cp Cav 00051
-"So, again you face me, %c.  No one has ever before escaped me.
-Now I shall kill you."
+"那么，你又面对我了，%c。以前从来没有人从我手中逃脱过。
+现在我要杀了你。"
 %E
 %Cp Cav 00052
-"You are getting annoying, %c.  Prepare to die."
+"你越来越烦人了，%c。准备受死吧。"
 %E
 %Cp Cav 00053
-"I'll have %o from you, %c.  You shall die."
+"我要从你手中夺回 %o，%c。你会死的。"
 %E
 %Cp Cav 00060
-"You are weak, %c.  No challenge for the Mother of all Dragons."
+"你很弱，%c。对万龙之母来说不是挑战。"
 %E
 %Cp Cav 00061
-"I grow hungry, %r.  You look like a nice appetizer!"
+"我饿了，%r。你看起来是一道不错的开胃菜！"
 %E
 %Cp Cav 00062
-"Join me for lunch?  You're the main course, %c."
+"和我一起吃午餐吗？你是主菜，%c。"
 %E
 %Cp Cav 00063
-"With %o, I am invincible!  You cannot succeed."
+"有了 %o，我无敌了！你无法成功。"
 %E
 %Cp Cav 00064
-"Your mentor, %l has failed.  You are nothing to fear."
+"你的导师 %l 失败了。你没什么可怕的。"
 %E
 %Cp Cav 00065
-"You shall die here, %c.  %rA cannot hope to defeat me."
+"你会死在这里，%c。%rA 不可能希望击败我。"
 %E
 %Cp Cav 00066
-"You, a mere %r challenge the might of %n?  Hah!"
+"你，一个 mere %r，挑战 %n 的力量？哈！"
 %E
 %Cp Cav 00067
-"I am the Mother of all Dragons!  You cannot hope to defeat me."
+"我是万龙之母！你不可能希望击败我。"
 %E
 %Cp Cav 00068
-"My claws are sharp now.  I shall rip you to shreds!"
+"我的爪子现在很锋利。我要把你撕成碎片！"
 %E
 %Cp Cav 00069
-"%d has deserted you, %c.  This is my domain."
+"%d 抛弃了你，%c。这是我的领域。"
 %E
 %Cc Cav 00070
-As you pick up %o it seems heavy at first, but as you
-hold it strength flows into your arms.
+当你拿起 %o 时，它起初似乎很重，但当你
+握住它时，力量流入了你的手臂。
 
-You suddenly feel full of power, as if nothing could possibly stand
-in your path.
-%E [%oC fills you with a feeling of power.]
+你突然感到充满力量，仿佛没有什么能挡在你的路上。
+%E [%oC 让你感到充满力量。]
 %Cp Cav 00080
-%nC sinks to the ground, her heads flailing about.
-As she dies, a cloud of noxious fumes billows about her.
+%nC 倒在地上，她的头四处乱摆。
+当她死去时，一团有毒的气体在她周围翻涌。
 %E
 %Cc Cav 00081
-%lC glimpses %o in your possession.
-He smiles and says:
+%lC 瞥见你手中的 %o。
+他微笑着说：
 
-    You have done it!  We are saved.  But I fear that %o
-    will always be a target for %C forces who will want it for their
-    own.
+    你做到了！我们得救了。但我担心 %o
+    将永远是想要夺取它为己用的 %C 势力的目标。
 
-    To prevent further trouble, I would like you, %p,
-    to take %o away with you.  It will help you as you
-    quest for the Amulet of Yendor.
-%E ["Take %o with you.  It will help in your quest for the Amulet of Yendor."]
+    为了防止进一步的麻烦，我希望你，%p，
+    把 %o 带走。当你 quest 寻找 Yendor 护身符时，
+    它会帮助你。
+%E ["带上 %o 走吧。它会在你 quest 寻找 Yendor 护身符时帮助你。"]
 %Cc Cav 00082
-%l grasps %o proudly for a moment, then looks at you.
+%l 骄傲地紧握 %o 片刻，然后看着你。
 
-"You are its keeper now, and the time has come to resume your search
-for the Amulet.  %Z await your return through the
-magic portal which brought you here."
-%E ["You are the keeper of %o now.  Return to %Z to search for the Amulet.]
+"你现在是它的守护者，是时候恢复你对
+护身符的搜寻了。%Z 在把你带到这里来的
+魔法传送门另一端等待你的归来。"
+%E ["你现在是 %o 的守护者。回到 %Z 寻找护身符。"]
 %Cp Cav 00090
-"%pC!  Welcome back.
-How goes your quest to recover the Amulet for %d?"
+"%pC！欢迎回来。
+你为 %d 夺回护身符的 quest 进展如何？"
 %E
 %Cc Cav 00091
-"You have been successful, I see, %p.
+"你成功了，我看到了，%p。
 
-"Now that the Amulet of Yendor is yours, here is what you must do:
+"既然 Yendor 护身符是你的了，以下是你必须做的：
 
-"Journey upwards to the open air.  The Amulet you carry will then
-take you into the Astral Planes, where the Great Temple of %d
-casts its influence throughout our world.
+"向上 journey 到开阔的空气中。你携带的护身符然后将
+带你进入星界位面，那里 %d 的大神庙
+将它的影响投射到我们的世界。
 
-"Sacrifice the Amulet on the altar.  Thus shall %d become supreme!"
-%E ["Take the Amulet to the altar of %d on the Astral Plane and offer it."]
+"在祭坛上献祭护身符。这样 %d 就将成为至高！"
+%E ["带上护身符前往星界位面的 %d 祭坛并献祭它。"]
 #
-#	Healer
+#	治疗师
 #
 %Cc Hea 00001
-What sorcery has brought you back to %H?  The smell
-of fresh funeral pyres tells you that something is amiss with the healing
-powers that used to practice here.
+是什么巫术把你带回了 %H？新鲜葬礼火堆的
+气味告诉你，这里曾经练习过的治疗力量
+出了问题。
 
-No rhizotomists are tending the materia medica gardens, and where are the
-common folk who used to come for the cures?
+没有根茎学家在照料药材园，那些常来求治的
+平民们都到哪里去了？
 
-You know that you must quickly make your way to the collegium, and
-%ls iatreion, and find out what has happened in your absence.
-%E [You arrive back at %H and must find %l.]
+你知道你必须迅速前往学院，以及
+%ls 的诊所，找出你不在时发生了什么。
+%E [你回到了 %H，必须找到 %l。]
 %Cp Hea 00002
-After your last experience you expected to be here, but you certainly
-did not expect to see things so much worse.  This time you must succeed.
+经过上一次的经历，你料到会来这里，但你 certainly
+没想到情况会糟这么多。这次你必须成功。
 %E
 %Cp Hea 00003
-Again, you %x %H in the distance.
+又一次，你在远处 %x %H。
 
-The smell of death and disease permeates the air.  You do not have
-to be %Ra to know that %n is on the verge of victory.
+死亡和疾病的气味弥漫在空气中。你不必是
+%Ra 就知道 %n 即将胜利。
 %E
 %Cp Hea 00005
-"Did you read that new treatise on the therapeutic use of leeches?"
+"你读过那篇关于水蛭治疗用途的新论文吗？"
 %E
 %Cp Hea 00006
-"Paint a red caduceus on your shield and monsters won't hit you."
+"在你的盾牌上画一个红色的权杖，怪物就不会打你了。"
 %E
 %Cp Hea 00007
-"I passed handwriting so they are demoting me a rank."
+"我书法及格了，所以他们要把我降一级。"
 %E
 %Cp Hea 00008
-"I've heard that even %l has not been able to cure Chiron."
+"我听说即使是 %l 也未能治愈 Chiron。"
 %E
 %Cp Hea 00009
-"We think %n has used %nj alchemists, and %o,
-to unleash a new disease we call 'the cold' on Gehennom."
+"我们认为 %n 使用了 %nj 的炼金术士和 %o，
+在 Gehennom 释放了一种我们称之为'感冒'的新疾病。"
 %E
 %Cp Hea 00010
-"Did you read that new treatise on the therapeutic use of leeches?"
+"你读过那篇关于水蛭治疗用途的新论文吗？"
 %E
 %Cp Hea 00011
-"Paint a red caduceus on your shield and monsters won't hit you."
+"在你的盾牌上画一个红色的权杖，怪物就不会打你了。"
 %E
 %Cp Hea 00012
-"How are you feeling?  Perhaps a good bleeding will improve your spirits."
+"你感觉怎么样？也许放一次血会让你心情好些。"
 %E
 %Cp Hea 00013
-"Have you heard the absurd new theory that diseases are caused by
-microscopic organisms, and not ill humors?"
+"你听说过那个荒谬的新理论吗，说疾病是由
+微观生物引起的，而不是体液失调？"
 %E
 %Cp Hea 00014
-"I see that you bring %o, now you can cure this plague!"
+"我看到你带来了 %o，现在你可以治愈这场瘟疫了！"
 %E
 %Cc Hea 00015
-Feebly, %l raises %lj head to look at you.
+%l 虚弱地抬起头来看着你。
 
-"It is good to see you again, %p.  I see the concern in your
-eyes, but do not worry for me.  I am not ready for Hades yet.  We have
-exhausted much of our healing powers holding off %n.
-I need your fresh strength to carry on our work.
+"很高兴再次见到你，%p。我看到你眼中的担忧，
+但不要为我担心。我还没准备好去 Hades。我们
+在与 %n 的斗争中耗尽了太多的治疗力量。
+我需要你新鲜的力量来继续我们的工作。
 
-"Come closer and let me lay hands on you, and determine if you have
-the skills necessary to accomplish this mission."
-%E [%l is weak from the struggle with %n.  %lH wants to examine you.]
+"靠近一点，让我把手放在你身上，确定你是否有
+完成这个使命所需的技能。"
+%E [%l 在与 %n 的斗争中虚弱不堪。%lH 想要检查你。]
 %Cp Hea 00016
-"Again you return to me, %p.  I sense that each trip back
-the pleurisy and maladies of our land begin to infect you.  Let us
-hope and pray to %d that you become ready for your task before
-you fall victim to the bad humors."
+"你又回到我身边了，%p。我感觉到每次回来，
+这片土地上的胸膜炎和疾病开始感染你。让我们
+希望和祈祷 %d，在你成为坏体味的受害者之前，
+你能够为任务做好准备。"
 %E
 %Cp Hea 00017
-"Chiron has fallen, Hermes has fallen, what else must I tell you to
-impress upon you the importance of your mission!  I hope that you
-have come prepared this time."
+"Chiron 倒下了，Hermes 倒下了，我还需要告诉你什么才能
+让你印象深刻你使命的重要性！我希望这次
+你是有备而来的。"
 %E
 %Cc Hea 00018
-"You have failed us, %p.  You are a quack!  A charlatan!
+"你让我们失望了，%p。你是个江湖郎中！骗子！
 
-"Hades will be happy to hear that you are once again practicing your
-arts on the unsuspecting."
-%E [You are a failure as a healer.]
+"Hades 会很高兴听说你又开始在
+不知情的人身上练习你的医术了。"
+%E [你作为一名治疗师是失败的。]
 %Cc Hea 00019
-"Alas, %p, you are yet too inexperienced to deal with the rigors
-of such a task.  You must be able to draw on the knowledge of botany,
-alchemy and veterinary practices before I can send you on this quest 
-with good conscience.
+"唉，%p，你还太缺乏经验，无法应对如此艰巨任务的
+艰苦。你必须掌握植物学、炼金术和兽医实践的知识，
+我才能良心上过得去地派你去执行这个任务。
 
-"Return when you wear %Ra's caduceus."
-%E [You are too inexperienced.  Return when you are %Ra.]
+"当你佩戴 %Ra 的权杖时再回来。"
+%E [你太缺乏经验了。当你成为 %Ra 时再回来。]
 %Cc Hea 00020
-"You have learned much of the remedies that benefit, but you must also
-know which physic for which ail.  That is why %ds teachings are a
-part of your training.
+"你学到了很多有益的治疗方法，但你也必须
+知道哪种 physic 治哪种 ail。这就是为什么 %ds 的教导是
+你培训的一部分。
 
-"Return to us when you have healed thyself."
-%E [Return when you are more %a.]
+"等你治愈了你自己再回来。"
+%E [等你更 %a 时再回来。]
 %Cc Hea 00021
-For the first time, you sense a smile on %ls face.
+第一次，你感觉到 %ls 脸上露出了微笑。
 
-    "You have indeed learned as much as we can teach you in preparation
-    for this task.  Let me tell you what I know of the symptoms and hope
-    that you can provide a cure.
+    "你确实已经学到了我们所能教给你的一切，为这项任务
+    做准备。让我告诉你我所知道的症状，希望
+    你能提供治疗。
 
-    "A short while ago, the dreaded %nt was fooled by the gods
-    into thinking that %nh could use %o to find a
-    cure for old age.  Think of it, eternal youth!  But %nj good
-    health is accomplished by drawing the health from those around %ni.
+    "不久前， dreaded %nt 被诸神欺骗，以为
+    %nh 可以使用 %o 找到治愈衰老的方法。
+    想想看，永恒的青春！但 %nj 的健康是通过
+    吸取 %ni 周围人的健康来实现的。
 
-    "He has exhausted %nj own supply of healthy people and now %nh seeks to
-    extend %nj influence into our world.  You must recover from %ni
-    %o and break the spell.
+    "他已经耗尽了自己 supply 的健康人，现在 %nh 试图将
+    %nj 的影响力扩展到我们的世界。你必须从 %ni 手中
+    夺回 %o 并打破咒语。
 
-    "You must travel into the swamps to %i, and from there
-    follow the trail to %ns island lair.  Be careful."
-%E [Travel to %i on your way to recover %o from %n.]
+    "你必须 travel 进入沼泽到达 %i，从那里
+    跟随 trail 到达 %ns 的岛屿巢穴。小心。"
+%E [前往 %i，在夺回 %o 的路上找到 %n。]
 %Cp Hea 00025
-"Remember, %p, to always wash your hands before operating."
+"记住，%p，操作前永远要洗手。"
 %E
 %Cp Hea 00026
-"%nC has no real magic of %nj own.  To this %nh is vulnerable."
+"%nC 没有 %nj 自己的真正魔法。这就是 %nh 的弱点。"
 %E
 %Cp Hea 00027
-"If you have been true to %d, you can draw on the power of
-%o."
+"如果你一直忠于 %d，你可以汲取 %o 的力量。"
 %E
 %Cp Hea 00028
-"Bring with you antidotes for poisons."
+"随身携带毒药解药。"
 %E
 %Cp Hea 00029
-"Remember this, %n can twist the powers of %o
-to hurt instead of heal."
+"记住，%n 可以扭曲 %o 的力量，
+使其造成伤害而非治愈。"
 %E
 %Cp Hea 00030
-"I have sent for Chiron, but I am afraid he will come too late."
+"我已经派人去请 Chiron 了，但我担心他会来得太晚。"
 %E
 %Cp Hea 00031
-"Maybe when you return the snakes will once again begin to shed."
+"也许等你回来时，蛇又会开始蜕皮了。"
 %E
 %Cp Hea 00032
-"The plague grows worse as we speak.  Hurry, %p!"
+"瘟疫正在我们说话的时候恶化。快点，%p！"
 %E
 %Cp Hea 00033
-"Many times %n has caused trouble in these lands.  It is
-time that %nh was eradicated like the diseases %nh has caused."
+"%n 多次在这片土地上制造麻烦。是时候
+像 %nh 造成的疾病一样将 %nh 根除了。"
 %E
 %Cp Hea 00034
-"With but one eye, %n should be easy to blind.  Remember this."
+"%n 只有一只眼睛，应该很容易致盲。记住这一点。"
 %E
 %Cc Hea 00035
-You stand before the entrance to %i.  Strange
-scratching noises come from within the building.
+你站在 %i 的入口处。里面传来
+奇怪的抓挠声。
 
-The swampy ground around you seems to stink with disease.
-%E [You have reached %i but all is not well.]
+你周围的沼泽地面似乎散发着疾病的气味。
+%E [你到达了 %i，但一切都不对劲。]
 %Cp Hea 00036
-Once again you stand at the entrance to %i.
+又一次，你站在 %i 的入口处。
 %E
 %Cc Hea 00040
-You stand within sight of the infamous Isle of %n.  Even
-the words of %l had not prepared you for this.
+你站在臭名昭著的 %n 之岛
+的视线范围内。即使是 %l 的话也没有让你为此做好准备。
 
-Steeling yourself against the wails of the ill that pierce your ears,
-you hurry on your task.  Maybe with %o you can
-heal them on your return, but not now.
-%E [You have reached the lair of %n.  Take %o away from %ni.]
+让自己准备好抵御刺穿你耳朵的病患的哀号，
+你加紧完成任务。也许有了 %o 你可以在
+回来时治愈他们，但现在不行。
+%E [你到达了 %n 的巢穴。把 %o 从 %ni 手中夺走。]
 %Cp Hea 00041
-Once again, you %x the Isle of %n in the distance.
+又一次，你在远处 %x %n 之岛。
 %E
 %Cc Hea 00050
-"They have made a mistake in sending you, %p.
+"他们派你来是个错误，%p。
 
-"When I add your youth to mine, it will just make it easier for me
-to defeat %l."
-%E ["I will take your life, then defeat %l."]
+"当我把你的青春加到我的青春上时， defeating %l
+对我来说只会更容易。"
+%E ["我要取你的命，然后击败 %l。"]
 %Cp Hea 00051
-"Unlike your patients, you seem to keep coming back, %p!"
+"不像你的病人，你似乎总是回来，%p！"
 %E
 %Cp Hea 00052
-"Which would you like, %p?  Boils, pleurisy, convulsions?"
+"你想要什么，%p？疖子、胸膜炎、还是 convulsions？"
 %E
 %Cp Hea 00053
-"I'll have %o back from you, %r.  You are
-not going to live to escape this place."
+"我要从你手中夺回 %o，%r。你
+不会活着逃出这个地方的。"
 %E
 %Cp Hea 00060
-"They might as well give scalpels to wizards as to let you try to
-use %o!"
+"他们还不如把手术刀交给巫师，而不是让你
+尝试使用 %o！"
 %E
 %Cp Hea 00061
-"If I could strike %l, surrounded by %lj %gP, imagine what I
-can do to you here by yourself."
+"如果我能击中被 %lj %gP 包围的 %l，想象一下
+我独自在这里能对你做什么。"
 %E
 %Cp Hea 00062
-"I will put my %Rp to work making a physic out of your ashes."
+"我要让我的 %Rp 用你的灰烬制作一种 physic。"
 %E
 %Cp Hea 00063
-"As we speak, Hades gathers your patients to join you."
+"就在我们说话时，Hades 正在召集你的病人来加入你。"
 %E
 %Cp Hea 00064
-"After I'm done with you, I'll destroy %l as well."
+"我处理完你之后，也要毁灭 %l。"
 %E
 %Cp Hea 00065
-"You will have to kill me if you ever hope to leave this place."
+"你必须杀了我，如果你希望离开这个地方的话。"
 %E
 %Cp Hea 00066
-"I will impale your head on my caduceus for all to see."
+"我要把你的头插在我的权杖上，让所有人都能看到。"
 %E
 %Cp Hea 00067
-"There is no materia medica in your sack which will cure you of me!"
+"你的袋子里没有任何 materia medica 能治愈我对你的伤害！"
 %E
 %Cp Hea 00068
-"Do not fight too hard, I want your soul strong, not weakened!"
+"不要抵抗得太厉害，我要你的灵魂强大，而不是虚弱！"
 %E
 %Cp Hea 00069
-"You should have stopped studying at vetenary."
+"你真应该停在兽医阶段。"
 %E
 %Cc Hea 00070
-As you pick up %o, you feel its healing begin to
-warm your soul.  You curse Zeus for taking it from its rightful owner,
-but at least you hope that %l can put it to good use once
-again.
-%E [You feel the healing power of %o and should return it to %l.]
+当你拿起 %o 时，你感觉到它的治愈力量
+开始温暖你的灵魂。你诅咒 Zeus 把它从合法所有者手中
+夺走，但至少你希望 %l 能再次
+好好利用它。
+%E [你感觉到 %o 的治愈力量，应该把它归还给 %l。]
 %Cc Hea 00080
-The battered body of %n slumps to the ground and gasps
-out one last curse:
+%n 伤痕累累的身体瘫倒在地，喘出最后一声诅咒：
 
-    "You have defeated me, %p, but I shall have my revenge.
-    How, I shall not say, but this curse shall be like a cancer
-    on you."
+    "你击败了我，%p，但我会复仇的。
+    怎么复仇，我不会说，但这个诅咒会像癌症一样
+    附在你身上。"
 
-With that %n dies.
-%E [%nC curses you as %nh dies.]
+说完 %n 就死了。
+%E [%nC 诅咒你，然后 %nh 死了。]
 %Cc Hea 00081
-As soon as %l sees %o %lh summons %lj
-%gP.
+%l 一看到 %o 就召唤 %lj
+%gP。
 
-Gently, %l reaches out and touches %o.
-He instructs each of the assembled to do the same.  When everyone
-has finished %lh speaks to you.
+%l 温柔地伸出手触碰 %o。
+他指示聚集的每个人也这样做。当每个人都
+完成后，%lh 对你说话。
 
-    "Now that we have been replenished we can defeat this plague.  You must
-    take %o with you and replenish the worlds you have
-    been called upon to travel next.  I wish you could ride Chiron to the
-    end of your journey, but I need him to help me spread the cure.  Go
-    now and continue your journey."
-%E [%l touches %o and tells %lj %gP to do so too, then tells you to take it with you.]
+    "现在我们已经 replenished，我们可以击败这场瘟疫。你必须
+    带上 %o 与你同行，补充你被召唤去
+    游历的下一个世界。我希望你能骑着 Chiron 走到旅程的
+    尽头，但我需要他来帮助我传播解药。去吧，
+    继续你的旅程。"
+%E [%l 触碰 %o 并告诉 %lj %gP 也这样做，然后告诉你带上它一起走。]
 %Cc Hea 00082
-%l cautiously handles %o while watching you.
+%l 一边看着你，一边谨慎地处理 %o。
 
-"You are its keeper now, and the time has come to resume your search
-for the Amulet.  %Z await your return through the
-magic portal which brought you here."
-%E [%l tells you to keep %o and return to %Z to search for the Amulet.]
+"你现在是它的守护者，是时候恢复你对
+护身符的搜寻了。%Z 在把你带到这里来的
+魔法传送门另一端等待你的归来。"
+%E [%l 告诉你保管 %o 并回到 %Z 寻找护身符。]
 %Cp Hea 00090
-"You have again returned to us, %p.  We have done well in your
-absence, yes?  How fare you upon your quest for the Amulet?"
+"你又回到了我们身边，%p。你不在的时候我们做得很好，
+不是吗？你在寻找护身符的 quest 上进展如何？"
 %E
 %Cc Hea 00091
-"Ah, you have recovered the Amulet, %p.  Well done!
+"啊，你夺回了护身符，%p。干得好！
 
-"Now, you should know that you must travel through the Elemental Planes
-to the Astral, and there return the Amulet to %d.  Go forth and
-may our prayers be as a wind upon your back."
-%E ["You have recovered the Amulet.  Travel to the Astral Plane and return it to %d."]
+"现在，你应该知道你必须穿越元素位面
+到达星界，并在那里将护身符归还给 %d。去吧，
+愿我们的祈祷像风一样吹拂在你的背上。"
+%E ["你夺回了护身符。前往星界位面并将它归还给 %d。"]
 #
-#	Knight
+#	骑士
 #
 %Cc Kni 00001
-You materialize in the shadows of %H.  Immediately, you notice
-that something is wrong.  The fields around the castle are trampled and
-withered, as if some great battle has been recently fought.
+你在 %H 的阴影中 materialize。立刻，你注意到
+有些不对劲。城堡周围的田地已经被践踏枯萎，
+仿佛最近刚发生过一场大战。
 
-Exploring further, you %x long gouges in the walls of %H.
-You know of only one creature that makes those kinds of marks...
-%E [Signs of battle include long gouges in the walls of %H.]
+进一步探索，你 %x %H 墙壁上的长长的 gouges。
+你只知道一种生物会留下那种痕迹……
+%E [战斗的迹象包括 %H 墙壁上的长长抓痕。]
 %Cp Kni 00002
-Once again you stand in the shadows of %H.
+又一次，你站在 %H 的阴影中。
 %E
 %Cp Kni 00003
-Again, you stand before %H.  You vaguely sense that this
-may be the last time you stand before %l.
+又一次，你站在 %H 面前。你隐约感觉到
+这可能是你最后一次站在 %l 面前。
 %E
 %Cp Kni 00005
-"Hail, %p!  Verily, thou lookest well."
+"向你致敬，%p！诚然，你看起来气色不错。"
 %E
 %Cp Kni 00006
-"There is word, %p, that %n hath been sighted in the fens
-near %i."
+"有消息说，%p，%n 在 %i 附近的沼泽中被 sighted 了。"
 %E
 %Cp Kni 00007
-"Thou art our only hope now, %p."
+"你现在是我们唯一的希望了，%p。"
 %E
 %Cp Kni 00008
-"Verily, %l could have no better champion, %p."
+"诚然，%l 不可能有比你更好的冠军，%p。"
 %E
 %Cp Kni 00009
-"Many brave %cP died when %n attacked."
+"当 %n 攻击时，许多勇敢的 %cP 牺牲了。"
 %E
 %Cp Kni 00010
-"Hail, %p!  Verily, thou lookest well."
+"向你致敬，%p！诚然，你看起来气色不错。"
 %E
 %Cp Kni 00011
-"So, %p, didst thou find %n in the fens near %i?"
+"那么，%p，你在 %i 附近的沼泽中找到 %n 了吗？"
 %E
 %Cp Kni 00012
-"Worthy %p, hast thou proven thy right purpose on the body of %n?"
+"高尚的 %p，你已经在 %n 的尸体上证明了你的正义目的了吗？"
 %E
 %Cp Kni 00013
-"Verily, %l could have no better champion, %p."
+"诚然，%l 不可能有比你更好的冠军，%p。"
 %E
 %Cp Kni 00014
-"Hast thou indeed recovered %o?"
+"你真的夺回 %o 了吗？"
 %E
 %Cc Kni 00015
-"Ah, %p.  We see thou hast received Our summons.
-We are in dire need of thy prowess.  But first, We must needs
-decide if thou art ready for this great undertaking."
-%E [%lC checks whether you are ready for a great undertaking.]
+"啊，%p。我们看到你已经收到了 Our 召唤。
+We 急需你的勇猛。但首先，We 必须
+决定你是否准备好接受这项伟大的事业。"
+%E [%lC 检查你是否准备好接受一项伟大的事业。]
 %Cp Kni 00016
-"Welcome again, %p.  We hope thou art ready now."
+"再次欢迎你，%p。我们希望你现在准备好了。"
 %E
 %Cp Kni 00017
-"Once again, thou standest before Us, %p.  Art thou ready now?"
+"又一次，你站在 We 面前，%p。你现在准备好了吗？"
 %E
 %Cc Kni 00018
-"Thou disgracest this noble court with thine impure presence.  We have been
-lenient with thee, but no more.  Thy name shall be spoken no more.  We
-hereby strip thee of thy title, thy lands, and thy standing as %ca.
-Begone from Our sight!"
-%E [You are a disgrace as %ca.]
+"你以你不洁的存在玷污了这个高贵的宫廷。我们对你一直很宽容，
+但不会再有了。你的名字将不再被提起。We
+ hereby 剥夺你的头衔、土地和你作为 %ca 的地位。
+从 Our 视线中滚开！"
+%E [作为 %ca，你是一个耻辱。]
 %Cc Kni 00019
-"Verily, %p, thou hast done well.  That thou hast survived thus
-far is a credit to thy valor, but thou art yet unprepared for
-the demands required as Our Champion.  %rA, no matter how
-pure, could never hope to defeat the foul %n.
+"诚然，%p，你做得很好。你能生存到现在
+是你的英勇的证明，但你还没有准备好作为 Our Champion
+所要求的挑战。%rA，无论多么纯洁，
+永远不可能击败邪恶的 %n。
 
-"Journey forth from this place, and hone thy skills.  Return to
-Our presence when thou hast attained the noble title of %R."
-%E [You are not prepared to face %n.  Return when you are %Ra.]
+"离开这个地方，磨练你的技能。当你获得了 %R 的
+高贵头衔时，再回到 Our 面前。"
+%E [你还没有准备好面对 %n。当你成为 %Ra 时再回来。]
 %Cc Kni 00020
-"Thou dishonourest Us, %p!  Thou hast strayed from the path of
-chivalry! Go from Our presence and do penance.  Only when thou art again
-pure mayst thou return hence."
-%E [Go and do penance.  Return when you are truly %a.]
+"你让我们蒙羞，%p！你已经偏离了骑士之道！
+从 Our 面前离开并做苦修。只有当你再次纯洁时
+才能回到这里。"
+%E [去做苦修。等你真正 %a 时再回来。]
 %Cc Kni 00021
-"Ah, %p.  Thou art truly ready, as no %c before thee hath
-been.  Hear now Our words:
+"啊，%p。你确实已经准备好了，在你之前的 %c
+从未如此。现在听 We 的话：
 
-"As thou noticed as thou approached %H, a great battle hath
-been fought recently in these fields.  Know thou that Merlin himself
-came to aid Us here as We battled the foul %n.  In the midst of that
-battle, %n struck Merlin a great blow, felling him.  Then, as Our
-forces were pressed back, %n stole %o.
+"正如你在接近 %H 时所注意到的，最近在这些
+田地里发生了一场大战。你要知道 Merlin 本人
+来这里帮助 We 对抗邪恶的 %n。在战斗的
+关键时刻，%n 给了 Merlin 重重一击，击倒了他。然后，当 Our
+军队被逼退时，%n 偷走了 %o。
 
-"We eventually turned the tide, but lost many %cP in doing so.
-Merlin was taken off by his apprentice, but hath not recovered.  We have
-been told that so long as %n possesseth %o,
-Merlin will not regain his health.
+"We 最终扭转了战局，但牺牲了许多 %cP。
+Merlin 被他的学徒带走了，但尚未康复。We 得到
+告知，只要 %n 拥有 %o，
+Merlin 就无法恢复健康。
 
-"We hereby charge thee with this most important of duties:
+"We hereby 委托你承担这个最重要的职责：
 
-"Go forth from this place, to the fens, and there thou wilt find
-%i.  From there, thou must track down %n.  Destroy the
-beast, and return to Us %o.  Only then can
-We restore Merlin to health."
-%E [Pass through %i to reach %n.  Destroy %ni and return with %o.]
+"离开这个地方，前往沼泽，在那里你会找到
+%i。从那里，你必须追踪 %n。消灭那个
+野兽，并将 %o 带回给 We。只有这样 We
+才能恢复 Merlin 的健康。"
+%E [穿过 %i 到达 %n。消灭 %ni 并带回 %o。]
 %Cp Kni 00025
-"Remember, %p, follow always the path of %d."
+"记住，%p，永远遵循 %d 的道路。"
 %E
 %Cp Kni 00026
-"Though %n is verily a mighty foe, We have confidence in thy victory."
+"虽然 %n 确实是一位强大的敌人，但 We 对你的胜利有信心。"
 %E
 %Cp Kni 00027
-"Beware, for %n hath surrounded %niself with hordes of foul creatures."
+"小心，因为 %n 用大量邪恶生物包围了 %niself。"
 %E
 %Cp Kni 00028
-"Great treasure, 'tis said, is hoarded in the lair of %n."
+"据说 %n 的巢穴里囤积着大量财宝。"
 %E
 %Cp Kni 00029
-"If thou possessest %o, %p, %ns magic
-shall therewith be thwarted."
+"如果你拥有 %o，%p，%ns 的魔法
+将因此而被挫败。"
 %E
 %Cp Kni 00030
-"The gates of %i are guarded by forces unseen, %p.
-Go carefully."
+"%i 的大门由无形的力量守卫，%p。
+小心前行。"
 %E
 %Cp Kni 00031
-"Return %o to Us quickly, %p."
+"尽快将 %o 带回给 We，%p。"
 %E
 %Cp Kni 00032
-"Destroy %n, %p, else %H shall surely fall."
+"消灭 %n，%p，否则 %H 必将陷落。"
 %E
 %Cp Kni 00033
-"Call upon %d when thou art in need."
+"在需要时召唤 %d。"
 %E
 %Cp Kni 00034
-"To find %i, thou must keep thy heart pure."
+"要找到 %i，你必须保持心灵的纯洁。"
 %E
 %Cc Kni 00035
-You stand at the foot of %i.  Atop, you can %x a shrine.
-Strange energies seem to be focused here, and the hair on the back of
-your neck stands on end.
-%E [You have reached %i and can %x a shrine.]
+你站在 %i 脚下。在山顶，你可以 %x
+一座神殿。奇怪的能量似乎在这里汇聚，你脖子后面的
+汗毛竖了起来。
+%E [你到达了 %i，可以 %x 一座神殿。]
 %Cp Kni 00036
-Again, you stand at the foot of %i.
+又一次，你站在 %i 脚下。
 %E
 %Cc Kni 00040
-As you exit the swamps, you %x before you a huge, gaping hole in the
-side of a hill.  From within, you smell the foul stench of carrion.
+当你走出沼泽时，你 %x 面前山坡上有一个巨大的、
+张开的洞。从里面，你闻到腐肉的恶臭。
 
-The pools on either side of the entrance are fouled with blood, and
-pieces of rusted metal and broken weapons show above the surface.
-%E [You %x the entrance to a cavern inside a hill.]
+入口两侧的水池被鲜血污染，生锈的金属碎片和
+破碎的武器露出水面。
+%E [你 %x 山坡上洞穴的入口。]
 %Cp Kni 00041
-Again, you stand at the entrance to %ns lair.
+又一次，你站在 %ns 巢穴的入口处。
 %E
 %Cc Kni 00050
-"Hah!  Another puny %c seeks death.  I shall dine well tonight,
-then tomorrow, %H shall fall!"
-%E [%nC taunts you and issues a threat against %H.]
+"哈！又一个 puny %c 来送死。今晚我要大吃一顿，
+然后明天，%H 就会陷落！"
+%E [%nC 嘲笑你并对 %H 发出威胁。]
 %Cp Kni 00051
-"Again, thou challengest me, %r?  So be it.  Thou wilt die here."
+"又一次，你挑战我，%r？那就来吧。你会死在这里。"
 %E
 %Cp Kni 00052
-"Thou art truly foolish, %r.  I shall dispatch thee anon."
+"你真的很愚蠢，%r。我很快就会 dispatch 你。"
 %E
 %Cp Kni 00053
-"So, thou darest touch MY property!  I shall have that bauble back,
-puny %r.  Thou wilt die in agony!"
+"那么，你敢碰 MY 财产！我要夺回那个小玩意，
+puny %r。你会痛苦地死去！"
 %E
 %Cp Kni 00060
-"A mere %r can never withstand me!"
+"一个 mere %r 永远无法抵挡我！"
 %E
 %Cp Kni 00061
-"I shall kill thee now, and feast!"
+"我现在就要杀了你，然后大快朵颐！"
 %E
 %Cp Kni 00062
-"Puny %c.  What manner of death dost thou wish?"
+"Puny %c。你想要什么样的死法？"
 %E
 %Cp Kni 00063
-"First thee, %p, then I shall feast upon %l."
+"先是你，%p，然后我要 feast upon %l。"
 %E
 %Cp Kni 00064
-"Hah!  Thou hast failed, %r.  Now thou shalt die."
+"哈！你失败了，%r。现在你要死在这里。"
 %E
 %Cp Kni 00065
-"Die, %c.  Thou art as nothing against my might."
+"去死吧，%c。你在我的力量面前什么都不是。"
 %E
 %Cp Kni 00066
-"I shall suck the marrow from thy bones, %c."
+"我要吸干你骨髓，%c。"
 %E
 %Cp Kni 00067
-"Let's see...  Baked?  No.  Fried?  Nay.  Broiled?  Yea verily,
-that is the way I like my %c for dinner."
+"让我看看……烤？不。炸？不。Broiled？诚然，
+那就是我晚餐喜欢 %c 的方式。"
 %E
 %Cp Kni 00068
-"Thy strength waneth, %p.  The time of thy death draweth near."
+"你的力量在衰退，%p。你死亡的时刻临近了。"
 %E
 %Cp Kni 00069
-"Call upon thy precious %d, %p.  It shall not avail thee."
+"召唤你珍贵的 %d 吧，%p。这救不了你。"
 %E
 %Cc Kni 00070
-As you pick up %o, you feel its protective fields
-form around your body.  You also feel a faint stirring in your mind, as
-if you are in two places at once, and in the second, you are waking from
-a long sleep.
-%E [You feel the magic of %o.]
+当你拿起 %o 时，你感觉到它的保护力场
+在你身体周围形成。你还感觉到脑海中有一丝轻微的
+骚动，仿佛你同时存在于两个地方，而在第二个地方，
+你正从长眠中醒来。
+%E [你感觉到 %o 的魔法。]
 %Cc Kni 00080
-As %n sinks to the ground, blood gushing from %nj open mouth, %nh
-defiantly curses you and %l:
+当 %n 倒在地上，鲜血从 %nj 张开的嘴中喷涌而出时，%nh
+挑衅地诅咒你和 %l：
 
-    "Thou hast not won yet, %r.  By the gods, I shall return
-    and dog thy steps to the grave!"
+    "你还没有赢，%r。以诸神之名，我会回来
+    并追踪你直到坟墓！"
 
-%nJ tail flailing madly, %n tries to crawl towards you, but slumps
-to the ground and dies in a pool of %nj own blood.
-%E [%nC curses you as %nh dies.]
+%nJ 尾巴疯狂地甩动，%n 试图向你爬来，但瘫倒在
+%nj 自己的血泊中死去。
+%E [%nC 诅咒你，然后 %nh 死了。]
 %Cc Kni 00081
-As you approach %l, %lh beams at you and says:
+当你走近 %l 时，%lh 对你微笑着说：
 
-    "Well done!  Thou art truly the Champion of %H.  We
-    have received word that Merlin is recovering, and shall soon
-    rejoin Us.
+    "干得好！你确实是 %H 的冠军。We
+    收到消息说 Merlin 正在康复，很快会
+    重新加入 We。
 
-    "He hath instructed Us that thou art now to be the guardian of
-    %o.  He feeleth that thou mayst have need of
-    its powers in thine adventures.  It is Our wish that thou keepest
-    %o with thee as thou searchest for the fabled
-    Amulet of Yendor."
-%E [%oC is yours now.  It will aid in your search for the Amulet.]
-# assumes Magic Mirror of Merlin (glass object)
+    "他指示 We，你现在要成为
+    %o 的守护者。他觉得你在冒险中可能需要
+    它的力量。We 希望你带着 %o
+    继续搜寻传说中的 Yendor 护身符。"
+%E [%oC 现在属于你了。它将帮助你寻找护身符。]
+# 假设是梅林魔镜（玻璃物品）
 %Cc Kni 00082
-"Careful, %p!  %oC might break, and that would
-be a tragic loss.  Thou art its keeper now, and the time hath come
-to resume thy search for the Amulet.  %Z await thy
-return through the magic portal that brought thee here."
-%E [You are the keeper of %o.  Return to %Z and find the Amulet.]
+"小心，%p！%oC 可能会碎，那将是
+一个悲惨的损失。你现在是它的守护者，是时候
+恢复你对护身符的搜寻了。%Z 在
+把你带到这里的魔法传送门另一端等待 thy
+归来。"
+%E [你是 %o 的守护者。回到 %Z 找到护身符。]
 %Cp Kni 00090
-"Well met, %p.  How goeth thy search for the Amulet of Yendor?"
+"幸会，%p。你对 Yendor 护身符的搜寻进展如何？"
 %E
 %Cc Kni 00091
-"Thou hast succeeded, We see, %p!  Now thou art commanded to take
-the Amulet to be sacrificed to %d in the Plane of the Astral.
+"你成功了，We 看到了，%p！现在 thou art 受命
+将护身符带到星界位面献祭给 %d。
 
-"Merlin hath counseled Us that thou must travel always upwards through
-the Planes of the Elements, to achieve this goal.
+"Merlin hath counseled We， thou 必须一直向上穿越
+元素位面，以实现这个目标。
 
-"Go with %d, %p."
-%E [Take the Amulet to the Astral Plane and deliver it to %d.]
+"与 %d 同行，%p。"
+%E [带上护身符前往星界位面并献给 %d。]
 #
-#       Monk
+#	僧侣
 #
-# The quest artifact is "The Eyes of the Overworld", hence needs
-# to be treated as plural by messages which use %o.
+# 任务神器是"世界之眼"，因此使用 %o 的消息
+# 需要将其视为复数。
 #
 %Cc Mon 00001
-You find yourself standing in sight of %H.
-Something is obviously wrong here.  Strange shapes lumber around
-outside %H!
+你发现自己站在 %H 的视线范围内。
+这里显然有些不对劲。奇怪的身影在
+%H 外面蹒跚而行！
 
-You realize that the %l needs your assistance!
-%E [You have reached %H but something is wrong.  %lC needs your aid.]
+你意识到 %l 需要你的帮助！
+%E [你到达了 %H，但有些事情不对。%lC 需要你的帮助。]
 %Cp Mon 00002
-Once again, you stand before %H.
+又一次，你站在 %H 面前。
 %E
 %Cp Mon 00003
-Again you face %H.  Your intuition hints that this
-may be the final time you come here.
+又一次你面对 %H。你的直觉暗示
+这可能是你最后一次来这里。
 %E
 %Cp Mon 00005
-"Greetings, honorable %r.  It is good to see you."
+"问候你，尊贵的 %r。很高兴见到你。"
 %E
 %Cp Mon 00006
-"Ah, %p!  Surely you can help us in our hour of need."
+"啊，%p！你 surely 可以在我们需要的时候帮助我们。"
 %E
 %Cp Mon 00007
-"Greetings, %s.  %lC has great need of your help."
+"问候你，%s。%lC 非常需要你的帮助。"
 %E
 %Cp Mon 00008
-"Alas, it seems as if even %d has deserted us."
+"唉，似乎连 %d 也抛弃了我们。"
 %E
 %Cp Mon 00009
-"May %d be with you, %s."
+"愿 %d 与你同在，%s。"
 %E
 %Cp Mon 00010
-"Greetings, honorable %r.  It is good to see you again."
+"问候你，尊贵的 %r。很高兴再次见到你。"
 %E
 %Cp Mon 00011
-"Ah, %p!  Our deepest gratitude for all of your help."
+"啊，%p！我们对你的所有帮助深表感谢。"
 %E
 %Cp Mon 00012
-"Greetings, %s.  Perhaps you will take some time to meditate with us?"
+"问候你，%s。也许你可以花些时间和我们一起冥想？"
 %E
 %Cp Mon 00013
-"With this test behind you, may %d bring you enlightenment."
+"通过这次考验后，愿 %d 带给你启迪。"
 %E
 %Cp Mon 00014
-"May %d be with you, %s."
+"愿 %d 与你同在，%s。"
 %E
 %Cc Mon 00015
-"Ah, %p, my %S.  You have returned to us at last.
-A great blow has befallen our order; perhaps you can help us.
-First, however, I must determine if you are prepared for this
-great challenge."
-%E [%lC checks whether you are ready for the great challenge.]
+"啊，%p，我的 %S。你终于回到了我们身边。
+一场巨大的打击降临到了我们的教团；也许你可以帮助我们。
+不过，首先，我必须确定你是否为这项巨大的挑战做好了准备。"
+%E [%lC 检查你是否为巨大的挑战做好了准备。]
 %Cp Mon 00016
-"Again, my %S, you stand before me.  Are you ready now to help us?"
+"又一次，我的 %S，你站在我面前。你现在准备好帮助我们了吗？"
 %E
 %Cp Mon 00017
-"Once more, %p, you stand within the sanctum.  Are you ready now?"
+"又一次，%p，你站在圣殿内。你现在准备好了吗？"
 %E
 %Cc Mon 00018
-"You are a heretic, %p!  How can you, %ra, deviate so from the
-teachings of %d?  Begone from this temple.  You are no longer
-%sa to this order.  We will pray to %d for other assistance,
-as you have failed us utterly."
-%E [You are a heretic and have failed utterly.]
+"你是个异端，%p！你，%ra，怎么能如此偏离
+%d 的教导？从这个寺庙里滚出去。你不再是
+这个教团的 %sa。我们会向 %d 祈求其他帮助，
+因为你彻底让我们失望了。"
+%E [你是个异端，彻底让我们失望了。]
 %Cc Mon 00019
-"Alas, %p, it is not yet to be.  A mere %r could never
-withstand the might of %n.  Go forth, again into the world, and
-return when you have attained the post of %R."
-%E [You are not ready to face %n.  Come back when you are %Ra.]
+"唉，%p，时机未到。一个 mere %r 永远无法
+抵挡 %n 的力量。再次出去到世界上，当你获得
+%R 的职位时再回来。"
+%E [你还没有准备好面对 %n。当你成为 %Ra 时再回来。]
 %Cc Mon 00020
-"This is terrible, %p.  You have deviated from the true path!
-You know that %d requires the most strident devotion of this
-order.  The %shood must stand for utmost piety.
+"这太可怕了，%p。你已经偏离了真正的道路！
+你知道 %d 要求这个教团最坚定的虔诚。
+%shood 必须代表 utmost 虔诚。
 
-"Go from here, atone for your sins against %d.  Return only when
-you have purified yourself."
-%E [You must atone.  Come back when you are worthy of %d.]
+"从这里离开，为你的罪向 %d 赎罪。只有当你
+净化了自己之后才能回来。"
+%E [你必须赎罪。等你值得 %d 时再回来。]
 %Cc Mon 00021
-"Yes, %p.  You are truly ready now.  Attend to me and I shall
-tell you of what has transpired:
+"是的，%p。你现在确实准备好了。听我说，我会
+告诉你发生了什么：
 
-"During one of the Great Meditations a short time ago, %n and
-a legion of elementals invaded %H.  Many %gP
-were killed, including the one bearing %o.
+"不久前的一次大冥想中，%n 和一支元素军团
+入侵了 %H。许多 %gP
+被杀，包括那个携带 %o 的人。
 
-Now, there are barely enough %gP left to keep the elementals
-at bay.
+"现在，剩下的 %gP  barely 足以将元素军团
+挡在外面。
 
-"We need you to find %i, then, from there,
-travel to %ns lair.  If you can manage to defeat %n and
-return %o here, we can then drive off the legions
-of elementals that slay our students.
+"我们需要你找到 %i，然后从那里
+前往 %ns 的巢穴。如果你能设法击败 %n 并将
+%o 带回来，我们就能赶走那些屠杀我们学生的
+元素军团。
 
-"Go with %d as your guide, %p."
-%E [Find %i, then continue to %ns lair.  Defeat %ni and return with %o.]
+"让 %d 成为你的指引，%p。"
+%E [找到 %i，然后继续前往 %ns 巢穴。击败 %ni 并带回 %o。]
 %Cp Mon 00025
-"You can prevail, if you rely on %d."
+"如果你依靠 %d，你就能胜利。"
 %E
 %Cp Mon 00026
-"Remember that %n has great magic at his command."
+"记住 %n 拥有强大的魔法可供他指挥。"
 %E
 %Cp Mon 00027
-"Be pure, my %S."
+"保持纯洁，我的 %S。"
 %E
 %Cp Mon 00028
-"Beware, %i is surrounded by hordes of earth elementals."
+"小心，%i 被大量的土元素包围。"
 %E
 %Cp Mon 00029
-"Remember your studies, and you will prevail!"
+"记住你的学习，你就会胜利！"
 %E
 %Cp Mon 00030
-"Acquire and wear %o if you can.  They will aid you
-against %n."
+"如果你能拿到 %o 就戴上它。它们会帮助你
+对抗 %n。"
 %E
 %Cp Mon 00031
-"Call upon %d when your need is greatest.  You will be answered."
+"在你最需要的时候召唤 %d。你会得到回应的。"
 %E
 %Cp Mon 00032
-"Remember to use the elementals' strength against them!"
+"记住要利用元素军团的力量来对抗它们自己！"
 %E
 %Cp Mon 00033
-"Do not lose faith, %p.  If you do so, %n will grow stronger."
+"不要失去信心，%p。如果你这样做，%n 就会变得更强大。"
 %E
 %Cp Mon 00034
-"Wear %o.  They will assist you in your efforts."
+"戴上 %o。它们会协助你的努力。"
 %E
 %Cc Mon 00035
-You remember the descriptions of %i, given
-to you by the %l.  It is ahead that you will find
-%n's trail.
-%E [You have reached %i.  %nC lurks further ahead.]
+你记得 %l 给你的 %i 的描述。
+就在前面，你会找到 %n 的踪迹。
+%E [你到达了 %i。%nC 潜伏在前方。]
 %Cp Mon 00036
-Again, you stand before %i.
+又一次，你站在 %i 面前。
 %E
 %Cc Mon 00040
-The stench of brimstone is all about you, and the elementals close in
-from all sides!
+硫磺的恶臭无处不在，元素军团从四面八方逼近！
 
-Ahead, there is a small clearing amidst the bubbling pits of lava...
-%E [You are surrounded by brimstone, lava, and elementals.]
+前方，在沸腾的熔岩坑之间有一片小空地……
+%E [你被硫磺、熔岩和元素军团包围。]
 %Cp Mon 00041
-Again, you have invaded %ns domain.
+又一次，你入侵了 %ns 的领域。
 %E
 %Cc Mon 00050
-"Ah, so %l has sent another %g to retrieve
-%o.
+"啊，所以 %l 派了另一个 %g 来夺回
+%o。
 
-"No, I see you are no %g.  Perhaps I shall have some fun today
-after all.  Prepare to die, %r!  You shall never regain
-%o."
-%E [You are no %g.  You shall never regain %o.]
+"不，我看到你不是 %g。也许我今天终究会有些乐趣。
+准备受死吧，%r！你永远不会重新获得
+%o。"
+%E [你不是 %g。你永远不会重新获得 %o。]
 %Cp Mon 00051
-"So, %r.  Again you challenge me."
+"那么，%r。又一次你挑战我。"
 %E
 %Cp Mon 00052
-"Die now, %r.  %d has no power here to aid you."
+"现在去死吧，%r。%d 没有力量在这里帮助你。"
 %E
 %Cp Mon 00053
-"You shall die, %r, and I will have %o back."
+"你会死的，%r，我会夺回 %o。"
 %E
 %Cp Mon 00060
-"Submit to my will, %c, and I shall spare you."
+"臣服于我的意志，%c，我会饶你一命。"
 %E
 %Cp Mon 00061
-"Your puny powers are no match for me, %c."
+"你那 puny 的力量对我来说不算什么，%c。"
 %E
 %Cp Mon 00062
-"I shall have you turned into a zombie for my pleasure!"
+"我要把你变成僵尸供我取乐！"
 %E
 %Cp Mon 00063
-"Despair now, %r.  %d cannot help you."
+"绝望吧，%r。%d 无法帮助你。"
 %E
 %Cp Mon 00064
-"I shall feast upon your soul for many days, %c."
+"我要享用你的灵魂许多天，%c。"
 %E
 %Cp Mon 00065
-"Your death will be slow and painful.  That I promise!"
+"你的死亡将是缓慢而痛苦的。我保证！"
 %E
 %Cp Mon 00066
-"You cannot defeat %n, you fool.  I shall kill you now."
+"你不可能击败 %n，你这个傻瓜。我现在就杀了你。"
 %E
 %Cp Mon 00067
-"Your precious %lt will be my next victim."
+"你珍贵的 %lt 将是我的下一个受害者。"
 %E
 %Cp Mon 00068
-"I feel your powers failing you, %r.  You shall die now."
+"我感觉到你的力量正在衰竭，%r。你现在就要死在这里。"
 %E
 %Cp Mon 00069
-"With %o, nothing can stand in my way."
+"有了 %o，没有什么能挡在我的路上。"
 %E
 %Cc Mon 00070
-As you pick up %o, you feel the essence of
-%d fill your soul.  You know now why %n stole %oi from
-%H, for with %oi, %ca of %d could
-easily defeat his plans.
+当你拿起 %o 时，你感觉到
+%d 的 essence 充满了你的灵魂。你现在明白了为什么 %n 要从
+%H 偷走 %oi，因为有了 %oi，%d 的 %ca
+可以轻易击败他的计划。
 
-You sense a message from %d.  Though not verbal, you
-get the impression that you must return to %l as soon
-as possible.
-%E [You feel the essence of %d and realize that you should take %o to %l.]
+你感觉到来自 %d 的信息。虽然不是言语，但你
+得到的印象是你必须尽快回到 %l
+身边。
+%E [你感觉到 %d 的 essence，并意识到你应该尽快将 %o 带给 %l。]
 %Cc Mon 00080
-%nC gasps:
+%nC 喘着气说：
 
-    "You have only defeated this mortal body.  Know this: my spirit
-    is strong.  I shall return and reclaim what is mine!"
+    "你只击败了这个凡人的身体。要知道：我的精神
+    是强大的。我会回来夺回属于我的东西！"
 
-With that, %n expires.
-%E [As %n dies, %nh threatens to return.]
+说完，%n 气绝身亡。
+%E [当 %n 死去时，%nh 威胁要回来。]
 %Cc Mon 00081
-"You have returned, %p.  And with %o, I see.
-Congratulations.
+"你回来了，%p。而且带着 %o，我看到了。
+恭喜。
 
-"I have been in meditation, and have received direction from
-a minion of %d.  %d commands that you retain
-%o.  With %oi, you must recover the Amulet
-of Yendor.
+"我一直在冥想，并收到了来自 %d 的仆从的
+指示。%d 命令你保留
+%o。有了 %oi，你必须夺回 Yendor
+护身符。
 
-"Go forth, and let %d guide your steps."
-%E [Keep %o.  %oH will help you recover the Amulet of Yendor.]
+"去吧，让 %d 指引你的脚步。"
+%E [保留 %o。%oH 将帮助你夺回 Yendor 护身符。]
 %Cc Mon 00082
-%lC studies %o for a moment,
-then returns his gaze to you.
+%lC 凝视了 %o 片刻，
+然后将目光转回你身上。
 
-"%oC must remain with you.  Use %oi
-as you resume your search for the Amulet.
-%Z await your return through the magic portal
-that brought you here."
-%E [Keep %o and return to %Z to search for the Amulet.]
+"%oC 必须留在你身边。使用 %oi
+当你恢复对护身符的搜寻时。
+%Z 在把你带到这里来的魔法传送门
+另一端等待你的归来。"
+%E [保留 %o 并回到 %Z 寻找护身符。]
 %Cp Mon 00090
-"Welcome back, %p.  How is your quest for the Amulet going?"
+"欢迎回来，%p。你对护身符的 quest 进展如何？"
 %E
 %Cc Mon 00091
-"You have prevailed, %p!  %d is surely with you.  Now,
-you must take the Amulet, and sacrifice it on %ds altar on
-the Astral Plane.  I suspect that I shall never see you again in this
-life, but I hope to at %ds feet."
-%E [Take the Amulet to the Astral Plane and deliver it to %d.]
+"你胜利了，%p！%d  surely 与你同在。现在，
+你必须带上护身符，在星界位面的 %ds 祭坛上献祭它。
+我怀疑我今生再也见不到你了，但我希望在
+%ds 脚下见到你。"
+%E [带上护身符前往星界位面并献给 %d。]
 #
-#	Priest
+#	牧师
 #
 %Cc Pri 00001
-You find yourself standing in sight of %H.  Something
-is obviously wrong here.  The doors to %H, which usually
-stand open, are closed.  Strange human shapes shamble around
-outside.
+你发现自己站在 %H 的视线范围内。
+这里显然有些不对劲。%H 的门通常
+敞开着，现在却关着。奇怪的人形身影在外面
+蹒跚而行。
 
-You realize that %l needs your assistance!
-%E [You are at %H; the doors are closed.  %lC needs your help!]
+你意识到 %l 需要你的帮助！
+%E [你在 %H；门是关着的。%lC 需要你的帮助！]
 %Cp Pri 00002
-Once again, you stand before %H.
+又一次，你站在 %H 面前。
 %E
 %Cp Pri 00003
-Again you face %H.  Your intuition hints that this may be
-the final time you come here.
+又一次你面对 %H。你的直觉暗示这可能是
+你最后一次来这里。
 %E
 %Cp Pri 00005
-"Greetings, honored %r.  It is good to see you."
+"问候你，尊贵的 %r。很高兴见到你。"
 %E
 %Cp Pri 00006
-"Ah, %p!  Surely you can help us in our hour of need."
+"啊，%p！你 surely 可以在我们需要的时候帮助我们。"
 %E
 %Cp Pri 00007
-"Greetings, %s.  %lC has great need of your help."
+"问候你，%s。%lC 非常需要你的帮助。"
 %E
 %Cp Pri 00008
-"Alas, it seems as if even %d has deserted us."
+"唉，似乎连 %d 也抛弃了我们。"
 %E
 %Cp Pri 00009
-"May %d be with you, %s."
+"愿 %d 与你同在，%s。"
 %E
 %Cp Pri 00010
-"Greetings, %r.  It is good to see you again."
+"问候你，%r。很高兴再次见到你。"
 %E
 %Cp Pri 00011
-"Ah, %p!  Our deepest gratitude for all of your help."
+"啊，%p！我们对你的所有帮助深表感谢。"
 %E
 %Cp Pri 00012
-"Welcome back, %s!  With %o, no undead can stand against us."
+"欢迎回来，%s！有了 %o，没有亡灵能抵挡我们。"
 %E
 %Cp Pri 00013
-"Praise be to %d, for delivering us from %n."
+"赞美 %d，将我们从 %n 手中拯救出来。"
 %E
 %Cp Pri 00014
-"May %d be with you, %s."
+"愿 %d 与你同在，%s。"
 %E
 %Cc Pri 00015
-"Ah, %p, my %S.  You have returned to us at last.
-A great blow has befallen our order; perhaps you can help us.
-First, however, I must determine if you are prepared for this
-great challenge."
-%E [You have returned and we need your help.  Are you ready?]
+"啊，%p，我的 %S。你终于回到了我们身边。
+一场巨大的打击降临到了我们的教团；也许你可以帮助我们。
+不过，首先，我必须确定你是否为这项巨大的挑战做好了准备。"
+%E [你回来了，我们需要你的帮助。你准备好了吗？]
 %Cp Pri 00016
-"Again, my %S, you stand before me.  Are you ready now to help us?"
+"又一次，我的 %S，你站在我面前。你现在准备好帮助我们了吗？"
 %E
 %Cp Pri 00017
-"Once more, %p, you stand within the sanctum.  Are you ready now?"
+"又一次，%p，你站在圣殿内。你现在准备好了吗？"
 %E
 %Cc Pri 00018
-"You are a heretic, %p!  How can you, %ra, deviate so from the
-teachings of %d?  Begone from this temple.  You are no longer
-%sa to this order.  We will pray to %d for other assistance,
-as you have failed us utterly."
-%E [You are a heretic who has deviated from the teachings of %d.]
+"你是个异端，%p！你，%ra，怎么能如此偏离
+%d 的教导？从这个寺庙里滚出去。你不再是
+这个教团的 %sa。我们会向 %d 祈求其他帮助，
+因为你彻底让我们失望了。"
+%E [你是个偏离了 %d 教导的异端。]
 %Cc Pri 00019
-"Alas, %p, it is not yet to be.  A mere %r could never
-withstand the might of %n.  Go forth, again into the world, and return
-when you have attained the post of %R."
-%E [%rA cannot withstand %n.  Come back when you are %Ra.]
+"唉，%p，时机未到。一个 mere %r 永远无法
+抵挡 %n 的力量。再次出去到世界上，当你获得
+%R 的职位时再回来。"
+%E [%rA 无法抵挡 %n。当你成为 %Ra 时再回来。]
 %Cc Pri 00020
-"This is terrible, %p.  You have deviated from the true path!
-You know that %d requires the most strident devotion of this
-order.  The %shood must stand for utmost piety.
+"这太可怕了，%p。你已经偏离了真正的道路！
+你知道 %d 要求这个教团最坚定的虔诚。
+%shood 必须代表 utmost 虔诚。
 
-"Go from here, atone for your sins against %d.  Return only when
-you have purified yourself."
-%E [You have deviated from the path.  Return when you have purified yourself.]
+"从这里离开，为你的罪向 %d 赎罪。只有当你
+净化了自己之后才能回来。"
+%E [你偏离了道路。净化自己后再回来。]
 %Cc Pri 00021
-"Yes, %p.  You are truly ready now.  Attend to me and I shall
-tell you of what has transpired:
+"是的，%p。你现在确实准备好了。听我说，我会
+告诉你发生了什么：
 
-"At one of the Great Festivals a short time ago, %n and a legion
-of undead invaded %H.  Many %gP were killed, including
-the one carrying %o.
+"不久前的一次大节日中，%n 和一支亡灵军团
+入侵了 %H。许多 %gP 被杀，包括
+那个携带 %o 的人。
 
-"As a final act of vengefulness, %n desecrated the altar here.
-Without it, we could not mount a counter-attack.  Now, there are
-barely enough %gP left to keep the undead at bay.
+"作为最后的报复行为，%n 亵渎了这里的祭坛。
+没有它，我们无法发动反击。现在，剩下的 %gP
+ barely 足以将亡灵挡在外面。
 
-"We need you to find %i, then, from there, travel
-to %ns lair.  If you can manage to defeat %n and return
-%o here, we can then drive off the legions of
-undead that befoul the land.
+"我们需要你找到 %i，然后从那里
+前往 %ns 的巢穴。如果你能设法击败 %n 并将
+%o 带回来，我们就能赶走那些
+玷污这片土地的亡灵军团。
 
-"Go with %d as your guide, %p."
-%E [%nC invaded %H and captured %o.  Defeat %ni and retrieve %oh.]
+"让 %d 成为你的指引，%p。"
+%E [%nC 入侵了 %H 并夺走了 %o。击败 %ni 夺回 %oh。]
 %Cp Pri 00025
-"You can prevail, if you rely on %d."
+"如果你依靠 %d，你就能胜利。"
 %E
 %Cp Pri 00026
-"Remember that %n has great magic at his command."
+"记住 %n 拥有强大的魔法可供他指挥。"
 %E
 %Cp Pri 00027
-"Be pure, my %S."
+"保持纯洁，我的 %S。"
 %E
 %Cp Pri 00028
-"Beware, %i is surrounded by a great graveyard."
+"小心，%i 被一个大墓地包围。"
 %E
 %Cp Pri 00029
-"You may be able to affect %n with magical cold."
+"你也许可以用魔法寒冷影响 %n。"
 %E
 %Cp Pri 00030
-"Acquire and wear %o if you can.  It will aid you
-against %n."
+"如果你能拿到 %o 就戴上它。它会帮助你
+对抗 %n。"
 %E
 %Cp Pri 00031
-"Call upon %d when your need is greatest.  You will be answered."
+"在你最需要的时候召唤 %d。你会得到回应的。"
 %E
 %Cp Pri 00032
-"The undead legions are weakest during the daylight hours."
+"亡灵军团在白天最弱。"
 %E
 %Cp Pri 00033
-"Do not lose faith, %p.  If you do so, %n will grow stronger."
+"不要失去信心，%p。如果你这样做，%n 就会变得更强大。"
 %E
 %Cp Pri 00034
-"Wear %o.  It will assist you against the undead."
+"戴上 %o。它会帮助你对抗亡灵。"
 %E
 %Cc Pri 00035
-You stand facing a large graveyard.  The sky above is filled with clouds
-that seem to get thicker closer to the center.  You sense the presence of
-undead in larger numbers than you have ever encountered before.
+你面对一个大墓地。天空布满了云层，越靠近中心
+似乎越厚。你感觉到了比以往任何时候都更多的
+亡灵的存在。
 
-You remember the descriptions of %i, given to you by
-%l.  It is ahead that you will find %ns trail.
-%E [You have found %i.  The trail to %n lies ahead.]
+你记得 %l 给你的 %i 的描述。
+就在前面，你会找到 %n 的踪迹。
+%E [你找到了 %i。通往 %n 的道路就在前方。]
 %Cp Pri 00036
-Again, you stand before %i.
+又一次，你站在 %i 面前。
 %E
 %Cc Pri 00040
-The stench of brimstone is all about you, and the shrieks and moans
-of tortured souls assault your psyche.
+硫磺的恶臭无处不在，受折磨灵魂的尖叫和呻吟
+冲击着你的心灵。
 
-Ahead, there is a small clearing amidst the bubbling pits of lava...
-%E [The stench of brimstone surrounds you, the shrieks and moans are endless.]
+前方，在沸腾的熔岩坑之间有一片小空地……
+%E [硫磺的恶臭包围着你，尖叫和呻吟永无止境。]
 %Cp Pri 00041
-Again, you have invaded %ns domain.
+又一次，你入侵了 %ns 的领域。
 %E
 %Cc Pri 00050
-"Ah, so %l has sent another %gC to retrieve
-%o.
+"啊，所以 %l 派了另一个 %gC 来夺回
+%o。
 
-"No, I see you are no %gC.  Perhaps I shall have some fun today
-after all.  Prepare to die, %r!  You shall never regain
-%o."
-%E [%lC has sent you, but you are no %gC.  I shall destroy you.]
+"不，我看到你不是 %gC。也许我今天终究会有些乐趣。
+准备受死吧，%r！你永远不会重新获得
+%o。"
+%E [%lC 派你来了，但你不是 %gC。我要毁灭你。]
 %Cp Pri 00051
-"So, %r.  Again you challenge me."
+"那么，%r。又一次你挑战我。"
 %E
 %Cp Pri 00052
-"Die now, %r.  %d has no power here to aid you."
+"现在去死吧，%r。%d 没有力量在这里帮助你。"
 %E
 %Cp Pri 00053
-"You shall die, %r, and I will have %o back."
+"你会死的，%r，我会夺回 %o。"
 %E
 %Cp Pri 00060
-"Submit to my will, %c, and I shall spare you."
+"臣服于我的意志，%c，我会饶你一命。"
 %E
 %Cp Pri 00061
-"Your puny powers are no match for me, %c."
+"你那 puny 的力量对我来说不算什么，%c。"
 %E
 %Cp Pri 00062
-"I shall have you turned into a zombie for my pleasure!"
+"我要把你变成僵尸供我取乐！"
 %E
 %Cp Pri 00063
-"Despair now, %r.  %d cannot help you."
+"绝望吧，%r。%d 无法帮助你。"
 %E
 %Cp Pri 00064
-"I shall feast upon your soul for many days, %c."
+"我要享用你的灵魂许多天，%c。"
 %E
 %Cp Pri 00065
-"Your death will be slow and painful.  That I promise!"
+"你的死亡将是缓慢而痛苦的。我保证！"
 %E
 %Cp Pri 00066
-"You cannot defeat %n, you fool.  I shall kill you now."
+"你不可能击败 %n，你这个傻瓜。我现在就杀了你。"
 %E
 %Cp Pri 00067
-"Your precious %lt will be my next victim."
+"你珍贵的 %lt 将是我的下一个受害者。"
 %E
 %Cp Pri 00068
-"I feel your powers failing you, %r.  You shall die now."
+"我感觉到你的力量正在衰竭，%r。你现在就要死在这里。"
 %E
 %Cp Pri 00069
-"With %o, nothing can stand in my way."
+"有了 %o，没有什么能挡在我的路上。"
 %E
 %Cc Pri 00070
-As you pick up %o, you feel the essence of
-%d fill your soul.  You know now why %n stole it from
-%H, for with it, %ca of %d could
-easily defeat his plans.
+当你拿起 %o 时，你感觉到
+%d 的 essence 充满了你的灵魂。你现在明白了为什么 %n 要从
+%H 偷走它，因为有了它，%d 的 %ca
+可以轻易击败他的计划。
 
-You sense a message from %d.  Though not verbal, you
-get the impression that you must return to %l as soon
-as possible.
-%E [You feel %d as you pick up %o; return %oh to %l.]
+你感觉到来自 %d 的信息。虽然不是言语，但你
+得到的印象是你必须尽快回到 %l
+身边。
+%E [当你拿起 %o 时，你感觉到 %d；尽快将 %oh 归还给 %l。]
 %Cc Pri 00080
-You feel a wrenching shift in the ether as %ns body dissolves
-into a cloud of noxious gas.
+你感觉到以太中一阵剧烈的扭曲，%ns 的身体溶解成
+一团有毒气体。
 
-Suddenly, a voice booms out:
+突然，一个声音轰鸣而出：
 
-    "Thou hast defeated the least of my minions, %r.
-    Know now that Moloch is aware of thy presence.
-    As for thee, %n, I shall deal with thy failure
-    at my leisure."
+    "你击败了 least 的我的仆从，%r。
+    现在知道 Moloch 已经察觉了你的存在。
+    至于你，%n，我会在闲暇时处理你的失败。"
 
-You then hear the voice of %n, screaming in terror...
-%E [%nC dies.  Moloch is aware of you and angry at %n.]
+然后你听到 %n 的声音，惊恐地尖叫……
+%E [%nC 死去。Moloch 察觉到了你，并对 %n 感到愤怒。]
 %Cc Pri 00081
-"You have returned, %p.  And with %o, I see.
-Congratulations.
+"你回来了，%p。而且带着 %o，我看到了。
+恭喜。
 
-"I have been in meditation, and have received direction from
-a minion of %d.  %d commands that you retain
-%o.  With it, you must recover the Amulet
-of Yendor.
+"我一直在冥想，并收到了来自 %d 的仆从的
+指示。%d 命令你保留
+%o。有了它，你必须夺回 Yendor
+护身符。
 
-"Go forth, and let %d guide your steps."
-%E [Congratulations, %p.  Keep %o; go and recover the Amulet.]
+"去吧，让 %d 指引你的脚步。"
+%E [恭喜你，%p。保留 %o；去夺回护身符。]
 %Cc Pri 00082
-%lC reiterates that %o is yours now.
+%lC 重申 %o 现在属于你了。
 
-"The time has come to resume your search for the Amulet.
-%Z await your return through the magic portal
-that brought you here."
-%E [%oC is yours now.  Return to %Z and find the Amulet.]
+"是时候恢复你对护身符的搜寻了。
+%Z 在把你带到这里来的魔法传送门
+另一端等待你的归来。"
+%E [%oC 现在属于你了。回到 %Z 找到护身符。]
 %Cp Pri 00090
-"Welcome back, %p.  How is your quest for the Amulet going?"
+"欢迎回来，%p。你对护身符的 quest 进展如何？"
 %E
 %Cc Pri 00091
-"You have prevailed, %p!  %d is surely with you.  Now,
-you must take the amulet, and sacrifice it on %ds altar on
-the Astral Plane.  I suspect that I shall never see you again in this
-life, but I hope to at %ds feet."
-%E [Take the Amulet to the Astral Plane and offer it on %ds altar.]
+"你胜利了，%p！%d  surely 与你同在。现在，
+你必须带上护身符，在星界位面的 %ds 祭坛上献祭它。
+我怀疑我今生再也见不到你了，但我希望在
+%ds 脚下见到你。"
+%E [带上护身符前往星界位面的 %d 祭坛并献祭它。]
 #
-#	Ranger
+#	游侠
 #
-# [Ran 00001: what if centaurs have been genocided?]
+# [Ran 00001: 如果半人马被种族灭绝了怎么办？]
 %Cc Ran 00001
-You arrive in familiar surroundings.  In the distance, you %x the
-ancient forest grove, the place of worship to %d.
+你抵达了一个熟悉的环境。在远处，你 %x
+古老的森林 grove，%d 的礼拜场所。
 
-Something is wrong, though.  Surrounding the grove are centaurs!
-And they've noticed you!
-%E [The ancient forest grove is surrounded by centaurs.]
+但有些地方不对劲。grove 被半人马包围了！
+而且他们注意到你了！
+%E [古老的森林 grove 被半人马包围了。]
 %Cp Ran 00002
-Once again, you stand before %H.
+又一次，你站在 %H 面前。
 %E
 %Cp Ran 00003
-You have the oddest feeling that this may be the last time you
-are to enter %H.
+你有一种最奇怪的感觉，这可能是你最后一次
+进入 %H。
 %E
 %Cp Ran 00005
-"%pC!  I have not seen you in many moons.  How do you fare?"
+"%pC！我已经很多个月没见到你了。你过得怎么样？"
 %E
 %Cp Ran 00006
-"%nC continues to threaten the grove.  But we hold fast."
+"%nC 继续威胁 grove。但我们坚守阵地。"
 %E
 %Cp Ran 00007
-"%lC is growing weak.  The magic required to defend the grove drains us."
+"%lC 越来越虚弱了。保卫 grove 所需的魔法在消耗我们。"
 %E
 %Cp Ran 00008
-"Remember %i is hard to enter.  Beware the
-distraction of leatherwings."
+"记住 %i 很难进入。小心
+leatherwings 的干扰。"
 %E
 %Cp Ran 00009
-"We must regain %o.  Without it we will be overrun."
+"我们必须夺回 %o。没有它我们就会被压倒。"
 %E
 %Cp Ran 00010
-"%pC!  I have not seen you in many moons.  How do you fare?"
+"%pC！我已经很多个月没见到你了。你过得怎么样？"
 %E
 %Cp Ran 00011
-"Birdsong has returned to the grove, surely this means you have defeated %n."
+"grove 里又传来了鸟鸣声，这 surely 意味着你已经击败了 %n。"
 %E
 %Cp Ran 00012
-"%lC seems to have regained some of his strength."
+"%lC 似乎已经恢复了一些力量。"
 %E
 %Cp Ran 00013
-"So, tell us how you entered %i, in case some new evil arises there."
+"那么，告诉我们你是如何进入 %i 的，以防那里出现新的邪恶。"
 %E
 %Cp Ran 00014
-"Is that truly %o that I see you carrying?"
+"你真的带着 %o 吗？"
 %E
 %Cc Ran 00015
-"%pC!  You have returned!  Thank %d.
+"%pC！你回来了！感谢 %d。
 
-"We have great need of you.  But first, I must see if you have the
-required abilities to take on this responsibility."
-%E [You have returned, %p.  We need your help.  Are you ready?]
+"我们非常需要你。但首先，我必须看看你是否具备
+承担这个责任所需的能力。"
+%E [你回来了，%p。我们需要你的帮助。你准备好了吗？]
 %Cp Ran 00016
-"Once again, %p, you stand in our midst.  Are you ready now?"
+"又一次，%p，你站在我们中间。你现在准备好了吗？"
 %E
 %Cp Ran 00017
-"Ah, you are here again, %p.  Allow me to determine your readiness..."
+"啊，你又来了，%p。让我确定你的准备情况……"
 %E
 %Cc Ran 00018
-"%pC!  You have doomed us all.  You fairly radiate %L influences
-and weaken the power we have raised in this grove as a result!
+"%pC！你注定了我们所有人的命运。你 fairly 散发着 %L 的影响，
+结果削弱了我们在这个 grove 中提升的力量！
 
-"Begone!  We renounce your %shood with us!  You are an outcast now!"
-%E [You are not sufficiently %a.  We renounce your %shood.]
+"滚开！我们宣布取消你与我们的 %shood！你现在是被放逐者！"
+%E [你不够 %a。我们取消你的 %shood。]
 %Cc Ran 00019
-"%p, you are yet too inexperienced to withstand the demands of that
-which we need you to do.  %RA might just be able to do this thing.
+"%p，你还太缺乏经验，无法承受我们需要你做的事情。
+%RA 也许刚好能做到这件事。
 
-"Return to us when you have learned more, my %S."
-%E [You are too inexperienced.  Come back when you are %Ra.]
+"当你学到更多后再回来，我的 %S。"
+%E [你太缺乏经验了。当你成为 %Ra 时再回来。]
 %Cc Ran 00020
-"You have strayed, %p!  You know that %d requires that
-we maintain a pure devotion to things %a!
+"你已经偏离了，%p！你知道 %d 要求我们
+保持对 %a 事物的纯粹虔诚！
 
-"You must go from us.  Return when you have purified yourself."
-%E [You are not sufficiently %a.  Come back when you have purified yourself.]
+"你必须离开我们。等你净化了自己再回来。"
+%E [你不够 %a。净化自己后再回来。]
 %Cc Ran 00021
-"You are indeed ready, %p.  I shall tell you what has transpired,
-and why we so desperately need your help:
+"你确实已经准备好了，%p。我要告诉你发生了什么，
+以及为什么我们如此迫切需要你的帮助：
 
-"A short time ago, the mountain centaurs to the east invaded
-and enslaved the plains centaurs in this area.  The local
-leader is now only a figurehead, and serves %n.
+"不久前，东方的山地半人马入侵并奴役了
+这一地区的平原半人马。当地的
+领袖现在只是个傀儡，为 %n 服务。
 
-"During our last gathering of worship here, we were beset by hordes of
-hostile centaurs, as you witnessed.  In the first onslaught a group,
-headed by %n %niself, managed to breach the grove and steal
-%o.
+"在我们上次在这里举行礼拜集会时，如你所见，我们遭到了
+敌对半人马的围攻。在第一次猛攻中，由
+%n %niself 率领的一支队伍成功突破了 grove 并偷走了
+%o。
 
-"Since then, we have been besieged.  We do not know how much longer
-we will be able to maintain our magical barriers.
+"从那以后，我们就一直被围困。我们不知道还能维持我们的
+魔法屏障多久。
 
-"If we are to survive, you, %p, must infiltrate
-%i.  There, you will find a pathway down, to the
-underground cavern of %n.  He has always coveted
-%o, and will surely keep it.
+"如果我们要生存，你，%p，必须潜入
+%i。在那里，你会找到一条向下的路，通往
+%n 的地下洞穴。他一直觊觎
+%o，肯定会保留着它。
 
-"Recover %o for us, %p!  Only then will %d be safe."
-%E [%nC has stolen %o.  Infiltrate %i and retrieve %oh for us.]
+"为我们夺回 %o，%p！只有这样 %d 才会安全。"
+%E [%nC 偷走了 %o。潜入 %i 为我们夺回 %oh。]
 %Cp Ran 00025
-"It is rumored that the Forest and Mountain Centaurs have resolved
-their ancient feud and now band together against us."
+"有传言说森林半人马和山地半人马已经解决了
+他们古老的世仇，现在联合起来对抗我们。"
 %E
 %Cp Ran 00026
-"%nC is strong, and very smart."
+"%nC 很强大，而且非常聪明。"
 %E
 %Cp Ran 00027
-"Use %o, when you find it.  It will help you survive
-to reach us."
+"当你找到 %o 时使用它。它会帮助你
+活着到达我们这里。"
 %E
 %Cp Ran 00028
-"Remember, let %d be your guide."
+"记住，让 %d 成为你的指引。"
 %E
 %Cp Ran 00029
-"Call upon %d when you face %n.
-The very act of doing so will infuriate him, and give you advantage."
+"当你面对 %n 时召唤 %d。
+这样做本身就会激怒他，给你优势。"
 %E
 %Cp Ran 00030
-"%n and his kind have always hated us."
+"%n 和他的族人一直憎恨我们。"
 %E
 %Cp Ran 00031
-"We cannot hold the grove much longer, %p.  Hurry!"
+"我们无法再 long 守住 grove 了，%p。快点！"
 %E
 %Cp Ran 00032
-"To infiltrate %i, you must be very stealthy."
+"要潜入 %i，你必须非常 stealthy。"
 %E
 %Cp Ran 00033
-"Remember that %n is a braggart.  Trust not what he says."
+"记住 %n 是个吹牛大王。不要相信他的话。"
 %E
 %Cp Ran 00034
-"You can triumph, %p, if you trust in %d."
+"你可以胜利的，%p，如果你信任 %d。"
 %E
 %Cc Ran 00035
-This must be %i.
+这一定是 %i。
 
-You are in a cave built of many different rooms, all interconnected
-by tunnels.  Your quest is to find and shoot the evil wumpus that
-resides elsewhere in the cave without running into any bottomless
-pits or using up your limited supply of arrows.  Good luck.
+你在一个由许多不同房间组成的洞穴中，所有房间都通过
+隧道相互连接。你的任务是找到并射杀居住在
+洞穴别处的邪恶 wumpus，同时不要掉进任何无底坑
+或耗尽你有限的箭矢供应。祝你好运。
 
-You are in room 9 of the cave.  There are tunnels to rooms
-5, 8, and 10.
-*rustle* *rustle* (must be bats nearby.)
-*sniff* (I can smell the evil wumpus nearby!)
-%E [This is %i.  There are bats nearby.  Beware the wumpus!]
+你在洞穴的9号房间。有隧道通往
+5、8和10号房间。
+*沙沙声* *沙沙声*（附近一定有蝙蝠。）
+*嗅嗅*（我能闻到邪恶的 wumpus 就在附近！）
+%E [这就是 %i。附近有蝙蝠。小心 wumpus！]
 %Cc Ran 00036
-Once again, you descend into %i.
+又一次，你下降到 %i 中。
 
-*whoosh* (I feel a draft from some pits.)
-*rustle* *rustle* (must be bats nearby.)
-%E [You are in %i.  There are pits.  There are bats nearby.]
-# [Ran 00040: 'hear a sound' but hero might be deaf.]
+*呼啸*（我感觉到一些坑吹来的风。）
+*沙沙声* *沙沙声*（附近一定有蝙蝠。）
+%E [你在 %i 中。有坑。附近有蝙蝠。]
+# [Ran 00040: '听到声音'但英雄可能是聋子。]
 %Cc Ran 00040
-You descend into a weird place, in which roughly cut cave-like walls
-join with smooth, finished ones, as if someone was in the midst of
-finishing off the construction of a subterranean complex.
+你下降到一个奇怪的地方，粗糙的洞穴状墙壁与
+光滑的完工墙壁相接，仿佛有人正在完成一个
+地下建筑群的建造。
 
-Off in the distance, you hear a sound like the clattering of many
-hooves on rock.
-%E [You descend into a subterranean complex.  Hooves clatter in the distance.]
+在远处，你听到一种类似许多蹄子踩在石头上的
+声音。
+%E [你下降到一个地下建筑群中。远处传来蹄声。]
 %Cp Ran 00041
-Once again, you enter the distorted castle of %n.
+又一次，你进入了 %n 扭曲的城堡。
 %E
 %Cc Ran 00050
-"So, %c.  %lC has sent you to recover %o.
+"那么，%c。%lC 派你来夺回 %o。
 
-"Well, I shall keep that bauble.  It pleases me.  You, %c, shall die."
-%E [You have come to recover %o, but I shall keep %oh and you shall die.]
+"好吧，我要保留那个小玩意。它让我很高兴。你，%c，会死的。"
+%E [你来夺回 %o，但我要保留 %oh 而你会死的。]
 %Cp Ran 00051
-"Back again, eh?  Well, a mere %r is no threat to me!  Die, %c!"
+"又回来了，是吗？好吧，一个 mere %r 对我构不成威胁！去死吧，%c！"
 %E
 %Cp Ran 00052
-"You haven't learned your lesson, %c.  You can't kill me!  You shall die now."
+"你还没吸取教训，%c。你杀不了我！你现在就要死在这里。"
 %E
 %Cp Ran 00053
-"I shall have %o from you, %r.  Then I shall
-kill you."
+"我要从你手中夺回 %o，%r。然后我要
+杀了你。"
 %E
 %Cp Ran 00060
-"Your %d is nothing, %c.  You are mine now!"
+"你的 %d 什么都不是，%c。你现在是我的了！"
 %E
 %Cp Ran 00061
-"Run away little %c!  You can never hope to defeat %n!"
+"逃跑吧，小 %c！你永远不可能希望击败 %n！"
 %E
 %Cp Ran 00062
-"My servants will rip you to shreds!"
+"我的仆从会把你撕成碎片！"
 %E
 %Cp Ran 00063
-"I shall display your head as a trophy.  What do you think about that wall?"
+"我要把你的头作为战利品展示。你觉得那面墙怎么样？"
 %E
 %Cp Ran 00064
-"I shall break your %ls grove, and destroy all the %gP!"
+"我要打破你 %ls 的 grove，毁灭所有的 %gP！"
 %E
 %Cp Ran 00065
-"%d has abandoned you, %c.  You are doomed."
+"%d 抛弃了你，%c。你注定要灭亡。"
 %E
 %Cp Ran 00066
-"%rA?  %lC sends a mere %r against me?  Hah!"
+"%rA？%lC 只派了一个 mere %r 来对付我？哈！"
 %E
 %Cp Ran 00067
-"%lC has failed, %c.  %oC will never leave here."
+"%lC 失败了，%c。%oC 永远不会离开这里。"
 %E
 %Cp Ran 00068
-"You really think you can defeat me, eh %c?  You are wrong!"
+"你真的以为能击败我，是吗 %c？你错了！"
 %E
 %Cp Ran 00069
-"You weaken, %c.  I shall kill you now."
+"你变弱了，%c。我现在就杀了你。"
 %E
 %Cc Ran 00070
-As you pick up %o, it seems to glow, and a warmth
-fills you completely.  You realize that its power is what has protected
-your %sp against their enemies for so long.
+当你拿起 %o 时，它似乎发光了，一股温暖
+完全充满了你。你意识到它的力量正是长久以来
+保护你的 %sp 免受敌人侵害的。
 
-You must now return it to %l without delay -- their lives depend
-on your speed.
-%E [You pick up %o and feel power.  It's time to return %oh to %l.]
+你现在必须毫不拖延地把它还给 %l——他们的生命
+取决于你的速度。
+%E [你拿起 %o 感觉到力量。是时候将 %oh 归还给 %l 了。]
 %Cc Ran 00080
-%nC collapses to the ground, cursing you and %l, then says:
+%nC 倒在地上，诅咒你和 %l，然后说：
 
-    "You have defeated me, %r!  But I curse you one final time, with
-    my dying breath!  You shall die before you leave my castle!"
-%E [%nC curses you as %nh dies.]
+    "你击败了我，%r！但我用最后一口气诅咒你！
+    你离开我的城堡之前就会死去！"
+%E [%nC 诅咒你，然后 %nh 死了。]
 %Cc Ran 00081
-"%pC!  You have succeeded!  I feared it was not possible!
+"%pC！你成功了！我曾以为那不可能！
 
-"You have returned with %o!
+"你带着 %o 回来了！
 
-"I fear, now, that the Centaurs will regroup and plot yet another raid.
-This will take some time, but if you can recover the Amulet of Yendor
-for %d before that happens, we will be eternally safe.
+"我现在担心，半人马会重新集结并策划又一次突袭。
+这需要一些时间，但如果你能在那之前为 %d 夺回 Yendor 护身符，
+我们就会永远安全。
 
-"Take %o with you.  It will aid in your quest for
-the Amulet."
-%E [You have succeeded.  Take %o with you as you go to find the Amulet.]
-# assumes The Longbow of Diana
+"带上 %o 与你同行。它会在你 quest 寻找
+护身符时帮助你。"
+%E [你成功了。带上 %o 去寻找护身符。]
+# 假设是戴安娜长弓
 %Cc Ran 00082
-%l flexes %o reverently.
+%l 崇敬地弯了弯 %o。
 
-"With this wondrous bow, one need never run out of arrows.
-You are its keeper now, and the time has come to resume your
-search for the Amulet.  %Z await your return
-through the magic portal that brought you here."
-%E [You are the keeper of %o now.  Go and find the Amulet.]
+"有了这把奇妙的弓，一个人永远不会缺箭。
+你现在是它的守护者，是时候恢复你对
+护身符的搜寻了。%Z 在把你带到这里来的
+魔法传送门另一端等待你的归来。"
+%E [你现在是 %o 的守护者。去寻找护身符。]
 %Cp Ran 00090
-"Welcome, %p.  How have you fared on your quest for the Amulet
-of Yendor?"
+"欢迎，%p。你对 Yendor 护身符的 quest 进展如何？"
 %E
 %Cc Ran 00091
-"You have it!  You have recovered the Amulet of Yendor!
-Now attend to me, %p, and I will tell you what must be done:
+"你得到了！你夺回了 Yendor 护身符！
+现在听我说，%p，我会告诉你必须做什么：
 
-"The Amulet has within it magic, the capability to transport you to
-the Astral Plane, where the primary circle of %d resides.
+"护身符内有魔法，能够将你传送到
+%d 的主圈层所在的星界位面。
 
-"To activate this magic, you must travel upwards as far as you can.
-When you reach the temple, sacrifice the Amulet to %d.
+"要激活这种魔法，你必须尽可能向上 travel。
+当你到达神殿时，将护身符献祭给 %d。
 
-"Thus will you fulfill your destiny."
-%E [You have the Amulet!  Take it to the Astral Plane and offer it to %d.]
+"这样你就会实现你的命运。"
+%E [你拥有护身符！将它带到星界位面并献给 %d。]
 #
-#	Rogue (with apologies to all Norsk speakers -dean)
+#	盗贼（向所有挪威语使用者致歉——dean）
 #
 %Cc Rog 00001
-Unexpectedly, you find yourself back in Ransmannsby, where you trained to
-be a thief.  Quickly you make the guild sign, hoping that you AND word
-of your arrival reach %ls den.
-%E [You are in Ransmannsby, where you trained.  Find %l.]
+出乎意料地，你发现自己回到了 Ransmannsby，你训练成为
+盗贼的地方。你迅速做出公会手势，希望你和
+你到达的消息都能传到 %ls 的巢穴。
+%E [你在 Ransmannsby，你训练的地方。找到 %l。]
 %Cp Rog 00002
-Once again, you find yourself back in Ransmannsby.  Fond memories are
-replaced by fear, knowing that %l is waiting for you.
+又一次，你发现自己回到了 Ransmannsby。美好的记忆被
+恐惧所取代，知道 %l 正在等你。
 %E
 %Cp Rog 00003
-You rub your hands through your hair, hoping that the little ones on
-the back of your neck stay down, and prepare yourself for your meeting
-with %l.
+你用手梳理头发，希望脖子后面的那些小汗毛
+能趴下去，并为与 %l 的会面做好准备。
 %E
 %Cp Rog 00005
-"I hear that Lady Tyvefelle's household is lightly guarded."
+"我听说 Lady Tyvefelle 的家守卫松懈。"
 %E
 %Cp Rog 00006
-"You're back?  Even the Twain don't come back anymore."
+"你回来了？连 Twain 都不会再回来了。"
 %E
 %Cp Rog 00007
-"Can you spare an old cutpurse a zorkmid for some grog?"
+"你能施舍一个老扒手一个 zorkmid 买杯烈酒吗？"
 %E
 %Cp Rog 00008
-"Fritz tried to join the other side, and now he's hell-hound chow."
+"Fritz 试图加入另一方，现在他成了地狱猎犬的食物。"
 %E
 %Cp Rog 00009
-"Be careful what you steal, I hear the boss has perfected turning
-rocks into worthless pieces of glass."
+"小心你偷的东西，我听说老大已经 perfected 把石头变成
+毫无价值的玻璃碎片。"
 %E
 %Cp Rog 00010
-"I was sure wrong about Lady Tyvefelle's house; I barely got away with my
-life and lost my lock pick in the process."
+"关于 Lady Tyvefelle 的房子我肯定错了；我差点没命，
+过程中还丢了我的开锁器。"
 %E
 %Cp Rog 00011
-"You're back?  Even the Twain don't come back anymore."
+"你回来了？连 Twain 都不会再回来了。"
 %E
 %Cp Rog 00012
-"Can you spare an old cutpurse a zorkmid for some grog?"
+"你能施舍一个老扒手一个 zorkmid 买杯烈酒吗？"
 %E
 %Cp Rog 00013
-"Fritz tried to join the other side, and now he's hell-hound chow."
+"Fritz 试图加入另一方，现在他成了地狱猎犬的食物。"
 %E
 %Cp Rog 00014
-"Be careful what you steal, I hear the boss has perfected turning
-rocks into worthless pieces of glass."
+"小心你偷的东西，我听说老大已经 perfected 把石头变成
+毫无价值的玻璃碎片。"
 %E
 %Cc Rog 00015
-"Well, look who it is boys -- %p has come home.  You seem to have
-fallen behind in your dues.  I should kill you as an example to these
-other worthless cutpurses, but I have a better plan.  If you are ready
-maybe you could work off your back dues by performing a little job for
-me.  Let us just see if you are ready..."
-%E [You owe back dues to your guild.  You can pay them off if you're up to the job.]
+"看看是谁回来了，伙计们——%p 回家了。你似乎拖欠了
+会费。我本应该杀了你给这些其他没用的扒手做个榜样，
+但我有一个更好的计划。如果你准备好了，也许你可以
+帮我做一个小任务来还清拖欠的会费。让我们看看
+你是否准备好了……"
+%E [你欠公会拖欠的会费。如果你能胜任这个工作，就可以还清。]
 %Cc Rog 00016
-"Well, I didn't expect to see you back.  It shows that you are either stupid,
-or you are finally ready to accept my offer.  Let us hope for your sake it
-isn't stupidity that brings you back."
-%E [Are you stupid or are you ready?]
+"好吧，我没指望会再见到你。这表明你要么很蠢，
+要么终于准备好接受我的提议了。让我们希望为了你好，
+带你回来的不是愚蠢。"
+%E [你是蠢还是准备好了？]
 %Cp Rog 00017
-"Did you perhaps mistake me for some other %lt?  You must
-think me as stupid as your behavior.  I warn you not to try my patience."
+"你是不是把我错当成别的 %lt 了？你一定觉得
+我跟你一样蠢。我警告你不要考验我的耐心。"
 %E
 %Cc Rog 00018
-"Well %gp, it looks like our friend has forgotten who is the boss
-around here.  Our friend seems to think that %rp have been put in
-charge.  Wrong.  DEAD WRONG!"
+"好吧 %gp，看来我们的朋友忘了这里谁才是老大。
+我们的朋友似乎认为 %rp 已经被任命负责了。错了。
+大错特错！"
 
-Your sudden shift in surroundings prevents you from hearing the end
-of %ls curse.
-%E [You must go.]
+你周围环境的突然变化让你无法听到 %ls 诅咒的
+结尾。
+%E [你必须走了。]
 %Cc Rog 00019
-"In the time that you've been gone you've only been able to master the
-arts of %ra?  I've trained ten times again as many %Rp
-in that time.  Maybe I should send one of them, no?  Where would that
-leave you, %p?  Oh yeah, I remember, I was going to kill you!"
-%E [%rA is not adequately trained to handle this job.]
+"你不在的这段时间里，你只掌握了 %ra 的艺术？
+在那段时间里我训练的 %Rp 是你的十倍。也许我应该
+派他们中的一个去，不是吗？那样会把你放在哪里，%p？
+哦，是的，我记得，我本来要杀了你的！"
+%E [%rA 没有受过足够的训练来处理这个工作。]
 %Cc Rog 00020
-"Maybe I should chain you to my perch here for a while.  Perhaps watching
-real %a men at work will bring some sense back to you.  I don't
-think I could stand the sight of you for that long though.  Come back
-when you can be trusted to act properly."
-%E [Come back when you are really %a.]
+"也许我应该把你锁在我这里的 perch 上一段时间。也许看着
+真正的 %a 男人工作会让你恢复一些理智。不过
+我想我不能忍受看你那么久。回来吧，
+当你可以被信任正确行事时。"
+%E [等你真正 %a 时再回来。]
 %Cc Rog 00021
-"Will everyone not going to retrieve %o from that
-jerk, %n, take one step backwards.  Good choice,
-%p, because I was going to send you anyway.  My other %gp
-are too valuable to me.
+"所有不去从那个混蛋 %n 手中夺回 %o 的人
+向后退一步。好选择，%p，因为我本来就要派你去的。
+我的其他 %gp 对我来说太有价值了。
 
-"Here's the deal.  I want %o, %n
-has %o.  You are going to get %o
-and bring it back to me.  So simple an assignment even you can understand
-it."
-%E [Get %o from %n and bring it to %l.]
+"这是交易。我要 %o，%n
+有 %o。你要去拿到 %o
+并把它带回给我。这么简单的一个任务连你都能理解。"
+%E [从 %n 手中拿到 %o 并把它带给 %l。]
 %Cp Rog 00025
-"You don't seem to understand,
-%o isn't here so neither should you be!"
+"你似乎不明白，
+%o 不在这里所以你也应该不在这里！"
 %E
 %Cp Rog 00026
-"May %d curse you with lead fingers.  Get going!"
+"愿 %d 诅咒你长铅手指。快走！"
 %E
 %Cp Rog 00027
-"We don't have all year.  GET GOING!"
+"我们没有一整年的时间。快走！"
 %E
 %Cp Rog 00028
-"How would you like a scar necklace?  I'm just the jeweler to do it!"
+"你想要一条伤疤项链吗？我正是做这事的珠宝匠！"
 %E
 %Cp Rog 00029
-"Lazy S.O.B.  Maybe I should call up someone else..."
+"懒鬼。也许我该叫别人来……"
 %E
 %Cp Rog 00030
-"Maybe I should open your skull and see if my instructions are inside?"
+"也许我应该打开你的头骨看看我的指示是不是在里面？"
 %E
 %Cp Rog 00031
-"This is not a task you can complete in the afterlife, you know."
+"你知道这不是一个你可以在来世完成的任务。"
 %E
 %Cp Rog 00032
-"Inside every living person is a dead person trying to get out,
-and I have your key!"
+"每个活人里面都有一个死人试图出来，
+而我拿着你的钥匙！"
 %E
 %Cp Rog 00033
-"We're almost out of hell-hound chow, so why don't you just get moving!"
+"我们的地狱猎犬粮快用完了，所以你为什么不赶紧动身！"
 %E
 %Cp Rog 00034
-"You know, %o isn't going to come when you whistle.  You must get it yourself."
+"你知道，%o 不会在你吹口哨时过来的。
+你必须自己去拿。"
 %E
 %Cp Rog 00035
-Those damn little hairs tell you that you are nearer to %o.
+"那些该死的小汗毛告诉你，你离 %o 更近了。"
 %E
 %Cp Rog 00036
-Not wanting to face %l without having stolen %o, you continue.
+"不想在没有偷到 %o 的情况下面对 %l，你继续前进。"
 %E
 %Cc Rog 00040
-You feel a great swelling up of courage, sensing the presence of
-%o.  Or is it fear?
-%E [You sense %o.]
+"你感到一股巨大的勇气涌上心头，感应到
+%o 的存在。还是恐惧？"
+%E [你感应到 %o。]
 %Cp Rog 00041
-The hairs on the back of your neck whisper -- it's fear.
+"你脖子后面的汗毛低语——是恐惧。"
 %E
 %Cp Rog 00050
-"Ah!  You must be %ls ... er, `hero'.  A pleasure to meet you."
+"啊！你一定是 %ls 的……呃，'英雄'。很高兴见到你。"
 %E
 %Cp Rog 00051
-"We meet again.  Please reconsider your actions."
+"我们又见面了。请重新考虑你的行动。"
 %E
 %Cc Rog 00052
-"Surely, %p, you have learned that you cannot trust any bargains
-that %l has made.  I can show you how to continue on
-your quest without having to run into him again."
-%E [You cannot trust %l.]
+"当然，%p，你已经知道你无法信任 %l
+所做的任何交易。我可以向你展示如何继续你的 quest
+而不必再与他碰面。"
+%E [你无法信任 %l。]
 %Cc Rog 00053
-"Please, think for a moment about what you are doing.  Do you truly
-believe that %d would want %l to have
-%o?"
-%E [%lC should not have %o.]
+"请，想一想你在做什么。你真的相信
+%d 希望 %l 拥有
+%o 吗？"
+%E [%lC 不应该拥有 %o。]
 %Cp Rog 00060
-"May I suggest a compromise.  Are you interested in gold or gems?"
+"我可以建议一个折中方案。你对金子或宝石感兴趣吗？"
 %E
 %Cp Rog 00061
-"Please don't force me to kill you."
+"请不要逼我杀你。"
 %E
 %Cp Rog 00062
-"Grim times are upon us all.  Will you not see reason?"
+"严峻的时刻降临在我们所有人身上。你就不能讲道理吗？"
 %E
 %Cp Rog 00063
-"I knew %l, and you're no %lt, thankfully."
+"我认识 %l，幸好你不是 %lt。"
 %E
 %Cp Rog 00064
-"It is a shame that we are not meeting under more pleasant circumstances."
+"很可惜我们不是在一个更愉快的场合见面。"
 %E
 %Cp Rog 00065
-"I was once like you are now, %p.  Believe in me -- our way is better."
+"我曾经也像你现在这样，%p。相信我——我们的道路更好。"
 %E
 %Cp Rog 00066
-"Stay with me, and I will make you %os guardian."
+"留下来，我会让你成为 %o 的守护者。"
 %E
 %Cp Rog 00067
-"When you return, with or without %o,
-%l will have you killed."
+"无论你回来时有没有 %o，
+%l 都会杀了你。"
 %E
 %Cp Rog 00068
-"Do not be fooled; I am prepared to kill to defend %o."
+"别被愚弄了；我已经准备好为保卫 %o 而杀人了。"
 %E
 %Cp Rog 00069
-"I can reunite you with the Twain.  Oh, the stories you can swap."
+"我可以让你与 Twain 团聚。哦，你们可以交换的故事可多了。"
 %E
 %Cc Rog 00070
-As you pick up %o, the hairs on the back of your
-neck fall out.  At once you realize why %n was
-willing to die to keep it out of %ls hands.  Somehow
-you know that you must do likewise.
-%E [You pick up %o and know that %l should not have it.]
+当你拿起 %o 时，你脖子后面的汗毛
+掉了出来。你立刻明白了为什么 %n
+愿意为它而死，不让它落入 %ls 的手中。
+不知怎的你知道你也必须这样做。
+%E [你拿起 %o 并知道 %l 不应该拥有它。]
 %Cc Rog 00080
-"I know what you are thinking, %p.  It is not too late for you
-to use %o wisely.  For the sake of your guild
-%sp, do what is right."
+"我知道你在想什么，%p。明智地使用 %o
+还不算太晚。为了你的公会
+%sp，做正确的事。"
 
-You sit and wait for death to come for %n, and then you
-brace yourself for your next meeting with %l!
-%E [Before dying, %n tells you to use the %o wisely.]
+你坐着等待死亡降临到 %n 身上，然后你为
+与 %l 的下一次会面做好了准备！
+%E [%n 临死前告诉你明智地使用 %o。]
 %Cc Rog 00081
-"Well, I'll be damned.  You got it.  I am proud of you, a fine %r
-you've turned out to be.
+"好吧，该死。你拿到了。我为你骄傲，你成了一个出色的 %r。
 
-"While you were gone I got to thinking, you and %o
-together could bring me more treasure than either of you apart, so why don't
-you take it with you.  All I ask is a cut of whatever loot you come by.
-That is a better deal than I offered %n.
+"你不在的时候我想了想，你和 %o
+在一起能给我带来的财宝比你们分开时更多，所以为什么
+不你把它带走。我只要求分一杯你得到的赃物。
+这比我给 %n 的提议好多了。
 
-"But, you see what happened to %n when he refused.
-Don't make me find another to send after you this time."
-%E [Take %o with you and go.]
-# assumes Master Key of Thievery (small object)
+"但是，你看到他拒绝时发生了什么。
+别逼我这次再派另一个人去追你。"
+%E [带上 %o 走吧。]
+# 假设是盗窃大师钥匙（小物品）
 %Cc Rog 00082
-%lC seems tempted to swap %o for
-the mundane one you detect in his pocket, but noticing your alertness,
-evidently chickens out.
+%lC 似乎想用 %o 换取
+你察觉到他口袋里那个平凡的一把，但注意到你的警觉，
+显然退缩了。
 
-"Go filch the Amulet before someone else beats you to it.
-%Z are back the way you came, through the magic portal."
-%E [Take %o and acquire the Amulet.]
+"去在别人之前偷到护身符。
+%Z 在你来的路上，穿过魔法传送门。"
+%E [带上 %o 去夺得护身符。]
 %Cc Rog 00090
-"Quite the little thief, aren't we, %p.  Can I interest you in a
-swap for %o?  Look around, anything in the keep
-is yours for the asking."
-%E [How about trading %o for something?]
+"真是个小偷，不是吗，%p。我有兴趣用
+%o 换点什么吗？看看周围，堡垒里
+任何东西你想要就是你的。"
+%E [用 %o 换点什么怎么样？]
 %Cc Rog 00091
-"I see that with your abilities, and my brains, we could rule this world.
+"我明白以你的能力，加上我的头脑，我们可以统治这个世界。
 
-"All that we would need to be all-powerful is for you to take that little
-trinket you've got there up to the Astral Plane.  From there, %d will
-show you what to do with it.  Once that's done, we will be invincible!"
-%E [Take the Amulet to the Astral Plane and find %ds temple.]
+"我们要变得无所不能所需要的，就是把你手里那个小玩意带到
+星界位面。从那里，%d 会告诉你该怎么处理它。一旦完成，
+我们将不可战胜！"
+%E [带上护身符前往星界位面并找到 %ds 神殿。]
 #
-#	Samurai
+#	武士
 #
 %Cc Sam 00001
-Even before your senses adjust, you recognize the kami of
-%H.
+甚至在你的感官调整之前，你就认出了 %H 的
+kami。
 
-You %x the standard of your teki, %n, flying above
-the town.  How could such a thing have happened?  Why are ninja
-wandering freely; where are the samurai of your daimyo, %l?
+你 %x 你的敌人 %n 的旗帜
+在城镇上空飘扬。这样的事情怎么会发生？为什么忍者
+可以自由漫步；你的大名 %l 的武士们在哪里？
 
-You quickly say a prayer to Izanagi and Izanami and walk towards
-town.
-%E [The banner of %n flies above town.  What has happened to %l?]
+你迅速向伊邪那岐和伊邪那美祈祷，然后向城镇走去。
+%E [%n 的旗帜在城镇上空飘扬。%l 发生了什么事？]
 %Cp Sam 00002
-Once again, you are back at %H.
+又一次，你回到了 %H。
 %E
 %Cc Sam 00003
-You are back at %H.
+你回到了 %H。
 
-Instantly you sense a subtle change in your karma.  You seem to know that
-if you do not succeed in your quest, %n will have destroyed
-the kami of %H before you return again.
-%E [%HC is threatened by %n.]
+你立刻感觉到你的 karma 发生了微妙的变化。你似乎知道
+如果你不在 quest 中成功，%n 就会在你再次回来之前
+摧毁 %H 的 kami。
+%E [%HC 受到 %n 的威胁。]
 %Cp Sam 00005
-"To succeed, you must walk like a butterfly on the wind."
+"要成功，你必须像风中的蝴蝶一样行走。"
 %E
 %Cp Sam 00006
 "Ikaga desu ka?"
 %E
 %Cp Sam 00007
-"I fear for The Land of The Gods."
+"我为众神之地担忧。"
 %E
 %Cp Sam 00008
-"%nC has hired the Ninja -- be careful."
+"%nC 雇佣了忍者——小心。"
 %E
 %Cp Sam 00009
-"If %o is not returned, we will all be ronin."
+"如果 %o 没有归还，我们都会成为浪人。"
 %E
 %Cp Sam 00010
-"Come, join us in celebrating with some sake."
+"来，和我们一起喝些清酒庆祝吧。"
 %E
 %Cp Sam 00011
 "Ikaga desu ka?"
 %E
 %Cp Sam 00012
-"You have brought our clan and %l much honor."
+"你为我们的家族和 %l 带来了很大的荣誉。"
 %E
 %Cp Sam 00013
-"Please %r, sit for a while and tell us how you overcame the Ninja."
+"请 %r，坐下来告诉我们你是如何战胜忍者的。"
 %E
 %Cp Sam 00014
-"%lC still lives!  You have saved us from becoming ronin."
+"%lC 还活着！你把我们从成为浪人的命运中拯救了出来。"
 %E
 %Cc Sam 00015
-"Ah, %p-san, it is good to see you again.  I need someone who can
-lead my samurai against %n.  If you are ready, you will be
-that person."
-%E [%lC needs someone to lead %lj samurai against %n.  Are you ready?]
+"啊，%p-san，很高兴再次见到你。我需要一个能够
+带领我的武士对抗 %n 的人。如果你准备好了，你就是
+那个人。"
+%E [%lC 需要有人带领 %lj 武士对抗 %n。你准备好了吗？]
 %Cp Sam 00016
-"Once again, %p-san, you kneel before me.  Are you yet capable of
-being my vassal?"
+"又一次，%p-san，你跪在我面前。你现在有能力
+成为我的家臣了吗？"
 %E
-# [Sam 00017: This summary is definitely a poor one.]
+# [Sam 00017: 这个摘要确实很差。]
 %Cc Sam 00017
-"You begin to test my matsu, %p-san.
-If you cannot determine what I want in a samurai, how can I rely on you
-to figure out what I need from a samurai?"
-%E [Are you truely a samurai?]
+"你开始考验我的 matsu 了，%p-san。
+如果你不能确定我想要武士具备什么，我怎么能指望你
+弄清楚我需要武士做什么？"
+%E [你是个真正的武士吗？]
 %Cc Sam 00018
-"You are no longer my samurai, %p.
+"你不再是我的武士了，%p。
 
-"Hara-kiri is denied.  You are ordered to shave your head and then to
-become a monk.  Your fief and family are forfeit.  Wakarimasu ka?"
-%E [Leave and do not come back.]
+"切腹被拒绝了。你被命令剃度出家，成为僧侣。
+你的领地和家族都被没收了。Wakarimasu ka?"
+%E [离开，不要再回来。]
 %Cc Sam 00019
-"%p-san, you have learned well and honored your family.
-I require the skills of %Ra in order to defeat %n.
-Go and seek out teachers.  Learn what they have learned.  When you
-are ready, return to me."
-%E ["I require %Ra to defeat %n.  Return when you are ready."]
+"%p-san，你学得很好，为你的家族带来了荣誉。
+我需要 %Ra 的技能来击败 %n。
+去寻找老师。学习他们所学的。当你准备好时，回来找我。"
+%E ["我需要 %Ra 来击败 %n。准备好时再回来。"]
 %Cc Sam 00020
-"%p-san, you would do better to join the kyokaku.
+"%p-san，你最好还是加入 kyokaku 吧。
 
-"You have skills, but until you can call upon the bushido to know when and
-how to use them you are not samurai.  When you can think %a and
-act %a then return."
-%E [When you can think %a and act %a then return.]
+"你有技能，但直到你能召唤 bushido 来知道何时以及
+如何使用它们，你才不是武士。当你能 %a 思考并
+%a 行动时再回来。"
+%E [当你能 %a 思考并 %a 行动时再回来。]
 %Cc Sam 00021
-"Domo %p-san, indeed you are ready.  I can now tell you what
-it is that I require of you.
+"Domo %p-san，你确实已经准备好了。我现在可以告诉你
+我要求你做什么。
 
-"The daimyo, %n, has betrayed us.  He has stolen from us
-%o and taken it to his donjon deep within
-%i.
+"大名 %n 背叛了我们。他从我们这里偷走了
+%o，并将它带到了 %i 深处
+他的天守阁中。
 
-"If I cannot show the emperor %o when he comes
-for the festival he will know that I have failed in my duty, and
-request that I commit seppuku.
+"如果我在节日时不能向天皇展示 %o，
+他就会知道我已经失职，并要求我切腹。
 
-"You must gain entrance to %i and retrieve the
-emperor's property.  Be quick!  The emperor will be here for the
-cha-no-you in 5 sticks.
+"你必须进入 %i 并取回
+天皇的财产。快点！天皇将在5支香后
+前来参加茶会。
 
 "Wakarimasu ka?"
-%E [You must enter %i, then regain %o from %n.]
+%E [你必须进入 %i，然后从 %n 手中夺回 %o。]
 %Cp Sam 00025
-"To defeat %n you must overcome the seven emotions:
-hate, adoration, joy, anxiety, anger, grief, and fear."
+"要击败 %n 你必须克服七种情绪：
+恨、爱、喜、忧、怒、悲、惧。"
 %E
 %Cp Sam 00026
-"Remember your honor is my honor, you perform in my name."
+"记住你的荣誉就是我的荣誉，你以我的名义行事。"
 %E
 %Cp Sam 00027
-"I will go to the temple and burn incense for your safe return."
+"我会去寺庙为你的平安归来烧香。"
 %E
 %Cp Sam 00028
-"Sayonara."
+"Sayonara。"
 %E
 %Cp Sam 00029
-"There can be honor in defeat, but no gain."
+"失败中也可以有荣誉，但没有收获。"
 %E
 %Cp Sam 00030
-"Your kami must be strong in order to succeed."
+"你的 kami 必须强大才能成功。"
 %E
 %Cp Sam 00031
-"You are indeed a worthy %R, but now you must be a worthy samurai."
+"你确实是一位 worthy %R，但现在你必须是一位 worthy 武士。"
 %E
 %Cp Sam 00032
-"If you fail, %n will be like a tai-fun on the land."
+"如果你失败了，%n 就会像 tai-fun 一样席卷大地。"
 %E
 %Cp Sam 00033
-"If you are truly %a, %d will listen."
+"如果你真正 %a，%d 会倾听。"
 %E
 %Cp Sam 00034
-"Sharpen your swords and your wits for the task before you."
+"磨砺你的刀剑和才智，迎接你面前的任务。"
 %E
 %Cp Sam 00035
-You instinctively reach for your swords.  You do not recognize the
-lay of this land, but you know that your teki are everywhere.
+你本能地伸手去拔刀。你不认识这片土地的
+地形，但你知道你的 teki 无处不在。
 %E
 %Cp Sam 00036
-Thankful that your %sp at %H cannot see
-your fear, you prepare again to advance.
+庆幸你在 %H 的 %sp 看不到
+你的恐惧，你再次准备前进。
 %E
 %Cc Sam 00040
-In your mind, you hear the taunts of %n.
+在你的脑海中，你听到 %n 的嘲讽。
 
-You become like the rice plant and bend to the ground, offering a
-prayer to %d.  But when the wind has passed, you stand
-proudly again.  Putting your kami in the hands of fate, you advance.
-%E [You feel the taunts %n, but after offering a prayer to %d, you proceed.]
+你变得像稻穗一样弯向地面，向 %d 祈祷。
+但当风吹过之后，你又骄傲地站了起来。把你的 kami
+交给命运，你前进。
+%E [你感受到 %n 的嘲讽，但在向 %d 祈祷后，你继续前进。]
 %Cp Sam 00041
-As you arrive once again at the home of %n, your thoughts
-turn only to %o.
+当你再次到达 %n 的家时，你的思绪
+只转向 %o。
 %E
 %Cp Sam 00042
-As you arrive once again at the home of %n.
+当你再次到达 %n 的家时。
 %E
 %Cp Sam 00050
-"Ah, so it is to be you, %p-san.  I offer you seppuku.
-I will be your second if you wish."
+"啊，所以是你，%p-san。我向你提供切腹。
+如果你愿意，我可以做你的介错人。"
 %E
 %Cp Sam 00051
-"I have offered you the honorable exit.  Now I will have your
-head to send unwashed to %l."
+"我已经给了你体面的出路。现在我要把你的
+未洗的头送给 %l。"
 %E
 %Cp Sam 00052
-"After I have dispatched you, I will curse your kami."
+"我 dispatch 你之后，我要诅咒你的 kami。"
 %E
 %Cp Sam 00053
-"You have fought my samurai; surely you must know that you
-will not be able to take %o back to
-%H."
+"你打败了我的武士；你 surely 知道你不会
+能够把 %o 带回
+%H。"
 %E
 %Cp Sam 00060
-"Ahh, I finally meet the daimyo of the kyokaku!"
+"啊！我终于见到了 kyokaku 的大名！"
 %E
 %Cp Sam 00061
-"There is no honor for me in your death."
+"你的死亡对我来说没有荣誉可言。"
 %E
 %Cp Sam 00062
-"You know that I cannot resash my swords until they have killed."
+"你知道我不能 resash 我的刀，直到它们杀过人。"
 %E
 %Cp Sam 00063
-"Your presence only compounds the dishonor of %l in not coming %liself."
+"你的存在只会加重 %l 不亲自来的耻辱。"
 %E
 %Cp Sam 00064
-"I will make tea with your hair and serve it to %l."
+"我要用你的头发泡茶，然后端给 %l。"
 %E
 %Cp Sam 00065
-"Your fear shows in your eyes, coward!"
+"你的恐惧从你的眼睛中流露出来，懦夫！"
 %E
 %Cp Sam 00066
-"I have not heard of you, %p-san; has your life been that unworthy?"
+"我没听说过你，%p-san；你的生活就那么不值得一提吗？"
 %E
 %Cp Sam 00067
-"If you will not obey me, you will die."
+"如果你不服从我，你就会死。"
 %E
 %Cp Sam 00068
-"Kneel now and make the two cuts of honor.  I will tell your %sp
-of your honorable death."
+"现在跪下，做两刀 honor 的切法。我会告诉你的 %sp
+你光荣的死亡。"
 %E
 %Cp Sam 00069
-"Your master was a poor teacher.  You will pay for his mistakes in
-your teaching."
+"你的师父是个差劲的老师。你要为他的教学错误付出代价。"
 %E
 %Cc Sam 00070
-As you pick up %o, you feel the strength of its karma.
-You realize at once why so many good samurai had to die to defend it.
-You are humbled knowing that you hold one of the artifacts of the
-sun goddess.
-%E [You feel the power of %o and are humbled.]
+当你拿起 %o 时，你感觉到它的 karma 的力量。
+你立刻明白了为什么这么多优秀的武士不得不为它而死。
+知道你自己正拿着太阳女神的神器之一，你感到
+谦卑。
+%E [你感觉到 %o 的力量并感到谦卑。]
 %Cc Sam 00080
-Your healing skills tell you that %ns wounds are mortal.
+你的治疗技能告诉你 %ns 的伤口是致命的。
 
-You know that the bushido tells you to finish him and let his kami
-die with honor, but the thought of so many samurai dead due to this
-man's dishonor prevents you from giving the final blow.
+你知道 bushido 告诉你结束他的生命，让他的 kami
+带着荣誉死去，但想到这么多武士因为这个人的
+不荣誉而死，你阻止自己给出最后一击。
 
-You order that his unwashed head be given to the crows and his body
-thrown into the sea.
-%E [%nC dies without honor.]
+你命令将他未洗的头送给乌鸦，将他的身体扔进大海。
+%E [%nC 没有荣誉地死去了。]
 %Cc Sam 00081
-As you bow before %l, he welcomes you:
+当你向 %l 鞠躬时，他欢迎你：
 
-    "You have brought your family great honor, %p-sama.
+    "你给你的家族带来了巨大的荣誉，%p-sama。
 
-    "While you have been gone the emperor's advisors have discovered in
-    the ancient texts that the karma of the samurai who seeks to recover
-    the Amulet and the karma of %o are joined
-    as the seasons join to make a year.
+    "你不在的时候，天皇的顾问在古代文献中发现，
+    寻求夺回护身符的武士的 karma 和 %o 的 karma
+    像季节汇聚成一年一样紧密相连。
 
-    "Because you have shown such fidelity, the emperor requests
-    that you take leave of other obligations and continue on the
-    road that fate has set your feet upon.  I would consider it
-    an honor if you would allow me to watch your household until
-    you return with the Amulet."
+    "因为你表现出了如此的忠诚，天皇请求
+    你放下其他义务，继续走命运为你设定的道路。
+    如果你能允许我照看你的家直到你带着护身符回来，
+    我将深感荣幸。"
 
-With that, %l bows, and places his sword atop
-%o.
-%E [The emperor wants you to take %o and recover the Amulet.]
+说完，%l 鞠躬，并将他的刀放在 %o 上。
+%E [天皇希望你带上 %o 夺回护身符。]
 %Cc Sam 00082
-%l holds %o tightly for a moment, then returns
-his gaze to you.
+%l 紧握 %o 片刻，然后
+将目光转回你身上。
 
-"The time is ripe to recover the Amulet.  Return to %Z
-through the magic portal that transported you here so that you may
-achieve the destiny which awaits you."
-%E [Take %o, return to %Z, and recover the Amulet.]
+"是时候夺回护身符了。回到 %Z
+穿过把你传送到这里的魔法传送门，这样你就可以
+实现等待你的命运。"
+%E [带上 %o，回到 %Z 夺回护身符。]
 %Cp Sam 00090
-%lC bows.  "%p-sama, tell us of your search for the Amulet."
+%lC 鞠躬。"%p-sama，告诉我们你对护身符的搜寻情况。"
 %E
-# [Sam 00091: most other roles give more explicit directions for the
-#  feedback here, so this summary does that too.]
+# [Sam 00091: 大多数其他职业在这里给出更明确的下一步指示，
+#  所以这个摘要也这样做了。]
 %Cc Sam 00091
-"Ah, %p-sama.  You have wasted your efforts returning home.
-Now that you are in possession of the Amulet, you are honor-bound to
-finish the quest you have undertaken.  There will be plenty of time
-for saki and stories when you have finished.
+"啊，%p-sama。你带着护身符回来是白费力气。
+既然你现在拥有了护身符，你就有义务完成你承担的任务。
+当你完成后，会有足够的时间喝清酒和讲故事。
 
-"Go now, and may our prayers be a wind at your back."
-%E [Take the Amulet to the Astral Plane to finish your task.]
+"现在去吧，愿我们的祈祷像风一样吹拂在你的背上。"
+%E [带上护身符前往星界位面完成你的任务。]
 #
-#	Tourist
+#	游客
 #
 %Cc Tou 00001
-You breathe a sigh of relief as you find yourself back in the familiar
-surroundings of %H.
+你发现自己回到 %H 熟悉的环境时，
+松了一口气。
 
-You quickly notice that things do not appear the way they did when you
-left.  The town is dark and quiet.  There are no sounds coming from
-behind the town walls, and no campfires burning in the fields.  As a
-matter of fact, you do not %x any movement in the fields at all, and
-the crops seem as though they have been untended for many weeks.
-%E [You find yourself back at %H, but the quiet is ominous.]
+你很快注意到情况看起来和离开时不一样了。城镇一片
+黑暗和寂静。城墙后面没有声音传来，田野里也没有
+营火燃烧。事实上，你根本 %x 田野里有任何动静，
+庄稼看起来好像已经好几周没人照料了。
+%E [你发现自己回到了 %H，但这种寂静是不祥的。]
 %Cp Tou 00002
-Once again, you are back at %H.
+又一次，你回到了 %H。
 %E
 %Cp Tou 00003
-You are back at %H.
-Things appear to have become so bad that you fear that soon
-%H will not be here to return to.
+你回到了 %H。
+情况似乎变得如此糟糕，你担心很快
+%H 就不复存在，无法再回来了。
 %E
 %Cp Tou 00005
-"Gehennom on 5 zorkmids a day -- more like 500 a day if you ask me."
+"Gehennom 每天5个 zorkmid——如果你问我，更像是500个。"
 %E
 %Cp Tou 00006
-"Do you know where I could find some nice postcards of The Gnomish Mines?"
+"你知道哪里可以找到一些侏儒矿的漂亮明信片吗？"
 %E
 %Cp Tou 00007
-"Have you tried the weird toilets?"
+"你试过那些奇怪的厕所吗？"
 %E
 %Cp Tou 00008
-"Don't stay at the Inn, I hear the food is terrible and it has rats."
+"别住那家旅馆，我听说那里的食物很糟糕，还有老鼠。"
 %E
 %Cp Tou 00009
-"They told me that this was the off season!"
+"他们告诉我这是淡季！"
 %E
 %Cp Tou 00010
-"Gehennom on 5 zorkmids a day -- more like 500 a day if you ask me."
+"Gehennom 每天5个 zorkmid——如果你问我，更像是500个。"
 %E
 %Cp Tou 00011
-"Do you know where I could find some nice postcards of The Gnomish Mines?"
+"你知道哪里可以找到一些侏儒矿的漂亮明信片吗？"
 %E
 %Cp Tou 00012
-"Have you tried the weird toilets?"
+"你试过那些奇怪的厕所吗？"
 %E
 %Cp Tou 00013
-"If you stick around, I'll show you the pictures from my latest trip."
+"如果你留下来，我会给你看我最近一次旅行的照片。"
 %E
 %Cp Tou 00014
-"Did you bring me back any souvenirs?"
+"你给我带纪念品了吗？"
 %E
 %Cc Tou 00015
-"Is it really you, %p!  I had given up hope for your return.
-As you can %x, we are desperately in need of your talents.  Someone must
-defeat %n if our town is to become what it once was.
+"真的是你吗，%p！我已经放弃你回来的希望了。
+正如你所 %x 的，我们迫切需要你的才能。必须有人
+击败 %n，如果我们的城镇要恢复昔日的模样的话。
 
-"Let me see if you are ready to be that someone."
-%E [Someone must defeat %n.  Are your ready?]
+"让我看看你是否就是那个人。"
+%E [必须有人击败 %n。你准备好了吗？]
 %Cp Tou 00016
-"Things are getting worse, %p.  I hope that this time you are ready."
+"情况越来越糟了，%p。我希望这次你准备好了。"
 %E
 %Cp Tou 00017
-"I hope that for the sake of %H you have prepared yourself this time."
+"为了 %H 的利益，我希望这次你已经准备好了。"
 %E
 %Cc Tou 00018
-"It is too late, %p.  You are not even worthy to die amongst us.
-Leave %H and never return."
-%E [Leave %H and never return.]
+"太晚了，%p。你甚至不配死在我们中间。
+离开 %H，永远不要再回来。"
+%E [离开 %H，永远不要再回来。]
 %Cc Tou 00019
-"There is still too much that you have to learn before you can undertake
-the next step.  Return to us as a proven %R, and perhaps then
-you will be ready.
+"你还有很多东西要学，然后才能承担下一步。
+作为一个 proven %R 再回来，也许那时
+你就准备好了。
 
-"Go back now, and may the teachings of %d serve you well."
-%E [Return when you are %Ra.]
+"现在回去吧，愿 %d 的教导好好为你服务。"
+%E [当你成为 %Ra 时再回来。]
 %Cc Tou 00020
-"It would be an affront to %d to have one not true to the
-%a path undertake her bidding.
+"让一个不忠于 %a 道路的人承担她的使命，
+这将是对 %d 的冒犯。
 
-"You must not return to us until you have purified yourself of these
-bad influences on your actions.  Remember, only by following the %a
-path can you hope to overcome the obstacles you will face."
-%E [You are not sufficiently %a.  Return when you are.]
+"在这些不良影响净化之前，你不得回到我们身边。
+记住，只有遵循 %a 的道路，你才能希望克服
+你将面临的障碍。"
+%E [你不够 %a。等你够格了再回来。]
 %Cc Tou 00021
-"You have indeed proven yourself a worthy %c, %p.
+"你确实证明了自己是一位 worthy %c，%p。
 
-"But now your kinfolk and I must ask you to put aside your travels and
-help us in our time of need.  After you left us we elected a new mayor,
-%n.  He proved to be a most heinous and vile creature.
+"但现在你的亲人和我必须请你放下旅行，
+在我们需要的时候帮助我们。你离开我们后，我们选了一位新市长，
+%n。他证明自己是一个极其邪恶的生物。
 
-"Soon after taking office he absconded with %o
-and fled town, leaving behind his henchmen to rule over us.  In order
-for us to regain control of our town, you must enter %i
-and recover %o.
+"上任后不久，他带着 %o
+逃出了城镇，留下他的手下统治我们。为了让我们
+重新掌控我们的城镇，你必须进入 %i
+并夺回 %o。
 
-"Do not be distracted on your quest.  If you do not return quickly I fear
-that all will be lost.  Let us both pray now that %d will guide you
-and keep you safe."
-%E [Enter %i and recover %o from %n.]
+"在 quest 中不要分心。如果你不尽快回来，我担心
+一切都会失去。让我们现在一起祈祷 %d 会指引你
+并保护你的安全。"
+%E [进入 %i 并从 %n 手中夺回 %o。]
 %Cp Tou 00025
-"Do not be fooled by the false promises of %n."
+"不要被 %n 的虚假承诺所欺骗。"
 %E
 %Cp Tou 00026
-"To enter %i you must pass many traps."
+"要进入 %i 你必须经过许多陷阱。"
 %E
 %Cp Tou 00027
-"If you do not return with %o, your quest
-will be in vain."
+"如果你不带着 %o 回来，你的 quest
+将是徒劳的。"
 %E
 %Cp Tou 00028
-"Do not be afraid to call upon %d if you truly need help."
+"如果你真正需要帮助，不要害怕召唤 %d。"
 %E
 %Cp Tou 00029
-"If you do not destroy %n, he will follow you back here!"
+"如果你不毁灭 %n，他会跟着你回到这里的！"
 %E
 %Cp Tou 00030
-"Take %o from %n
-and you may be able to defeat him."
+"从 %n 手中夺走 %o，
+你也许就能击败他。"
 %E
 %Cp Tou 00031
-"You must hurry, %p!"
+"你必须快点，%p！"
 %E
 %Cp Tou 00032
-"You are like %Sa to me, %p.  Do not let me down."
+"你就像我的 %Sa 一样，%p。不要让我失望。"
 %E
 %Cp Tou 00033
-"If you are %a at all times you may succeed, %p."
+"如果你始终保持 %a，你也许能成功，%p。"
 %E
 %Cp Tou 00034
-"Let all who meet you on your journey know that you are on a quest for
-%l and grant safe passage."
+"让你旅途中遇到的每个人都知道你是为 %l quest 的，
+并赐予你安全通行。"
 %E
 %Cc Tou 00035
-Only your faith in %d keeps you from trembling.  You %x
-the handiwork of %ns henchlings everywhere.
-%E [You %x the handiwork of %ns henchlings.]
+只有你对 %d 的信仰让你免于颤抖。你 %x
+%n 的手下到处都是他们的手笔。
+%E [你 %x %ns 手下的手笔。]
 %Cp Tou 00036
-You know that this time you must find and destroy %n.
+你知道这次你必须找到并毁灭 %n。
 %E
 %Cp Tou 00040
-You sense the presence of %o.
+你感应到 %o 的存在。
 %E
 %Cp Tou 00041
-You gain confidence, knowing that you may soon be united with
-%o.
+你获得信心，知道你可能很快就会与 %o 团聚。
 %E
 %Cp Tou 00042
-You have returned to %ns lair.
+你回到了 %ns 的巢穴。
 %E
 %Cc Tou 00050
-"So, %p, %l thinks that you can wrest
-%o from me!
+"那么，%p，%l 以为你能从我手中夺回
+%o！
 
-"It only proves how desperate he has become that he sends %ra to
-try and defeat me.  When this day is over, I will have you enslaved
-in the mines where you will rue the day that you ever entered
-%i."
-%E [%rA will not defeat me.]
+"这只能证明他已经变得多么绝望，竟然派 %ra 来
+试图击败我。今天结束后，我会把你奴役在矿井里，
+让你后悔进入 %i 的那一天。"
+%E [%rA 无法击败我。]
 %Cp Tou 00051
-"I let you live the last time because it gave me pleasure.
-This time I will destroy you, %p."
+"上次我让你活着是因为那让我高兴。
+这次我要毁灭你，%p。"
 %E
 %Cc Tou 00052
-"These meetings come to bore me.  You disturb my workings with
-%o.
+"这些见面开始让我厌烦了。你用 %o
+打扰了我的工作。
 
-"If you do not run away now, I will inflict so much suffering on you that
-%l will feel guilty for ever having sent his %S to me!"
-%E [Run away or you will suffer severely.]
+"如果你现在不跑开，我会让你遭受如此多的痛苦，以至于
+%l 会后悔曾经把他的 %S 派到我这里来！"
+%E [跑开，否则你会遭受严重的痛苦。]
 %Cc Tou 00053
-"You fool.  You do not know how to call upon the powers of
-%o.
+"你这个傻瓜。你不知道如何召唤 %o 的力量。
 
-"Return it to me and I will teach you how to use it, and together we
-will rule %H.  But do so now, as my patience grows thin."
-%E ["Return %o to me and we will rule %H."]
+"把它还给我，我会教你如何使用它，然后我们一起
+统治 %H。但要快，我的耐心正在消磨殆尽。"
+%E ["把 %o 还给我，我们将一起统治 %H。"]
 %Cp Tou 00060
-"I defeated %l and I will defeat you, %p."
+"我击败了 %l，我也会击败你，%p。"
 %E
 %Cp Tou 00061
-"Where is %d now!  You must realize no one can help you here."
+"%d 现在在哪里！你必须意识到这里没有人能帮助你。"
 %E
 %Cp Tou 00062
-"Beg for mercy now and I may be lenient on you."
+"现在乞求怜悯，我也许会对你宽大处理。"
 %E
 %Cp Tou 00063
-"If you were not so %a, you might have stood a chance."
+"如果你不那么 %a，你也许还有机会。"
 %E
 %Cp Tou 00064
-"Vengeance is mine at last, %p."
+"复仇终于属于我了，%p。"
 %E
 %Cp Tou 00065
-"I only wish that %l had a more worthy %r to send against me."
+"我只希望 %l 能派一个更 worthy %r 来对付我。"
 %E
 %Cp Tou 00066
-"With %o in my possession you cannot
-hope to defeat me."
+"有了 %o，你不可能
+希望击败我。"
 %E
 %Cp Tou 00067
-"%nC has never been defeated, NEVER!"
+"%nC 从未被击败过， NEVER ！"
 %E
 %Cp Tou 00068
-"Are you truly the best %H has to send against me?  I pity %l."
+"你真的是 %H 能派来对付我的最好人选吗？我同情 %l。"
 %E
 %Cp Tou 00069
-"How do you spell %p?  I want to ensure the marker on your grave is
-correct as a warning to your %sp."
+"%p 怎么拼？我想确保你墓碑上的标记是正确的，
+作为对你 %sp 的警告。"
 %E
 %Cc Tou 00070
-As you pick up %o, you feel a great
-weight has been lifted from your shoulders.  Your only thoughts are
-to quickly return to %H and find %l.
-%E [You pick up %o and feel relief.  Return it to %l.]
+当你拿起 %o 时，你感到一股巨大的
+重担从肩上卸下了。你唯一的念头就是
+尽快回到 %H 找到 %l。
+%E [你拿起 %o 感到如释重负。把它还给 %l。]
 %Cc Tou 00080
-You turn in the direction of %n.  As his earthly body begins
-to vanish before your eyes, you hear him curse:
+你转向 %n 的方向。当他的凡人之躯开始
+在你眼前消失时，你听到他诅咒道：
 
-    "You shall never be rid of me, %p!
-    I will find you where ever you go and regain what is rightly mine."
-%E [%nC curses at you as %nh dies.]
+    "你永远无法摆脱我，%p！
+    无论你去哪里我都会找到你，夺回属于我的东西。"
+%E [%nC 诅咒你，然后 %nh 死了。]
 %Cc Tou 00081
-As %l detects the presence of %o,
-he almost smiles for the first time in many a full moon.
+当 %l 察觉到 %o 的存在时，
+他仿佛在许多个满月以来第一次几乎微笑了。
 
-As he looks up from %o he says:
+当他从 %o 上抬起头来看着你说：
 
-    "You have recovered %o.  You are its
-    owner now, but not its master.  Let it work with you as you continue
-    your journey.  With its help, and %d to guide you on the
-    %a path, you may yet recover the Amulet of Yendor."
-%E [Take %o and with %ds guidance, recover the Amulet.]
+    "你夺回了 %o。你现在是它的
+    主人了，但不是它的 master。让它在你继续
+    旅程时与你一起工作。有了它的帮助，以及 %d 在
+    %a 道路上的指引，你也许还能夺回 Yendor 护身符。"
+%E [带上 %o，在 %ds 指引下，夺回护身符。]
 %Cc Tou 00082
-"%oC is yours now.  %Z
-await your return through the magic portal that brought you here."
-%E [Keep %o and return to %Z through the portal.]
+"%oC 现在属于你了。%Z
+在把你带到这里来的魔法传送门另一端等待你的归来。"
+%E [保留 %o 并通过传送门回到 %Z。]
 %Cp Tou 00090
-"I could not be more proud than if you were my own %S, %p!
-Tell me of your adventures in quest of the Amulet of Yendor."
+"我不能再骄傲了，就好像你是我自己的 %S 一样，%p！
+告诉我你在 quest 寻找 Yendor 护身符时的冒险经历。"
 %E
-# [Tou 00091: like Sam 00091, the directions about what to do next are
-#  missing, so make the summary be a little bit more explicit.]
+# [Tou 00091: 像 Sam 00091 一样，关于下一步该做什么的指示
+#  缺失了，所以让摘要更明确一些。]
 %Cc Tou 00091
-"Stand back and let me look at you, %p.
-Now that you have recovered the Amulet of Yendor, I'm afraid living
-out your days in %H would seem pretty tame.
+"退后让我看看你，%p。
+既然你已经夺回了 Yendor 护身符，恐怕在 %H 度过余生
+会显得相当平淡。
 
-"You have come too far to stop now, for there are still more tasks that
-our oral history foretells for you.  Forever more, though, your name shall
-be spoken by the %gP with awe.  You are truly an inspiration to your
-%sp!"
-%E [You have the Amulet.  Take it to the Astral Plane to finish your task.]
+"你已经走了这么远，不能停下来，因为我们的口头历史还预言了
+你更多的任务。从今以后，你的名字将被 %gP 怀着敬畏
+提起。你确实是你 %sp 的灵感！"
+%E [你拥有护身符。将它带到星界位面完成你的任务。]
 #
-#	Valkyrie
+#	女武神
 #
 %Cc Val 00001
-You materialize at the base of a snowy hill.  Atop the hill sits
-a place you know well, %H.  You immediately realize
-that something here is very wrong!
+你 materialize 在一座雪山的山脚下。山顶上坐落着
+一个你很熟悉的地方，%H。你立刻意识到
+这里非常不对劲！
 
-In places, the snow and ice have been melted into steaming pools of
-water.  Fumaroles and pools of bubbling lava surround the hill.
-The stench of sulphur is carried through the air, and you %x creatures
-that should not be able to live in this environment moving towards you.
-%E [You arrive below %H.  Something is wrong; there is lava present.]
+有些地方，雪和冰已经被融化成冒着蒸汽的
+水池。fumaroles 和冒泡的熔岩池包围着山丘。
+硫磺的气味弥漫在空气中，你 %x 一些本不应该
+能在这个环境中生存的生物向你移动。
+%E [你抵达了 %H 下方。有些地方不对劲；这里有熔岩。]
 %Cp Val 00002
-Once again, you are near the abode of %l.
+又一次，你在 %l 的住所附近。
 %E
 %Cp Val 00003
-Again you materialize near %ls abode.  You have a nagging feeling
-that this may be the last time you come here.
+又一次你在 %ls 住所附近 materialize。你有一种挥之不去的
+感觉，这可能是你最后一次来这里。
 %E
 %Cp Val 00005
-"Hail, and well met, brave %c."
+"向你致敬，勇敢的 %c。"
 %E
 %Cp Val 00006
-"May %d guide your steps, %p."
+"愿 %d 指引你的脚步，%p。"
 %E
 %Cp Val 00007
-"%lC weakens.  Without %o, her foresight is dim."
+"%lC 正在衰弱。没有 %o，她的 foresight 变得暗淡。"
 %E
 %Cp Val 00008
-"You must hurry, %p, else Ragnarok may well come."
+"你必须快点，%p，否则 Ragnarok 很可能会降临。"
 %E
 %Cp Val 00009
-"I would deal with this foul %n myself, but %d forbids it."
+"我愿亲自对付这个邪恶的 %n，但 %d 禁止这样做。"
 %E
 %Cp Val 00010
-"Hail, and well met, brave %c."
+"向你致敬，勇敢的 %c。"
 %E
 %Cp Val 00011
-"May %d guide your steps, %p."
+"愿 %d 指引你的脚步，%p。"
 %E
 %Cp Val 00012
-"%lC told us you had succeeded!"
+"%lC 告诉我们你已经成功了！"
 %E
 %Cp Val 00013
-"You recovered %o just in time, %p."
+"你及时夺回了 %o，%p。"
 %E
 %Cp Val 00014
-"Hail %d, for delivering %o back to us."
+"向 %d 致敬，因为将 %o 归还给我们。"
 %E
 %Cc Val 00015
-"Ah, %p, my %S.  You have returned to %H
-at last.  We are in dire need of your aid, but I must determine if you
-are yet ready for such an undertaking.
+"啊，%p，我的 %S。你终于回到了 %H。
+我们迫切需要你的帮助，但我必须确定你是否已经为
+这样的任务做好了准备。
 
-"Let me read your fate..."
-%E [We need your aid.  Are you ready?]
+"让我 read 你的命运……"
+%E [我们需要你的帮助。你准备好了吗？]
 %Cp Val 00016
-"Let me read the future for you now, %p, perhaps you have managed to
-change it enough..."
+"让我现在 read 你的未来，%p，也许你 managed to
+改变得足够多……"
 %E
 %Cp Val 00017
-"Again, I shall read your fate, my %S.  Let us both hope that you have
-made changes to become ready for this task..."
+"又一次，我要 read 你的命运，我的 %S。让我们都希望
+你已经做出了改变，为这项任务做好了准备……"
 %E
 %Cc Val 00018
-"No, %p.  Your fate is sealed.  I must cast about for another
-champion.  Begone from my presence, and never return.  Know this, that
-you shall never succeed in this life, and Valhalla is denied to you."
-%E ["Begone from my presence and never return."]
+"不，%p。你的命运已经 sealed。我必须寻找另一个
+冠军。从我的面前滚开，永远不要再回来。要知道，
+你这辈子永远不会成功，Valhalla 对你关闭了。"
+%E ["从我的面前滚开，永远不要再回来。"]
 %Cc Val 00019
-"I see you and %n fighting, %p.  But you are not prepared and
-shall die at %ns hand if you proceed.  No.  This will not do.
-Go back out into the world, and grow more experienced at the ways of war.
-Only when you have returned %Ra will you be able to defeat %n."
-%E [Come back when you are %Ra.]
+"我看到你和 %n 在战斗，%p。但你还没有准备好，
+会在 %ns 手中死去如果你 proceed 的话。不。这不行。
+回到外面的世界去，在战争之道上变得更加有经验。
+只有当你以 %Ra 归来时，你才能击败 %n。"
+%E [当你成为 %Ra 时再回来。]
 %Cc Val 00020
-"NO!  This is terrible.  I see you becoming an ally of %n, and
-leading his armies in the final great battles.  This must not come to
-pass!  You have strayed from the %a path.  You must purge yourself,
-and return here only when you have regained a state of purity."
-%E [You have strayed from the %a path.  Return after you purify yourself.]
+"不！这太可怕了。我看到你正在成为 %n 的盟友，
+并在最后的大战中领导他的军队。这绝不能发生！
+你已经偏离了 %a 的道路。你必须净化自己，
+只有在你恢复了纯洁状态后才能回到这里。"
+%E [你偏离了 %a 的道路。净化自己后再回来。]
 %Cc Val 00021
-"It is not clear, %p, for my sight is limited without our relic.
-But it is now likely that you can defeat %n, and recover
-%o.
+"不清楚，%p，因为没有我们的圣物，我的视力是有限的。
+但现在你很可能能够击败 %n 并夺回
+%o。
 
-"A short time ago, %n and his minions attacked this place.  They
-opened the huge volcanic vents you %x about the hill, and attacked.  I knew
-that this was to come to pass, and had asked %d for a group of %gP
-to help defend this place.  The few you %x here are the mightiest of
-Valhalla's own, and are all that are left of one hundred %d sent.
+"不久前，%n 和他的手下袭击了这里。他们
+打开了你 %x 山丘周围巨大的火山喷口，并发动了攻击。我知道
+这必将发生，并向 %d 请求派一群 %gP
+来帮助保卫这个地方。你 %x 在这里的少数人是 Valhalla 本身的
+最强者，是一百名 %d 派遣者中仅存的。
 
-"Despite the great and glorious battle we fought, %n managed at
-last to steal %o.  This has upset the balance of the universe,
-and unless %oh is returned into my care, %n may start Ragnarok.
+"尽管我们进行了伟大而光荣的战斗，%n 最终还是
+偷走了 %o。这扰乱了宇宙的平衡，
+除非 %oh 回到我的照料中，%n 可能会启动 Ragnarok。
 
-"You must find the entrance to %i.  Travel downward
-from there and you will find %ns lair.  Defeat him and
-return %o to me."
-%E [Find %i; defeat %n; return with %o.]
+"你必须找到 %i 的入口。从那里向下 travel，
+你会找到 %ns 的巢穴。击败他并
+将 %o 带回给我。"
+%E [找到 %i；击败 %n；带回 %o。]
 %Cp Val 00025
-"Go with the blessings of %d."
+"带着 %d 的祝福去吧。"
 %E
 %Cp Val 00026
-"Call upon %d when you are in need."
+"在需要时召唤 %d。"
 %E
 %Cp Val 00027
-"Use %o if you can.  It will protect you."
+"如果你能拿到 %o 就使用它。它会保护你。"
 %E
 %Cp Val 00028
-"Magical cold is very effective against %n."
+"魔法寒冷对 %n 非常有效。"
 %E
 %Cp Val 00029
-"To face %n, you will need to be immune to fire."
+"要面对 %n，你需要对火焰免疫。"
 %E
 %Cp Val 00030
-"May %d strengthen your sword-arm."
+"愿 %d 强化你的剑臂。"
 %E
 %Cp Val 00031
-"Trust in %d.  He will not desert you."
+"信任 %d。他不会抛弃你。"
 %E
 %Cp Val 00032
-"It becomes more likely that Ragnarok will come with every passing moment.
-You must hurry, %p."
+"Ragnarok 每过一刻就变得更加可能。
+你必须快点，%p。"
 %E
 %Cp Val 00033
-"If %n can master %o, he will be powerful enough to
-face %d far earlier than is fated.  This must not be!"
+"如果 %n 能掌握 %o，他就会强大到足以
+比命运注定的早得多地面对 %d。这绝不能发生！"
 %E
 %Cp Val 00034
-"Remember your training, %p.  You can succeed."
+"记住你的训练，%p。你可以成功的。"
 %E
 %Cc Val 00035
-The ice and snow gives way to a valley floor.  You %x ahead of you
-a huge round hill surrounded by pools of lava.  This then is the entrance
-to %i.  It looks like you're not going to get in without
-a fight though.
-%E [This is the entrance to %i.]
+冰雪让位给谷底。你 %x 前方一个巨大的
+圆形山丘，周围是熔岩池。这就是
+%i 的入口。不过看起来你不可能不经过一场
+战斗就进去。
+%E [这就是 %i 的入口。]
 %Cp Val 00036
-Once again, you stand before the entrance to %i.
+又一次，你站在 %i 的入口处。
 %E
 %Cc Val 00040
-Through clouds of sulphurous gasses, you %x a rock palisade
-surrounded with a moat of bubbling lava.  You remember the description
-from something that %l said.  This is the lair of %n.
-%E [This is the lair of %n.]
+透过硫磺气体，你 %x 一个岩石栅栏
+被一圈冒泡的熔岩护城河包围。你记得 %l
+说过的描述。这就是 %n 的巢穴。
+%E [这就是 %n 的巢穴。]
 %Cp Val 00041
-Once again, you stand in sight of %ns lair.
+又一次，你站在 %ns 巢穴的视线范围内。
 %E
 %Cc Val 00050
-"So!  %lC has finally sent %ca to challenge me!
+"那么！%lC 终于派 %ca 来挑战我了！
 
-"I thought that mastering %o would enable me to challenge
-%d, but it has shown me that first I must kill you!  So come, little
-%s.  Once I defeat you, I can at last begin the final battle with %d."
-%E ["%oC has shown me that I must kill you."]
+"我以为掌握 %o 会让我能够挑战
+%d，但它向我表明，首先我必须杀了你！所以来吧，小
+%s。一旦我击败了你，我就可以最终开始与 %d 的
+最终决战。"
+%E ["%oC 向我表明我必须杀了你。"]
 %Cp Val 00051
-"Again you challenge me, %r.  Good.  I will kill you now."
+"又一次你挑战我，%r。很好。我现在就杀了你。"
 %E
 %Cp Val 00052
-"Have you not learned yet?  You cannot defeat %n!"
+"你还没学乖吗？你不可能击败 %n！"
 %E
 %Cp Val 00053
-"I will kill you, %c, and wrest %o from your mangled hands."
+"我要杀了你，%c，从你血肉模糊的手中夺走 %o。"
 %E
 %Cp Val 00060
-"I am your death, %c."
+"我就是你的死亡，%c。"
 %E
 %Cp Val 00061
-"You cannot prevail, %r.  I have foreseen your every move."
+"你无法胜利，%r。我已经预见了你的每一个动作。"
 %E
 %Cp Val 00062
-"With you out of the way, Valhalla will be mine for the taking."
+"你一旦出局，Valhalla 就归我所有了。"
 %E
 %Cp Val 00063
-"I killed scores of %ds best when I took %o.
-Do you really think that one %c can stand against me?"
+"当我夺走 %o 时，我杀了 scores of %ds best。
+你真的认为一个 %c 能抵挡我吗？"
 %E
 %Cp Val 00064
-"Who bears the souls of %cP to Valhalla, %r?"
+"谁把 %cP 的灵魂带到 Valhalla，%r？"
 %E
 %Cp Val 00065
-"No, %d cannot help you here."
+"不，%d 在这里帮不了你。"
 %E
 %Cp Val 00066
-"Some instrument of %d you are, %p.  You are a weakling!"
+"你算什么 %d 的工具，%p。你是个弱者！"
 %E
 %Cp Val 00067
-"Never have I seen %ca so clumsy in battle."
+"我从未见过 %ca 在战斗中如此笨拙。"
 %E
 %Cp Val 00068
-"You die now, little %s."
+"你现在就死吧，小 %s。"
 %E
 %Cp Val 00069
-"Your body I destroy now, your soul when my hordes overrun Valhalla!"
+"你的身体我现在就毁灭，你的灵魂当我的大军攻陷 Valhalla 时！"
 %E
 %Cc Val 00070
-As you pick up %o, your mind is suddenly filled with images,
-and you perceive all of the possibilities of each potential choice you
-could make.  As you begin to control and channel your thoughts, you
-realize that you must return %o to %l immediately.
-%E [You must return %o to %l.]
+当你拿起 %o 时，你的脑海中突然充满了图像，
+你感知到你所能做出的每一个潜在选择的
+所有可能性。当你开始控制和引导你的思想时，你
+意识到你必须立即将 %o 归还给 %l。
+%E [你必须将 %o 归还给 %l。]
 %Cc Val 00080
-A look of surprise and horror appears on %ns face.
+%n 的脸上露出惊讶和恐惧的表情。
 
-    "No!!!  %o has lied to me!  I have been misled!"
+    "不！！！%o 欺骗了我！我被误导了！"
 
-Suddenly, %n grasps his head and screams in agony, then dies.
-%E [%nC dies.]
+突然，%n 抱住他的头，痛苦地尖叫，然后死去。
+%E [%nC 死去。]
 %Cc Val 00081
-As you approach, %l rises and touches %o.
+当你走近时，%l 站起身触碰 %o。
 
-"You may take %o with you, %p.  I have removed from
-it the power to foretell the future, for that power no mortal should
-have.  Its other abilities, however, you have at your disposal.
+"你可以带上 %o 与你同行，%p。我已经从
+其中移除了预知未来的力量，因为那种力量不应该由
+凡人来掌握。然而，它的其他能力由你支配。
 
-"You must now begin in %ds name to search for the Amulet of Yendor.
-May your steps be guided by %d, my %S."
-%E [Take %o.  Search for the Amulet.]
-# assumes Orb of Fate (glass object)
+"你现在必须以 %ds 之名开始搜寻 Yendor 护身符。
+愿你的脚步由 %d 指引，我的 %S。"
+%E [带上 %o。搜寻护身符。]
+# 假设是命运宝珠（玻璃物品）
 %Cc Val 00082
-"Careful, %p!  %oC might break, and that would be
-a tragic loss.  You are its keeper now, and the time has come to
-resume your search for the Amulet.  %Z await your
-return through the magic portal that brought you here."
-%E [You are %os keeper now.  Return through the portal and find the Amulet.]
+"小心，%p！%oC 可能会碎，那将是
+一个悲惨的损失。你现在是它的守护者，是时候
+恢复你对护身符的搜寻了。%Z 在
+把你带到这里来的魔法传送门另一端等待你的归来。"
+%E [你现在是 %o 的守护者。穿过传送门找到护身符。]
 %Cp Val 00090
-"Greetings, %p.  I have not been able to pay as much attention to
-your search for the Amulet as I have wished.  How do you fare?"
+"问候你，%p。我一直没能像我期望的那样关注
+你对护身符的搜寻。你进展如何？"
 %E
 %Cc Val 00091
-"Excellent, %p.  I see you have recovered the Amulet!
+"太棒了，%p。我看到你已经夺回了护身符！
 
-"You must take the Amulet to the Great Temple of %d, on the Astral
-Plane.  There you must offer the Amulet to %d.
+"你必须将护身符带到星界位面上 %d 的大神庙。
+在那里你必须将护身符献给 %d。
 
-"Go now, my %S.  I cannot tell you your fate, as the power of the
-Amulet interferes with mine.  I hope for your success."
-%E [Take the Amulet to %ds temple on the Astral Plane and offer it.]
+"现在去吧，我的 %S。我无法告诉你的命运，因为护身符的
+力量干扰了我的。我希望你能成功。"
+%E [将护身符带到星界位面的 %d 神殿并献祭它。]
 #
-#	Wizard
+#	巫师
 #
 %Cc Wiz 00001
-You are suddenly in familiar surroundings.  You notice what appears to
-be a large, squat stone structure nearby.  Wait!  That looks like the
-tower of your former teacher, %l.
+你突然置身于熟悉的环境中。你注意到附近似乎有一个
+又大又矮的石结构。等等！那看起来像是你 former
+老师 %l 的塔。
 
-However, things are not the same as when you were last here.  Mists and
-areas of unexplained darkness surround the tower.  There is movement in
-the shadows.
+然而，一切都和你上次在这里时不一样了。迷雾和
+无法解释的黑暗区域包围着塔。阴影中有动静。
 
-Your teacher would never allow such unaesthetic forms to surround the
-tower...  unless something were dreadfully wrong!
-%E [You have arrived at %ls tower but something is very wrong.]
+你的老师绝不会允许这样不美的形式包围塔……
+除非有什么可怕的事情发生了！
+%E [你到达了 %ls 的塔，但有些事情非常不对劲。]
 %Cp Wiz 00002
-Once again, you are back at %H.
+又一次，你回到了 %H。
 %E
 %Cp Wiz 00003
-You are back at %H.
-You have an odd feeling this may be the last time you ever come here.
+你回到了 %H。
+你有一种奇怪的感觉，这可能是你最后一次来这里。
 %E
 %Cp Wiz 00005
-"Would you happen to have some eye of newt in that overstuffed pack, %s?"
+"你的 overstuffed 背包里碰巧有些 newt 的眼睛吗，%s？"
 %E
 %Cp Wiz 00006
-"Ah, the spell to create the magic portal worked.  Outstanding!"
+"啊，创造魔法传送门的咒语成功了。太棒了！"
 %E
 %Cp Wiz 00007
-"Hurry!  %lC may not survive that casting of the portal spell!"
+"快点！%lC 可能撑不住那次传送门咒语的施放！"
 %E
 %Cp Wiz 00008
-"The spells of %n were just too powerful for us to withstand."
+"%n 的咒语对我们来说太强大了，无法抵挡。"
 %E
 %Cp Wiz 00009
-"I, too, will venture into the world, because %n is but one of
-many evils to be vanquished."
+"我也要 venture 到世界上，因为 %n 只是许多需要被
+vanquished 的邪恶之一。"
 %E
 %Cp Wiz 00010
-"I have some eye of newt to trade, do you have a spare blind-worm's sting?"
+"我有一些 newt 的眼睛可以交易，你有 spare 盲虫的刺吗？"
 %E
 %Cp Wiz 00011
-"The magic portal now seems like it will remain stable for quite some time."
+"魔法传送门现在似乎会稳定很长一段时间。"
 %E
 %Cp Wiz 00012
-"Have you noticed how much stronger %l is since %o was recovered?"
+"你有没有注意到自从 %o 被夺回后 %l 变得多么强大？"
 %E
 %Cp Wiz 00013
-"Thank %d!  We weren't positive you would defeat %n."
+"感谢 %d！我们并不确定你会击败 %n。"
 %E
 %Cp Wiz 00014
-"I, too, will venture into the world, because %n was but one of
-many evils to be vanquished."
+"我也要 venture 到世界上，因为 %n 只是许多需要被
+vanquished 的邪恶之一。"
 %E
 %Cc Wiz 00015
-"Come closer, %p, for my voice falters in my old age.
-Yes, I see that you have come a long way since you went out into the
-world, leaving the safe confines of this tower.  However, I must first
-determine if you have all of the skills required to take on the task
-I require of you."
-%E [You have come a long way, but are you ready for the task I require?]
+"靠近点，%p，因为我年迈声音微弱。
+是的，我看到自从你离开这个塔的安全范围去外面的世界
+磨练以来，你已经走了很长的路。然而，我必须首先
+确定你是否具备我要求你承担的任务所需的
+所有技能。"
+%E [你已经走了很长的路，但你准备好我要求的任务了吗？]
 %Cp Wiz 00016
-"Well, %p, you have returned.  Perhaps you are now ready..."
+"好吧，%p，你回来了。也许你现在准备好了……"
 %E
 %Cp Wiz 00017
-"This is getting tedious, %p, but perseverance is a sign of a true mage.
-I certainly hope that you are truly ready this time!"
+"这越来越乏味了，%p，但 perseverance 是真正法师的标志。
+我当然希望这次你真的准备好了！"
 %E
 %Cc Wiz 00018
-"You fool, %p!  Why did I waste all of those years teaching you
-the esoteric arts?  Get out of here!  I shall find another."
-%E ["Get out of here!"]
+"你这个傻瓜，%p！我为什么要浪费那么多年的时间教你
+秘术？滚出去！我会找另一个人。"
+%E ["滚出去！"]
 %Cc Wiz 00019
-"Alas, %p, you have not yet shown your proficiency as a worthy
-spellcaster.  As %ra, you would surely be overcome in the challenge
-ahead.  Go, now, expand your horizons, and return when you have attained
-renown as %Ra."
-%E [Go; return when you are %Ra.]
+"唉，%p，你还没有展示你作为一名 worthy
+ spellcaster 的熟练程度。作为 %ra，你在前面的挑战中
+ surely 会被 overcome。去吧，扩展你的视野，当你获得
+ %Ra 的声誉时再回来。"
+%E [去吧；当你成为 %Ra 时再回来。]
 %Cc Wiz 00020
-"You amaze me, %p!  How many times did I tell you that the way of a mage
-is an exacting one.  One must use the world with care, lest one leave it
-in ruins and simplify the task of %n.
+"你让我惊讶，%p！我告诉过你多少次，法师之道
+是苛刻的。必须谨慎地使用世界，以免将其毁灭，
+并简化了 %n 的任务。
 
-"You must go back and show your worthiness.  Do not return until you are
-truly ready for this quest.  May %d guide you in this task."
-%E [Go; come back when you are worthy of %d.]
+"你必须回去展示你的 worthiness。在你真正准备好这个任务之前
+不要回来。愿 %d 在这项任务中指引你。"
+%E [去吧；等你值得 %d 时再回来。]
 %Cc Wiz 00021
-"Yes, %p, you truly are ready for this dire task.  Listen,
-carefully, for what I tell you now will be of vital importance.
+"是的，%p，你确实已经准备好接受这项可怕的任务了。听好了，
+因为我要告诉你的事情将至关重要。
 
-"Since you left us to hone your skills in the world, we unexpectedly came
-under attack by the forces of %n.  As you know, we thought
-%n had perished at the end of the last age, but, alas, this was
-not the case.
+"自从你离开我们去世界上磨练技能以来，我们意外地遭到了
+%n 势力的攻击。如你所知，我们认为 %n 在
+上一个时代结束时已经灭亡，但唉，事实并非如此。
 
-"%nC sent an army of abominations against us.  Among them was a
-minion, mindless and ensorcelled, and thus, in the confusion, it was
-able to penetrate our defenses.  Alas, this creature has stolen
-%o and I fear has delivered %oh to %n.
+"%nC 派遣了一支 abominations 大军进攻我们。其中有一个
+被施了魔法的仆从，没有心智，因此在混乱中，它能够
+穿透我们的防御。唉，这个生物偷走了
+%o，我担心已经把它交给了 %n。
 
-"Over the years, I had woven most of my power into this amulet, and thus,
-without it, I have but a shadow of my former power, and I fear that I
-shall soon perish.
+"多年来，我把我的大部分力量编织进了这个护身符，因此，
+没有它，我只有 former 力量的影子，我担心我很快就会灭亡。
 
-"You must travel to %i, and within its dungeons,
-find and overcome %n, and return %o to me.
+"你必须 travel 到 %i，在它的地牢中，
+找到并战胜 %n，并将 %o 还给我。
 
-"Go now, with %d, and complete this quest before it is too late."
-%E [Travel to %i; overcome %n; return with %o.]
+"现在去吧，与 %d 同行，在为时已晚之前完成这个任务。"
+%E [前往 %i；战胜 %n；带回 %o。]
 %Cp Wiz 00025
-"Beware, for %n is immune to most magical attacks."
+"小心，因为 %n 对大多数魔法攻击免疫。"
 %E
 %Cp Wiz 00026
-"To enter %i you must pass many traps."
+"要进入 %i 你必须经过许多陷阱。"
 %E
 %Cp Wiz 00027
-"%nC may be vulnerable to physical attacks."
+"%nC 可能容易受到物理攻击。"
 %E
 %Cp Wiz 00028
-"%d will come to your aid when you call."
+"当你召唤时 %d 会来帮助你。"
 %E
 %Cp Wiz 00029
-"You must utterly destroy %n.  He will pursue you otherwise."
+"你必须彻底毁灭 %n。否则他会一直追击你。"
 %E
 %Cp Wiz 00030
-"%oC is a mighty artifact.  With it you can
-destroy %n."
+"%oC 是一件强大的神器。有了它你可以
+摧毁 %n。"
 %E
 %Cp Wiz 00031
-"Go forth with the blessings of %d."
+"带着 %d 的祝福去吧。"
 %E
 %Cp Wiz 00032
-"I will have my %gP watch for your return."
+"我会让我的 %gP 守望你的归来。"
 %E
 %Cp Wiz 00033
-"Feel free to take any items in that chest that might aid you."
+"随意拿走那个箱子里任何可能帮助你的物品。"
 %E
 %Cp Wiz 00034
-"You will know when %o is near.  Proceed with care!"
+"当你靠近 %o 时你会知道的。小心前行！"
 %E
 %Cp Wiz 00035
-Wisps of fog swirl nearby.  You feel that %ns lair is close.
+雾气缭绕在附近。你感觉到 %ns 的巢穴很近。
 %E
 %Cp Wiz 00036
-You believe that you may once again invade %i.
+你相信你可以再次入侵 %i。
 %E
 %Cp Wiz 00040
-You feel your mentor's presence; perhaps %o is nearby.
+你感觉到导师的存在；也许 %o 就在附近。
 %E
 %Cp Wiz 00041
-The aura of %o tingles at the edge of your perception.
+%o 的气息在你的感知边缘刺痛。
 %E
 %Cp Wiz 00042
-You have returned to %ns lair.
+你回到了 %ns 的巢穴。
 %E
 %Cc Wiz 00050
-"Ah, I recognize you, %p.  So, %l has sent you to steal
-%o from me, hmmm?  Well, %lh is a fool to send such
-a mental weakling against me.
+"啊，我认出你了，%p。那么，%l 派你来从我这里偷走
+%o，是吗？好吧，%lh 真是个傻瓜，竟然派这样一个
+精神弱者来对付我。
 
-"Your destruction, however, should make for good sport.  In the end, you
-shall beg me to kill you!"
-%E ["Your destruction should make for good sport."]
+"不过，你的毁灭应该会很有趣。最终，你会乞求我杀了你！"
+%E ["你的毁灭应该会很有趣。"]
 %Cc Wiz 00051
-"How nice of you to return, %p!  I enjoyed our last meeting.  Are you
-still hungry for more pain?
+"你能回来真好，%p！我很享受我们上次的会面。你还渴望
+更多的痛苦吗？
 
-"Come!  Your soul, like %o, shall soon be mine to command."
-%E ["Your soul shall soon be mine to command."]
+"来吧！你的灵魂，像 %o 一样，很快就会归我指挥。"
+%E ["你的灵魂很快就会归我指挥。"]
 %Cp Wiz 00052
-"I'm sure that your perseverance shall be the subject of innumerable
-ballads, but you shall not be around to hear them, I fear!"
+"我相信你的 perseverance 将成为无数歌谣的主题，但我担心
+你不会在身边听到它们！"
 %E
 %Cp Wiz 00053
-"Thief!  %oC belongs to me, now.  I shall feed
-your living flesh to my minions."
+"小偷！%oC 现在属于我了。我要把你
+活着的肉喂给我的仆从。"
 %E
 %Cp Wiz 00060
-"Your puny powers are no match for me, fool!"
+"你那 puny 的力量对我来说不算什么，傻瓜！"
 %E
 %Cp Wiz 00061
-"When you are defeated, your torment will last for a thousand years."
+"当你被击败时，你的折磨将持续一千年。"
 %E
 %Cp Wiz 00062
-"After your downfall, %p, I shall devour %l for dessert!"
+"你倒下之后，%p，我要把 %l 当甜点吃掉！"
 %E
 %Cp Wiz 00063
-"Are you ready yet to beg for mercy?  I could be lenient..."
+"你准备好乞求怜悯了吗？我可以宽大处理……"
 %E
 %Cp Wiz 00064
-"Your soul shall join the enslaved multitude I command!"
+"你的灵魂将加入我指挥的奴役 multitude！"
 %E
 %Cp Wiz 00065
-"Your lack of will is evident, and you shall die as a result."
+"你意志的缺乏是显而易见的，你将因此死去。"
 %E
 %Cp Wiz 00066
-"Your faith in %d is for naught!  Come, submit to me now!"
+"你对 %d 的信仰是徒劳的！来吧，现在臣服于我！"
 %E
 %Cp Wiz 00067
-"A mere %r is nothing compared to my skill!"
+"一个 mere %r 与我的技能相比什么都不是！"
 %E
 %Cp Wiz 00068
-"So, you are the best hope of %l?  How droll."
+"那么，你就是 %l 最大的希望？真滑稽。"
 %E
 %Cp Wiz 00069
-"Feel my power, %c!  My victory is imminent!"
+"感受我的力量，%c！我的胜利迫在眉睫！"
 %E
 %Cc Wiz 00070
-As you touch %o, its comforting power infuses you
-with new energy.  You feel as if you can detect others' thoughts flowing
-through it.  Although you yearn to wear %o and
-attack the Wizard of Yendor, you know you must return it to its rightful
-owner, %l.
-%E [You feel %os power and know you should return %oh to %l.]
+当你触碰 %o 时，它令人安心的力量
+让你充满新的能量。你感觉仿佛可以探测到他人的思想
+通过它流动。虽然你渴望戴上 %o 并
+攻击 Yendor 巫师，但你知道你必须将它归还给它的合法
+所有者 %l。
+%E [你感觉到 %o 的力量，并知道你应该将 %oh 归还给 %l。]
 %Cc Wiz 00080
-%nC, whose body begins to shrivel up, croaks out:
+%nC 的身体开始枯萎，嘶哑地说：
 
-    "I shall haunt your progress until the end of time.  A thousand
-    curses on you and %l."
+    "我会永远纠缠你的 progress，直到时间的尽头。一千个
+    诅咒降临在你和 %l 身上。"
 
-Then, the body bursts into a cloud of choking dust, and blows away.
-%E [%nC curses you as %nh dies.]
+然后，尸体爆裂成一团呛人的灰尘，随风飘散。
+%E [%nC 诅咒你，然后 %nh 死了。]
 %Cc Wiz 00081
-%lC notices %o in your possession,
-beams at you and says:
+%lC 注意到你手中的 %o，
+对你微笑着说：
 
-    "I knew you could defeat %n and retrieve
-    %o.  We shall never forget this
-    brave service.
+    "我就知道你能击败 %n 并夺回
+    %o。我们永远不会忘记这次
+    勇敢的服务。
 
-    "Take %oh with you in your quest for the Amulet of Yendor.
-    I can sense that it has attuned %oiself to you already.
+    "带上 %oh 与你同行，在你 quest 寻找 Yendor 护身符时。
+    我能感觉到它已经将自己与你调和了。
 
-    "May %d guide you in your quest, and keep you from harm."
-%E [Take %o with you in your quest for the Amulet.]
+    "愿 %d 在你的 quest 中指引你，并保护你免受伤害。"
+%E [带上 %o 与你同行， quest 寻找护身符。]
 %Cc Wiz 00082
-"You are the keeper of %o now.  It is time to
-recover the /other/ Amulet.  %Z await your return through
-the magic portal which brought you here."
-%E [Keep %o, return through the portal to %Z; find the other Amulet.]
+"你现在是 %o 的守护者。是时候夺回
+那个/另一个/护身符了。%Z 在把你带到这里来的
+魔法传送门另一端等待你的归来。"
+%E [保留 %o，穿过传送门回到 %Z；找到另一个护身符。]
 %Cp Wiz 00090
-"Come near, my %S, and share your adventures with me.
-So, have you succeeded in your quest for the Amulet of Yendor?"
+"靠近点，我的 %S，和我分享你的冒险经历。
+那么，你在 quest 寻找 Yendor 护身符的过程中成功了吗？"
 %E
 %Cc Wiz 00091
-"Congratulations, %p.  I always knew that if anyone could succeed
-in defeating the Wizard of Yendor and his minions, it would be you.
+"恭喜你，%p。我一直知道如果有人能成功
+击败 Yendor 巫师和他的手下，那一定是你。
 
-"Go now, and take the Amulet to the Astral Plane.  Once there, present
-the Amulet on the altar of %d.  Along the way you shall pass through
-the four Elemental Planes.  These planes are like nothing you have ever
-experienced before, so be prepared!
+"现在去吧，带上护身符前往星界位面。到了那里，在
+%d 的祭坛上呈上护身符。一路上你将穿越
+四个元素位面。这些位面与你以前经历过的任何东西都不同，
+所以要做好准备！
 
-"For this you were born, %s!  I am very proud of you."
-%E [Take the Amulet to %ds altar on the Astral Plane.]
+"为此你而生，%s！我为你感到非常骄傲。"
+%E [带上护身符前往星界位面的 %d 祭坛。]
 #
-#	General
+#	通用
 #
 %Cc - 00001
-It is written in the Book of %d:
+%d 之书中写道：
 
-    After the Creation, the cruel god Moloch rebelled
-    against the authority of Marduk the Creator.
-    Moloch stole from Marduk the most powerful of all
-    the artifacts of the gods, the Amulet of Yendor,
-    and he hid it in the dark cavities of Gehennom, the
-    Under World, where he now lurks, and bides his time.
+    创世之后，残酷的神 Moloch 反抗
+    造物主 Marduk 的权威。
+    Moloch 从 Marduk 那里偷走了所有
+    神器中最强大的 Yendor 护身符，
+    并将其藏在 Gehennom，地下世界的
+    黑暗洞穴中，他现在潜伏在那里，等待时机。
 
-Your %G %d seeks to possess the Amulet, and with it
-to gain deserved ascendance over the other gods.
+你的 %G %d 渴望拥有护身符，并借此
+获得对其他诸神的应有 ascendence。
 
-You, a newly trained %r, have been heralded
-from birth as the instrument of %d.  You are destined
-to recover the Amulet for your deity, or die in the
-attempt.  Your hour of destiny has come.  For the sake
-of us all:  Go bravely with %d!
-%E [%dC has chosen you to recover the Amulet of Yendor for %dI.]
+你，一个 newly trained %r，从出生起就被预言为
+%d 的工具。你注定要
+为你的神明夺回护身符，或在尝试中死去。
+你的命运时刻已经到来。为了我们所有人的缘故：
+勇敢地与 %d 同行！
+%E [%dC 选择了你来为 %dI 夺回 Yendor 护身符。]
 %Cp - 00002
-You receive a faint telepathic message from %l:
-Your help is urgently needed at %H!
-Look for a ...ic transporter.
-You couldn't quite make out that last message.
+你收到来自 %l 的微弱心灵感应信息：
+你的帮助在 %H  urgently 需要！
+寻找一个……ic 传送器。
+你没能完全听清最后那条信息。
 %E
 %Cp - 00003
-You again sense %l pleading for help.
+你再次感觉到 %l 在祈求帮助。
 %E
 %Cp - 00004
-You again sense %l demanding your attendance.
+你再次感觉到 %l 要求你到场。
 %E
-# Completed the quest by returning with artifact, but not carrying
-# the Bell of Opening; quest leader lets you know that it is needed.
-#[ Should this be role-specific so that each leader has variant text? ]
+# 通过归还神器完成任务，但没有携带
+# 开启之钟；任务领袖让你知道这是必需的。
+#[ 这应该是职业特定的吗，让每个领袖有不同的文本？ ]
 %Cp - 00005
-"The silver bell which was hoarded by %n will be
-essential in locating the Amulet of Yendor."
+"%n 囤积的银铃对于定位 Yendor 护身符
+将是必不可少的。"
 %E
 #
-#	Angelic maledictions.
+#	天使诅咒。
 #
 %Cp - 00010
-"Repent, and thou shalt be saved!"
+"悔改吧，你就会得救！"
 %E
 %Cp - 00011
-"Thou shalt pay for thine insolence!"
+"你将为你傲慢的 insolence 付出代价！"
 %E
 %Cp - 00012
-"Very soon, my child, thou shalt meet thy maker."
+"很快，我的孩子，你就会见到你的造物主。"
 %E
 %Cp - 00013
-"The great %D has sent me to make you pay for your sins!"
+"伟大的 %D 派我来让你为你的罪付出代价！"
 %E
 %Cp - 00014
-"The wrath of %D is now upon you!"
+"%D 的愤怒现在降临到你身上！"
 %E
 %Cp - 00015
-"Thy life belongs to %D now!"
+"你的生命现在属于 %D！"
 %E
 %Cp - 00016
-"Dost thou wish to receive thy final blessing?"
+"你是否希望接受最后的祝福？"
 %E
 %Cp - 00017
-"Thou art but a godless void."
+"你不过是一个没有神的虚空。"
 %E
 %Cp - 00018
-"Thou art not worthy to seek the Amulet."
+"你不配寻求护身符。"
 %E
 %Cp - 00019
-"No one expects the Spanish Inquisition!"
+"没有人预料到西班牙宗教裁判所！"
 %E
 #
-#	Demonic maledictions.
+#	恶魔诅咒。
 #
 %Cp - 00030
-"I first mistook thee for a statue, when I regarded thy head of stone."
+"我起初把你错当成一座雕像，当我看到你的石头脑袋时。"
 %E
 %Cp - 00031
-"Come here often?"
+"常来这里吗？"
 %E
 %Cp - 00032
-"Doth pain excite thee?  Wouldst thou prefer the whip?"
+"痛苦让你兴奋吗？你更喜欢鞭子吗？"
 %E
 %Cp - 00033
-"Thinkest thou it shall tickle as I rip out thy lungs?"
+"你以为我挖出你的肺时会痒吗？"
 %E
 %Cp - 00034
-"Eat slime and die!"
+"吃黏液然后去死吧！"
 %E
 %Cp - 00035
-"Go ahead, fetch thy mama!  I shall wait."
+"去吧，把你妈妈叫来！我会等的。"
 %E
 %Cp - 00036
-"Go play leapfrog with a herd of unicorns!"
+"去和一群独角兽玩跳背游戏吧！"
 %E
 %Cp - 00037
-"Hast thou been drinking, or art thou always so clumsy?"
+"你一直在喝酒，还是你一直都这么笨手笨脚？"
 %E
 %Cp - 00038
-"This time I shall let thee off with a spanking, but let it not happen again."
+"这次我就用打屁股放过你，但不要再发生了。"
 %E
 %Cp - 00039
-"I've met smarter (and prettier) acid blobs."
+"我见过的更聪明（也更漂亮）的酸液团。"
 %E
 %Cp - 00040
-"Look!  Thy bootlace is undone!"
+"看！你的鞋带散了！"
 %E
 %Cp - 00041
-"Mercy!  Dost thou wish me to die of laughter?"
+"怜悯！你想让我笑死吗？"
 %E
 %Cp - 00042
-"Run away!  Live to flee another day!"
+"逃跑吧！活着改天再逃！"
 %E
 %Cp - 00043
-"Thou hadst best fight better than thou canst dress!"
+"你最好打得比你会穿衣更好！"
 %E
 %Cp - 00044
-"Twixt thy cousin and thee, Medusa is the prettier."
+"在你和你表亲之间，美杜莎更漂亮。"
 %E
 %Cp - 00045
-"Methinks thou wert unnaturally stirred by yon corpse back there, eh, varlet?"
+"我觉得你对那边的尸体有不自然的冲动，是吗，恶棍？"
 %E
 %Cp - 00046
-"Up thy nose with a rubber hose!"
+"往你鼻子里塞根橡皮软管！"
 %E
 %Cp - 00047
-"Verily, thy corpse could not smell worse!"
+"说真的，你的尸体不可能更臭了！"
 %E
 %Cp - 00048
-"Wait!  I shall polymorph into a grid bug to give thee a fighting chance!"
+"等等！我会变成一只网格虫来给你一个 fighting chance！"
 %E
 %Cp - 00049
-"Why search for the Amulet?  Thou wouldst but lose it, cretin."
+"为什么要寻找护身符？你只会把它弄丢的，蠢货。"
 %E
 #
-#	Banishment message (for converted hero)
+#	放逐消息（用于转换阵营的英雄）
 #
 %Cc - 00060
-"You have betrayed all those who hold allegiance to %d, as you once did.
-My allegiance to %d holds fast and I cannot condone or accept what you
-have done.
+"你背叛了所有曾经像你一样效忠于 %d 的人。
+我对 %d 的忠诚坚定不移，我无法宽恕或接受你所做的。
 
-Leave this place.  You shall never set foot at %H again.
-That which you seek is now lost forever, for without the Bell of Opening,
-you will never be able to enter the place where he who has the Amulet
-resides.
+离开这个地方。你永远不能再踏足 %H。
+你所追求的东西现在永远失去了，因为没有开启之钟，
+你永远无法进入那个拥有护身符的人所在的地方。
 
-Go now!  You are banished from this place.
-%E [You are banished from %H for betraying your allegiance to %d.]
+现在走吧！你被放逐出这个地方。
+%E [你因背叛对 %d 的忠诚而被放逐出 %H。]
 #
-#	TEST PATTERN
+#	测试模式
 #
 %Cc - 00099
  %p:	return(plname);

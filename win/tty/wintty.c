@@ -148,7 +148,7 @@ static char obuf[BUFSIZ]; /* BUFSIZ is defined in stdio.h */
 #endif
 
 static char winpanicstr[] = "Bad window id %d";
-char defmorestr[] = "--More--";
+char defmorestr[] = "--更多--";
 
 #ifdef CLIPPING
 #if defined(USE_TILES) && defined(MSDOS)
@@ -171,7 +171,7 @@ boolean HE_resets_AS; /* see termcap.c */
 #endif
 
 #if defined(MICRO) || defined(WIN32CON)
-static const char to_continue[] = "to continue";
+static const char to_continue[] = "继续";
 #define getret() getreturn(to_continue)
 #else
 STATIC_DCL void NDECL(getret);
@@ -335,7 +335,7 @@ int sig_unused UNUSED;
                     for (i = WIN_INVEN; i < MAXWIN; i++)
                         if (wins[i] && wins[i]->active) {
                             /* cop-out */
-                            addtopl("Press Return to continue: ");
+                            addtopl("按回车键继续：");
                             break;
                         }
                 (void) fflush(stdout);
@@ -562,7 +562,7 @@ tty_player_selection()
                     /* Pick a random role */
                     k = pick_role(RACE, GEND, ALGN, PICK_RANDOM);
                     if (k < 0) {
-                        tty_putstr(BASE_WINDOW, 0, "Incompatible role!");
+                        tty_putstr(BASE_WINDOW, 0, "职业不兼容！");
                         k = randrole(FALSE);
                     }
                 } else {
@@ -584,7 +584,7 @@ tty_player_selection()
                     if (gotrolefilter())
                         role_menu_extra(RS_filter, win, FALSE);
                     role_menu_extra(ROLE_NONE, win, FALSE); /* quit */
-                    Strcpy(pbuf, "Pick a role or profession");
+                    Strcpy(pbuf, "请选择职业");
                     end_menu(win, pbuf);
                     n = select_menu(win, PICK_ONE, &selected);
                     /*
@@ -644,7 +644,7 @@ tty_player_selection()
                 if (pick4u == 'y' || pick4u == 'a' || RACE == ROLE_RANDOM) {
                     k = pick_race(ROLE, GEND, ALGN, PICK_RANDOM);
                     if (k < 0) {
-                        tty_putstr(BASE_WINDOW, 0, "Incompatible race!");
+                        tty_putstr(BASE_WINDOW, 0, "种族不兼容！");
                         k = randrace(ROLE);
                     }
                 } else { /* pick4u == 'n' */
@@ -683,7 +683,7 @@ tty_player_selection()
                         if (gotrolefilter())
                             role_menu_extra(RS_filter, win, FALSE);
                         role_menu_extra(ROLE_NONE, win, FALSE); /* quit */
-                        Strcpy(pbuf, "Pick a race or species");
+                        Strcpy(pbuf, "请选择种族");
                         end_menu(win, pbuf);
                         n = select_menu(win, PICK_ONE, &selected);
                         if (n > 0) {
@@ -737,7 +737,7 @@ tty_player_selection()
                 if (pick4u == 'y' || pick4u == 'a' || GEND == ROLE_RANDOM) {
                     k = pick_gend(ROLE, RACE, ALGN, PICK_RANDOM);
                     if (k < 0) {
-                        tty_putstr(BASE_WINDOW, 0, "Incompatible gender!");
+                        tty_putstr(BASE_WINDOW, 0, "性别不兼容！");
                         k = randgend(ROLE, RACE);
                     }
                 } else { /* pick4u == 'n' */
@@ -776,7 +776,7 @@ tty_player_selection()
                         if (gotrolefilter())
                             role_menu_extra(RS_filter, win, FALSE);
                         role_menu_extra(ROLE_NONE, win, FALSE); /* quit */
-                        Strcpy(pbuf, "Pick a gender or sex");
+                        Strcpy(pbuf, "请选择性别");
                         end_menu(win, pbuf);
                         n = select_menu(win, PICK_ONE, &selected);
                         if (n > 0) {
@@ -828,7 +828,7 @@ tty_player_selection()
                 if (pick4u == 'y' || pick4u == 'a' || ALGN == ROLE_RANDOM) {
                     k = pick_align(ROLE, RACE, GEND, PICK_RANDOM);
                     if (k < 0) {
-                        tty_putstr(BASE_WINDOW, 0, "Incompatible alignment!");
+                        tty_putstr(BASE_WINDOW, 0, "阵营不兼容！");
                         k = randalign(ROLE, RACE);
                     }
                 } else { /* pick4u == 'n' */
@@ -865,7 +865,7 @@ tty_player_selection()
                         if (gotrolefilter())
                             role_menu_extra(RS_filter, win, FALSE);
                         role_menu_extra(ROLE_NONE, win, FALSE); /* quit */
-                        Strcpy(pbuf, "Pick an alignment or creed");
+                        Strcpy(pbuf, "请选择阵营");
                         end_menu(win, pbuf);
                         n = select_menu(win, PICK_ONE, &selected);
                         if (n > 0) {
@@ -952,20 +952,20 @@ tty_player_selection()
         add_menu(win, NO_GLYPH, &any, 0, 0, ATR_NONE, "", MENU_UNSELECTED);
         /* [ynaq] menu choices */
         any.a_int = 1;
-        add_menu(win, NO_GLYPH, &any, 'y', 0, ATR_NONE, "Yes; start game",
+        add_menu(win, NO_GLYPH, &any, 'y', 0, ATR_NONE, "是；开始游戏",
                  MENU_SELECTED);
         any.a_int = 2;
         add_menu(win, NO_GLYPH, &any, 'n', 0, ATR_NONE,
-                 "No; choose role again", MENU_UNSELECTED);
+                 "否；重新选择", MENU_UNSELECTED);
         if (iflags.renameallowed) {
             any.a_int = 3;
             add_menu(win, NO_GLYPH, &any, 'a', 0, ATR_NONE,
-                     "Not yet; choose another name", MENU_UNSELECTED);
+                     "还没；换个名字", MENU_UNSELECTED);
         }
         any.a_int = -1;
-        add_menu(win, NO_GLYPH, &any, 'q', 0, ATR_NONE, "Quit",
+        add_menu(win, NO_GLYPH, &any, 'q', 0, ATR_NONE, "退出",
                  MENU_UNSELECTED);
-        Sprintf(pbuf, "Is this ok? [yn%sq]", iflags.renameallowed ? "a" : "");
+        Sprintf(pbuf, "这样可以吗？[yn%sq]", iflags.renameallowed ? "a" : "");
         end_menu(win, pbuf);
         n = select_menu(win, PICK_ONE, &selected);
         /* [pick-one menus with a preselected entry behave oddly...] */
@@ -1057,7 +1057,7 @@ reset_role_filtering()
              "Unacceptable alignments", MENU_UNSELECTED);
     setup_algnmenu(win, FALSE, ROLE_NONE, ROLE_NONE, ROLE_NONE);
 
-    end_menu(win, "Pick all that apply");
+    end_menu(win, "选择所有适用的");
     n = select_menu(win, PICK_ANY, &selected);
 
     if (n > 0) {
@@ -1226,14 +1226,14 @@ int role, race, gend;
 void
 tty_askname()
 {
-    static const char who_are_you[] = "Who are you? ";
+    static const char who_are_you[] = "你是谁？ ";
     register int c, ct, tryct = 0;
 
 #ifdef SELECTSAVED
     if (iflags.wc2_selectsaved && !iflags.renameinprogress)
         switch (restore_menu(BASE_WINDOW)) {
         case -1:
-            bail("Until next time then..."); /* quit */
+            bail("下次再见……"); /* quit */
             /*NOTREACHED*/
         case 0:
             break; /* no game chosen; start new game */
@@ -1246,9 +1246,9 @@ tty_askname()
     do {
         if (++tryct > 1) {
             if (tryct > 10)
-                bail("Giving up after 10 tries.\n");
+                bail("尝试了10次后放弃。\n");
             tty_curs(BASE_WINDOW, 1, wins[BASE_WINDOW]->cury - 1);
-            tty_putstr(BASE_WINDOW, 0, "Enter a name for your character...");
+            tty_putstr(BASE_WINDOW, 0, "为你的角色输入一个名字……");
             /* erase previous prompt (in case of ESC after partial response) */
             tty_curs(BASE_WINDOW, 1, wins[BASE_WINDOW]->cury), cl_end();
         }
@@ -1267,7 +1267,7 @@ tty_askname()
             } /* continue outer loop */
 #if defined(WIN32CON)
             if (c == '\003')
-                bail("^C abort.\n");
+                bail("^C 中止。\n");
 #endif
             /* some people get confused when their erase char is not ^H */
             if (c == '\b' || c == '\177') {
@@ -1343,9 +1343,9 @@ getret()
     xputs("\n");
     if (flags.standout)
         standoutbeg();
-    xputs("Hit ");
-    xputs(iflags.cbreak ? "space" : "return");
-    xputs(" to continue: ");
+    xputs("按");
+    xputs(iflags.cbreak ? "空格" : "回车");
+    xputs("继续：");
     if (flags.standout)
         standoutend();
     xwaitforspace(" ");
@@ -2001,7 +2001,7 @@ struct WinDesc *cw;
             Strcat(resp, mapped_menu_cmds);
 
             if (cw->npages > 1)
-                Sprintf(cw->morestr, "(%d of %d)", curr_page + 1,
+                Sprintf(cw->morestr, "(%d/%d)", curr_page + 1,
                         (int) cw->npages);
             else if (msave)
                 Strcpy(cw->morestr, msave);
@@ -2150,7 +2150,7 @@ struct WinDesc *cw;
                 boolean on_curr_page = FALSE;
                 int lineno = 0;
 
-                tty_getlin("Search for:", tmpbuf);
+                tty_getlin("搜索：", tmpbuf);
                 if (!tmpbuf[0] || tmpbuf[0] == '\033')
                     break;
                 Sprintf(searchbuf, "*%s*", tmpbuf);
@@ -2803,7 +2803,7 @@ boolean complain;
 
         if (fd < 0) {
             if (complain)
-                pline("Cannot open %s.", fname);
+                pline("无法打开 %s。", fname);
             else
                 docrt();
             return;
@@ -2815,11 +2815,11 @@ boolean complain;
             (void) close(0);
             if (dup(fd)) {
                 if (complain)
-                    raw_printf("Cannot open %s as stdin.", fname);
+                    raw_printf("无法将 %s 作为标准输入打开。", fname);
             } else {
                 (void) execlp(catmore, "page", (char *) 0);
                 if (complain)
-                    raw_printf("Cannot exec %s.", catmore);
+                    raw_printf("无法执行 %s。", catmore);
             }
             if (complain)
                 sleep(10); /* want to wait_synch() but stdin is gone */
@@ -2845,7 +2845,7 @@ boolean complain;
                 tty_raw_print("");
                 perror(fname);
                 tty_wait_synch();
-                pline("Cannot open \"%s\".", fname);
+                pline("无法打开\"%s\"。", fname);
             } else if (u.ux)
                 docrt();
         } else {
@@ -3056,11 +3056,11 @@ const char *prompt; /* prompt to for menu */
     if (cw->npages > 1) {
         char buf[QBUFSZ];
         /* produce the largest demo string */
-        Sprintf(buf, "(%ld of %ld) ", cw->npages, cw->npages);
+        Sprintf(buf, "(%ld/%ld) ", cw->npages, cw->npages);
         len = strlen(buf);
         cw->morestr = dupstr("");
     } else {
-        cw->morestr = dupstr("(end) ");
+        cw->morestr = dupstr("(完) ");
         len = strlen(cw->morestr);
     }
 
@@ -3187,7 +3187,7 @@ tty_wait_synch()
     } else {
         tty_display_nhwindow(WIN_MAP, FALSE);
         if (ttyDisplay->inmore) {
-            addtopl("--More--");
+            addtopl("--更多--");
             (void) fflush(stdout);
         } else if (ttyDisplay->inread > program_state.gameover) {
             /* this can only happen if we were reading and got interrupted */
@@ -3668,24 +3668,24 @@ static struct condition_t {
     const char *text[3]; /* 3: potential display vals, progressively shorter */
 } conditions[] = {
     /* The sequence order of these matters */
-    { BL_MASK_STONE,    { "Stone",    "Ston",  "Sto" } },
-    { BL_MASK_SLIME,    { "Slime",    "Slim",  "Slm" } },
-    { BL_MASK_STRNGL,   { "Strngl",   "Stngl", "Str" } },
-    { BL_MASK_FOODPOIS, { "FoodPois", "Fpois", "Poi" } },
-    { BL_MASK_TERMILL,  { "TermIll" , "Ill",   "Ill" } },
-    { BL_MASK_BLIND,    { "Blind",    "Blnd",  "Bl"  } },
-    { BL_MASK_DEAF,     { "Deaf",     "Def",   "Df"  } },
-    { BL_MASK_STUN,     { "Stun",     "Stun",  "St"  } },
-    { BL_MASK_CONF,     { "Conf",     "Cnf",   "Cf"  } },
-    { BL_MASK_HALLU,    { "Hallu",    "Hal",   "Hl"  } },
-    { BL_MASK_LEV,      { "Lev",      "Lev",   "Lv"  } },
-    { BL_MASK_FLY,      { "Fly",      "Fly",   "Fl"  } },
-    { BL_MASK_RIDE,     { "Ride",     "Rid",   "Rd"  } },
+    { BL_MASK_STONE,    { "石化",     "石",    "石" } },
+    { BL_MASK_SLIME,    { "粘液",     "粘",    "粘" } },
+    { BL_MASK_STRNGL,   { "窒息",     "窒",    "窒" } },
+    { BL_MASK_FOODPOIS, { "中毒",     "毒",    "毒" } },
+    { BL_MASK_TERMILL,  { "绝症",     "病",    "病" } },
+    { BL_MASK_BLIND,    { "失明",     "盲",    "盲" } },
+    { BL_MASK_DEAF,     { "耳聋",     "聋",    "聋" } },
+    { BL_MASK_STUN,     { "眩晕",     "晕",    "晕" } },
+    { BL_MASK_CONF,     { "混乱",     "混",    "混" } },
+    { BL_MASK_HALLU,    { "幻觉",     "幻",    "幻" } },
+    { BL_MASK_LEV,      { "漂浮",     "漂",    "漂" } },
+    { BL_MASK_FLY,      { "飞行",     "飞",    "飞" } },
+    { BL_MASK_RIDE,     { "骑乘",     "骑",    "骑" } },
 };
 static const char *encvals[3][6] = {
-    { "", "Burdened", "Stressed", "Strained", "Overtaxed", "Overloaded" },
-    { "", "Burden",   "Stress",   "Strain",   "Overtax",   "Overload"   },
-    { "", "Brd",      "Strs",     "Strn",     "Ovtx",      "Ovld"       }
+    { "", "负重",     "重压",     "超负荷",   "极限负重",  "严重超载" },
+    { "", "负重",     "重压",     "超载",     "极限",      "严重"     },
+    { "", "负",       "重",       "超",       "极",        "严"       }
 };
 #define blPAD BL_FLUSH
 #define MAX_PER_ROW 15
