@@ -3290,11 +3290,13 @@ int in_ch;
         /* IBM-compatible displays don't need other stuff */
         (void) putchar(ch);
     } else if (ch & 0x80) {
-        if (!GFlag || HE_resets_AS) {
-            graph_on();
-            GFlag = TRUE;
+        /* For UTF-8 and other 8-bit text, pass through directly
+           instead of treating as graphics character. */
+        if (GFlag) {
+            graph_off();
+            GFlag = FALSE;
         }
-        (void) putchar((ch ^ 0x80)); /* Strip 8th bit */
+        (void) putchar(ch);
     } else {
         if (GFlag) {
             graph_off();
