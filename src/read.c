@@ -199,7 +199,7 @@ doread()
     /* outrumor has its own blindness check */
     if (scroll->otyp == FORTUNE_COOKIE) {
         if (flags.verbose)
-            You("break up the cookie and throw away the pieces.");
+            You("掰开饼干，把碎片扔掉。");
         outrumor(bcsign(scroll), BY_COOKIE);
         if (!Blind)
             u.uconduct.literate++;
@@ -210,13 +210,13 @@ doread()
         const char *endpunct;
 
         if (Blind) {
-            You_cant("feel any Braille writing.");
+            You_cant("摸到任何盲文。");
             return 0;
         }
         /* can't read shirt worn under suit (under cloak is ok though) */
         if (scroll->otyp == T_SHIRT && uarm && scroll == uarmu) {
-            pline("%s shirt is obscured by %s%s.",
-                  scroll->unpaid ? "That" : "Your", shk_your(buf, uarm),
+            pline("%s衬衫被%s%s遮住了。",
+                  scroll->unpaid ? "那件" : "你的", shk_your(buf, uarm),
                   suit_simple_name(uarm));
             return 0;
         }
@@ -231,7 +231,7 @@ doread()
             /* we will be displaying a sentence; need ending punctuation */
             if (ln > 0 && !index(".!?", mesg[ln - 1]))
                 endpunct = ".";
-            pline("It reads:");
+            pline("上面写着：");
         }
         pline("\"%s\"%s", mesg, endpunct);
         return 1;
@@ -254,10 +254,10 @@ doread()
         };
 
         if (Blind) {
-            You("feel the embossed numbers:");
+            You("摸到了凸起的数字：");
         } else {
             if (flags.verbose)
-                pline("It reads:");
+                pline("上面写着：");
             pline("\"%s\"",
                   scroll->oartifact
                       ? card_msgs[SIZE(card_msgs) - 1]
@@ -275,32 +275,32 @@ doread()
         u.uconduct.literate++;
         return 1;
     } else if (scroll->otyp == CAN_OF_GREASE) {
-        pline("This %s has no label.", singular(scroll, xname));
+        pline("这个%s没有标签。", singular(scroll, xname));
         return 0;
     } else if (scroll->otyp == MAGIC_MARKER) {
         if (Blind) {
-            You_cant("feel any Braille writing.");
+            You_cant("摸到任何盲文。");
             return 0;
         }
         if (flags.verbose)
-            pline("It reads:");
-        pline("\"Magic Marker(TM) Red Ink Marker Pen.  Water Soluble.\"");
+            pline("上面写着：");
+        pline("\"Magic Marker(TM) 红色墨水记号笔。水溶性。\"");
         u.uconduct.literate++;
         return 1;
     } else if (scroll->oclass == COIN_CLASS) {
         if (Blind)
-            You("feel the embossed words:");
+            You("摸到了凸起的文字：");
         else if (flags.verbose)
-            You("read:");
-        pline("\"1 Zorkmid.  857 GUE.  In Frobs We Trust.\"");
+            You("阅读：");
+        pline("\"1 佐克密德。857 GUE。我们信任弗洛布斯。\"");
         u.uconduct.literate++;
         return 1;
     } else if (scroll->oartifact == ART_ORB_OF_FATE) {
         if (Blind)
-            You("feel the engraved signature:");
+            You("摸到了雕刻的签名：");
         else
-            pline("It is signed:");
-        pline("\"Odin.\"");
+            pline("署名是：");
+        pline("\"奥丁.\"");
         u.uconduct.literate++;
         return 1;
     } else if (scroll->otyp == CANDY_BAR) {
@@ -315,10 +315,10 @@ doread()
         };
 
         if (Blind) {
-            You_cant("feel any Braille writing.");
+            You_cant("摸到任何盲文。");
             return 0;
         }
-        pline("The wrapper reads: \"%s\".",
+        pline("包装纸上写着：\"%s\"。",
               wrapper_msgs[scroll->o_id % SIZE(wrapper_msgs)]);
         u.uconduct.literate++;
         return 1;
@@ -334,7 +334,7 @@ doread()
         else if (!scroll->dknown)
             what = "formula on the scroll";
         if (what) {
-            pline("Being blind, you cannot read the %s.", what);
+            pline("因为失明，你无法阅读%s。", what);
             return 0;
         }
     }
@@ -380,18 +380,18 @@ doread()
                            && scroll->cursed));
         if (Blind)
             pline(nodisappear
-                      ? "You %s the formula on the scroll."
-                      : "As you %s the formula on it, the scroll disappears.",
-                  silently ? "cogitate" : "pronounce");
+                      ? "你%s了卷轴上的咒语。"
+                      : "当你%s上面的咒语时，卷轴消失了。",
+                  silently ? "冥想" : "念诵");
         else
-            pline(nodisappear ? "You read the scroll."
-                              : "As you read the scroll, it disappears.");
+            pline(nodisappear ? "你阅读了卷轴。"
+                              : "当你阅读卷轴时，它消失了。");
         if (confused) {
             if (Hallucination)
-                pline("Being so trippy, you screw up...");
+                pline("因为太嗨了，你搞砸了……");
             else
-                pline("Being confused, you %s the magic words...",
-                      silently ? "misunderstand" : "mispronounce");
+                pline("因为混乱，你%s了魔法咒语……",
+                      silently ? "误解" : "念错");
         }
     }
     if (!seffects(scroll)) {
@@ -416,7 +416,7 @@ register struct obj *obj;
         pline1(nothing_happens);
     } else {
         /* order matters: message, shop handling, actual transformation */
-        pline("%s briefly.", Yobjnam2(obj, "vibrate"));
+        pline("%s短暂地。", Yobjnam2(obj, "vibrate"));
         costly_alteration(obj, COST_UNCHRG);
         obj->spe = 0;
         if (obj->otyp == OIL_LAMP || obj->otyp == BRASS_LANTERN)
@@ -428,7 +428,7 @@ STATIC_OVL void
 p_glow1(otmp)
 register struct obj *otmp;
 {
-    pline("%s briefly.", Yobjnam2(otmp, Blind ? "vibrate" : "glow"));
+    pline("%s短暂地。", Yobjnam2(otmp, Blind ? "vibrate" : "glow"));
 }
 
 STATIC_OVL void
@@ -436,7 +436,7 @@ p_glow2(otmp, color)
 register struct obj *otmp;
 register const char *color;
 {
-    pline("%s%s%s for a moment.", Yobjnam2(otmp, Blind ? "vibrate" : "glow"),
+    pline("%s%s%s持续了一会儿。", Yobjnam2(otmp, Blind ? "vibrate" : "glow"),
           Blind ? "" : " ", Blind ? "" : hcolor(color));
 }
 
@@ -540,7 +540,7 @@ int curse_bless;
 
         /* destruction depends on current state, not adjustment */
         if (obj->spe > rn2(7) || obj->spe <= -5) {
-            pline("%s momentarily, then %s!", Yobjnam2(obj, "pulsate"),
+            pline("%s持续了一会儿，然后%s！", Yobjnam2(obj, "pulsate"),
                   otense(obj, "explode"));
             if (is_on)
                 Ring_gone(obj);
@@ -550,8 +550,8 @@ int curse_bless;
         } else {
             long mask = is_on ? (obj == uleft ? LEFT_RING : RIGHT_RING) : 0L;
 
-            pline("%s spins %sclockwise for a moment.", Yname2(obj),
-                  s < 0 ? "counter" : "");
+            pline("%s向%s时针方向旋转了一会儿。", Yname2(obj),
+                  s < 0 ? "逆" : "");
             if (s < 0)
                 costly_alteration(obj, COST_DECHNT);
             /* cause attributes and/or properties to be updated */
@@ -596,7 +596,7 @@ int curse_bless;
                             == MAGIC_MARKER) { /* previously recharged */
                 obj->recharged = 1; /* override increment done above */
                 if (obj->spe < 3)
-                    Your("marker seems permanently dried out.");
+                    Your("记号笔似乎永久干涸了。");
                 else
                     pline1(nothing_happens);
             } else if (is_blessed) {
@@ -633,7 +633,7 @@ int curse_bless;
                 stripspe(obj);
                 if (obj->lamplit) {
                     if (!Blind)
-                        pline("%s out!", Tobjnam(obj, "go"));
+                        pline("%s熄灭了！", Tobjnam(obj, "go"));
                     end_burn(obj, TRUE);
                 }
             } else if (is_blessed) {
@@ -709,7 +709,7 @@ int curse_bless;
 
     } else {
     not_chargable:
-        You("have a feeling of loss.");
+        You("有一种失落感。");
     }
 }
 
@@ -965,7 +965,7 @@ boolean showmsg;
 {
     if (!get_valid_stinking_cloud_pos(x,y)) {
         if (showmsg)
-            You("smell rotten eggs.");
+            You("闻到了臭鸡蛋味。");
         return FALSE;
     }
     return TRUE;
@@ -1016,14 +1016,14 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
         known = TRUE;
         if (sobj->spe == 2)
             /* "stamped scroll" created via magic marker--without a stamp */
-            pline("This scroll is marked \"postage due\".");
+            pline("这个卷轴标着\"邮资到付\"。");
         else if (sobj->spe)
             /* scroll of mail obtained from bones file or from wishing;
              * note to the puzzled: the game Larn actually sends you junk
              * mail if you win!
              */
             pline(
-    "This seems to be junk mail addressed to the finder of the Eye of Larn.");
+    "这似乎是寄给拉恩之眼发现者的垃圾邮件。");
         else
             readmail(sobj);
         break;
@@ -1049,10 +1049,10 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
             otmp->oerodeproof = 0; /* for messages */
             if (Blind) {
                 otmp->rknown = FALSE;
-                pline("%s warm for a moment.", Yobjnam2(otmp, "feel"));
+                pline("%s一时感到温暖。", Yobjnam2(otmp, "feel"));
             } else {
                 otmp->rknown = TRUE;
-                pline("%s covered by a %s %s %s!", Yobjnam2(otmp, "are"),
+                pline("%s被一层%s%s%s覆盖！", Yobjnam2(otmp, "are"),
                       scursed ? "mottled" : "shimmering",
                       hcolor(scursed ? NH_BLACK : NH_GOLDEN),
                       scursed ? "glow"
@@ -1060,7 +1060,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
             }
             if (new_erodeproof && (otmp->oeroded || otmp->oeroded2)) {
                 otmp->oeroded = otmp->oeroded2 = 0;
-                pline("%s as good as new!",
+                pline("%s像新的一样！",
                       Yobjnam2(otmp, Blind ? "feel" : "look"));
             }
             if (old_erodeproof && !new_erodeproof) {
@@ -1088,7 +1088,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
         s = scursed ? -otmp->spe : otmp->spe;
         if (s > (special_armor ? 5 : 3) && rn2(s)) {
             otmp->in_use = TRUE;
-            pline("%s violently %s%s%s for a while, then %s.", Yname2(otmp),
+            pline("%s剧烈地%s%s%s持续了一会儿，然后%s。", Yname2(otmp),
                   otense(otmp, Blind ? "vibrate" : "glow"),
                   (!Blind && !same_color) ? " " : "",
                   (Blind || same_color) ? "" : hcolor(scursed ? NH_BLACK
@@ -1106,7 +1106,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
                           : 1;
         if (s >= 0 && Is_dragon_scales(otmp)) {
             /* dragon scales get turned into dragon scale mail */
-            pline("%s merges and hardens!", Yname2(otmp));
+            pline("%s融合并硬化了！", Yname2(otmp));
             setworn((struct obj *) 0, W_ARM);
             /* assumes same order */
             otmp->otyp += GRAY_DRAGON_SCALE_MAIL - GRAY_DRAGON_SCALES;
@@ -1122,7 +1122,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
                 alter_cost(otmp, 0L); /* shop bill */
             break;
         }
-        pline("%s %s%s%s%s for a %s.", Yname2(otmp),
+        pline("%s%s%s%s%s持续了一%s。", Yname2(otmp),
               s == 0 ? "violently " : "",
               otense(otmp, Blind ? "vibrate" : "glow"),
               (!Blind && !same_color) ? " " : "",
@@ -1150,7 +1150,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
 
         if ((otmp->spe > (special_armor ? 5 : 3))
             && (special_armor || !rn2(7)))
-            pline("%s %s.", Yobjnam2(otmp, "suddenly vibrate"),
+            pline("%s%s。", Yobjnam2(otmp, "suddenly vibrate"),
                   Blind ? "again" : "unexpectedly");
         break;
     }
@@ -1186,7 +1186,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
             } else
                 known = TRUE;
         } else { /* armor and scroll both cursed */
-            pline("%s.", Yobjnam2(otmp, "vibrate"));
+            pline("%s。", Yobjnam2(otmp, "vibrate"));
             if (otmp->spe >= -6) {
                 otmp->spe += -1;
                 adj_abon(otmp, -1);
@@ -1198,35 +1198,35 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
     case SPE_CONFUSE_MONSTER:
         if (youmonst.data->mlet != S_HUMAN || scursed) {
             if (!HConfusion)
-                You_feel("confused.");
+                You_feel("混乱了。");
             make_confused(HConfusion + rnd(100), FALSE);
         } else if (confused) {
             if (!sblessed) {
-                Your("%s begin to %s%s.", makeplural(body_part(HAND)),
-                     Blind ? "tingle" : "glow ",
+                Your("%s开始%s%s。", makeplural(body_part(HAND)),
+                     Blind ? "刺痛" : "发光 ",
                      Blind ? "" : hcolor(NH_PURPLE));
                 make_confused(HConfusion + rnd(100), FALSE);
             } else {
-                pline("A %s%s surrounds your %s.",
+                pline("一个%s%s围绕着你的%s。",
                       Blind ? "" : hcolor(NH_RED),
                       Blind ? "faint buzz" : " glow", body_part(HEAD));
                 make_confused(0L, TRUE);
             }
         } else {
             if (!sblessed) {
-                Your("%s%s %s%s.", makeplural(body_part(HAND)),
-                     Blind ? "" : " begin to glow",
-                     Blind ? (const char *) "tingle" : hcolor(NH_RED),
-                     u.umconf ? " even more" : "");
+                Your("%s%s%s%s。", makeplural(body_part(HAND)),
+                     Blind ? "" : " 开始发光",
+                     Blind ? (const char *) "刺痛" : hcolor(NH_RED),
+                     u.umconf ? " 更加" : "");
                 u.umconf++;
             } else {
                 if (Blind)
-                    Your("%s tingle %s sharply.", makeplural(body_part(HAND)),
-                         u.umconf ? "even more" : "very");
+                    Your("%s%s剧烈地刺痛。", makeplural(body_part(HAND)),
+                         u.umconf ? "更加" : "非常");
                 else
-                    Your("%s glow a%s brilliant %s.",
+                    Your("%s发出%s耀眼的%s。",
                          makeplural(body_part(HAND)),
-                         u.umconf ? "n even more" : "", hcolor(NH_RED));
+                         u.umconf ? "更加" : "", hcolor(NH_RED));
                 /* after a while, repeated uses become less effective */
                 if (u.umconf >= 40)
                     u.umconf++;
@@ -1254,16 +1254,16 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
             }
         }
         if (otyp == SCR_SCARE_MONSTER || !ct)
-            You_hear("%s %s.", (confused || scursed) ? "sad wailing"
-                                                     : "maniacal laughter",
-                     !ct ? "in the distance" : "close by");
+            You_hear("%s %s。", (confused || scursed) ? "悲伤的哀号"
+                                                     : "狂笑",
+                     !ct ? "在远处" : "在附近");
         break;
     }
     case SCR_BLANK_PAPER:
         if (Blind)
-            You("don't remember there being any magic words on this scroll.");
+            You("不记得这个卷轴上有任何魔法文字。");
         else
-            pline("This scroll seems to be blank.");
+            pline("这个卷轴似乎是空白的。");
         known = TRUE;
         break;
     case SCR_REMOVE_CURSE:
@@ -1271,13 +1271,13 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
         register struct obj *obj;
 
         You_feel(!Hallucination
-                     ? (!confused ? "like someone is helping you."
-                                  : "like you need some help.")
-                     : (!confused ? "in touch with the Universal Oneness."
-                                  : "the power of the Force against you!"));
+                     ? (!confused ? "好像有人在帮你。"
+                                  : "好像你需要一些帮助。")
+                     : (!confused ? "与宇宙合一产生了联系。"
+                                  : "原力与你为敌！"));
 
         if (scursed) {
-            pline_The("scroll disintegrates.");
+            pline_The("卷轴消散了。");
         } else {
             for (obj = invent; obj; obj = obj->nobj) {
                 long wornmask;
@@ -1342,7 +1342,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
             unpunish();
         if (u.utrap && u.utraptype == TT_BURIEDBALL) {
             buried_ball_to_freedom();
-            pline_The("clasp on your %s vanishes.", body_part(LEG));
+            pline_The("你%s上的扣环消失了。", body_part(LEG));
         }
         update_inventory();
         break;
@@ -1370,17 +1370,17 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
             uwep->oerodeproof = 0; /* for messages */
             if (Blind) {
                 uwep->rknown = FALSE;
-                Your("weapon feels warm for a moment.");
+                Your("武器一时感到温暖。");
             } else {
                 uwep->rknown = TRUE;
-                pline("%s covered by a %s %s %s!", Yobjnam2(uwep, "are"),
+                pline("%s被一层%s%s%s覆盖！", Yobjnam2(uwep, "are"),
                       scursed ? "mottled" : "shimmering",
                       hcolor(scursed ? NH_PURPLE : NH_GOLDEN),
                       scursed ? "glow" : "shield");
             }
             if (new_erodeproof && (uwep->oeroded || uwep->oeroded2)) {
                 uwep->oeroded = uwep->oeroded2 = 0;
-                pline("%s as good as new!",
+                pline("%s像新的一样！",
                       Yobjnam2(uwep, Blind ? "feel" : "look"));
             }
             if (old_erodeproof && !new_erodeproof) {
@@ -1427,12 +1427,12 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
                 }
         }
         if (!results) {
-            pline("Nothing interesting %s.",
-                  !candidates ? "happens" : "seems to happen");
+            pline("没什么有趣的%s。",
+                  !candidates ? "发生" : "似乎发生");
         } else {
-            pline_The("neighborhood %s %sfriendlier.",
-                      vis_results ? "is" : "seems",
-                      (results < 0) ? "un" : "");
+            pline_The("周围变得%s%s友好了。",
+                      vis_results ? "" : "似乎",
+                      (results < 0) ? "不" : "");
             if (vis_results > 0)
                 known = TRUE;
         }
@@ -1440,7 +1440,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
     }
     case SCR_GENOCIDE:
         if (!already_known)
-            You("have found a scroll of genocide!");
+            You("发现了一卷灭绝卷轴！");
         known = TRUE;
         if (sblessed)
             do_class_genocide();
@@ -1486,11 +1486,11 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
         useup(sobj);
         sobj = 0; /* it's gone */
         if (confused)
-            You("identify this as an identify scroll.");
+            You("把这识别为一卷鉴定卷轴。");
         else if (!already_known || !invent)
             /* force feedback now if invent became
                empty after using up this scroll */
-            pline("This is an identify scroll.");
+            pline("这是一卷鉴定卷轴。");
         if (!already_known)
             (void) learnscrolltyp(SCR_IDENTIFY);
         /*FALLTHRU*/
@@ -1508,16 +1508,16 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
             /* when casting a spell we know we're not confused,
                so inventory must be empty (another message has
                already been given above if reading a scroll) */
-            pline("You're not carrying anything to be identified.");
+            pline("你身上没有可鉴定的东西。");
         }
         break;
     case SCR_CHARGING:
         if (confused) {
             if (scursed) {
-                You_feel("discharged.");
+                You_feel("耗尽了。");
                 u.uen = 0;
             } else {
-                You_feel("charged up!");
+                You_feel("充满了能量！");
                 u.uen += d(sblessed ? 6 : 4, 4);
                 if (u.uen > u.uenmax) /* if current energy is already at   */
                     u.uenmax = u.uen; /* or near maximum, increase maximum */
@@ -1529,7 +1529,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
         }
         /* known = TRUE; -- handled inline here */
         if (!already_known) {
-            pline("This is a charging scroll.");
+            pline("这是一卷充能卷轴。");
             learnscroll(sobj);
         }
         /* use it up now to prevent it from showing in the
@@ -1543,11 +1543,11 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
         break;
     case SCR_MAGIC_MAPPING:
         if (level.flags.nommap) {
-            Your("mind is filled with crazy lines!");
+            Your("脑海中充满了疯狂的线条！");
             if (Hallucination)
-                pline("Wow!  Modern art.");
+                pline("哇！现代艺术。");
             else
-                Your("%s spins in bewilderment.", body_part(HEAD));
+                Your("%s困惑地旋转。", body_part(HEAD));
             make_confused(HConfusion + rnd(30), FALSE);
             break;
         }
@@ -1564,19 +1564,19 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
         /*FALLTHRU*/
     case SPE_MAGIC_MAPPING:
         if (level.flags.nommap) {
-            Your("%s spins as %s blocks the spell!", body_part(HEAD),
+            Your("%s旋转着，因为%s阻挡了法术！", body_part(HEAD),
                  something);
             make_confused(HConfusion + rnd(30), FALSE);
             break;
         }
-        pline("A map coalesces in your mind!");
+        pline("一张地图在你脑海中成形！");
         cval = (scursed && !confused);
         if (cval)
             HConfusion = 1; /* to screw up map */
         do_mapping();
         if (cval) {
             HConfusion = 0; /* restore */
-            pline("Unfortunately, you can't grasp the details.");
+            pline("不幸的是，你无法掌握细节。");
         }
         break;
     case SCR_AMNESIA:
@@ -1584,14 +1584,14 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
         forget((!sblessed ? ALL_SPELLS : 0)
                | (!confused || scursed ? ALL_MAP : 0));
         if (Hallucination) /* Ommmmmm! */
-            Your("mind releases itself from mundane concerns.");
+            Your("心灵从世俗的烦恼中解脱出来。");
         else if (!strncmpi(plname, "Maud", 4))
             pline(
-          "As your mind turns inward on itself, you forget everything else.");
+          "当你的心灵转向内在时，你忘记了其他一切。");
         else if (rn2(2))
-            pline("Who was that Maud person anyway?");
+            pline("那个叫莫德的人到底是谁？");
         else
-            pline("Thinking of Maud you forget everything else.");
+            pline("想着莫德，你忘记了其他一切。");
         exercise(A_WIS, FALSE);
         break;
     case SCR_FIRE: {
@@ -1610,26 +1610,26 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
             if (Fire_resistance) {
                 shieldeff(u.ux, u.uy);
                 if (!Blind)
-                    pline("Oh, look, what a pretty fire in your %s.",
+                    pline("哦，看，你的%s上多么漂亮的火焰。",
                           makeplural(body_part(HAND)));
                 else
-                    You_feel("a pleasant warmth in your %s.",
+                    You_feel("你的%s感到一阵宜人的温暖。",
                              makeplural(body_part(HAND)));
             } else {
-                pline_The("scroll catches fire and you burn your %s.",
+                pline_The("卷轴着火了，你灼伤了你的%s。",
                           makeplural(body_part(HAND)));
                 losehp(1, "scroll of fire", KILLED_BY_AN);
             }
             break;
         }
         if (Underwater) {
-            pline_The("%s around you vaporizes violently!", hliquid("water"));
+            pline_The("你周围的%s剧烈蒸发了！", hliquid("water"));
         } else {
             if (sblessed) {
                 if (!already_known)
-                    pline("This is a scroll of fire!");
+                    pline("这是一卷火焰卷轴！");
                 dam *= 5;
-                pline("Where do you want to center the explosion?");
+                pline("你想把爆炸中心放在哪里？");
                 getpos_sethilite(display_stinking_cloud_positions,
                                  get_valid_stinking_cloud_pos);
                 (void) getpos(&cc, TRUE, "the desired position");
@@ -1640,7 +1640,7 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
                 }
             }
             if (cc.x == u.ux && cc.y == u.uy) {
-                pline_The("scroll erupts in a tower of flame!");
+                pline_The("卷轴爆发出一座火焰塔！");
                 iflags.last_msg = PLNMSG_TOWER_OF_FLAME; /* for explode() */
                 burn_away_slime();
             }
@@ -1657,10 +1657,10 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
 
             /* Identify the scroll */
             if (u.uswallow)
-                You_hear("rumbling.");
+                You_hear("隆隆声。");
             else
-                pline_The("%s rumbles %s you!", ceiling(u.ux, u.uy),
-                          sblessed ? "around" : "above");
+                pline_The("%s在你%s轰隆作响！", ceiling(u.ux, u.uy),
+                          sblessed ? "周围" : "上方");
             known = 1;
             sokoban_guilt();
 
@@ -1682,13 +1682,13 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
             if (!sblessed) {
                 drop_boulder_on_player(confused, !scursed, TRUE, FALSE);
             } else if (!nboulders)
-                pline("But nothing else happens.");
+                pline("但除此之外什么也没发生。");
         }
         break;
     case SCR_PUNISHMENT:
         known = TRUE;
         if (confused || sblessed) {
-            You_feel("guilty.");
+            You_feel("有罪。");
             break;
         }
         punish(sobj);
@@ -1697,10 +1697,10 @@ struct obj *sobj; /* scroll, or fake spellbook object for scroll-like spell */
         coord cc;
 
         if (!already_known)
-            You("have found a scroll of stinking cloud!");
+            You("发现了一卷臭云卷轴！");
         known = TRUE;
-        pline("Where do you want to center the %scloud?",
-              already_known ? "stinking " : "");
+        pline("你想把%s云中心放在哪里？",
+              already_known ? "臭" : "");
         cc.x = u.ux;
         cc.y = u.uy;
         getpos_sethilite(display_stinking_cloud_positions,
@@ -1746,15 +1746,15 @@ boolean confused, helmet_protects, byu, skip_uswallow;
     otmp2->owt = weight(otmp2);
     if (!amorphous(youmonst.data) && !Passes_walls
         && !noncorporeal(youmonst.data) && !unsolid(youmonst.data)) {
-        You("are hit by %s!", doname(otmp2));
+        You("被%s击中了！", doname(otmp2));
         dmg = dmgval(otmp2, &youmonst) * otmp2->quan;
         if (uarmh && helmet_protects) {
             if (is_metallic(uarmh)) {
-                pline("Fortunately, you are wearing a hard helmet.");
+                pline("幸运的是，你戴着坚固的头盔。");
                 if (dmg > 2)
                     dmg = 2;
             } else if (flags.verbose) {
-                pline("%s does not protect you.", Yname2(uarmh));
+                pline("%s没有保护你。", Yname2(uarmh));
             }
         }
     } else
@@ -1793,11 +1793,11 @@ boolean confused, byu;
         int mdmg;
 
         if (cansee(mtmp->mx, mtmp->my)) {
-            pline("%s is hit by %s!", Monnam(mtmp), doname(otmp2));
+            pline("%s被%s击中了！", Monnam(mtmp), doname(otmp2));
             if (mtmp->minvis && !canspotmon(mtmp))
                 map_invisible(mtmp->mx, mtmp->my);
         } else if (u.uswallow && mtmp == u.ustuck)
-            You_hear("something hit %s %s over your %s!",
+            You_hear("有东西击中了你%s%s上方的%s！",
                      s_suffix(mon_nam(mtmp)), mbodypart(mtmp, STOMACH),
                      body_part(HEAD));
 
@@ -1805,15 +1805,15 @@ boolean confused, byu;
         if (helmet) {
             if (is_metallic(helmet)) {
                 if (canspotmon(mtmp))
-                    pline("Fortunately, %s is wearing a hard helmet.",
+                    pline("幸运的是，%s戴着坚固的头盔。",
                           mon_nam(mtmp));
                 else if (!Deaf)
-                    You_hear("a clanging sound.");
+                    You_hear("当啷一声。");
                 if (mdmg > 2)
                     mdmg = 2;
             } else {
                 if (canspotmon(mtmp))
-                    pline("%s's %s does not protect %s.", Monnam(mtmp),
+                    pline("%s的%s没有保护%s。", Monnam(mtmp),
                           xname(helmet), mhim(mtmp));
             }
         }
@@ -1822,7 +1822,7 @@ boolean confused, byu;
             if (byu) {
                 killed(mtmp);
             } else {
-                pline("%s is killed.", Monnam(mtmp));
+                pline("%s被杀了。", Monnam(mtmp));
                 mondied(mtmp);
             }
         } else {
@@ -1886,7 +1886,7 @@ int chg; /* recharging */
     /* inflict damage and destroy the wand */
     dmg = d(n, k);
     obj->in_use = TRUE; /* in case losehp() is fatal (or --More--^C) */
-    pline("%s %s explodes!", Yname2(obj), expl);
+    pline("%s%s爆炸了！", Yname2(obj), expl);
     losehp(Maybe_Half_Phys(dmg), "exploding wand", KILLED_BY_AN);
     useup(obj);
     /* obscure side-effect */
@@ -1940,13 +1940,13 @@ struct obj *obj;
 
         if (!Blind) {
             if (u.uswallow) {
-                pline("It seems even darker in here than before.");
+                pline("这里似乎比以前更黑了。");
             } else {
                 if (uwep && artifact_light(uwep) && uwep->lamplit)
-                    pline("Suddenly, the only light left comes from %s!",
+                    pline("突然，唯一的光亮来自%s！",
                           the(xname(uwep)));
                 else
-                    You("are surrounded by darkness!");
+                    You("被黑暗包围了！");
             }
         }
 
@@ -1959,14 +1959,14 @@ struct obj *obj;
             if (Blind)
                 ; /* no feedback */
             else if (is_animal(u.ustuck->data))
-                pline("%s %s is lit.", s_suffix(Monnam(u.ustuck)),
+                pline("%s%s被点亮了。", s_suffix(Monnam(u.ustuck)),
                       mbodypart(u.ustuck, STOMACH));
             else if (is_whirly(u.ustuck->data))
-                pline("%s shines briefly.", Monnam(u.ustuck));
+                pline("%s短暂地闪耀。", Monnam(u.ustuck));
             else
-                pline("%s glistens.", Monnam(u.ustuck));
+                pline("%s闪闪发光。", Monnam(u.ustuck));
         } else if (!Blind)
-            pline("A lit field surrounds you!");
+            pline("一片明亮的区域包围了你！");
     }
 
     /* No-op when swallowed or in water */
@@ -2069,9 +2069,9 @@ do_class_genocide()
         if (!goodcnt && class != mons[urole.malenum].mlet
             && class != mons[urace.malenum].mlet) {
             if (gonecnt)
-                pline("All such monsters are already nonexistent.");
+                pline("所有这类怪物已经不存在了。");
             else if (immunecnt || class == S_invisible)
-                You("aren't permitted to genocide such monsters.");
+                You("不被允许灭绝这类怪物。");
             else if (wizard && buf[0] == '*') {
                 register struct monst *mtmp, *mtmp2;
 
@@ -2083,11 +2083,11 @@ do_class_genocide()
                     mongone(mtmp);
                     gonecnt++;
                 }
-                pline("Eliminated %d monster%s.", gonecnt, plur(gonecnt));
+                pline("消灭了%d个怪物%s。", gonecnt, plur(gonecnt));
                 return;
             } else
-                pline("That %s does not represent any monster.",
-                      strlen(buf) == 1 ? "symbol" : "response");
+                pline("那个%s不代表任何怪物。",
+                      strlen(buf) == 1 ? "符号" : "回答");
             continue;
         }
 
@@ -2109,12 +2109,12 @@ do_class_genocide()
                     reset_rndmonst(i);
                     kill_genocided_monsters();
                     update_inventory(); /* eggs & tins */
-                    pline("Wiped out all %s.", nam);
+                    pline("灭绝了所有%s。", nam);
                     if (Upolyd && i == u.umonnum) {
                         u.mh = -1;
                         if (Unchanging) {
                             if (!feel_dead++)
-                                You("die.");
+                                You("死了。");
                             /* finish genociding this class of
                                monsters before ultimately dying */
                             gameover = TRUE;
@@ -2128,16 +2128,16 @@ do_class_genocide()
                         u.uhp = -1;
                         if (Upolyd) {
                             if (!feel_dead++)
-                                You_feel("%s inside.", udeadinside());
+                                You_feel("%s在体内。", udeadinside());
                         } else {
                             if (!feel_dead++)
-                                You("die.");
+                                You("死了。");
                             gameover = TRUE;
                         }
                     }
                 } else if (mvitals[i].mvflags & G_GENOD) {
                     if (!gameover)
-                        pline("All %s are already nonexistent.", nam);
+                        pline("所有%s已经不存在了。", nam);
                 } else if (!gameover) {
                     /* suppress feedback about quest beings except
                        for those applicable to our own role */
@@ -2159,8 +2159,8 @@ do_class_genocide()
                         if (i == PM_HIGH_PRIEST)
                             uniq = FALSE;
 
-                        You("aren't permitted to genocide %s%s.",
-                            (uniq && !named) ? "the " : "",
+                        You("不被允许灭绝%s%s。",
+                            (uniq && !named) ? "" : "",
                             (uniq || named) ? mons[i].mname : nam);
                     }
                 }
@@ -2223,8 +2223,8 @@ int how;
 
             mndx = name_to_mon(buf);
             if (mndx == NON_PM || (mvitals[mndx].mvflags & G_GENOD)) {
-                pline("Such creatures %s exist in this world.",
-                      (mndx == NON_PM) ? "do not" : "no longer");
+                pline("这种生物%s存在于这个世界上。",
+                      (mndx == NON_PM) ? "不" : "不再");
                 continue;
             }
             ptr = &mons[mndx];
@@ -2247,8 +2247,8 @@ int how;
                      * aren't supposed to be hampered by deafness....
                      */
                     if (flags.verbose)
-                        pline("A thunderous voice booms through the caverns:");
-                    verbalize("No, mortal!  That will not be done.");
+                        pline("一个雷鸣般的声音在洞穴中回荡：");
+                    verbalize("不，凡人！那不会被允许。");
                 }
                 continue;
             }
@@ -2277,7 +2277,7 @@ int how;
     if (how & REALLY) {
         /* setting no-corpse affects wishing and random tin generation */
         mvitals[mndx].mvflags |= (G_GENOD | G_NOCORPSE);
-        pline("Wiped out %s%s.", which,
+        pline("灭绝了%s%s。", which,
               (*which != 'a') ? buf : makeplural(buf));
 
         if (killplayer) {
@@ -2309,7 +2309,7 @@ int how;
             /* KMH -- Unchanging prevents rehumanization */
             if (Upolyd && ptr != youmonst.data) {
                 delayed_killer(POLYMORPH, killer.format, killer.name);
-                You_feel("%s inside.", udeadinside());
+                You_feel("%s在体内。", udeadinside());
             } else
                 done(GENOCIDED);
         } else if (ptr == youmonst.data) {
@@ -2334,7 +2334,7 @@ int how;
             /* accumulated 'cnt' doesn't take groups into account;
                assume bringing in new mon(s) didn't remove any old ones */
             cnt = monster_census(FALSE) - census;
-            pline("Sent in %s%s.", (cnt > 1) ? "some " : "",
+            pline("召唤了%s%s。", (cnt > 1) ? "一些" : "",
                   (cnt > 1) ? makeplural(buf) : an(buf));
         } else
             pline1(nothing_happens);
@@ -2350,16 +2350,16 @@ struct obj *sobj;
 
     /* KMH -- Punishment is still okay when you are riding */
     if (!reuse_ball)
-        You("are being punished for your misbehavior!");
+        You("因为你的恶行而受到惩罚！");
     if (Punished) {
-        Your("iron ball gets heavier.");
+        Your("铁球变得更重了。");
         uball->owt += IRON_BALL_W_INCR * (1 + sobj->cursed);
         return;
     }
     if (amorphous(youmonst.data) || is_whirly(youmonst.data)
         || unsolid(youmonst.data)) {
         if (!reuse_ball) {
-            pline("A ball and chain appears, then falls away.");
+            pline("一个铁球和锁链出现了，然后掉了下来。");
             dropy(mkobj(BALL_CLASS, TRUE));
         } else {
             dropy(reuse_ball);
@@ -2638,7 +2638,7 @@ create_particular()
             break;
 
         /* no good; try again... */
-        pline("I've never heard of such monsters.");
+        pline("我从未听说过这样的怪物。");
     } while (--tryct > 0);
 
     if (!tryct)

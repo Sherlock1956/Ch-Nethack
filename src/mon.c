@@ -334,7 +334,7 @@ unsigned corpseflags;
     case PM_BLACK_UNICORN:
         if (mtmp->mrevived && rn2(2)) {
             if (canseemon(mtmp))
-                pline("%s recently regrown horn crumbles to dust.",
+                pline("%s刚长出来的角碎成了尘土。",
                       s_suffix(Monnam(mtmp)));
         } else {
             obj = mksobj_at(UNICORN_HORN, x, y, TRUE, FALSE);
@@ -524,7 +524,7 @@ register struct monst *mtmp;
         int dam = d(2, 6);
 
         if (cansee(mtmp->mx, mtmp->my))
-            pline("%s rusts.", Monnam(mtmp));
+            pline("%s生锈了。", Monnam(mtmp));
         mtmp->mhp -= dam;
         if (mtmp->mhpmax > dam)
             mtmp->mhpmax -= dam;
@@ -572,10 +572,10 @@ register struct monst *mtmp;
                 mtmp->mhp -= 1;
                 if (DEADMONSTER(mtmp)) {
                     if (cansee(mtmp->mx, mtmp->my))
-                        pline("%s surrenders to the fire.", Monnam(mtmp));
+                        pline("%s在火焰中毁灭。", Monnam(mtmp));
                     mondead(mtmp);
                 } else if (cansee(mtmp->mx, mtmp->my))
-                    pline("%s burns slightly.", Monnam(mtmp));
+                    pline("%s被轻微烧伤了。", Monnam(mtmp));
             }
             if (!DEADMONSTER(mtmp)) {
                 (void) fire_damage_chain(mtmp->minvent, FALSE, FALSE,
@@ -600,15 +600,15 @@ register struct monst *mtmp;
             }
             if (cansee(mtmp->mx, mtmp->my)) {
                 if (context.mon_moving)
-                    pline("%s drowns.", Monnam(mtmp));
+                    pline("%s溺死了。", Monnam(mtmp));
                 else
                     /* hero used fire to melt ice that monster was on */
-                    You("drown %s.", mon_nam(mtmp));
+                    You("溺死了%s。", mon_nam(mtmp));
             }
             if (u.ustuck && u.uswallow && u.ustuck == mtmp) {
                 /* This can happen after a purple worm plucks you off a
                    flying steed while you are over water. */
-                pline("%s sinks as %s rushes in and flushes you out.",
+                pline("%s沉下去，%s涌入并将你冲了出来。",
                       Monnam(mtmp), hliquid("water"));
             }
             if (context.mon_moving)
@@ -892,19 +892,19 @@ register struct monst *mtmp;
             && touch_artifact(otmp, mtmp)) {
             if (mtmp->data == &mons[PM_RUST_MONSTER] && otmp->oerodeproof) {
                 if (canseemon(mtmp) && flags.verbose) {
-                    pline("%s eats %s!", Monnam(mtmp),
+                    pline("%s吃了%s！", Monnam(mtmp),
                           distant_name(otmp, doname));
                 }
                 /* The object's rustproofing is gone now */
                 otmp->oerodeproof = 0;
                 mtmp->mstun = 1;
                 if (canseemon(mtmp) && flags.verbose) {
-                    pline("%s spits %s out in disgust!", Monnam(mtmp),
+                    pline("%s恶心地吐出了%s！", Monnam(mtmp),
                           distant_name(otmp, doname));
                 }
             } else {
                 if (cansee(mtmp->mx, mtmp->my) && flags.verbose)
-                    pline("%s eats %s!", Monnam(mtmp),
+                    pline("%s吃了%s！", Monnam(mtmp),
                           distant_name(otmp, doname));
                 else if (flags.verbose)
                     You_hear("a crunching sound.");
@@ -1031,12 +1031,12 @@ struct monst *mtmp;
             ++count;
             if (cansee(mtmp->mx, mtmp->my)) {
                 if (flags.verbose)
-                    pline("%s eats %s!", Monnam(mtmp),
+                    pline("%s吃了%s！", Monnam(mtmp),
                           distant_name(otmp, doname));
                 /* give this one even if !verbose */
                 if (otmp->oclass == SCROLL_CLASS
                     && !strcmpi(OBJ_DESCR(objects[otmp->otyp]), "YUM YUM"))
-                    pline("Yum%c", otmp->blessed ? '!' : '.');
+                    pline("好吃%c", otmp->blessed ? '!' : '.');
             } else {
                 if (flags.verbose)
                     You_hear("a slurping sound.");
@@ -1110,7 +1110,7 @@ register struct monst *mtmp;
         add_to_minv(mtmp, gold);
         if (cansee(mtmp->mx, mtmp->my)) {
             if (flags.verbose && !mtmp->isgd)
-                pline("%s picks up some %s.", Monnam(mtmp),
+                pline("%s拾起了一些%s。", Monnam(mtmp),
                       mat_idx == GOLD ? "gold" : "money");
             newsym(mtmp->mx, mtmp->my);
         }
@@ -1887,18 +1887,18 @@ struct monst *mtmp;
          * Nor do you check invisibility, because glowing and
          * disintegrating amulets are always visible. */
         if (cansee(mtmp->mx, mtmp->my)) {
-            pline("But wait...");
-            pline("%s medallion begins to glow!", s_suffix(Monnam(mtmp)));
+            pline("但是等等……");
+            pline("%s的护身符开始发光！", s_suffix(Monnam(mtmp)));
             makeknown(AMULET_OF_LIFE_SAVING);
             /* amulet is visible, but monster might not be */
             if (canseemon(mtmp)) {
                 if (attacktype(mtmp->data, AT_EXPL)
                     || attacktype(mtmp->data, AT_BOOM))
-                    pline("%s reconstitutes!", Monnam(mtmp));
+                    pline("%s重新组成了！", Monnam(mtmp));
                 else
-                    pline("%s looks much better!", Monnam(mtmp));
+                    pline("%s看起来好多了！", Monnam(mtmp));
             }
-            pline_The("medallion crumbles to dust!");
+            pline_The("护身符碎成了尘土！");
         }
         m_useup(mtmp, lifesave);
         /* equip replacement amulet, if any, on next move */
@@ -1917,7 +1917,7 @@ struct monst *mtmp;
         if (!surviver) {
             /* genocided monster can't be life-saved */
             if (cansee(mtmp->mx, mtmp->my))
-                pline("Unfortunately, %s is still genocided...",
+                pline("不幸的是，%s仍然被灭绝了……",
                       mon_nam(mtmp));
             mtmp->mhp = 0;
         }
@@ -2082,7 +2082,7 @@ boolean was_swallowed; /* digestion */
 
     if (mdat == &mons[PM_VLAD_THE_IMPALER] || mdat->mlet == S_LICH) {
         if (cansee(mon->mx, mon->my) && !was_swallowed)
-            pline("%s body crumbles into dust.", s_suffix(Monnam(mon)));
+            pline("%s的身体碎成了尘土。", s_suffix(Monnam(mon)));
         return FALSE;
     }
 
@@ -2108,9 +2108,9 @@ boolean was_swallowed; /* digestion */
                         mondied(magr);
                     if (DEADMONSTER(magr)) { /* maybe lifesaved */
                         if (canspotmon(magr))
-                            pline("%s rips open!", Monnam(magr));
+                            pline("%s被撕裂了！", Monnam(magr));
                     } else if (canseemon(magr))
-                        pline("%s seems to have indigestion.", Monnam(magr));
+                        pline("%s似乎消化不良。", Monnam(magr));
                 }
 
                 return FALSE;
@@ -2291,7 +2291,7 @@ int how;
         mondied(mdef);
 
     if (be_sad && DEADMONSTER(mdef))
-        You("have a sad feeling for a moment, then it passes.");
+        You("一时感到悲伤，然后过去了。");
 }
 
 void
@@ -2399,7 +2399,7 @@ int xkill_flags; /* 1: suppress message, 2: suppress corpse, 4: pacifist */
          */
         stoned = FALSE;
         if (!cansee(x, y) && !vamp_rise_msg)
-            pline("Maybe not...");
+            pline("也许不行……");
         return;
     }
 
@@ -2466,7 +2466,7 @@ int xkill_flags; /* 1: suppress message, 2: suppress corpse, 4: pacifist */
         && u.ualign.type != A_CHAOTIC) {
         HTelepat &= ~INTRINSIC;
         change_luck(-2);
-        You("murderer!");
+        You("凶手！");
         if (Blind && !Blind_telepat)
             see_monsters(); /* Can't sense monsters any more. */
     }
@@ -2474,7 +2474,7 @@ int xkill_flags; /* 1: suppress message, 2: suppress corpse, 4: pacifist */
         change_luck(-1);
     if (is_unicorn(mdat) && sgn(u.ualign.type) == sgn(mdat->maligntyp)) {
         change_luck(-5);
-        You_feel("guilty...");
+        You_feel("有罪……");
     }
 
     /* give experience points */
@@ -2485,16 +2485,16 @@ int xkill_flags; /* 1: suppress message, 2: suppress corpse, 4: pacifist */
     /* adjust alignment points */
     if (mtmp->m_id == quest_status.leader_m_id) { /* REAL BAD! */
         adjalign(-(u.ualign.record + (int) ALIGNLIM / 2));
-        pline("That was %sa bad idea...",
+        pline("那是%s个坏主意……",
               u.uevent.qcompleted ? "probably " : "");
     } else if (mdat->msound == MS_NEMESIS) { /* Real good! */
         adjalign((int) (ALIGNLIM / 4));
     } else if (mdat->msound == MS_GUARDIAN) { /* Bad */
         adjalign(-(int) (ALIGNLIM / 8));
         if (!Hallucination)
-            pline("That was probably a bad idea...");
+            pline("那可能是个坏主意……");
         else
-            pline("Whoopsie-daisy!");
+            pline("哎呎！");
     } else if (mtmp->ispriest) {
         adjalign((p_coaligned(mtmp)) ? -2 : 2);
         /* cancel divine protection for killing your priest */
@@ -2525,13 +2525,13 @@ struct monst *mtmp;
     if (mtmp->data->mlet == S_GOLEM) {
         /* it's a golem, and not a stone golem */
         if (canseemon(mtmp))
-            pline("%s solidifies...", Monnam(mtmp));
+            pline("%s凝固了……", Monnam(mtmp));
         if (newcham(mtmp, &mons[PM_STONE_GOLEM], FALSE, FALSE)) {
             if (canseemon(mtmp))
-                pline("Now it's %s.", an(mtmp->data->mname));
+                pline("现在它是%s了。", an(mtmp->data->mname));
         } else {
             if (canseemon(mtmp))
-                pline("... and returns to normal.");
+                pline("……然后恢复正常。");
         }
     } else
         impossible("Can't polystone %s!", a_monnam(mtmp));
@@ -2586,7 +2586,7 @@ struct monst *mtmp;
             else
                 mtmp->cham = mndx;
             if (canspotmon(mtmp)) {
-                pline("%s rises from the %s with renewed agility!",
+                pline("%s从%s中站起，重新获得了敏捷！",
                       Amonnam(mtmp), surface(mtmp->mx, mtmp->my));
             }
             newsym(mtmp->mx, mtmp->my);
@@ -2657,7 +2657,7 @@ struct monst *mon;
         m1 = m2 = m3 = m4 = m5 = zm = (struct monst *) 0;
         if (!msgmv || (moves - msgmv) > 200L) {
             if (!msgmv || rn2(2))
-                You_feel("besieged.");
+                You_feel("被包围了。");
             msgmv = moves;
         }
         /*
@@ -2860,7 +2860,7 @@ struct monst *mtmp;
 {
     if (mtmp->data->msound == MS_SHRIEK) {
         if (!Deaf) {
-            pline("%s shrieks.", Monnam(mtmp));
+            pline("%s尖叫了。", Monnam(mtmp));
             stop_occupation();
         }
         if (!rn2(10)) {
@@ -2896,7 +2896,7 @@ boolean via_attack;
         /* only hypocritical if monster is vulnerable to Elbereth (or
            peaceful--not vulnerable but attacking it is hypocritical) */
         && (onscary(u.ux, u.uy, mtmp) || mtmp->mpeaceful)) {
-        You_feel("like a hypocrite.");
+        You_feel("像个伪君子。");
         /* AIS: Yes, I know alignment penalties and bonuses aren't balanced
            at the moment. This is about correct relative to other "small"
            penalties; it should be fairly large, as attacking while standing
@@ -2908,7 +2908,7 @@ boolean via_attack;
         adjalign((u.ualign.record > 5) ? -5 : -rnd(5));
 
         if (!Blind)
-            pline("The engraving beneath you fades.");
+            pline("你脚下的刻字消退了。");
         del_engr_at(u.ux, u.uy);
     }
 
@@ -2928,7 +2928,7 @@ boolean via_attack;
         adjalign(-1); /* attacking peaceful monsters is bad */
     if (couldsee(mtmp->mx, mtmp->my)) {
         if (humanoid(mtmp->data) || mtmp->isshk || mtmp->isgd)
-            pline("%s gets angry!", Monnam(mtmp));
+            pline("%s生气了！", Monnam(mtmp));
         else if (flags.verbose && !Deaf)
             growl(mtmp);
     }
@@ -2981,7 +2981,7 @@ boolean via_attack;
 
                 if (humanoid(mon->data) || mon->isshk || mon->ispriest) {
                     if (is_watch(mon->data)) {
-                        verbalize("Halt!  You're under arrest!");
+                        verbalize("站住！你被逮捕了！");
                         (void) angry_guards(!!Deaf);
                     } else {
                         if (!rn2(5)) {
@@ -3004,7 +3004,7 @@ boolean via_attack;
                             mon->mpeaceful = 0;
                             adjalign(-1);
                             if (!exclaimed)
-                                pline("%s gets angry!", Monnam(mon));
+                                pline("%s生气了！", Monnam(mon));
                         }
                     }
                 } else if (mon->data->mlet == mtmp->data->mlet
@@ -3587,7 +3587,7 @@ struct monst *mon;
                 mndx = NON_PM;
             }
 
-            pline("It can't become that.");
+            pline("它不能变成那个。");
         } while (--tryct > 0);
 
         if (!tryct)
@@ -3834,13 +3834,13 @@ boolean msg;      /* "The oldmon turns into a newmon!" */
         /* oldname was capitalized above; newname will be lower case */
         if (!strcmpi(newname, "it")) { /* can't see or sense it now */
             if (!!strcmpi(oldname, "it")) /* could see or sense it before */
-                pline("%s disappears!", oldname);
+                pline("%s消失了！", oldname);
             (void) usmellmon(mdat);
         } else { /* can see or sense it now */
             if (!strcmpi(oldname, "it")) /* couldn't see or sense it before */
-                pline("%s appears!", upstart(newname));
+                pline("%s出现了！", upstart(newname));
             else
-                pline("%s turns into %s!", oldname, newname);
+                pline("%s变成了%s！", oldname, newname);
         }
     }
 
@@ -4058,7 +4058,7 @@ int damtype, dam;
             if (mon->mhp > mon->mhpmax)
                 mon->mhp = mon->mhpmax;
             if (cansee(mon->mx, mon->my))
-                pline("%s seems healthier.", Monnam(mon));
+                pline("%s看起来更健康了。", Monnam(mon));
         }
     }
 }
@@ -4158,14 +4158,14 @@ struct permonst *mdat;
         switch (mndx) {
         case PM_ROTHE:
         case PM_MINOTAUR:
-            You("notice a bovine smell.");
+            You("闻到一股牛的气味。");
             msg_given = TRUE;
             break;
         case PM_CAVEMAN:
         case PM_CAVEWOMAN:
         case PM_BARBARIAN:
         case PM_NEANDERTHAL:
-            You("smell body odor.");
+            You("闻到体臭。");
             msg_given = TRUE;
             break;
         /*
@@ -4188,7 +4188,7 @@ struct permonst *mdat;
         case PM_WERERAT:
         case PM_WEREWOLF:
         case PM_OWLBEAR:
-            You("detect an odor reminiscent of an animal's den.");
+            You("检测到一股像是动物窝的气味。");
             msg_given = TRUE;
             break;
         /*
@@ -4196,16 +4196,16 @@ struct permonst *mdat;
             break;
         */
         case PM_STEAM_VORTEX:
-            You("smell steam.");
+            You("闻到水蒸气。");
             msg_given = TRUE;
             break;
         case PM_GREEN_SLIME:
-            pline("%s stinks.", Something);
+            pline("%s很臭。", Something);
             msg_given = TRUE;
             break;
         case PM_VIOLET_FUNGUS:
         case PM_SHRIEKER:
-            You("smell mushrooms.");
+            You("闻到蘑菇的味道。");
             msg_given = TRUE;
             break;
         /* These are here to avoid triggering the
@@ -4223,35 +4223,35 @@ struct permonst *mdat;
         if (nonspecific)
             switch (mdat->mlet) {
             case S_DOG:
-                You("notice a dog smell.");
+                You("闻到狗的气味。");
                 msg_given = TRUE;
                 break;
             case S_DRAGON:
-                You("smell a dragon!");
+                You("闻到一股龙的气息！");
                 msg_given = TRUE;
                 break;
             case S_FUNGUS:
-                pline("%s smells moldy.", Something);
+                pline("%s闻起来有霉味。", Something);
                 msg_given = TRUE;
                 break;
             case S_UNICORN:
-                You("detect a%s odor reminiscent of a stable.",
+                You("检测到一股%s像是马厢的气味。",
                     (mndx == PM_PONY) ? "n" : " strong");
                 msg_given = TRUE;
                 break;
             case S_ZOMBIE:
-                You("smell rotting flesh.");
+                You("闻到腐烂的肉臭味。");
                 msg_given = TRUE;
                 break;
             case S_EEL:
-                You("smell fish.");
+                You("闻到鱼的味道。");
                 msg_given = TRUE;
                 break;
             case S_ORC:
                 if (maybe_polyd(is_orc(youmonst.data), Race_if(PM_ORC)))
-                    You("notice an attractive smell.");
+                    You("闻到一股迷人的气味。");
                 else
-                    pline("A foul stench makes you feel a little nauseated.");
+                    pline("一股恶臭让你感觉有点恶心。");
                 msg_given = TRUE;
                 break;
             default:

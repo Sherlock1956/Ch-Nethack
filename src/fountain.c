@@ -38,7 +38,7 @@ dowatersnakes()
 
     if (!(mvitals[PM_WATER_MOCCASIN].mvflags & G_GONE)) {
         if (!Blind)
-            pline("An endless stream of %s pours forth!",
+            pline("源源不断的%s涌了出来！",
                   Hallucination ? makeplural(rndmonnam(NULL)) : "snakes");
         else
             You_hear("%s hissing!", something);
@@ -48,7 +48,7 @@ dowatersnakes()
                 && t_at(mtmp->mx, mtmp->my))
                 (void) mintrap(mtmp);
     } else
-        pline_The("fountain bubbles furiously for a moment, then calms.");
+        pline_The("喷泉猛烈地冒了一会儿泡，然后平静了下来。");
 }
 
 /* Water demon */
@@ -61,14 +61,14 @@ dowaterdemon()
         if ((mtmp = makemon(&mons[PM_WATER_DEMON], u.ux, u.uy,
                             NO_MM_FLAGS)) != 0) {
             if (!Blind)
-                You("unleash %s!", a_monnam(mtmp));
+                You("释放了%s！", a_monnam(mtmp));
             else
-                You_feel("the presence of evil.");
+                You_feel("邪恶的存在。");
 
             /* Give those on low levels a (slightly) better chance of survival
              */
             if (rnd(100) > (80 + level_difficulty())) {
-                pline("Grateful for %s release, %s grants you a wish!",
+                pline("感谢%s的释放，%s赐予你一个愿望！",
                       mhis(mtmp), mhe(mtmp));
                 /* give a wish and discard the monster (mtmp set to null) */
                 mongrantswish(&mtmp);
@@ -76,7 +76,7 @@ dowaterdemon()
                 (void) mintrap(mtmp);
         }
     } else
-        pline_The("fountain bubbles furiously for a moment, then calms.");
+        pline_The("喷泉猛烈地冒了一会儿泡，然后平静了下来。");
 }
 
 /* Water Nymph */
@@ -89,14 +89,14 @@ dowaternymph()
         && (mtmp = makemon(&mons[PM_WATER_NYMPH], u.ux, u.uy,
                            NO_MM_FLAGS)) != 0) {
         if (!Blind)
-            You("attract %s!", a_monnam(mtmp));
+            You("吸引了%s！", a_monnam(mtmp));
         else
             You_hear("a seductive voice.");
         mtmp->msleeping = 0;
         if (t_at(mtmp->mx, mtmp->my))
             (void) mintrap(mtmp);
     } else if (!Blind)
-        pline("A large bubble rises to the surface and pops.");
+        pline("一个大泡泡浮上水面并破裂了。");
     else
         You_hear("a loud pop.");
 }
@@ -111,9 +111,9 @@ int drinking;
     do_clear_area(u.ux, u.uy, 7, gush, (genericptr_t) &madepool);
     if (!madepool) {
         if (drinking)
-            Your("thirst is quenched.");
+            Your("口渴得到了缓解。");
         else
-            pline("Water sprays all over you.");
+            pline("水喷了你一身。");
     }
 }
 
@@ -134,7 +134,7 @@ genericptr_t poolcnt;
         return;
 
     if (!((*(int *) poolcnt)++))
-        pline("Water gushes forth from the overflowing fountain!");
+        pline("水从溢出的喷泉中喷涌而出！");
 
     /* Put a pool at x, y */
     levl[x][y].typ = POOL, levl[x][y].flags = 0;
@@ -153,9 +153,9 @@ STATIC_OVL void
 dofindgem()
 {
     if (!Blind)
-        You("spot a gem in the sparkling waters!");
+        You("在波光粼粼的水中发现了一颗宝石！");
     else
-        You_feel("a gem here!");
+        You_feel("这里有一颗宝石！");
     (void) mksobj_at(rnd_class(DILITHIUM_CRYSTAL, LUCKSTONE - 1), u.ux, u.uy,
                      FALSE, FALSE);
     SET_FOUNTAIN_LOOTED(u.ux, u.uy);
@@ -181,10 +181,10 @@ boolean isyou;
                 if (is_watch(mtmp->data) && couldsee(mtmp->mx, mtmp->my)
                     && mtmp->mpeaceful) {
                     if (!Deaf) {
-                        pline("%s yells:", Amonnam(mtmp));
-                        verbalize("Hey, stop using that fountain!");
+                        pline("%s喊道：", Amonnam(mtmp));
+                        verbalize("嗨，别再用那个喷泉了！");
                     } else {
-                        pline("%s earnestly %s %s %s!",
+                        pline("%s真诚地%s%s%s！",
                               Amonnam(mtmp),
                               nolimbs(mtmp->data) ? "shakes" : "waves",
                               mhis(mtmp),
@@ -197,7 +197,7 @@ boolean isyou;
             }
             /* You can see or hear this effect */
             if (!mtmp)
-                pline_The("flow reduces to a trickle.");
+                pline_The("水流变成了涓涓细流。");
             return;
         }
         if (isyou && wizard) {
@@ -208,7 +208,7 @@ boolean isyou;
         levl[x][y].typ = ROOM, levl[x][y].flags = 0;
         levl[x][y].blessedftn = 0;
         if (cansee(x, y))
-            pline_The("fountain dries up!");
+            pline_The("喷泉干涸了！");
         /* The location is seen if the hero/monster is invisible
            or felt if the hero is blind. */
         newsym(x, y);
@@ -233,7 +233,7 @@ drinkfountain()
     if (mgkftn && u.uluck >= 0 && fate >= 10) {
         int i, ii, littleluck = (u.uluck < 4);
 
-        pline("Wow!  This makes you feel great!");
+        pline("哇！这让你感觉棒极了！");
         /* blessed restore ability */
         for (ii = 0; ii < A_MAX; ii++)
             if (ABASE(ii) < AMAX(ii)) {
@@ -249,14 +249,14 @@ drinkfountain()
                 i = 0;
         }
         display_nhwindow(WIN_MESSAGE, FALSE);
-        pline("A wisp of vapor escapes the fountain...");
+        pline("一缕水汽从喷泉中逸出……");
         exercise(A_WIS, TRUE);
         levl[u.ux][u.uy].blessedftn = 0;
         return;
     }
 
     if (fate < 10) {
-        pline_The("cool draught refreshes you.");
+        pline_The("清凉的饮水让你精神一振。");
         u.uhunger += rnd(10); /* don't choke on water */
         newuhs(FALSE);
         if (mgkftn)
@@ -264,21 +264,21 @@ drinkfountain()
     } else {
         switch (fate) {
         case 19: /* Self-knowledge */
-            You_feel("self-knowledgeable...");
+            You_feel("充满了自知之明……");
             display_nhwindow(WIN_MESSAGE, FALSE);
             enlightenment(MAGICENLIGHTENMENT, ENL_GAMEINPROGRESS);
             exercise(A_WIS, TRUE);
-            pline_The("feeling subsides.");
+            pline_The("感觉消退了。");
             break;
         case 20: /* Foul water */
-            pline_The("water is foul!  You gag and vomit.");
+            pline_The("水很脏！你恶心得咕吐了。");
             morehungry(rn1(20, 11));
             vomit();
             break;
         case 21: /* Poisonous */
-            pline_The("water is contaminated!");
+            pline_The("水被污染了！");
             if (Poison_resistance) {
-                pline("Perhaps it is runoff from the nearby %s farm.",
+                pline("也许这是附近%s农场的径流水。",
                       fruitname(FALSE));
                 losehp(rnd(4), "unrefrigerated sip of juice", KILLED_BY_AN);
                 break;
@@ -296,7 +296,7 @@ drinkfountain()
         case 24: /* Curse an item */ {
             register struct obj *obj, *nextobj;
 
-            pline("This water's no good!");
+            pline("这水不好！");
             morehungry(rn1(20, 11));
             exercise(A_CON, FALSE);
             for (obj = invent; obj; obj = nextobj) {
@@ -309,14 +309,14 @@ drinkfountain()
         case 25: /* See invisible */
             if (Blind) {
                 if (Invisible) {
-                    You("feel transparent.");
+                    You("变得透明了。");
                 } else {
-                    You("feel very self-conscious.");
-                    pline("Then it passes.");
+                    You("变得非常不自在。");
+                    pline("然后这种感觉就过去了。");
                 }
             } else {
                 You_see("an image of someone stalking you.");
-                pline("But it disappears.");
+                pline("但它消失了。");
             }
             HSee_invisible |= FROMOUTSIDE;
             newsym(u.ux, u.uy);
@@ -339,7 +339,7 @@ drinkfountain()
         {
             register struct monst *mtmp;
 
-            pline("This %s gives you bad breath!",
+            pline("这%s让你口臭！",
                   hliquid("water"));
             for (mtmp = fmon; mtmp; mtmp = mtmp->nmon) {
                 if (DEADMONSTER(mtmp))
@@ -352,7 +352,7 @@ drinkfountain()
             dogushforth(TRUE);
             break;
         default:
-            pline("This tepid %s is tasteless.",
+            pline("这微温的%s淡而无味。",
                   hliquid("water"));
             break;
         }
@@ -376,9 +376,9 @@ register struct obj *obj;
         && !exist_artifact(LONG_SWORD, artiname(ART_EXCALIBUR))) {
         if (u.ualign.type != A_LAWFUL) {
             /* Ha!  Trying to cheat her. */
-            pline("A freezing mist rises from the %s and envelopes the sword.",
+            pline("一股冰冷的雾气从%s升起，包裹住了剑。",
                   hliquid("water"));
-            pline_The("fountain disappears!");
+            pline_The("喷泉消失了！");
             curse(obj);
             if (obj->spe > -6 && !rn2(3))
                 obj->spe--;
@@ -388,8 +388,8 @@ register struct obj *obj;
             /* The lady of the lake acts! - Eric Backus */
             /* Be *REAL* nice */
             pline(
-              "From the murky depths, a hand reaches up to bless the sword.");
-            pline("As the hand retreats, the fountain disappears!");
+              "从浑浊的深处，一只手伸出来祝福这把剑。");
+            pline("当那只手缩回去时，喷泉消失了！");
             obj = oname(obj, artiname(ART_EXCALIBUR));
             discover_artifact(ART_EXCALIBUR);
             bless(obj);
@@ -426,10 +426,10 @@ register struct obj *obj;
     case 20: /* Uncurse the item */
         if (obj->cursed) {
             if (!Blind)
-                pline_The("%s glows for a moment.", hliquid("water"));
+                pline_The("%s闪耀了一会儿。", hliquid("water"));
             uncurse(obj);
         } else {
-            pline("A feeling of loss comes over you.");
+            pline("一种失落感笼罩了你。");
         }
         break;
     case 21: /* Water Demon */
@@ -451,13 +451,13 @@ register struct obj *obj;
         dogushforth(FALSE);
         break;
     case 26: /* Strange feeling */
-        pline("A strange tingling runs up your %s.", body_part(ARM));
+        pline("一阵奇怪的刺痛感从你的%s传来。", body_part(ARM));
         break;
     case 27: /* Strange feeling */
-        You_feel("a sudden chill.");
+        You_feel("一阵寒意。");
         break;
     case 28: /* Strange feeling */
-        pline("An urge to take a bath overwhelms you.");
+        pline("一股强烈的洗澡冲动笼罩了你。");
         {
             long money = money_cnt(invent);
             struct obj *otmp;
@@ -476,7 +476,7 @@ register struct obj *obj;
                         if (!otmp->quan)
                             delobj(otmp);
                     }
-                You("lost some of your money in the fountain!");
+                You("在喷泉里丢了一些钱！");
                 CLEAR_FOUNTAIN_LOOTED(u.ux, u.uy);
                 exercise(A_WIS, FALSE);
             }
@@ -494,7 +494,7 @@ register struct obj *obj;
                                    + 1) * 2) + 5),
                       u.ux, u.uy);
         if (!Blind)
-            pline("Far below you, you see coins glistening in the %s.",
+            pline("在你下方的深处，你看到硬币在%s中闪闪发光。",
                   hliquid("water"));
         exercise(A_WIS, TRUE);
         newsym(u.ux, u.uy);
@@ -509,7 +509,7 @@ breaksink(x, y)
 int x, y;
 {
     if (cansee(x, y) || (x == u.ux && y == u.uy))
-        pline_The("pipes break!  Water spurts out!");
+        pline_The("水管破裂了！水喷涌而出！");
     level.flags.nsinks--;
     levl[x][y].typ = FOUNTAIN, levl[x][y].looted = 0;
     levl[x][y].blessedftn = 0;
@@ -530,26 +530,26 @@ drinksink()
     }
     switch (rn2(20)) {
     case 0:
-        You("take a sip of very cold %s.", hliquid("water"));
+        You("喝了一口非常冰冷的%s。", hliquid("water"));
         break;
     case 1:
-        You("take a sip of very warm %s.", hliquid("water"));
+        You("喝了一口非常温热的%s。", hliquid("water"));
         break;
     case 2:
-        You("take a sip of scalding hot %s.", hliquid("water"));
+        You("喝了一口滚烫的%s。", hliquid("water"));
         if (Fire_resistance)
-            pline("It seems quite tasty.");
+            pline("味道似乎很不错。");
         else
             losehp(rnd(6), "sipping boiling water", KILLED_BY);
         /* boiling water burns considered fire damage */
         break;
     case 3:
         if (mvitals[PM_SEWER_RAT].mvflags & G_GONE)
-            pline_The("sink seems quite dirty.");
+            pline_The("水槽看起来很脏。");
         else {
             mtmp = makemon(&mons[PM_SEWER_RAT], u.ux, u.uy, NO_MM_FLAGS);
             if (mtmp)
-                pline("Eek!  There's %s in the sink!",
+                pline("呎呎！水槽里有%s！",
                       (Blind || !canspotmon(mtmp)) ? "something squirmy"
                                                    : a_monnam(mtmp));
         }
@@ -563,7 +563,7 @@ drinksink()
             }
         } while (!otmp);
         otmp->cursed = otmp->blessed = 0;
-        pline("Some %s liquid flows from the faucet.",
+        pline("一些%s液体从水龙头流了出来。",
               Blind ? "odd" : hcolor(OBJ_DESCR(objects[otmp->otyp])));
         otmp->dknown = !(Blind || Hallucination);
         otmp->quan++;       /* Avoid panic upon useup() */
@@ -573,37 +573,37 @@ drinksink()
         break;
     case 5:
         if (!(levl[u.ux][u.uy].looted & S_LRING)) {
-            You("find a ring in the sink!");
+            You("在水槽里发现了一枚戒指！");
             (void) mkobj_at(RING_CLASS, u.ux, u.uy, TRUE);
             levl[u.ux][u.uy].looted |= S_LRING;
             exercise(A_WIS, TRUE);
             newsym(u.ux, u.uy);
         } else
-            pline("Some dirty %s backs up in the drain.", hliquid("water"));
+            pline("一些肮%s在排水管中倒流。", hliquid("water"));
         break;
     case 6:
         breaksink(u.ux, u.uy);
         break;
     case 7:
-        pline_The("%s moves as though of its own will!", hliquid("water"));
+        pline_The("%s好像在自行移动！", hliquid("water"));
         if ((mvitals[PM_WATER_ELEMENTAL].mvflags & G_GONE)
             || !makemon(&mons[PM_WATER_ELEMENTAL], u.ux, u.uy, NO_MM_FLAGS))
-            pline("But it quiets down.");
+            pline("但它平静了下来。");
         break;
     case 8:
-        pline("Yuk, this %s tastes awful.", hliquid("water"));
+        pline("呎，这%s尝起来糟透了。", hliquid("water"));
         more_experienced(1, 0);
         newexplevel();
         break;
     case 9:
-        pline("Gaggg... this tastes like sewage!  You vomit.");
+        pline("呗……这尝起来像污水！你咕吐了。");
         morehungry(rn1(30 - ACURR(A_CON), 11));
         vomit();
         break;
     case 10:
-        pline("This %s contains toxic wastes!", hliquid("water"));
+        pline("这%s含有有毒废物！", hliquid("water"));
         if (!Unchanging) {
-            You("undergo a freakish metamorphosis!");
+            You("经历了一次怪异的变形！");
             polyself(0);
         }
         break;
@@ -616,12 +616,12 @@ drinksink()
         break;
     case 19:
         if (Hallucination) {
-            pline("From the murky drain, a hand reaches up... --oops--");
+            pline("从浑浊的排水管中，一只手伸了出来……——呎呎——");
             break;
         }
         /*FALLTHRU*/
     default:
-        You("take a sip of %s %s.",
+        You("喝了一口%s%s。",
             rn2(3) ? (rn2(2) ? "cold" : "warm") : "hot",
             hliquid("water"));
     }

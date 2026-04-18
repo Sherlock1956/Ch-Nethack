@@ -25,20 +25,20 @@
  * God names use a leading underscore to flag goddesses.
  */
 const struct Role roles[] = {
-    { { "Archeologist", 0 },
-      { { "Digger", 0 },
-        { "Field Worker", 0 },
-        { "Investigator", 0 },
-        { "Exhumer", 0 },
-        { "Excavator", 0 },
-        { "Spelunker", 0 },
-        { "Speleologist", 0 },
-        { "Collector", 0 },
-        { "Curator", 0 } },
-      "Quetzalcoatl", "Camaxtli", "Huhetotl", /* Central American */
+    { { "考古学家", 0 },
+      { { "发掘者", 0 },
+        { "野外工作者", 0 },
+        { "调查员", 0 },
+        { "发掘师", 0 },
+        { "挖掘者", 0 },
+        { "洞穴探险者", 0 },
+        { "洞穴学家", 0 },
+        { "收藏家", 0 },
+        { "馆长", 0 } },
+      "魁札尔科亚特尔", "卡马斯特利", "胡赫托特尔", /* Central American */
       "Arc",
-      "the College of Archeology",
-      "the Tomb of the Toltec Kings",
+      "考古学院",
+      "托尔特克王陵",
       PM_ARCHEOLOGIST,
       NON_PM,
       NON_PM,
@@ -67,20 +67,20 @@ const struct Role roles[] = {
       A_INT,
       SPE_MAGIC_MAPPING,
       -4 },
-    { { "Barbarian", 0 },
-      { { "Plunderer", "Plunderess" },
-        { "Pillager", 0 },
-        { "Bandit", 0 },
-        { "Brigand", 0 },
-        { "Raider", 0 },
-        { "Reaver", 0 },
-        { "Slayer", 0 },
-        { "Chieftain", "Chieftainess" },
-        { "Conqueror", "Conqueress" } },
-      "Mitra", "Crom", "Set", /* Hyborian */
+    { { "野蛮人", 0 },
+      { { "掠夺者", "掠夺者" },
+        { "劫掠者", 0 },
+        { "强盗", 0 },
+        { "匪徒", 0 },
+        { "袭击者", 0 },
+        { "洗劫者", 0 },
+        { "杀手", 0 },
+        { "酋长", "酋长" },
+        { "征服者", "征服者" } },
+      "密特拉", "克朗", "赛特", /* Hyborian */
       "Bar",
-      "the Camp of the Duali Tribe",
-      "the Duali Oasis",
+      "杜阿里部落营地",
+      "杜阿里绿洲",
       PM_BARBARIAN,
       NON_PM,
       NON_PM,
@@ -109,20 +109,20 @@ const struct Role roles[] = {
       A_INT,
       SPE_HASTE_SELF,
       -4 },
-    { { "Caveman", "Cavewoman" },
-      { { "Troglodyte", 0 },
-        { "Aborigine", 0 },
-        { "Wanderer", 0 },
-        { "Vagrant", 0 },
-        { "Wayfarer", 0 },
-        { "Roamer", 0 },
-        { "Nomad", 0 },
-        { "Rover", 0 },
-        { "Pioneer", 0 } },
-      "Anu", "_Ishtar", "Anshar", /* Babylonian */
+    { { "穴居人", "穴居女人" },
+      { { "穴居人", 0 },
+        { "土著", 0 },
+        { "流浪者", 0 },
+        { "漂泊者", 0 },
+        { "旅人", 0 },
+        { "漫游者", 0 },
+        { "游牧民", 0 },
+        { "游荡者", 0 },
+        { "拓荒者", 0 } },
+      "阿努", "_伊什塔尔", "安沙尔", /* Babylonian */
       "Cav",
-      "the Caves of the Ancestors",
-      "the Dragon's Lair",
+      "先祖洞穴",
+      "龙之巢穴",
       PM_CAVEMAN,
       PM_CAVEWOMAN,
       PM_LITTLE_DOG,
@@ -151,20 +151,20 @@ const struct Role roles[] = {
       A_INT,
       SPE_DIG,
       -4 },
-    { { "Healer", 0 },
-      { { "Rhizotomist", 0 },
-        { "Empiric", 0 },
-        { "Embalmer", 0 },
-        { "Dresser", 0 },
-        { "Medicus ossium", "Medica ossium" },
-        { "Herbalist", 0 },
-        { "Magister", "Magistra" },
-        { "Physician", 0 },
-        { "Chirurgeon", 0 } },
-      "_Athena", "Hermes", "Poseidon", /* Greek */
+    { { "治疗师", 0 },
+      { { "采药人", 0 },
+        { "经验医师", 0 },
+        { "防腐师", 0 },
+        { "包扎师", 0 },
+        { "正骨师", "正骨师" },
+        { "草药师", 0 },
+        { "医师长", "医师长" },
+        { "医师", 0 },
+        { "外科医师", 0 } },
+      "_雅典娜", "赫尔墨斯", "波塞冬", /* Greek */
       "Hea",
-      "the Temple of Epidaurus",
-      "the Temple of Coeus",
+      "埃皮达鲁斯神庙",
+      "科俄斯神庙",
       PM_HEALER,
       NON_PM,
       NON_PM,
@@ -192,20 +192,20 @@ const struct Role roles[] = {
       A_WIS,
       SPE_CURE_SICKNESS,
       -4 },
-    { { "Knight", 0 },
-      { { "Gallant", 0 },
-        { "Esquire", 0 },
-        { "Bachelor", 0 },
-        { "Sergeant", 0 },
-        { "Knight", 0 },
-        { "Banneret", 0 },
-        { "Chevalier", "Chevaliere" },
-        { "Seignieur", "Dame" },
-        { "Paladin", 0 } },
-      "Lugh", "_Brigit", "Manannan Mac Lir", /* Celtic */
+    { { "骑士", 0 },
+      { { "英勇骑士", 0 },
+        { "侍从", 0 },
+        { "学士骑士", 0 },
+        { "军士", 0 },
+        { "骑士", 0 },
+        { "方旗骑士", 0 },
+        { "骑士", "骑士" },
+        { "领主", "夫人" },
+        { "圣骑士", 0 } },
+      "卢格", "_布里吉德", "马纳南·麦克·利尔", /* Celtic */
       "Kni",
-      "Camelot Castle",
-      "the Isle of Glass",
+      "卡米洛城堡",
+      "玻璃岛",
       PM_KNIGHT,
       NON_PM,
       PM_PONY,
@@ -233,20 +233,20 @@ const struct Role roles[] = {
       A_WIS,
       SPE_TURN_UNDEAD,
       -4 },
-    { { "Monk", 0 },
-      { { "Candidate", 0 },
-        { "Novice", 0 },
-        { "Initiate", 0 },
-        { "Student of Stones", 0 },
-        { "Student of Waters", 0 },
-        { "Student of Metals", 0 },
-        { "Student of Winds", 0 },
-        { "Student of Fire", 0 },
-        { "Master", 0 } },
-      "Shan Lai Ching", "Chih Sung-tzu", "Huan Ti", /* Chinese */
+    { { "僧侣", 0 },
+      { { "候选者", 0 },
+        { "沙弥", 0 },
+        { "入门者", 0 },
+        { "土之学徒", 0 },
+        { "水之学徒", 0 },
+        { "金之学徒", 0 },
+        { "风之学徒", 0 },
+        { "火之学徒", 0 },
+        { "大师", 0 } },
+      "善莱青", "赤松子", "桓帝", /* Chinese */
       "Mon",
-      "the Monastery of Chan-Sune",
-      "the Monastery of the Earth-Lord",
+      "禅逊修道院",
+      "大地之主修道院",
       PM_MONK,
       NON_PM,
       NON_PM,
@@ -275,20 +275,20 @@ const struct Role roles[] = {
       A_WIS,
       SPE_RESTORE_ABILITY,
       -4 },
-    { { "Priest", "Priestess" },
-      { { "Aspirant", 0 },
-        { "Acolyte", 0 },
-        { "Adept", 0 },
-        { "Priest", "Priestess" },
-        { "Curate", 0 },
-        { "Canon", "Canoness" },
-        { "Lama", 0 },
-        { "Patriarch", "Matriarch" },
-        { "High Priest", "High Priestess" } },
+    { { "牧师", "女牧师" },
+      { { "有志者", 0 },
+        { "辅祭", 0 },
+        { "精通者", 0 },
+        { "牧师", "女牧师" },
+        { "副牧师", 0 },
+        { "教规师", "教规师" },
+        { "喇嘛", 0 },
+        { "宗主教", "女宗主教" },
+        { "大祭司", "女大祭司" } },
       0, 0, 0, /* deities from a randomly chosen other role will be used */
       "Pri",
-      "the Great Temple",
-      "the Temple of Nalzok",
+      "大神殿",
+      "纳佐克神庙",
       PM_PRIEST,
       PM_PRIESTESS,
       NON_PM,
@@ -319,20 +319,20 @@ const struct Role roles[] = {
       -4 },
     /* Note:  Rogue precedes Ranger so that use of `-R' on the command line
        retains its traditional meaning. */
-    { { "Rogue", 0 },
-      { { "Footpad", 0 },
-        { "Cutpurse", 0 },
-        { "Rogue", 0 },
-        { "Pilferer", 0 },
-        { "Robber", 0 },
-        { "Burglar", 0 },
-        { "Filcher", 0 },
-        { "Magsman", "Magswoman" },
-        { "Thief", 0 } },
-      "Issek", "Mog", "Kos", /* Nehwon */
+    { { "盗贼", 0 },
+      { { "扒手", 0 },
+        { "割包贼", 0 },
+        { "盗贼", 0 },
+        { "小偷", 0 },
+        { "强盗", 0 },
+        { "窃贼", 0 },
+        { "顺手牵羊者", 0 },
+        { "骗子", "骗子" },
+        { "大盗", 0 } },
+      "伊塞克", "莫格", "科斯", /* Nehwon */
       "Rog",
-      "the Thieves' Guild Hall",
-      "the Assassins' Guild Hall",
+      "盗贼公会大厅",
+      "刺客公会大厅",
       PM_ROGUE,
       NON_PM,
       NON_PM,
@@ -360,7 +360,7 @@ const struct Role roles[] = {
       A_INT,
       SPE_DETECT_TREASURE,
       -4 },
-    { { "Ranger", 0 },
+    { { "游侠", 0 },
       {
 #if 0 /* OBSOLETE */
         {"Edhel",   "Elleth"},
@@ -375,19 +375,19 @@ const struct Role roles[] = {
         {"Elentar",     "Elentari"},   /* Star-king, -queen (Q.) */
         "Solonor Thelandira", "Aerdrie Faenya", "Lolth", /* Elven */
 #endif
-        { "Tenderfoot", 0 },
-        { "Lookout", 0 },
-        { "Trailblazer", 0 },
-        { "Reconnoiterer", "Reconnoiteress" },
-        { "Scout", 0 },
-        { "Arbalester", 0 }, /* One skilled at crossbows */
-        { "Archer", 0 },
-        { "Sharpshooter", 0 },
-        { "Marksman", "Markswoman" } },
-      "Mercury", "_Venus", "Mars", /* Roman/planets */
+        { "新手", 0 },
+        { "瞭望员", 0 },
+        { "开拓者", 0 },
+        { "侦察兵", "侦察兵" },
+        { "斥候", 0 },
+        { "弩手", 0 }, /* One skilled at crossbows */
+        { "射手", 0 },
+        { "神射手", 0 },
+        { "狙击手", "狙击手" } },
+      "墨丘利", "_维纳斯", "玛尔斯", /* Roman/planets */
       "Ran",
-      "Orion's camp",
-      "the cave of the wumpus",
+      "猎户座营地",
+      "沃普斯洞穴",
       PM_RANGER,
       NON_PM,
       PM_LITTLE_DOG /* Orion & canis major */,
@@ -416,20 +416,20 @@ const struct Role roles[] = {
       A_INT,
       SPE_INVISIBILITY,
       -4 },
-    { { "Samurai", 0 },
-      { { "Hatamoto", 0 },       /* Banner Knight */
-        { "Ronin", 0 },          /* no allegiance */
-        { "Ninja", "Kunoichi" }, /* secret society */
-        { "Joshu", 0 },          /* heads a castle */
-        { "Ryoshu", 0 },         /* has a territory */
-        { "Kokushu", 0 },        /* heads a province */
-        { "Daimyo", 0 },         /* a samurai lord */
-        { "Kuge", 0 },           /* Noble of the Court */
-        { "Shogun", 0 } },       /* supreme commander, warlord */
-      "_Amaterasu Omikami", "Raijin", "Susanowo", /* Japanese */
+    { { "武士", 0 },
+      { { "旗本", 0 },       /* Banner Knight */
+        { "浪人", 0 },          /* no allegiance */
+        { "忍者", "女忍者" }, /* secret society */
+        { "城主", 0 },          /* heads a castle */
+        { "领主", 0 },         /* has a territory */
+        { "国主", 0 },        /* heads a province */
+        { "大名", 0 },         /* a samurai lord */
+        { "公卿", 0 },           /* Noble of the Court */
+        { "将军", 0 } },       /* supreme commander, warlord */
+      "_天照大神", "雷神", "须佐之男", /* Japanese */
       "Sam",
-      "the Castle of the Taro Clan",
-      "the Shogun's Castle",
+      "太郎氏族城堡",
+      "将军城堡",
       PM_SAMURAI,
       NON_PM,
       PM_LITTLE_DOG,
@@ -457,20 +457,20 @@ const struct Role roles[] = {
       A_INT,
       SPE_CLAIRVOYANCE,
       -4 },
-    { { "Tourist", 0 },
-      { { "Rambler", 0 },
-        { "Sightseer", 0 },
-        { "Excursionist", 0 },
-        { "Peregrinator", "Peregrinatrix" },
-        { "Traveler", 0 },
-        { "Journeyer", 0 },
-        { "Voyager", 0 },
-        { "Explorer", 0 },
-        { "Adventurer", 0 } },
-      "Blind Io", "_The Lady", "Offler", /* Discworld */
+    { { "游客", 0 },
+      { { "漫步者", 0 },
+        { "观光客", 0 },
+        { "远足者", 0 },
+        { "朝圣者", "朝圣者" },
+        { "旅行者", 0 },
+        { "旅人", 0 },
+        { "航海家", 0 },
+        { "探险家", 0 },
+        { "冒险家", 0 } },
+      "盲眼伊欧", "_女士", "奥夫勒", /* Discworld */
       "Tou",
-      "Ankh-Morpork",
-      "the Thieves' Guild Hall",
+      "安卡-莫波克",
+      "盗贼公会大厅",
       PM_TOURIST,
       NON_PM,
       NON_PM,
@@ -498,20 +498,20 @@ const struct Role roles[] = {
       A_INT,
       SPE_CHARM_MONSTER,
       -4 },
-    { { "Valkyrie", 0 },
-      { { "Stripling", 0 },
-        { "Skirmisher", 0 },
-        { "Fighter", 0 },
-        { "Man-at-arms", "Woman-at-arms" },
-        { "Warrior", 0 },
-        { "Swashbuckler", 0 },
-        { "Hero", "Heroine" },
-        { "Champion", 0 },
-        { "Lord", "Lady" } },
-      "Tyr", "Odin", "Loki", /* Norse */
+    { { "女武神", 0 },
+      { { "少年战士", 0 },
+        { "散兵", 0 },
+        { "战士", 0 },
+        { "武装人员", "武装人员" },
+        { "勇士", 0 },
+        { "剑客", 0 },
+        { "英雄", "女英雄" },
+        { "冠军勇士", 0 },
+        { "领主", "夫人" } },
+      "提尔", "奥丁", "洛基", /* Norse */
       "Val",
-      "the Shrine of Destiny",
-      "the cave of Surtur",
+      "命运神殿",
+      "苏尔特洞穴",
       PM_VALKYRIE,
       NON_PM,
       NON_PM /*PM_WINTER_WOLF_CUB*/,
@@ -539,20 +539,20 @@ const struct Role roles[] = {
       A_WIS,
       SPE_CONE_OF_COLD,
       -4 },
-    { { "Wizard", 0 },
-      { { "Evoker", 0 },
-        { "Conjurer", 0 },
-        { "Thaumaturge", 0 },
-        { "Magician", 0 },
-        { "Enchanter", "Enchantress" },
-        { "Sorcerer", "Sorceress" },
-        { "Necromancer", 0 },
-        { "Wizard", 0 },
-        { "Mage", 0 } },
-      "Ptah", "Thoth", "Anhur", /* Egyptian */
+    { { "巫师", 0 },
+      { { "唤法者", 0 },
+        { "咒法师", 0 },
+        { "奇术师", 0 },
+        { "魔术师", 0 },
+        { "附魔师", "女巫" },
+        { "术士", "女巫" },
+        { "死灵法师", 0 },
+        { "巫师", 0 },
+        { "法师", 0 } },
+      "普塔", "托特", "安胡尔", /* Egyptian */
       "Wiz",
-      "the Lonely Tower",
-      "the Tower of Darkness",
+      "孤独之塔",
+      "黑暗之塔",
       PM_WIZARD,
       NON_PM,
       PM_KITTEN,
@@ -589,7 +589,7 @@ const struct Role roles[] = {
  * choices.  This may be munged in role_init().
  */
 struct Role urole = {
-    { "Undefined", 0 },
+    { "未定义", 0 },
     { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 },
       { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } },
     "L", "N", "C",
@@ -616,11 +616,11 @@ struct Role urole = {
 /* Table of all races */
 const struct Race races[] = {
     {
-        "human",
-        "human",
-        "humanity",
+        "人类",
+        "人类的",
+        "人类",
         "Hum",
-        { "man", "woman" },
+        { "男人", "女人" },
         PM_HUMAN,
         NON_PM,
         PM_HUMAN_MUMMY,
@@ -638,9 +638,9 @@ const struct Race races[] = {
         { 1, 0, 2, 0, 2, 0 }  /* Energy */
     },
     {
-        "elf",
-        "elven",
-        "elvenkind",
+        "精灵",
+        "精灵的",
+        "精灵族",
         "Elf",
         { 0, 0 },
         PM_ELF,
@@ -659,9 +659,9 @@ const struct Race races[] = {
         { 2, 0, 3, 0, 3, 0 }  /* Energy */
     },
     {
-        "dwarf",
-        "dwarven",
-        "dwarvenkind",
+        "矮人",
+        "矮人的",
+        "矮人族",
         "Dwa",
         { 0, 0 },
         PM_DWARF,
@@ -680,9 +680,9 @@ const struct Race races[] = {
         { 0, 0, 0, 0, 0, 0 }  /* Energy */
     },
     {
-        "gnome",
-        "gnomish",
-        "gnomehood",
+        "侏儒",
+        "侏儒的",
+        "侏儒族",
         "Gno",
         { 0, 0 },
         PM_GNOME,
@@ -701,9 +701,9 @@ const struct Race races[] = {
         { 2, 0, 2, 0, 2, 0 }  /* Energy */
     },
     {
-        "orc",
-        "orcish",
-        "orcdom",
+        "兽人",
+        "兽人的",
+        "兽人族",
         "Orc",
         { 0, 0 },
         PM_ORC,
@@ -729,9 +729,9 @@ const struct Race races[] = {
  * choices.  This may be munged in role_init().
  */
 struct Race urace = {
-    "something",
-    "undefined",
-    "something",
+    "某物",
+    "未定义的",
+    "某物",
     "Xxx",
     { 0, 0 },
     NON_PM,
@@ -752,17 +752,17 @@ struct Race urace = {
 
 /* Table of all genders */
 const struct Gender genders[] = {
-    { "male", "he", "him", "his", "Mal", ROLE_MALE },
-    { "female", "she", "her", "her", "Fem", ROLE_FEMALE },
-    { "neuter", "it", "it", "its", "Ntr", ROLE_NEUTER }
+    { "男性", "他", "他", "他的", "Mal", ROLE_MALE },
+    { "女性", "她", "她", "她的", "Fem", ROLE_FEMALE },
+    { "无性", "它", "它", "它的", "Ntr", ROLE_NEUTER }
 };
 
 /* Table of all alignments */
 const struct Align aligns[] = {
-    { "law", "lawful", "Law", ROLE_LAWFUL, A_LAWFUL },
-    { "balance", "neutral", "Neu", ROLE_NEUTRAL, A_NEUTRAL },
-    { "chaos", "chaotic", "Cha", ROLE_CHAOTIC, A_CHAOTIC },
-    { "evil", "unaligned", "Una", 0, A_NONE }
+    { "law", "守序的", "Law", ROLE_LAWFUL, A_LAWFUL },
+    { "balance", "中立的", "Neu", ROLE_NEUTRAL, A_NEUTRAL },
+    { "chaos", "混乱的", "Cha", ROLE_CHAOTIC, A_CHAOTIC },
+    { "evil", "无阵营的", "Una", 0, A_NONE }
 };
 
 /* Filters */
@@ -1426,7 +1426,7 @@ promptsep(buf, num_post_attribs)
 char *buf;
 int num_post_attribs;
 {
-    const char *conjuct = "and ";
+    const char *conjuct = "和 ";
 
     if (num_post_attribs > 1 && post_attribs < num_post_attribs
         && post_attribs > 1)
@@ -1480,7 +1480,7 @@ int buflen, rolenum, racenum, gendnum, alignnum;
 {
     int k, gendercount = 0, aligncount = 0;
     char buf[BUFSZ];
-    static char err_ret[] = " character's";
+    static char err_ret[] = "角色的";
     boolean donefirst = FALSE;
 
     if (!suppliedbuf || buflen < 1)
@@ -1610,7 +1610,7 @@ int buflen, rolenum, racenum, gendnum, alignnum;
         && !validrole(rolenum)) {
         if (donefirst)
             Strcat(buf, " ");
-        Strcat(buf, "character");
+        Strcat(buf, "角色");
         donefirst = TRUE;
     }
     /* <your lawful female gnomish cavewoman> || <your lawful female gnome>
@@ -1628,18 +1628,18 @@ build_plselection_prompt(buf, buflen, rolenum, racenum, gendnum, alignnum)
 char *buf;
 int buflen, rolenum, racenum, gendnum, alignnum;
 {
-    const char *defprompt = "Shall I pick a character for you? [ynaq] ";
+    const char *defprompt = "要为你随机选择一个角色吗？[ynaq] ";
     int num_post_attribs = 0;
     char tmpbuf[BUFSZ], *p;
 
     if (buflen < QBUFSZ)
         return (char *) defprompt;
 
-    Strcpy(tmpbuf, "Shall I pick ");
+    Strcpy(tmpbuf, "要为你选择");
     if (racenum != ROLE_NONE || validrole(rolenum))
-        Strcat(tmpbuf, "your ");
+        Strcat(tmpbuf, "");
     else
-        Strcat(tmpbuf, "a ");
+        Strcat(tmpbuf, "一个");
     /* <your> */
 
     (void) root_plselection_prompt(eos(tmpbuf), buflen - strlen(tmpbuf),
@@ -1647,7 +1647,7 @@ int buflen, rolenum, racenum, gendnum, alignnum;
     /* "Shall I pick a character's role, race, gender, and alignment for you?"
        plus " [ynaq] (y)" is a little too long for a conventional 80 columns;
        also, "pick a character's <anything>" sounds a bit stilted */
-    strsubst(tmpbuf, "pick a character", "pick character");
+    strsubst(tmpbuf, "pick a character", "选择角色");
     Sprintf(buf, "%s", s_suffix(tmpbuf));
     /* don't bother splitting caveman/cavewoman or priest/priestess
        in order to apply possessive suffix to both halves, but do
@@ -1680,22 +1680,22 @@ int buflen, rolenum, racenum, gendnum, alignnum;
     if (num_post_attribs) {
         if (pa[BP_RACE]) {
             (void) promptsep(eos(buf), num_post_attribs);
-            Strcat(buf, "race");
+            Strcat(buf, "种族");
         }
         if (pa[BP_ROLE]) {
             (void) promptsep(eos(buf), num_post_attribs);
-            Strcat(buf, "role");
+            Strcat(buf, "职业");
         }
         if (pa[BP_GEND]) {
             (void) promptsep(eos(buf), num_post_attribs);
-            Strcat(buf, "gender");
+            Strcat(buf, "性别");
         }
         if (pa[BP_ALIGN]) {
             (void) promptsep(eos(buf), num_post_attribs);
-            Strcat(buf, "alignment");
+            Strcat(buf, "阵营");
         }
     }
-    Strcat(buf, " for you? [ynaq] ");
+    Strcat(buf, "吗？[ynaq] ");
     return buf;
 }
 
@@ -1763,9 +1763,9 @@ role_selection_prolog(which, where)
 int which;
 winid where;
 {
-    static const char NEARDATA choosing[] = " choosing now",
-                               not_yet[] = " not yet specified",
-                               rand_choice[] = " random";
+    static const char NEARDATA choosing[] = " 正在选择",
+                               not_yet[] = " 尚未指定",
+                               rand_choice[] = " 随机";
     char buf[BUFSZ];
     int r, c, g, a, allowmask;
 
@@ -1803,10 +1803,10 @@ winid where;
     /* [g and a don't constrain anything sufficiently
        to narrow something done to a single choice] */
 
-    Sprintf(buf, "%12s ", "name:");
+    Sprintf(buf, "%12s ", "姓名：");
     Strcat(buf, (which == RS_NAME) ? choosing : !*plname ? not_yet : plname);
     putstr(where, 0, buf);
-    Sprintf(buf, "%12s ", "role:");
+    Sprintf(buf, "%12s ", "职业：");
     Strcat(buf, (which == RS_ROLE) ? choosing : (r == ROLE_NONE)
                                                     ? not_yet
                                                     : (r == ROLE_RANDOM)
@@ -1822,21 +1822,21 @@ winid where;
             Sprintf(eos(buf), "/%s", roles[r].name.f);
     }
     putstr(where, 0, buf);
-    Sprintf(buf, "%12s ", "race:");
+    Sprintf(buf, "%12s ", "种族：");
     Strcat(buf, (which == RS_RACE) ? choosing : (c == ROLE_NONE)
                                                     ? not_yet
                                                     : (c == ROLE_RANDOM)
                                                           ? rand_choice
                                                           : races[c].noun);
     putstr(where, 0, buf);
-    Sprintf(buf, "%12s ", "gender:");
+    Sprintf(buf, "%12s ", "性别：");
     Strcat(buf, (which == RS_GENDER) ? choosing : (g == ROLE_NONE)
                                                       ? not_yet
                                                       : (g == ROLE_RANDOM)
                                                             ? rand_choice
                                                             : genders[g].adj);
     putstr(where, 0, buf);
-    Sprintf(buf, "%12s ", "alignment:");
+    Sprintf(buf, "%12s ", "阵营：");
     Strcat(buf, (which == RS_ALGNMNT) ? choosing : (a == ROLE_NONE)
                                                        ? not_yet
                                                        : (a == ROLE_RANDOM)
@@ -1868,21 +1868,21 @@ boolean preselect;
     c = flags.initrace;
     switch (which) {
     case RS_NAME:
-        what = "name";
+        what = "姓名";
         break;
     case RS_ROLE:
-        what = "role";
+        what = "职业";
         f = r;
         for (i = 0; i < SIZE(roles); ++i)
             if (i != f && !rfilter.roles[i])
                 break;
         if (i == SIZE(roles)) {
-            constrainer = "filter";
-            forcedvalue = "role";
+            constrainer = "过滤";
+            forcedvalue = "职业";
         }
         break;
     case RS_RACE:
-        what = "race";
+        what = "种族";
         f = flags.initrace;
         c = ROLE_NONE; /* override player's setting */
         if (r >= 0) {
@@ -1890,19 +1890,19 @@ boolean preselect;
             if (allowmask == MH_HUMAN)
                 c = 0; /* races[human] */
             if (c >= 0) {
-                constrainer = "role";
+                constrainer = "职业";
                 forcedvalue = races[c].noun;
             } else if (f >= 0
                        && (allowmask & ~rfilter.mask) == races[f].selfmask) {
                 /* if there is only one race choice available due to user
                    options disallowing others, race menu entry is disabled */
-                constrainer = "filter";
-                forcedvalue = "race";
+                constrainer = "过滤";
+                forcedvalue = "种族";
             }
         }
         break;
     case RS_GENDER:
-        what = "gender";
+        what = "性别";
         f = flags.initgend;
         g = ROLE_NONE;
         if (r >= 0) {
@@ -1912,19 +1912,19 @@ boolean preselect;
             else if (allowmask == ROLE_FEMALE)
                 g = 1; /* genders[female] */
             if (g >= 0) {
-                constrainer = "role";
+                constrainer = "职业";
                 forcedvalue = genders[g].adj;
             } else if (f >= 0
                        && (allowmask & ~rfilter.mask) == genders[f].allow) {
                 /* if there is only one gender choice available due to user
                    options disallowing other, gender menu entry is disabled */
-                constrainer = "filter";
-                forcedvalue = "gender";
+                constrainer = "过滤";
+                forcedvalue = "性别";
             }
         }
         break;
     case RS_ALGNMNT:
-        what = "alignment";
+        what = "阵营";
         f = flags.initalign;
         a = ROLE_NONE;
         if (r >= 0) {
@@ -1936,7 +1936,7 @@ boolean preselect;
             else if (allowmask == AM_CHAOTIC)
                 a = 2; /* aligns[chaotic] */
             if (a >= 0)
-                constrainer = "role";
+                constrainer = "职业";
         }
         if (c >= 0 && !constrainer) {
             allowmask = races[c].allow & ROLE_ALIGNMASK;
@@ -1947,14 +1947,14 @@ boolean preselect;
             else if (allowmask == AM_CHAOTIC)
                 a = 2; /* aligns[chaotic] */
             if (a >= 0)
-                constrainer = "race";
+                constrainer = "种族";
         }
         if (f >= 0 && !constrainer
             && (ROLE_ALIGNMASK & ~rfilter.mask) == aligns[f].allow) {
             /* if there is only one alignment choice available due to user
                options disallowing others, algn menu entry is disabled */
-            constrainer = "filter";
-            forcedvalue = "alignment";
+            constrainer = "过滤";
+            forcedvalue = "阵营";
         }
         if (a >= 0)
             forcedvalue = aligns[a].adj;
@@ -1965,25 +1965,25 @@ boolean preselect;
     if (constrainer) {
         any.a_int = 0;
         /* use four spaces of padding to fake a grayed out menu choice */
-        Sprintf(buf, "%4s%s forces %s", "", constrainer, forcedvalue);
+        Sprintf(buf, "%4s%s 强制选择 %s", "", constrainer, forcedvalue);
         add_menu(where, NO_GLYPH, &any, 0, 0, ATR_NONE, buf,
                  MENU_UNSELECTED);
     } else if (what) {
         any.a_int = RS_menu_arg(which);
-        Sprintf(buf, "Pick%s %s first", (f >= 0) ? " another" : "", what);
+        Sprintf(buf, "先选择%s%s", (f >= 0) ? "另一个" : "", what);
         add_menu(where, NO_GLYPH, &any, RS_menu_let[which], 0, ATR_NONE, buf,
                  MENU_UNSELECTED);
     } else if (which == RS_filter) {
         any.a_int = RS_menu_arg(RS_filter);
         add_menu(where, NO_GLYPH, &any, '~', 0, ATR_NONE,
-                 "Reset role/race/&c filtering", MENU_UNSELECTED);
+                 "重置职业/种族/等过滤", MENU_UNSELECTED);
     } else if (which == ROLE_RANDOM) {
         any.a_int = ROLE_RANDOM;
-        add_menu(where, NO_GLYPH, &any, '*', 0, ATR_NONE, "Random",
+        add_menu(where, NO_GLYPH, &any, '*', 0, ATR_NONE, "随机",
                  preselect ? MENU_SELECTED : MENU_UNSELECTED);
     } else if (which == ROLE_NONE) {
         any.a_int = ROLE_NONE;
-        add_menu(where, NO_GLYPH, &any, 'q', 0, ATR_NONE, "Quit",
+        add_menu(where, NO_GLYPH, &any, 'q', 0, ATR_NONE, "退出",
                  preselect ? MENU_SELECTED : MENU_UNSELECTED);
     } else {
         impossible("role_menu_extra: bad arg (%d)", which);
@@ -2142,21 +2142,21 @@ struct monst *mtmp;
 {
     switch (Role_switch) {
     case PM_KNIGHT:
-        return "Salutations"; /* Olde English */
+        return "致敬"; /* Olde English */
     case PM_SAMURAI:
         return (mtmp && mtmp->data == &mons[PM_SHOPKEEPER])
-                    ? "Irasshaimase"
-                    : "Konnichi wa"; /* Japanese */
+                    ? "欢迎光临"
+                    : "你好"; /* Japanese */
     case PM_TOURIST:
-        return "Aloha"; /* Hawaiian */
+        return "阿罗哈"; /* Hawaiian */
     case PM_VALKYRIE:
         return
 #ifdef MAIL
-               (mtmp && mtmp->data == &mons[PM_MAIL_DAEMON]) ? "Hallo" :
+               (mtmp && mtmp->data == &mons[PM_MAIL_DAEMON]) ? "你好" :
 #endif
-               "Velkommen"; /* Norse */
+               "欢迎"; /* Norse */
     default:
-        return "Hello";
+        return "你好";
     }
 }
 
@@ -2165,15 +2165,15 @@ Goodbye()
 {
     switch (Role_switch) {
     case PM_KNIGHT:
-        return "Fare thee well"; /* Olde English */
+        return "再会"; /* Olde English */
     case PM_SAMURAI:
-        return "Sayonara"; /* Japanese */
+        return "再见"; /* Japanese */
     case PM_TOURIST:
-        return "Aloha"; /* Hawaiian */
+        return "阿罗哈"; /* Hawaiian */
     case PM_VALKYRIE:
-        return "Farvel"; /* Norse */
+        return "再见"; /* Norse */
     default:
-        return "Goodbye";
+        return "再见";
     }
 }
 

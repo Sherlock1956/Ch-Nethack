@@ -1651,7 +1651,7 @@ register const char *let, *word;
     *ap = '\0';
 
     if (!foo && !allowall && !allownone) {
-        You("don't have anything %sto %s.", foox ? "else " : "", word);
+        You("没有什么%s可以%s的东西。", foox ? "else " : "", word);
         return (struct obj *) 0;
     } else if (!strcmp(word, "write on")) { /* ugly check for magic marker */
         /* we wanted all scrolls and books in altlets[], but that came with
@@ -1684,7 +1684,7 @@ register const char *let, *word;
             long tmpcnt = 0;
 
             if (!allowcnt) {
-                pline("No count allowed with this command.");
+                pline("这个命令不允许计数。");
                 continue;
             }
             ilet = get_count(NULL, ilet, LARGEST_INT, &tmpcnt, TRUE);
@@ -1713,7 +1713,7 @@ register const char *let, *word;
                     bp = (rn2(2) ? buf : (bp + 4));
                 } else
                     bp = buf;
-                You("mime %s something%s%s.", ing_suffix(bp), suf ? " " : "",
+                You("模仿了%s某个东西%s%s。", ing_suffix(bp), suf ? " " : "",
                     suf ? suf : "");
             }
             return (allownone ? (struct obj *) &zeroobj : (struct obj *) 0);
@@ -1773,7 +1773,7 @@ register const char *let, *word;
                than one invent slot of gold and picking the non-'$' one */
             || (otmp && otmp->oclass == COIN_CLASS)) {
             if (!usegold) {
-                You("cannot %s gold.", word);
+                You("不能%s金币。", word);
                 return (struct obj *) 0;
             }
             /* Historic note: early Nethack had a bug which was
@@ -1785,7 +1785,7 @@ register const char *let, *word;
             if (cntgiven && cnt <= 0) {
                 if (cnt < 0)
                     pline_The(
-                  "LRS would be very interested to know you have that much.");
+                  "税务局会很感兴趣知道你有这么多钱。");
                 return (struct obj *) 0;
             }
         }
@@ -1797,7 +1797,7 @@ register const char *let, *word;
                 return (struct obj *) 0;
             if (cnt > 1 && (ilet != def_oc_syms[COIN_CLASS].sym
                 && !(otmp && otmp->oclass == COIN_CLASS))) {
-                You("can only throw one item at a time.");
+                You("一次只能投掷一件物品。");
                 continue;
             }
         }
@@ -1807,12 +1807,12 @@ register const char *let, *word;
            that's been moved above so that otmp can be checked earlier] */
         /* verify the chosen object */
         if (!otmp) {
-            You("don't have that object.");
+            You("没有那个物品。");
             if (in_doagain)
                 return (struct obj *) 0;
             continue;
         } else if (cnt < 0 || otmp->quan < cnt) {
-            You("don't have that many!  You have only %ld.", otmp->quan);
+            You("没有那么多！你只有%ld。", otmp->quan);
             if (in_doagain)
                 return (struct obj *) 0;
             continue;
@@ -1867,7 +1867,7 @@ struct obj *otmp;
             s1 = "R", s2 = "remove", s3 = "";
     }
     if (s1)
-        pline("Use the '%s' command to %s %s%s.", s1, s2,
+        pline("使用'%s'命令来%s%s%s。", s1, s2,
               !(is_plural(otmp) || pair_of(otmp)) ? "that" : "those", s3);
     else
 #endif
@@ -1953,7 +1953,7 @@ unsigned *resultflags;
     char buf[BUFSZ] = DUMMY, qbuf[QBUFSZ];
 
     if (!invent) {
-        You("have nothing to %s.", word);
+        You("没有什么可以%s的。", word);
         if (resultflags)
             *resultflags = ALL_FINISHED;
         return 0;
@@ -2039,23 +2039,23 @@ unsigned *resultflags;
             if (index(extra_removeables, oc_of_sym)) {
                 ; /* skip rest of takeoff checks */
             } else if (!index(removeables, oc_of_sym)) {
-                pline("Not applicable.");
+                pline("不适用。");
                 return 0;
             } else if (oc_of_sym == ARMOR_CLASS && !wearing_armor()) {
                 noarmor(FALSE);
                 return 0;
             } else if (oc_of_sym == WEAPON_CLASS && !uwep && !uswapwep
                        && !uquiver) {
-                You("are not wielding anything.");
+                You("没有持握任何东西。");
                 return 0;
             } else if (oc_of_sym == RING_CLASS && !uright && !uleft) {
-                You("are not wearing rings.");
+                You("没有戴任何戒指。");
                 return 0;
             } else if (oc_of_sym == AMULET_CLASS && !uamul) {
-                You("are not wearing an amulet.");
+                You("没有戴任何护身符。");
                 return 0;
             } else if (oc_of_sym == TOOL_CLASS && !ublindf) {
-                You("are not wearing a blindfold.");
+                You("没有戴眼罩。");
                 return 0;
             }
         }
@@ -2075,7 +2075,7 @@ unsigned *resultflags;
         } else if (sym == 'm') {
             m_seen = TRUE;
         } else if (oc_of_sym == MAXOCLASSES) {
-            You("don't have any %c's.", sym);
+            You("没有任何%c。", sym);
         } else if (oc_of_sym != VENOM_CLASS) { /* suppress venom */
             if (!index(olets, oc_of_sym)) {
                 add_valid_menu_class(oc_of_sym);
@@ -2260,9 +2260,9 @@ int FDECL((*fn), (OBJ_P)), FDECL((*ckfn), (OBJ_P));
         goto nextclass;
 
     if (!takeoff && (dud || cnt))
-        pline("That was all.");
+        pline("就这些了。");
     else if (!dud && !cnt)
-        pline("No applicable objects.");
+        pline("没有可用的物品。");
  ret:
     unsortloot(&sortedchn);
     bypass_objlist(*objchn, FALSE);
@@ -2326,13 +2326,13 @@ int id_limit;
         } else if (n == -2) { /* player used ESC to quit menu */
             break;
         } else if (n == -1) { /* no eligible items found */
-            pline("That was all.");
+            pline("就这些了。");
             break;
         } else if (!--tryct) { /* stop re-prompting */
             pline1(thats_enough_tries);
             break;
         } else { /* try again */
-            pline("Choose an item; use ESC to decline.");
+            pline("选择一件物品；按ESC拒绝。");
         }
     }
 }
@@ -2360,7 +2360,7 @@ boolean learning_id; /* true if we just read unknown identify scroll */
     int n, unid_cnt = count_unidentified(invent);
 
     if (!unid_cnt) {
-        You("have already identified all %sof your possessions.",
+        You("已经鉴定了你所有%s物品。",
             learning_id ? "the rest " : "");
     } else if (!id_limit || id_limit >= unid_cnt) {
         /* identify everything */
@@ -3173,7 +3173,7 @@ dotypeinv()
     const char *prompt = "What type of object do you want an inventory of?";
 
     if (!invent && !billx) {
-        You("aren't carrying anything.");
+        You("没有携带任何东西。");
         return 0;
     }
     unpaid_count = count_unpaid(invent);
@@ -3266,7 +3266,7 @@ dotypeinv()
         if (billx)
             (void) doinvbill(1);
         else
-            pline("No used-up objects%s.",
+            pline("没有用完的物品%s。",
                   unpaid_count ? " on your shopping bill" : "");
         return 0;
     }
@@ -3274,7 +3274,7 @@ dotypeinv()
         if (unpaid_count)
             dounpaid();
         else
-            You("are not carrying any unpaid objects.");
+            You("没有携带任何未付款的物品。");
         return 0;
     }
     if (traditional) {
@@ -3312,7 +3312,7 @@ dotypeinv()
                 before = "such ";
                 break;
             }
-            You("have no %sobjects%s.", before, after);
+            You("没有%s物品%s。", before, after);
             return 0;
         }
         this_type = oclass;
@@ -3443,7 +3443,7 @@ boolean picked_some;
         Sprintf(fbuf, "Contents of %s %s", s_suffix(mon_nam(mtmp)),
                 mbodypart(mtmp, STOMACH));
         /* Skip "Contents of " by using fbuf index 12 */
-        You("%s to %s what is lying in %s.", Blind ? "try" : "look around",
+        You("%s了%s在%s里的东西。", Blind ? "try" : "look around",
             verb, &fbuf[12]);
         otmp = mtmp->minvent;
         if (otmp) {
@@ -3458,7 +3458,7 @@ boolean picked_some;
             Strcat(fbuf, ":");
             (void) display_minventory(mtmp, MINV_ALL | PICK_NONE, fbuf);
         } else {
-            You("%s no objects here.", verb);
+            You("这里%s没有物品。", verb);
         }
         return !!Blind;
     }
@@ -3476,7 +3476,7 @@ boolean picked_some;
 
         if (dfeature && !strncmp(dfeature, "altar ", 6)) {
             /* don't say "altar" twice, dfeature has more info */
-            You("try to feel what is here.");
+            You("试图感知这里有什么。");
         } else {
             const char *where = (Blind && !can_reach_floor(TRUE))
                                     ? "lying beneath you"
@@ -3485,19 +3485,19 @@ boolean picked_some;
                                      ? ""
                                      : surface(u.ux, u.uy);
 
-            You("try to feel what is %s%s.", drift ? "floating here" : where,
+            You("试图感知%s有什么%s。", drift ? "floating here" : where,
                 drift ? "" : onwhat);
         }
         if (dfeature && !drift && !strcmp(dfeature, surface(u.ux, u.uy)))
             dfeature = 0; /* ice already identified */
         if (!can_reach_floor(TRUE)) {
-            pline("But you can't reach it!");
+            pline("但你够不到！");
             return 0;
         }
     }
 
     if (dfeature)
-        Sprintf(fbuf, "There is %s here.", an(dfeature));
+        Sprintf(fbuf, "这里有 %s。", an(dfeature));
 
     if (!otmp || is_lava(u.ux, u.uy)
         || (is_pool(u.ux, u.uy) && !Underwater)) {
@@ -3505,7 +3505,7 @@ boolean picked_some;
             pline1(fbuf);
         read_engr_at(u.ux, u.uy); /* Eric Backus */
         if (!skip_objects && (Blind || !dfeature))
-            You("%s no objects here.", verb);
+            You("这里%s没有物品。", verb);
         return !!Blind;
     }
     /* we know there is something here */
@@ -3618,10 +3618,10 @@ boolean force_touch;
         Strcpy(kbuf, corpse_xname(otmp, (const char *) 0, CXN_PFX_THE));
 
         if (poly_when_stoned(youmonst.data))
-            You("touched %s with your bare %s.", kbuf,
+            You("用赤裸的%s触碰了%s。", kbuf,
                 makeplural(body_part(HAND)));
         else
-            pline("Touching %s is a fatal mistake...", kbuf);
+            pline("触碰%s是个致命的错误……", kbuf);
         /* normalize body shape here; hand, not body_part(HAND) */
         Sprintf(kbuf, "touching %s bare-handed", killer_xname(otmp));
         /* will call polymon() for the poly_when_stoned() case */
@@ -3744,9 +3744,9 @@ doprgold()
     long umoney = money_cnt(invent);
 
     if (!umoney)
-        Your("wallet is empty.");
+        Your("钱包是空的。");
     else
-        Your("wallet contains %ld %s.", umoney, currency(umoney));
+        Your("钱包里有%ld%s。", umoney, currency(umoney));
     shopper_financial_report();
     return 0;
 }
@@ -3756,7 +3756,7 @@ int
 doprwep()
 {
     if (!uwep) {
-        You("are empty %s.", body_part(HANDED));
+        You("是空%s。", body_part(HANDED));
     } else {
         prinv((char *) 0, uwep, 0L);
         if (u.twoweap)
@@ -3771,7 +3771,7 @@ noarmor(report_uskin)
 boolean report_uskin;
 {
     if (!uskin || !report_uskin) {
-        You("are not wearing any armor.");
+        You("没有穿任何护甲。");
     } else {
         char *p, *uskinname, buf[BUFSZ];
 
@@ -3784,7 +3784,7 @@ boolean report_uskin;
             while ((p[1] = p[8]) != '\0')
                 ++p;
 
-        You("are not wearing armor but have %s embedded in your skin.",
+        You("没有穿护甲，但皮肤里嵌有%s。",
             uskinname);
     }
 }
@@ -3829,7 +3829,7 @@ int
 doprring()
 {
     if (!uleft && !uright)
-        You("are not wearing any rings.");
+        You("没有戴任何戒指。");
     else {
         char lets[3];
         register int ct = 0;
@@ -3849,7 +3849,7 @@ int
 dopramulet()
 {
     if (!uamul)
-        You("are not wearing an amulet.");
+        You("没有戴任何护身符。");
     else
         prinv((char *) 0, uamul, 0L);
     return 0;
@@ -3880,7 +3880,7 @@ doprtool()
             lets[ct++] = obj_to_let(otmp);
     lets[ct] = '\0';
     if (!ct)
-        You("are not using any tools.");
+        You("没有使用任何工具。");
     else
         (void) display_inventory(lets, FALSE);
     return 0;
@@ -3900,7 +3900,7 @@ doprinuse()
             lets[ct++] = obj_to_let(otmp);
     lets[ct] = '\0';
     if (!ct)
-        You("are not wearing or wielding anything.");
+        You("没有穿戴或持握任何东西。");
     else
         (void) display_inventory(lets, FALSE);
     return 0;
@@ -4096,7 +4096,7 @@ doorganize() /* inventory organizer by Del Lamb */
     /* when no invent, or just gold in '$' slot, there's nothing to adjust */
     if (!invent || (invent->oclass == COIN_CLASS
                     && invent->invlet == GOLD_SYM && !invent->nobj)) {
-        You("aren't carrying anything %s.",
+        You("没有携带任何%s东西。",
             !invent ? "to adjust" : "adjustable");
         return 0;
     }
@@ -4193,7 +4193,7 @@ doorganize() /* inventory organizer by Del Lamb */
                 pline1(Never_mind);
             return 0;
         } else if (let == GOLD_SYM && obj->oclass != COIN_CLASS) {
-            pline("Only gold coins may be moved into the '%c' slot.",
+            pline("只有金币可以移动到'%c'栏位。",
                   GOLD_SYM);
             ever_mind = TRUE;
             goto noadjust;
@@ -4205,7 +4205,7 @@ doorganize() /* inventory organizer by Del Lamb */
             break; /* got one */
         if (trycnt == 5)
             goto noadjust;
-        pline("Select an inventory slot letter."); /* else try again */
+        pline("选择一个物品栏位字母。"); /* else try again */
     }
 
     collect = (let == obj->invlet);
@@ -4267,7 +4267,7 @@ doorganize() /* inventory organizer by Del Lamb */
                 } else if (inv_cnt(FALSE) >= 52) {
                     (void) merged(&splitting, &obj); /* undo split */
                     /* "knapsack cannot accommodate any more items" */
-                    Your("pack is too full.");
+                    Your("背包太满了。");
                     return 0;
                 } else {
                     bumped = otmp;

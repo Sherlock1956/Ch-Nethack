@@ -422,10 +422,10 @@ struct kinfo *kptr;
         Strcpy(slimebuf, "green slime has been genocided...");
         if (iflags.last_msg == PLNMSG_OK_DONT_DIE)
             /* follows "OK, so you don't die." and arg is second sentence */
-            pline("Yes, you do.  %s", upstart(slimebuf));
+            pline("是的。%s", upstart(slimebuf));
         else
             /* follows "The medallion crumbles to dust." */
-            pline("Unfortunately, %s", slimebuf);
+            pline("不幸的是，%s", slimebuf);
         /* die again; no possibility of amulet this time */
         done(GENOCIDED); /* [should it be done_timeout(GENOCIDED, SLIMED)?] */
         /* could be life-saved again (only in explore or wizard mode)
@@ -535,14 +535,14 @@ nh_timeout()
             u.uspellprot--;
             find_ac();
             if (!Blind)
-                Norep("The %s haze around you %s.", hcolor(NH_GOLDEN),
+                Norep("你周围的%s迷雾%s。", hcolor(NH_GOLDEN),
                       u.uspellprot ? "becomes less dense" : "disappears");
         }
     }
 
     if (u.ugallop) {
         if (--u.ugallop == 0L && u.usteed)
-            pline("%s stops galloping.", Monnam(u.usteed));
+            pline("%s停止了疾驰。", Monnam(u.usteed));
     }
 
     was_flying = Flying;
@@ -569,7 +569,7 @@ nh_timeout()
                 make_vomiting(0L, TRUE);
                 break;
             case SICK:
-                You("die from your illness.");
+                You("死于你的疾病。");
                 if (kptr && kptr->name[0]) {
                     killer.format = kptr->format;
                     Strcpy(killer.name, kptr->name);
@@ -592,7 +592,7 @@ nh_timeout()
                 break;
             case FAST:
                 if (!Very_fast)
-                    You_feel("yourself slowing down%s.",
+                    You_feel("自己正在慢下来%s。",
                              Fast ? " a bit" : "");
                 break;
             case CONFUSION:
@@ -650,7 +650,7 @@ nh_timeout()
                 if (unconscious() || Sleep_resistance) {
                     incr_itimeout(&HSleepy, rnd(100));
                 } else if (Sleepy) {
-                    You("fall asleep.");
+                    You("睡着了。");
                     sleeptime = rnd(20);
                     fall_asleep(-sleeptime, TRUE);
                     incr_itimeout(&HSleepy, sleeptime + rnd(100));
@@ -663,7 +663,7 @@ nh_timeout()
                 /* timed Flying is via #wizintrinsic only */
                 if (was_flying && !Flying) {
                     context.botl = 1;
-                    You("land.");
+                    You("落地了。");
                     spoteffects(TRUE);
                 }
                 break;
@@ -672,7 +672,7 @@ nh_timeout()
                 if (!Warn_of_mon) {
                     context.warntype.speciesidx = NON_PM;
                     if (context.warntype.species) {
-                        You("are no longer warned about %s.",
+                        You("不再被警告关于%s。",
                             makeplural(context.warntype.species->mname));
                         context.warntype.species = (struct permonst *) 0;
                     }
@@ -681,9 +681,9 @@ nh_timeout()
             case PASSES_WALLS:
                 if (!Passes_walls) {
                     if (stuck_in_wall())
-                        You_feel("hemmed in again.");
+                        You_feel("又被包围了。");
                     else
-                        pline("You're back to your %s self again.",
+                        pline("你又回到了你%s的状态。",
                               !Upolyd ? "normal" : "unusual");
                 }
                 break;
@@ -695,7 +695,7 @@ nh_timeout()
                 /* must be declining to die in explore|wizard mode;
                    treat like being cured of strangulation by prayer */
                 if (uamul && uamul->otyp == AMULET_OF_STRANGULATION) {
-                    Your("amulet vanishes!");
+                    Your("护身符消失了！");
                     useup(uamul);
                 }
                 break;
@@ -712,7 +712,7 @@ nh_timeout()
                      * to this number must be thoroughly play tested.
                      */
                     if ((inv_weight() > -500)) {
-                        You("make a lot of noise!");
+                        You("制造了很大的噪音！");
                         wake_nearby();
                     }
                 }
@@ -904,7 +904,7 @@ long timeout;
                       siblings ? "Their" : "Its",
                       flags.female ? "mommy" : "daddy", egg->spe ? "." : "?");
             } else if (mon->data->mlet == S_DRAGON && !Deaf) {
-                verbalize("Gleep!"); /* Mything eggs :-) */
+                verbalize("格里普！"); /* Mything eggs :-) */
             }
             break;
 
@@ -1026,10 +1026,10 @@ slip_or_trip()
         if (Hallucination) {
             what = strcpy(buf, what);
             buf[0] = highc(buf[0]);
-            pline("Egads!  %s bite%s your %s!", what,
+            pline("天哪！%s咬了%s你的%s！", what,
                   (!otmp || otmp->quan == 1L) ? "s" : "", body_part(FOOT));
         } else {
-            You("trip over %s.", what);
+            You("被%s绊倒了。", what);
         }
         if (!uarmf && otmp->otyp == CORPSE
             && touch_petrifies(&mons[otmp->corpsenm]) && !Stone_resistance) {
@@ -1049,34 +1049,34 @@ slip_or_trip()
         if (on_foot) {
             switch (rn2(4)) {
             case 1:
-                You("trip over your own %s.",
+                You("被你自己的%s绊倒了。",
                     Hallucination ? "elbow" : makeplural(body_part(FOOT)));
                 break;
             case 2:
-                You("slip %s.",
+                You("滑倒了%s。",
                     Hallucination ? "on a banana peel" : "and nearly fall");
                 break;
             case 3:
-                You("flounder.");
+                You("挣扎。");
                 break;
             default:
-                You("stumble.");
+                You("跌跌撞撞。");
                 break;
             }
         } else {
             switch (rn2(4)) {
             case 1:
-                Your("%s slip out of the stirrups.",
+                Your("%s从马长中滑了出来。",
                      makeplural(body_part(FOOT)));
                 break;
             case 2:
-                You("let go of the reins.");
+                You("松开了缠绳。");
                 break;
             case 3:
-                You("bang into the saddle-horn.");
+                You("撞上了马鞋角。");
                 break;
             default:
-                You("slide to one side of the saddle.");
+                You("滑向了马鞋的一边。");
                 break;
             }
             dismount_steed(DISMOUNT_FELL);
@@ -1093,7 +1093,7 @@ const char *tailer;
     switch (obj->where) {
     case OBJ_INVENT:
     case OBJ_MINVENT:
-        pline("%s flickers%s.", Yname2(obj), tailer);
+        pline("%s闪烁%s。", Yname2(obj), tailer);
         break;
     case OBJ_FLOOR:
         You_see("%s flicker%s.", an(xname(obj)), tailer);
@@ -1109,15 +1109,15 @@ struct obj *obj;
     /* from adventure */
     switch (obj->where) {
     case OBJ_INVENT:
-        Your("lantern is getting dim.");
+        Your("灯笼变暗了。");
         if (Hallucination)
-            pline("Batteries have not been invented yet.");
+            pline("电池还没有被发明出来。");
         break;
     case OBJ_FLOOR:
         You_see("a lantern getting dim.");
         break;
     case OBJ_MINVENT:
-        pline("%s lantern is getting dim.", s_suffix(Monnam(obj->ocarry)));
+        pline("%s 灯笼变暗了。", s_suffix(Monnam(obj->ocarry)));
         break;
     }
 }
@@ -1186,7 +1186,7 @@ long timeout;
                 need_invupdate = TRUE;
                 /*FALLTHRU*/
             case OBJ_MINVENT:
-                pline("%spotion of oil has burnt away.", whose);
+                pline("%s灯油药水烧光了。", whose);
                 break;
             case OBJ_FLOOR:
                 You_see("a burning potion of oil go out.");
@@ -1231,7 +1231,7 @@ long timeout;
                     switch (obj->where) {
                     case OBJ_INVENT:
                     case OBJ_MINVENT:
-                        pline("%s seems about to go out.", Yname2(obj));
+                        pline("%s似乎快要熄灭了。", Yname2(obj));
                         break;
                     case OBJ_FLOOR:
                         You_see("%s about to go out.", an(xname(obj)));
@@ -1250,9 +1250,9 @@ long timeout;
                     /*FALLTHRU*/
                 case OBJ_MINVENT:
                     if (obj->otyp == BRASS_LANTERN)
-                        pline("%slantern has run out of power.", whose);
+                        pline("%s灯笼没电了。", whose);
                     else
-                        pline("%s has gone out.", Yname2(obj));
+                        pline("%s已经熄灭了。", Yname2(obj));
                     break;
                 case OBJ_FLOOR:
                     if (obj->otyp == BRASS_LANTERN)
@@ -1610,7 +1610,7 @@ do_storms()
     if (levl[u.ux][u.uy].typ == CLOUD) {
         /* Inside a cloud during a thunder storm is deafening. */
         /* Even if already deaf, we sense the thunder's vibrations. */
-        pline("Kaboom!!!  Boom!!  Boom!!");
+        pline("轰！！！ 轰！！ 轰！！");
         incr_itimeout(&HDeaf, rn1(20, 30));
         context.botl = TRUE;
         if (!u.uinvulnerable) {

@@ -93,7 +93,7 @@ amulet()
             mtmp->msleeping = 0;
             if (distu(mtmp->mx, mtmp->my) > 2)
                 You(
-      "get the creepy feeling that somebody noticed your taking the Amulet.");
+      "有一种毛骨悚然的感觉，似乎有人注意到你拿走了护身符。");
             return;
         }
     }
@@ -672,8 +672,8 @@ resurrect()
         mtmp->mtame = mtmp->mpeaceful = 0; /* paranoia */
         set_malign(mtmp);
         if (!Deaf) {
-            pline("A voice booms out...");
-            verbalize("So thou thought thou couldst %s me, fool.", verb);
+            pline("一个声音轰然响起……");
+            verbalize("汝以为汝能%s我，笨蛋。", verb);
         }
     }
 }
@@ -688,11 +688,11 @@ intervene()
     switch (which) {
     case 0:
     case 1:
-        You_feel("vaguely nervous.");
+        You_feel("有点紧张。");
         break;
     case 2:
         if (!Blind)
-            You("notice a %s glow surrounding you.", hcolor(NH_BLACK));
+            You("注意到一股%s光芒包围着你。", hcolor(NH_BLACK));
         rndcurse();
         break;
     case 3:
@@ -746,9 +746,9 @@ register struct monst *mtmp;
         return;
     if (mtmp->iswiz) {
         if (!rn2(5)) /* typical bad guy action */
-            pline("%s laughs fiendishly.", Monnam(mtmp));
+            pline("%s恶魔般地大笑。", Monnam(mtmp));
         else if (u.uhave.amulet && !rn2(SIZE(random_insult)))
-            verbalize("Relinquish the amulet, %s!",
+            verbalize("交出护身符，%s！",
                       random_insult[rn2(SIZE(random_insult))]);
         else if (u.uhp < 5 && !rn2(2)) /* Panic */
             verbalize(rn2(2) ? "Even now thy life force ebbs, %s!"
@@ -766,7 +766,7 @@ register struct monst *mtmp;
                   + QT_ANGELIC);
     } else {
         if (!rn2(is_minion(mtmp->data) ? 100 : 5))
-            pline("%s casts aspersions on your ancestry.", Monnam(mtmp));
+            pline("%s辱骂了你的祖先。", Monnam(mtmp));
         else
             com_pager(rn2(QTN_DEMONIC) + QT_DEMONIC);
     }

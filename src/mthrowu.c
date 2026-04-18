@@ -64,22 +64,22 @@ const char *name; /* if null, then format `*objp' */
     if (u.uac + tlev <= (dieroll = rnd(20))) {
         ++mesg_given;
         if (Blind || !flags.verbose) {
-            pline("It misses.");
+            pline("它没打中。");
         } else if (u.uac + tlev <= dieroll - 2) {
             if (onm != onmbuf)
                 Strcpy(onmbuf, onm); /* [modifiable buffer for upstart()] */
             pline("%s %s you.", upstart(onmbuf), vtense(onmbuf, "miss"));
         } else
-            You("are almost hit by %s.", onm);
+            You("差点被%s击中。", onm);
         return 0;
     } else {
         if (Blind || !flags.verbose)
-            You("are hit%s", exclam(dam));
+            You("被击中%s", exclam(dam));
         else
-            You("are hit by %s%s", onm, exclam(dam));
+            You("被%s%s击中", onm, exclam(dam));
 
         if (is_acid && Acid_resistance) {
-            pline("It doesn't seem to hurt you.");
+            pline("它似乎并没有伤害你。");
         } else if (obj && obj->oclass == POTION_CLASS) {
             /* an explosion which scatters objects might hit hero with one
                (potions deliberately thrown at hero are handled by m_throw) */
@@ -89,11 +89,11 @@ const char *name; /* if null, then format `*objp' */
             if (obj && objects[obj->otyp].oc_material == SILVER
                 && Hate_silver) {
                 /* extra damage already applied by dmgval() */
-                pline_The("silver sears your flesh!");
+                pline_The("白银灼烧着你的肌肤！");
                 exercise(A_CON, FALSE);
             }
             if (is_acid)
-                pline("It burns!");
+                pline("它灼烧着！");
             losehp(dam, knm, kprefix); /* acid damage */
             exercise(A_STR, FALSE);
         }
@@ -334,7 +334,7 @@ boolean verbose;    /* give message(s) even when you can't see what happened */
             if (vis)
                 miss(distant_name(otmp, mshot_xname), mtmp);
             else if (verbose && !target)
-                pline("It is missed.");
+                pline("它没打中。");
         }
         if (!range) { /* Last position; object drops */
             (void) drop_throw(otmp, 0, mtmp->mx, mtmp->my);
@@ -363,7 +363,7 @@ boolean verbose;    /* give message(s) even when you can't see what happened */
         mtmp->msleeping = 0;
         if (vis) {
             if (otmp->otyp == EGG)
-                pline("Splat!  %s is hit with %s egg!", Monnam(mtmp),
+                pline("啪！%s被%s蛋击中了！", Monnam(mtmp),
                       otmp->known ? an(mons[otmp->corpsenm].mname) : "an");
             else
                 hit(distant_name(otmp, mshot_xname), mtmp, exclam(damage));
@@ -374,14 +374,14 @@ boolean verbose;    /* give message(s) even when you can't see what happened */
         if (otmp->opoisoned && is_poisonable(otmp)) {
             if (resists_poison(mtmp)) {
                 if (vis)
-                    pline_The("poison doesn't seem to affect %s.",
+                    pline_The("毒药似乎对%s没有影响。",
                               mon_nam(mtmp));
             } else {
                 if (rn2(30)) {
                     damage += rnd(6);
                 } else {
                     if (vis)
-                        pline_The("poison was deadly...");
+                        pline_The("毒药是致命的……");
                     damage = mtmp->mhp;
                 }
             }
@@ -397,20 +397,20 @@ boolean verbose;    /* give message(s) even when you can't see what happened */
 
                 if (flesh) /* s_suffix returns a modifiable buffer */
                     m_name = strcat(s_suffix(m_name), " flesh");
-                pline_The("silver sears %s!", m_name);
+                pline_The("白银灼烧着%s！", m_name);
             } else if (verbose && !target) {
-                pline("%s is seared!", flesh ? "Its flesh" : "It");
+                pline("%s被灼烧了！", flesh ? "Its flesh" : "It");
             }
         }
         if (otmp->otyp == ACID_VENOM && cansee(mtmp->mx, mtmp->my)) {
             if (resists_acid(mtmp)) {
                 if (vis || (verbose && !target))
-                    pline("%s is unaffected.", Monnam(mtmp));
+                    pline("%s没有受到影响。", Monnam(mtmp));
             } else {
                 if (vis)
-                    pline_The("%s burns %s!", hliquid("acid"), mon_nam(mtmp));
+                    pline_The("%s灼烧着%s！", hliquid("acid"), mon_nam(mtmp));
                 else if (verbose && !target)
-                    pline("It is burned!");
+                    pline("它被灼烧了！");
             }
         }
         if (otmp->otyp == EGG && touch_petrifies(&mons[otmp->corpsenm])) {
@@ -523,7 +523,7 @@ struct obj *obj;         /* missile (or stack providing it) */
     if ((singleobj->cursed || singleobj->greased) && (dx || dy) && !rn2(7)) {
         if (canseemon(mon) && flags.verbose) {
             if (is_ammo(singleobj))
-                pline("%s misfires!", Monnam(mon));
+                pline("%s走火了！", Monnam(mon));
             else
                 pline("%s as %s throws it!", Tobjnam(singleobj, "slip"),
                       mon_nam(mon));
@@ -568,14 +568,14 @@ struct obj *obj;         /* missile (or stack providing it) */
                 && singleobj->otyp <= LAST_GEM + 9 /* 9 glass colors */
                 && is_unicorn(youmonst.data)) {
                 if (singleobj->otyp > LAST_GEM) {
-                    You("catch the %s.", xname(singleobj));
-                    You("are not interested in %s junk.",
+                    You("接住了%s。", xname(singleobj));
+                    You("对%s的垃圾不感兴趣。",
                         s_suffix(mon_nam(mon)));
                     makeknown(singleobj->otyp);
                     dropy(singleobj);
                 } else {
                     You(
-                     "accept %s gift in the spirit in which it was intended.",
+                     "以它所被赠予的本意接受了%s的礼物。",
                         s_suffix(mon_nam(mon)));
                     (void) hold_another_object(singleobj,
                                                "You catch, but drop, %s.",
@@ -643,9 +643,9 @@ struct obj *obj;         /* missile (or stack providing it) */
                 blindinc = rnd(25);
                 if (singleobj->otyp == CREAM_PIE) {
                     if (!Blind)
-                        pline("Yecch!  You've been creamed.");
+                        pline("呗！你被糕了一身。");
                     else
-                        pline("There's %s sticky all over your %s.",
+                        pline("你的%s上全是粘糊糊的%s。",
                               something, body_part(FACE));
                 } else if (singleobj->otyp == BLINDING_VENOM) {
                     const char *eyes = body_part(EYE);
@@ -654,7 +654,7 @@ struct obj *obj;         /* missile (or stack providing it) */
                         eyes = makeplural(eyes);
                     /* venom in the eyes */
                     if (!Blind)
-                        pline_The("venom blinds you.");
+                        pline_The("毒液使你失明。");
                     else
                         Your("%s %s.", eyes, vtense(eyes, "sting"));
                 }
@@ -760,7 +760,7 @@ struct attack *mattk;
 
     if (mtmp->mcan) {
         if (!Deaf)
-            pline("A dry rattle comes from %s throat.",
+            pline("%s的喉咙发出干涩的呱呱声。",
                   s_suffix(mon_nam(mtmp)));
         return 0;
     }
@@ -779,7 +779,7 @@ struct attack *mattk;
         }
         if (!rn2(BOLT_LIM-distmin(mtmp->mx,mtmp->my,mtarg->mx,mtarg->my))) {
             if (canseemon(mtmp))
-                pline("%s spits venom!", Monnam(mtmp));
+                pline("%s喷出毒液！", Monnam(mtmp));
             target = mtarg;
             m_throw(mtmp, mtmp->mx, mtmp->my, sgn(tbx), sgn(tby),
                     distmin(mtmp->mx,mtmp->my,mtarg->mx,mtarg->my), otmp);
@@ -815,7 +815,7 @@ struct attack  *mattk;
         if (mtmp->mcan) {
             if (!Deaf) {
                 if (canseemon(mtmp))
-                    pline("%s coughs.", Monnam(mtmp));
+                    pline("%s咳嗽了。", Monnam(mtmp));
                 else
                     You_hear("a cough.");
             }
@@ -824,7 +824,7 @@ struct attack  *mattk;
         if (!mtmp->mspec_used && rn2(3)) {
             if ((typ >= AD_MAGM) && (typ <= AD_ACID)) {
                 if (canseemon(mtmp))
-                    pline("%s breathes %s!", Monnam(mtmp), breathwep[typ - 1]);
+                    pline("%s呼出了%s！", Monnam(mtmp), breathwep[typ - 1]);
                 dobuzz((int) (-20 - (typ - 1)), (int) mattk->damn,
                        mtmp->mx, mtmp->my, sgn(tbx), sgn(tby), FALSE);
                 nomul(0);
@@ -915,7 +915,7 @@ struct monst *mtmp;
 
         if (canseemon(mtmp)) {
             onm = xname(otmp);
-            pline("%s thrusts %s.", Monnam(mtmp),
+            pline("%s刺出了%s。", Monnam(mtmp),
                   obj_is_pname(otmp) ? the(onm) : an(onm));
         }
 
@@ -961,7 +961,7 @@ struct attack *mattk;
 
     if (mtmp->mcan) {
         if (!Deaf)
-            pline("A dry rattle comes from %s throat.",
+            pline("%s的喉咙发出干涩的呱呱声。",
                   s_suffix(mon_nam(mtmp)));
         return 0;
     }
@@ -981,7 +981,7 @@ struct attack *mattk;
         if (!rn2(BOLT_LIM
                  - distmin(mtmp->mx, mtmp->my, mtmp->mux, mtmp->muy))) {
             if (canseemon(mtmp))
-                pline("%s spits venom!", Monnam(mtmp));
+                pline("%s喷出毒液！", Monnam(mtmp));
             m_throw(mtmp, mtmp->mx, mtmp->my, sgn(tbx), sgn(tby),
                     distmin(mtmp->mx, mtmp->my, mtmp->mux, mtmp->muy), otmp);
             nomul(0);
@@ -1007,7 +1007,7 @@ struct attack *mattk;
         if (mtmp->mcan) {
             if (!Deaf) {
                 if (canseemon(mtmp))
-                    pline("%s coughs.", Monnam(mtmp));
+                    pline("%s咳嗽了。", Monnam(mtmp));
                 else
                     You_hear("a cough.");
             }
@@ -1016,7 +1016,7 @@ struct attack *mattk;
         if (!mtmp->mspec_used && rn2(3)) {
             if ((typ >= AD_MAGM) && (typ <= AD_ACID)) {
                 if (canseemon(mtmp))
-                    pline("%s breathes %s!", Monnam(mtmp),
+                    pline("%s呼出了%s！", Monnam(mtmp),
                           breathwep[typ - 1]);
                 buzz((int) (-20 - (typ - 1)), (int) mattk->damn, mtmp->mx,
                      mtmp->my, sgn(tbx), sgn(tby));
@@ -1135,7 +1135,7 @@ boolean your_fault, from_invent;
         /* breakage makes its own noises */
         if (obj_type == POT_ACID) {
             if (cansee(barsx, barsy) && !unbreakable)
-                pline_The("iron bars are dissolved!");
+                pline_The("铁栅栏被溶解了！");
             else
                 You_hear(Hallucination ? "angry snakes!" : "a hissing noise.");
             if (!unbreakable)
@@ -1143,13 +1143,13 @@ boolean your_fault, from_invent;
         }
     }
     else if (obj_type == BOULDER || obj_type == HEAVY_IRON_BALL)
-        pline("Whang!");
+        pline("响！");
     else if (otmp->oclass == COIN_CLASS
              || objects[obj_type].oc_material == GOLD
              || objects[obj_type].oc_material == SILVER)
-        pline("Clink!");
+        pline("叮！");
     else
-        pline("Clonk!");
+        pline("哇！");
 }
 
 /* TRUE iff thrown/kicked/rolled object doesn't pass through iron bars */

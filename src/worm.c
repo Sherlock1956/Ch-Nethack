@@ -384,10 +384,10 @@ boolean cuttier; /* hit is by wielded blade or axe or by thrown axe */
         place_worm_seg(worm, x, y); /* place the "head" segment back */
         if (context.mon_moving) {
             if (canspotmon(worm))
-                pline("Part of %s tail has been cut off.",
+                pline("%s的尾巴被切掉了一部分。",
                       s_suffix(mon_nam(worm)));
         } else
-            You("cut part of the tail off of %s.", mon_nam(worm));
+            You("切掉了%s尾巴的一部分。", mon_nam(worm));
         toss_wsegs(new_tail, TRUE);
         if (worm->mhp > 1)
             worm->mhp /= 2;
@@ -417,9 +417,9 @@ boolean cuttier; /* hit is by wielded blade or axe or by thrown axe */
     place_wsegs(new_worm, worm);
 
     if (context.mon_moving)
-        pline("%s is cut in half.", Monnam(worm));
+        pline("%s被切成两半。", Monnam(worm));
     else
-        You("cut %s in half.", mon_nam(worm));
+        You("将%s切成了两半。", mon_nam(worm));
 }
 
 /*

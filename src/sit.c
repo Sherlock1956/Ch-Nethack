@@ -23,9 +23,9 @@ take_gold()
         }
     }
     if (!lost_money) {
-        You_feel("a strange sensation.");
+        You_feel("一种奇怪的感觉。");
     } else {
-        You("notice you have no money!");
+        You("注意到你没有钱！");
         context.botl = 1;
     }
 }
@@ -39,7 +39,7 @@ dosit()
     register int typ = levl[u.ux][u.uy].typ;
 
     if (u.usteed) {
-        You("are already sitting on %s.", mon_nam(u.usteed));
+        You("已经坐在%s上了。", mon_nam(u.usteed));
         return 0;
     }
     if (u.uundetected && is_hider(youmonst.data) && u.umonnum != PM_TRAPPER)
@@ -49,17 +49,17 @@ dosit()
         if (u.uswallow)
             There("are no seats in here!");
         else if (Levitation)
-            You("tumble in place.");
+            You("在原地打滚。");
         else
-            You("are sitting on air.");
+            You("坐在空气中。");
         return 0;
     } else if (u.ustuck && !sticks(youmonst.data)) {
         /* holding monster is next to hero rather than beneath, but
            hero is in no condition to actually sit at has/her own spot */
         if (humanoid(u.ustuck->data))
-            pline("%s won't offer %s lap.", Monnam(u.ustuck), mhis(u.ustuck));
+            pline("%s不会让你坐在%s腿上。", Monnam(u.ustuck), mhis(u.ustuck));
         else
-            pline("%s has no lap.", Monnam(u.ustuck));
+            pline("%s没有腿可以坐。", Monnam(u.ustuck));
         return 0;
     } else if (is_pool(u.ux, u.uy) && !Underwater) { /* water walking */
         goto in_water;
@@ -72,13 +72,13 @@ dosit()
 
         obj = level.objects[u.ux][u.uy];
         if (youmonst.data->mlet == S_DRAGON && obj->oclass == COIN_CLASS) {
-            You("coil up around your %shoard.",
+            You("盘绕在你的%s宝藏周围。",
                 (obj->quan + money_cnt(invent) < u.ulevel * 1000) ? "meager "
                                                                   : "");
         } else {
-            You("sit on %s.", the(xname(obj)));
+            You("坐在了%s上。", the(xname(obj)));
             if (!(Is_box(obj) || objects[obj->otyp].oc_material == CLOTH))
-                pline("It's not very comfortable...");
+                pline("不是很舒服……");
         }
     } else if (trap != 0 || (u.utrap && (u.utraptype >= TT_LAVA))) {
         if (u.utrap) {
@@ -89,19 +89,19 @@ dosit()
                 u.utrap++;
             } else if (u.utraptype == TT_PIT) {
                 if (trap && trap->ttyp == SPIKED_PIT) {
-                    You("sit down on a spike.  Ouch!");
+                    You("坐在了尖刺上。疼！");
                     losehp(Half_physical_damage ? rn2(2) : 1,
                            "sitting on an iron spike", KILLED_BY);
                     exercise(A_STR, FALSE);
                 } else
-                    You("sit down in the pit.");
+                    You("坐在了坑里。");
                 u.utrap += rn2(5);
             } else if (u.utraptype == TT_WEB) {
-                You("sit in the spider web and get entangled further!");
+                You("坐在了蜘蛛网里，被缠得更紧了！");
                 u.utrap += rn1(10, 5);
             } else if (u.utraptype == TT_LAVA) {
                 /* Must have fire resistance or they'd be dead already */
-                You("sit in the %s!", hliquid("lava"));
+                You("坐在了%s里！", hliquid("lava"));
                 if (Slimed)
                     burn_away_slime();
                 u.utrap += rnd(4);
@@ -113,7 +113,7 @@ dosit()
                 u.utrap++;
             }
         } else {
-            You("sit down.");
+            You("坐下了。");
             dotrap(trap, VIASITTING);
         }
     } else if ((Underwater || Is_waterlevel(&u.uz))
@@ -121,17 +121,17 @@ dosit()
         if (Is_waterlevel(&u.uz))
             There("are no cushions floating nearby.");
         else
-            You("sit down on the muddy bottom.");
+            You("坐在了淤泥的底部。");
     } else if (is_pool(u.ux, u.uy) && !eggs_in_water(youmonst.data)) {
     in_water:
-        You("sit in the %s.", hliquid("water"));
+        You("坐在了%s里。", hliquid("water"));
         if (!rn2(10) && uarm)
             (void) water_damage(uarm, "armor", TRUE);
         if (!rn2(10) && uarmf && uarmf->otyp != WATER_WALKING_BOOTS)
             (void) water_damage(uarm, "armor", TRUE);
     } else if (IS_SINK(typ)) {
         You(sit_message, defsyms[S_sink].explanation);
-        Your("%s gets wet.", humanoid(youmonst.data) ? "rump" : "underside");
+        Your("%s湿了。", humanoid(youmonst.data) ? "rump" : "underside");
     } else if (IS_ALTAR(typ)) {
         You(sit_message, defsyms[S_altar].explanation);
         altar_wrath(u.ux, u.uy);
@@ -146,16 +146,16 @@ dosit()
         You(sit_message, hliquid("lava"));
         burn_away_slime();
         if (likes_lava(youmonst.data)) {
-            pline_The("%s feels warm.", hliquid("lava"));
+            pline_The("%s感觉很温暖。", hliquid("lava"));
             return 1;
         }
-        pline_The("%s burns you!", hliquid("lava"));
+        pline_The("%s灼伤了你！", hliquid("lava"));
         losehp(d((Fire_resistance ? 2 : 10), 10), /* lava damage */
                "sitting on lava", KILLED_BY);
     } else if (is_ice(u.ux, u.uy)) {
         You(sit_message, defsyms[S_ice].explanation);
         if (!Cold_resistance)
-            pline_The("ice feels cold.");
+            pline_The("冰感觉很冷。");
     } else if (typ == DRAWBRIDGE_DOWN) {
         You(sit_message, "drawbridge");
     } else if (IS_THRONE(typ)) {
@@ -170,14 +170,14 @@ dosit()
                 (void) adjattrib(rn2(A_MAX), 1, FALSE);
                 break;
             case 3:
-                pline("A%s electric shock shoots through your body!",
+                pline("一股%s电击穿过了你的身体！",
                       (Shock_resistance) ? "n" : " massive");
                 losehp(Shock_resistance ? rnd(6) : rnd(30), "electric chair",
                        KILLED_BY_AN);
                 exercise(A_CON, FALSE);
                 break;
             case 4:
-                You_feel("much, much better!");
+                You_feel("好多了，好多了！");
                 if (Upolyd) {
                     if (u.mh >= (u.mhmax - 5))
                         u.mhmax += 4;
@@ -197,7 +197,7 @@ dosit()
                 break;
             case 6:
                 if (u.uluck + rn2(5) < 0) {
-                    You_feel("your luck is changing.");
+                    You_feel("你的运气正在变化。");
                     change_luck(1);
                 } else
                     makewish();
@@ -207,8 +207,8 @@ dosit()
                 int cnt = rnd(10);
 
                 /* Magical voice not affected by deafness */
-                pline("A voice echoes:");
-                verbalize("Thy audience hath been summoned, %s!",
+                pline("一个声音回荡着：");
+                verbalize("汝的观众已被召唤，%s！",
                           flags.female ? "Dame" : "Sire");
                 while (cnt--)
                     (void) makemon(courtmon(), u.ux, u.uy, NO_MM_FLAGS);
@@ -216,16 +216,16 @@ dosit()
               }
             case 8:
                 /* Magical voice not affected by deafness */
-                pline("A voice echoes:");
-                verbalize("By thine Imperious order, %s...",
+                pline("一个声音回荡着：");
+                verbalize("凭借汝的威严命令，%s……",
                           flags.female ? "Dame" : "Sire");
                 do_genocide(5); /* REALLY|ONTHRONE, see do_genocide() */
                 break;
             case 9:
                 /* Magical voice not affected by deafness */
-                pline("A voice echoes:");
+                pline("一个声音回荡着：");
                 verbalize(
-                 "A curse upon thee for sitting upon this most holy throne!");
+                 "汝竟然坐在这最神圣的王座之上，该受诅咒！");
                 if (Luck > 0) {
                     make_blinded(Blinded + rn1(100, 250), TRUE);
                     change_luck((Luck > 1) ? -rnd(2) : -1);
@@ -235,37 +235,37 @@ dosit()
             case 10:
                 if (Luck < 0 || (HSee_invisible & INTRINSIC)) {
                     if (level.flags.nommap) {
-                        pline("A terrible drone fills your head!");
+                        pline("一阵可怕的嗡嗡声充斥着你的脑袋！");
                         make_confused((HConfusion & TIMEOUT) + (long) rnd(30),
                                       FALSE);
                     } else {
-                        pline("An image forms in your mind.");
+                        pline("一个影像在你脑中形成。");
                         do_mapping();
                     }
                 } else {
-                    Your("vision becomes clear.");
+                    Your("视野变得清晰了。");
                     HSee_invisible |= FROMOUTSIDE;
                     newsym(u.ux, u.uy);
                 }
                 break;
             case 11:
                 if (Luck < 0) {
-                    You_feel("threatened.");
+                    You_feel("受到威胁。");
                     aggravate();
                 } else {
-                    You_feel("a wrenching sensation.");
+                    You_feel("一阵扭曲的感觉。");
                     tele(); /* teleport him */
                 }
                 break;
             case 12:
-                You("are granted an insight!");
+                You("获得了一个洞察！");
                 if (invent) {
                     /* rn2(5) agrees w/seffects() */
                     identify_pack(rn2(5), FALSE);
                 }
                 break;
             case 13:
-                Your("mind turns into a pretzel!");
+                Your("脑子像扭曲的脆饼一样！");
                 make_confused((HConfusion & TIMEOUT) + (long) rn1(7, 16),
                               FALSE);
                 break;
@@ -275,38 +275,38 @@ dosit()
             }
         } else {
             if (is_prince(youmonst.data))
-                You_feel("very comfortable here.");
+                You_feel("在这里很舒服。");
             else
-                You_feel("somehow out of place...");
+                You_feel("感觉有点不对劲……");
         }
 
         if (!rn2(3) && IS_THRONE(levl[u.ux][u.uy].typ)) {
             /* may have teleported */
             levl[u.ux][u.uy].typ = ROOM, levl[u.ux][u.uy].flags = 0;
-            pline_The("throne vanishes in a puff of logic.");
+            pline_The("王座在一阵逻辑的烟雾中消失了。");
             newsym(u.ux, u.uy);
         }
     } else if (lays_eggs(youmonst.data)) {
         struct obj *uegg;
 
         if (!flags.female) {
-            pline("%s can't lay eggs!",
+            pline("%s不会下蛋！",
                   Hallucination
                       ? "You may think you are a platypus, but a male still"
                       : "Males");
             return 0;
         } else if (u.uhunger < (int) objects[EGG].oc_nutrition) {
-            You("don't have enough energy to lay an egg.");
+            You("没有足够的能量来产蛋。");
             return 0;
         } else if (eggs_in_water(youmonst.data)) {
             if (!(Underwater || Is_waterlevel(&u.uz))) {
-                pline("A splash tetra you are not.");
+                pline("你又不是溅水鲤鱼。");
                 return 0;
             }
             if (Upolyd &&
                 (youmonst.data == &mons[PM_GIANT_EEL]
                  || youmonst.data == &mons[PM_ELECTRIC_EEL])) {
-                You("yearn for the Sargasso Sea.");
+                You("渴望着萨格索海。");
                 return 0;
             }
         }
@@ -317,12 +317,12 @@ dosit()
         /* this sets hatch timers if appropriate */
         set_corpsenm(uegg, egg_type_from_parent(u.umonnum, FALSE));
         uegg->known = uegg->dknown = 1;
-        You("%s an egg.", eggs_in_water(youmonst.data) ? "spawn" : "lay");
+        You("%s了一个蛋。", eggs_in_water(youmonst.data) ? "spawn" : "lay");
         dropy(uegg);
         stackobj(uegg);
         morehungry((int) objects[EGG].oc_nutrition);
     } else {
-        pline("Having fun sitting on the %s?", surface(u.ux, u.uy));
+        pline("坐在%s上很好玩吗？", surface(u.ux, u.uy));
     }
     return 1;
 }
@@ -405,21 +405,21 @@ attrcurse()
     case 1:
         if (HFire_resistance & INTRINSIC) {
             HFire_resistance &= ~INTRINSIC;
-            You_feel("warmer.");
+            You_feel("更暖和了。");
             break;
         }
         /*FALLTHRU*/
     case 2:
         if (HTeleportation & INTRINSIC) {
             HTeleportation &= ~INTRINSIC;
-            You_feel("less jumpy.");
+            You_feel("不再那么跳跃了。");
             break;
         }
         /*FALLTHRU*/
     case 3:
         if (HPoison_resistance & INTRINSIC) {
             HPoison_resistance &= ~INTRINSIC;
-            You_feel("a little sick!");
+            You_feel("有点生病！");
             break;
         }
         /*FALLTHRU*/
@@ -428,21 +428,21 @@ attrcurse()
             HTelepat &= ~INTRINSIC;
             if (Blind && !Blind_telepat)
                 see_monsters(); /* Can't sense mons anymore! */
-            Your("senses fail!");
+            Your("感官失灵了！");
             break;
         }
         /*FALLTHRU*/
     case 5:
         if (HCold_resistance & INTRINSIC) {
             HCold_resistance &= ~INTRINSIC;
-            You_feel("cooler.");
+            You_feel("更冷静了。");
             break;
         }
         /*FALLTHRU*/
     case 6:
         if (HInvis & INTRINSIC) {
             HInvis &= ~INTRINSIC;
-            You_feel("paranoid.");
+            You_feel("疑神疑鬼。");
             break;
         }
         /*FALLTHRU*/
@@ -457,14 +457,14 @@ attrcurse()
     case 8:
         if (HFast & INTRINSIC) {
             HFast &= ~INTRINSIC;
-            You_feel("slower.");
+            You_feel("更慢了。");
             break;
         }
         /*FALLTHRU*/
     case 9:
         if (HStealth & INTRINSIC) {
             HStealth &= ~INTRINSIC;
-            You_feel("clumsy.");
+            You_feel("更笨拙了。");
             break;
         }
         /*FALLTHRU*/
@@ -472,14 +472,14 @@ attrcurse()
         /* intrinsic protection is just disabled, not set back to 0 */
         if (HProtection & INTRINSIC) {
             HProtection &= ~INTRINSIC;
-            You_feel("vulnerable.");
+            You_feel("更脆弱了。");
             break;
         }
         /*FALLTHRU*/
     case 11:
         if (HAggravate_monster & INTRINSIC) {
             HAggravate_monster &= ~INTRINSIC;
-            You_feel("less attractive.");
+            You_feel("魅力减少了。");
             break;
         }
         /*FALLTHRU*/

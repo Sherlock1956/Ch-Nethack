@@ -128,7 +128,7 @@ pick_move:
 #if 0 /* dead code; maybe someday someone will track down why... */
         if (ib) {
             if (cansee(mtmp->mx, mtmp->my))
-                pline("%s picks up %s.", Monnam(mtmp),
+                pline("%s拾起了%s。", Monnam(mtmp),
                       distant_name(ib, doname));
             obj_extract_self(ib);
             (void) mpickobj(mtmp, ib);
@@ -204,7 +204,7 @@ register struct monst *priest;
         || (Conflict && !resist(priest, RING_CLASS, 0, 0))) {
         if (monnear(priest, u.ux, u.uy)) {
             if (Displaced)
-                Your("displaced image doesn't fool %s!", mon_nam(priest));
+                Your("位移的影像骗不了%s！", mon_nam(priest));
             (void) mattacku(priest);
             return 0;
         } else if (index(u.urooms, temple)) {
@@ -416,7 +416,7 @@ int roomno;
                Moloch so suppress the "of Moloch" for him here too */
             if (sanctum && !Hallucination)
                 priest->ispriest = 0;
-            pline("%s intones:",
+            pline("%s吟诵道：",
                   canseemon(priest) ? Monnam(priest) : "A nearby voice");
             priest->ispriest = save_priest;
             epri_p->intone_time = moves + (long) d(10, 500); /* ~2505 */
@@ -481,13 +481,13 @@ int roomno;
 
         switch (rn2(4)) {
         case 0:
-            You("have an eerie feeling...");
+            You("有一种怪异的感觉……");
             break;
         case 1:
-            You_feel("like you are being watched.");
+            You_feel("好像有人在监视你。");
             break;
         case 2:
-            pline("A shiver runs down your %s.", body_part(SPINE));
+            pline("一阵寒颤从你的%s传来。", body_part(SPINE));
             break;
         default:
             break; /* no message; unfortunately there's no
@@ -499,15 +499,15 @@ int roomno;
                    != 0) {
             int ngen = mvitals[PM_GHOST].born;
             if (canspotmon(mtmp))
-                pline("A%s ghost appears next to you%c",
+                pline("一个%s幽灵出现在你旁边%c",
                       ngen < 5 ? "n enormous" : "",
                       ngen < 10 ? '!' : '.');
             else
-                You("sense a presence close by!");
+                You("感觉到附近有某种存在！");
             mtmp->mpeaceful = 0;
             set_malign(mtmp);
             if (flags.verbose)
-                You("are frightened to death, and unable to move.");
+                You("吓得要死，动弹不得。");
             nomul(-3);
             multi_reason = "being terrified of a ghost";
             nomovemsg = "You regain your composure.";
@@ -542,7 +542,7 @@ register struct monst *priest;
     u.uconduct.gnostic++;
 
     if (priest->mflee || (!priest->ispriest && coaligned && strayed)) {
-        pline("%s doesn't want anything to do with you!", Monnam(priest));
+        pline("%s不想和你有任何关系！", Monnam(priest));
         priest->mpeaceful = 0;
         return;
     }
@@ -557,7 +557,7 @@ register struct monst *priest;
         };
 
         if (!priest->mcanmove || priest->msleeping) {
-            pline("%s breaks out of %s reverie!", Monnam(priest),
+            pline("%s从%s的沉思中惊醒！", Monnam(priest),
                   mhis(priest));
             priest->mfrozen = priest->msleeping = 0;
             priest->mcanmove = 1;
@@ -571,7 +571,7 @@ register struct monst *priest;
     if (priest->mpeaceful && *in_rooms(priest->mx, priest->my, TEMPLE)
         && !has_shrine(priest)) {
         verbalize(
-              "Begone!  Thou desecratest this holy place with thy presence.");
+              "滚开！汝以汝之存在褰渎了这神圣之地。");
         priest->mpeaceful = 0;
         return;
     }
@@ -580,38 +580,38 @@ register struct monst *priest;
             long pmoney = money_cnt(priest->minvent);
             if (pmoney > 0L) {
                 /* Note: two bits is actually 25 cents.  Hmm. */
-                pline("%s gives you %s for an ale.", Monnam(priest),
+                pline("%s给了你%s去买一杯啤酒。", Monnam(priest),
                       (pmoney == 1L) ? "one bit" : "two bits");
                 money2u(priest, pmoney > 1L ? 2 : 1);
             } else
-                pline("%s preaches the virtues of poverty.", Monnam(priest));
+                pline("%s宣扬着贫穷的美德。", Monnam(priest));
             exercise(A_WIS, TRUE);
         } else
-            pline("%s is not interested.", Monnam(priest));
+            pline("%s不感兴趣。", Monnam(priest));
         return;
     } else {
         long offer;
 
-        pline("%s asks you for a contribution for the temple.",
+        pline("%s请求你为神庙捐款。",
               Monnam(priest));
         if ((offer = bribe(priest)) == 0) {
-            verbalize("Thou shalt regret thine action!");
+            verbalize("汝将后悔汝之行为！");
             if (coaligned)
                 adjalign(-1);
         } else if (offer < (u.ulevel * 200)) {
             if (money_cnt(invent) > (offer * 2L)) {
-                verbalize("Cheapskate.");
+                verbalize("吝啬鬼。");
             } else {
-                verbalize("I thank thee for thy contribution.");
+                verbalize("我感谢汝之捐赠。");
                 /* give player some token */
                 exercise(A_WIS, TRUE);
             }
         } else if (offer < (u.ulevel * 400)) {
-            verbalize("Thou art indeed a pious individual.");
+            verbalize("汝确实是个廉诚之人。");
             if (money_cnt(invent) < (offer * 2L)) {
                 if (coaligned && u.ualign.record <= ALGN_SINNED)
                     adjalign(1);
-                verbalize("I bestow upon thee a blessing.");
+                verbalize("我赐予汝祝福。");
                 incr_itimeout(&HClairvoyant, rn1(500, 500));
             }
         } else if (offer < (u.ulevel * 600)
@@ -622,7 +622,7 @@ register struct monst *priest;
                    && (!(HProtection & INTRINSIC)
                        || (u.ublessed < 20
                            && (u.ublessed < 9 || !rn2(u.ublessed))))) {
-            verbalize("Thou hast been rewarded for thy devotion.");
+            verbalize("汝因汝之廉诚而得到了奖赏。");
             if (!(HProtection & INTRINSIC)) {
                 HProtection |= FROMOUTSIDE;
                 if (!u.ublessed)
@@ -630,7 +630,7 @@ register struct monst *priest;
             } else
                 u.ublessed++;
         } else {
-            verbalize("Thy selfless generosity is deeply appreciated.");
+            verbalize("汝无私之慷慨深受感激。");
             if (money_cnt(invent) < (offer * 2L) && coaligned) {
                 if (strayed && (moves - u.ucleansed) > 5000L) {
                     u.ualign.record = 0; /* cleanse thee */
@@ -774,15 +774,15 @@ struct monst *priest;
 
     switch (rn2(3)) {
     case 0:
-        pline("%s roars in anger:  \"Thou shalt suffer!\"",
+        pline("%s愤怒地咆哮道：\"汝将受苦！\"",
               a_gname_at(ax, ay));
         break;
     case 1:
-        pline("%s voice booms:  \"How darest thou harm my servant!\"",
+        pline("%s的声音轰鸣道：\"汝怎敢伤害我的仆人！\"",
               s_suffix(a_gname_at(ax, ay)));
         break;
     default:
-        pline("%s roars:  \"Thou dost profane my shrine!\"",
+        pline("%s咆哮道：\"汝亵渎了我的神龛！\"",
               a_gname_at(ax, ay));
         break;
     }
@@ -877,15 +877,15 @@ aligntyp alignment;
 {
     switch ((int) alignment) {
     case A_CHAOTIC:
-        return "chaotic";
+        return "混乱的";
     case A_NEUTRAL:
-        return "neutral";
+        return "中立的";
     case A_LAWFUL:
-        return "lawful";
+        return "守序的";
     case A_NONE:
-        return "unaligned";
+        return "无阵营的";
     }
-    return "unknown";
+    return "未知的";
 }
 
 /* used for self-probing */
@@ -1023,7 +1023,7 @@ struct monst *mtmp;
     Strcpy(monnambuf, x_monnam(mtmp, ARTICLE_THE, (char *) 0,
                                (SUPPRESS_IT | SUPPRESS_INVISIBLE), FALSE));
 
-    pline("Status of %s (%s):  Level %d  HP %d(%d)  AC %d%s.", monnambuf,
+    pline("%s的状态（%s）：等级%d 生命%d(%d) 护甲%d%s。", monnambuf,
           align_str(alignment), mtmp->m_lev, mtmp->mhp, mtmp->mhpmax,
           find_mac(mtmp), info);
 }
@@ -1090,7 +1090,7 @@ ustatusline()
         Strcat(info, mon_nam(u.ustuck));
     }
 
-    pline("Status of %s (%s):  Level %d  HP %d(%d)  AC %d%s.", plname,
+    pline("%s的状态（%s）：等级%d 生命%d(%d) 护甲%d%s。", plname,
           piousness(FALSE, align_str(u.ualign.type)),
           Upolyd ? mons[u.umonnum].mlevel : u.ulevel, Upolyd ? u.mh : u.uhp,
           Upolyd ? u.mhmax : u.uhpmax, u.uac, info);

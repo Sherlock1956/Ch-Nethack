@@ -100,7 +100,7 @@ boolean clumsy;
         mdx = mon->mx + u.dx;
         mdy = mon->my + u.dy;
         if (goodpos(mdx, mdy, mon, 0)) {
-            pline("%s reels from the blow.", Monnam(mon));
+            pline("%s被击得晃晃悠悠。", Monnam(mon));
             if (m_in_out_region(mon, mdx, mdy)) {
                 remove_monster(mon->mx, mon->my);
                 newsym(mon->mx, mon->my);
@@ -157,7 +157,7 @@ xchar x, y;
 
     if (Levitation && !rn2(3) && verysmall(mon->data)
         && !is_flyer(mon->data)) {
-        pline("Floating in the air, you miss wildly!");
+        pline("漂浮在空中，你狂乱地踢空了！");
         exercise(A_DEX, FALSE);
         (void) passive(mon, uarmf, FALSE, 1, AT_KICK, FALSE);
         return;
@@ -210,7 +210,7 @@ xchar x, y;
                 Your("%s %s.", kick_passes_thru, mon_nam(mon));
                 break; /* skip any additional kicks */
             } else if (tmp > kickdieroll) {
-                You("kick %s.", mon_nam(mon));
+                You("踢了%s。", mon_nam(mon));
                 sum = damageum(mon, uattk, specialdmg);
                 (void) passive(mon, uarmf, (boolean) (sum > 0),
                                (sum != 2), AT_KICK, FALSE);
@@ -231,7 +231,7 @@ xchar x, y;
         if (!rn2((i < j / 10) ? 2 : (i < j / 5) ? 3 : 4)) {
             if (martial() && !rn2(2))
                 goto doit;
-            Your("clumsy kick does no damage.");
+            Your("笨拙的一踢没有造成伤害。");
             (void) passive(mon, uarmf, FALSE, 1, AT_KICK, FALSE);
             return;
         }
@@ -247,14 +247,14 @@ xchar x, y;
     else if (uarm && objects[uarm->otyp].oc_bulky && ACURR(A_DEX) < rnd(25))
         clumsy = TRUE;
  doit:
-    You("kick %s.", mon_nam(mon));
+    You("踢了%s。", mon_nam(mon));
     if (!rn2(clumsy ? 3 : 4) && (clumsy || !bigmonst(mon->data))
         && mon->mcansee && !mon->mtrapped && !thick_skinned(mon->data)
         && mon->data->mlet != S_EEL && haseyes(mon->data) && mon->mcanmove
         && !mon->mstun && !mon->mconf && !mon->msleeping
         && mon->data->mmove >= 12) {
         if (!nohands(mon->data) && !rn2(martial() ? 5 : 3)) {
-            pline("%s blocks your %skick.", Monnam(mon),
+            pline("%s挡住了你的%s踢击。", Monnam(mon),
                   clumsy ? "clumsy " : "");
             (void) passive(mon, uarmf, FALSE, 1, AT_KICK, FALSE);
             return;
@@ -311,7 +311,7 @@ register struct obj *gold;
             setmangry(mtmp, TRUE);
         /* greedy monsters catch gold */
         if (cansee(mtmp->mx, mtmp->my))
-            pline("%s catches the gold.", Monnam(mtmp));
+            pline("%s接住了金币。", Monnam(mtmp));
         (void) mpickobj(mtmp, gold);
         gold = (struct obj *) 0; /* obj has been freed */
         if (mtmp->isshk) {
@@ -329,16 +329,16 @@ register struct obj *gold;
             } else {
                 if (mtmp->mpeaceful) {
                     ESHK(mtmp)->credit += value;
-                    You("have %ld %s in credit.", ESHK(mtmp)->credit,
+                    You("有%ld%s的信用额度。", ESHK(mtmp)->credit,
                         currency(ESHK(mtmp)->credit));
                 } else
-                    verbalize("Thanks, scum!");
+                    verbalize("谢了，渣淤！");
             }
         } else if (mtmp->ispriest) {
             if (mtmp->mpeaceful)
-                verbalize("Thank you for your contribution.");
+                verbalize("感谢你的贡献。");
             else
-                verbalize("Thanks, scum!");
+                verbalize("谢了，渣淤！");
         } else if (mtmp->isgd) {
             umoney = money_cnt(invent);
             /* Some of these are iffy, because a hostile guard
@@ -376,9 +376,9 @@ register struct obj *gold;
                 }
             }
             if (mtmp->mpeaceful)
-                verbalize("That should do.  Now beat it!");
+                verbalize("这就够了。现在滚吧！");
             else
-                verbalize("That's not enough, coward!");
+                verbalize("还不够，懦夫！");
         }
         return TRUE;
     }
@@ -448,10 +448,10 @@ xchar x, y; /* coordinates where object was before the impact, not after */
     }
     if (costly && loss) {
         if (!insider) {
-            You("caused %ld %s worth of damage!", loss, currency(loss));
+            You("造成了价值%ld%s的损失！", loss, currency(loss));
             make_angry_shk(shkp, x, y);
         } else {
-            You("owe %s %ld %s for objects destroyed.", mon_nam(shkp), loss,
+            You("欠%s%ld%s作为物品损坏的赔偿。", mon_nam(shkp), loss,
                 currency(loss));
         }
     }
@@ -510,13 +510,13 @@ xchar x, y;
     }
 
     if (Fumbling && !rn2(3)) {
-        Your("clumsy kick missed.");
+        Your("笨拙的一踢没打中。");
         return 1;
     }
 
     if (!uarmf && kickedobj->otyp == CORPSE
         && touch_petrifies(&mons[kickedobj->corpsenm]) && !Stone_resistance) {
-        You("kick %s with your bare %s.",
+        You("用赤裸的%s踢了%s。",
             corpse_xname(kickedobj, (const char *) 0, CXN_PFX_THE),
             makeplural(body_part(FOOT)));
         if (poly_when_stoned(youmonst.data) && polymon(PM_STONE_GOLEM)) {
@@ -582,7 +582,7 @@ xchar x, y;
         if ((!martial() && rn2(20) > ACURR(A_DEX))
             || IS_ROCK(levl[u.ux][u.uy].typ) || closed_door(u.ux, u.uy)) {
             if (Blind)
-                pline("It doesn't come loose.");
+                pline("它没有松动。");
             else
                 pline("%s %sn't come loose.",
                       The(distant_name(kickedobj, xname)),
@@ -590,7 +590,7 @@ xchar x, y;
             return (!rn2(3) || martial());
         }
         if (Blind)
-            pline("It comes loose.");
+            pline("它松动了。");
         else
             pline("%s %s loose.", The(distant_name(kickedobj, xname)),
                   otense(kickedobj, "come"));
@@ -612,11 +612,11 @@ xchar x, y;
         boolean otrp = kickedobj->otrapped;
 
         if (range < 2)
-            pline("THUD!");
+            pline("咚！");
         container_impact_dmg(kickedobj, x, y);
         if (kickedobj->olocked) {
             if (!rn2(5) || (martial() && !rn2(2))) {
-                You("break open the lock!");
+                You("踢开了锁！");
                 breakchestlock(kickedobj, FALSE);
                 if (otrp)
                     (void) chest_trap(kickedobj, LEG, FALSE);
@@ -624,7 +624,7 @@ xchar x, y;
             }
         } else {
             if (!rn2(3) || (martial() && !rn2(2))) {
-                pline_The("lid slams open, then falls shut.");
+                pline_The("盖子猛地弹开，然后又关上了。");
                 kickedobj->lknown = 1;
                 if (otrp)
                     (void) chest_trap(kickedobj, LEG, FALSE);
@@ -646,7 +646,7 @@ xchar x, y;
      */
     if (range < 2) {
         if (!Is_box(kickedobj))
-            pline("Thump!");
+            pline("响！");
         return (!rn2(3) || martial());
     }
 
@@ -660,7 +660,7 @@ xchar x, y;
                     "send coins flying in all directions",
                 };
 
-                pline("Thwwpingg!");
+                pline("砰！");
                 You("%s!", flyingcoinmsg[rn2(SIZE(flyingcoinmsg))]);
                 (void) scatter(x, y, rn2(3) + 1, VIS_EFFECTS | MAY_HIT,
                                kickedobj);
@@ -668,14 +668,14 @@ xchar x, y;
                 return 1;
             }
             if (kickedobj->quan > 300L) {
-                pline("Thump!");
+                pline("响！");
                 return (!rn2(3) || martial());
             }
         }
     }
 
     if (slide && !Blind)
-        pline("Whee!  %s %s across the %s.", Doname2(kickedobj),
+        pline("哇呼！%s%s穿过了%s。", Doname2(kickedobj),
               otense(kickedobj, "slide"), surface(x, y));
 
     if (costly && !isgold)
@@ -779,14 +779,14 @@ dokick()
 
     kickobjnam[0] = '\0';
     if (nolimbs(youmonst.data) || slithy(youmonst.data)) {
-        You("have no legs to kick with.");
+        You("没有腿可以踢。");
         no_kick = TRUE;
     } else if (verysmall(youmonst.data)) {
-        You("are too small to do any kicking.");
+        You("太小了，无法踢。");
         no_kick = TRUE;
     } else if (u.usteed) {
         if (yn_function("Kick your steed?", ynchars, 'y') == 'y') {
-            You("kick %s.", mon_nam(u.usteed));
+            You("踢了%s。", mon_nam(u.usteed));
             kick_steed();
             return 1;
         } else {
@@ -804,20 +804,20 @@ dokick()
              bp, (wl == BOTH_SIDES) ? "are" : "is");
         no_kick = TRUE;
     } else if (near_capacity() > SLT_ENCUMBER) {
-        Your("load is too heavy to balance yourself for a kick.");
+        Your("负重太大，无法保持平衡来踢。");
         no_kick = TRUE;
     } else if (youmonst.data->mlet == S_LIZARD) {
-        Your("legs cannot kick effectively.");
+        Your("腿无法有效地踢击。");
         no_kick = TRUE;
     } else if (u.uinwater && !rn2(2)) {
-        Your("slow motion kick doesn't hit anything.");
+        Your("慢动作的踢击没有击中任何东西。");
         no_kick = TRUE;
     } else if (u.utrap) {
         no_kick = TRUE;
         switch (u.utraptype) {
         case TT_PIT:
             if (!Passes_walls)
-                pline("There's not enough room to kick down here.");
+                pline("这里空间不够，无法踢。");
             else
                 no_kick = FALSE;
             break;
@@ -857,18 +857,18 @@ dokick()
             break;
         case 1:
             if (is_animal(u.ustuck->data)) {
-                pline("%s burps loudly.", Monnam(u.ustuck));
+                pline("%s大声地打了个咬。", Monnam(u.ustuck));
                 break;
             }
             /*FALLTHRU*/
         default:
-            Your("feeble kick has no effect.");
+            Your("弱小的踢击没有作用。");
             break;
         }
         return 1;
     } else if (u.utrap && u.utraptype == TT_PIT) {
         /* must be Passes_walls */
-        You("kick at the side of the pit.");
+        You("踢了坑壁。");
         return 1;
     }
     if (Levitation) {
@@ -883,7 +883,7 @@ dokick()
         if (isok(xx, yy) && !IS_ROCK(levl[xx][yy].typ)
             && !IS_DOOR(levl[xx][yy].typ)
             && (!Is_airlevel(&u.uz) || !OBJ_AT(xx, yy))) {
-            You("have nothing to brace yourself against.");
+            You("没有东西可以撑住。");
             return 0;
         }
     }
@@ -961,7 +961,7 @@ dokick()
     (void) unmap_invisible(x, y);
     if (is_pool(x, y) ^ !!u.uinwater) {
         /* objects normally can't be removed from water by kicking */
-        You("splash some %s around.", hliquid("water"));
+        You("溅起了一些%s。", hliquid("water"));
         return 1;
     }
 
@@ -979,7 +979,7 @@ dokick()
         if (maploc->typ == SDOOR) {
             if (!Levitation && rn2(30) < avrg_attrib) {
                 cvt_sdoor_to_door(maploc); /* ->typ = DOOR */
-                pline("Crash!  %s a secret door!",
+                pline("轰！%s一扇秘密的门！",
                       /* don't "kick open" when it's locked
                          unless it also happens to be trapped */
                       (maploc->doormask & (D_LOCKED | D_TRAPPED)) == D_LOCKED
@@ -1002,7 +1002,7 @@ dokick()
         }
         if (maploc->typ == SCORR) {
             if (!Levitation && rn2(30) < avrg_attrib) {
-                pline("Crash!  You kick open a secret passage!");
+                pline("轰！你踢开了一条秘密通道！");
                 exercise(A_DEX, TRUE);
                 maploc->typ = CORR;
                 feel_newsym(x, y); /* we know it's gone */
@@ -1020,9 +1020,9 @@ dokick()
                 maploc->doormask = 0; /* don't leave loose ends.. */
                 (void) mkgold((long) rnd(200), x, y);
                 if (Blind)
-                    pline("CRASH!  You destroy it.");
+                    pline("轰！你毁了它。");
                 else {
-                    pline("CRASH!  You destroy the throne.");
+                    pline("轰！你毁了王座。");
                     newsym(x, y);
                 }
                 exercise(A_DEX, TRUE);
@@ -1037,9 +1037,9 @@ dokick()
                         rnd_class(DILITHIUM_CRYSTAL, LUCKSTONE - 1), x, y,
                         FALSE, TRUE);
                 if (Blind)
-                    You("kick %s loose!", something);
+                    You("踢松了%s！", something);
                 else {
-                    You("kick loose some ornamental coins and gems!");
+                    You("踢下了一些装饰性的金币和宝石！");
                     newsym(x, y);
                 }
                 /* prevent endless milking */
@@ -1057,7 +1057,7 @@ dokick()
         if (IS_ALTAR(maploc->typ)) {
             if (Levitation)
                 goto dumb;
-            You("kick %s.", (Blind ? something : "the altar"));
+            You("踢了%s。", (Blind ? something : "the altar"));
             altar_wrath(x, y);
             if (!rn2(3))
                 goto ouch;
@@ -1067,13 +1067,13 @@ dokick()
         if (IS_FOUNTAIN(maploc->typ)) {
             if (Levitation)
                 goto dumb;
-            You("kick %s.", (Blind ? something : "the fountain"));
+            You("踢了%s。", (Blind ? something : "the fountain"));
             if (!rn2(3))
                 goto ouch;
             /* make metal boots rust */
             if (uarmf && rn2(3))
                 if (water_damage(uarmf, "metal boots", TRUE) == ER_NOTHING) {
-                    Your("boots get wet.");
+                    Your("靴子湿了。");
                     /* could cause short-lived fumbling here */
                 }
             exercise(A_DEX, TRUE);
@@ -1094,9 +1094,9 @@ dokick()
             (void) mksobj_at(ROCK, x, y, TRUE, FALSE);
             del_engr_at(x, y);
             if (Blind)
-                pline("Crack!  %s broke!", Something);
+                pline("咔！%s断了！", Something);
             else {
-                pline_The("headstone topples over and breaks!");
+                pline_The("墓碑倒下并碎裂了！");
                 newsym(x, y);
             }
             return 1;
@@ -1120,16 +1120,16 @@ dokick()
                 treefruit->quan = nfruit;
                 treefruit->owt = weight(treefruit);
                 if (is_plural(treefruit))
-                    pline("Some %s fall from the tree!", xname(treefruit));
+                    pline("一些%s从树上掉了下来！", xname(treefruit));
                 else
-                    pline("%s falls from the tree!", An(xname(treefruit)));
+                    pline("%s从树上掉了下来！", An(xname(treefruit)));
                 nfall = scatter(x, y, 2, MAY_HIT, treefruit);
                 if (nfall != nfruit) {
                     /* scatter left some in the tree, but treefruit
                      * may not refer to the correct object */
                     treefruit = mksobj(frtype, TRUE, FALSE);
                     treefruit->quan = nfruit - nfall;
-                    pline("%ld %s got caught in the branches.",
+                    pline("%ld%s被树枝缠住了。",
                           nfruit - nfall, xname(treefruit));
                     dealloc_obj(treefruit);
                 }
@@ -1152,9 +1152,9 @@ dokick()
                         made++;
                 }
                 if (made)
-                    pline("You've attracted the tree's former occupants!");
+                    pline("你吸引了这棵树以前的居民！");
                 else
-                    You("smell stale honey.");
+                    You("闻到了陈旧的蜂蜜味。");
                 maploc->looted |= TREE_SWARM;
                 return 1;
             }
@@ -1170,9 +1170,9 @@ dokick()
                 goto dumb;
             if (rn2(5)) {
                 if (!Deaf)
-                    pline("Klunk!  The pipes vibrate noisily.");
+                    pline("咚！水管噪音很大地震动。");
                 else
-                    pline("Klunk!");
+                    pline("咚！");
                 exercise(A_DEX, TRUE);
                 return 1;
             } else if (!(maploc->looted & S_LPUDDING) && !rn2(3)
@@ -1180,7 +1180,7 @@ dokick()
                 if (Blind)
                     You_hear("a gushing sound.");
                 else
-                    pline("A %s ooze gushes up from the drain!",
+                    pline("一股%s粘液从排水管里涌了上来！",
                           hcolor(NH_BLACK));
                 (void) makemon(&mons[PM_BLACK_PUDDING], x, y, NO_MM_FLAGS);
                 exercise(A_DEX, TRUE);
@@ -1190,7 +1190,7 @@ dokick()
             } else if (!(maploc->looted & S_LDWASHER) && !rn2(3)
                        && !(mvitals[washerndx].mvflags & G_GONE)) {
                 /* can't resist... */
-                pline("%s returns!", (Blind ? Something : "The dish washer"));
+                pline("%s回来了！", (Blind ? Something : "The dish washer"));
                 if (makemon(&mons[washerndx], x, y, NO_MM_FLAGS))
                     newsym(x, y);
                 maploc->looted |= S_LDWASHER;
@@ -1225,14 +1225,14 @@ dokick()
             if (!IS_STWALL(maploc->typ) && maploc->ladder == LA_DOWN)
                 goto dumb;
  ouch:
-            pline("Ouch!  That hurts!");
+            pline("疼！好痛！");
             exercise(A_DEX, FALSE);
             exercise(A_STR, FALSE);
             if (isok(x, y)) {
                 if (Blind)
                     feel_location(x, y); /* we know we hit it */
                 if (is_drawbridge_wall(x, y) >= 0) {
-                    pline_The("drawbridge is unaffected.");
+                    pline_The("吊桥毫发无伤。");
                     /* update maploc to refer to the drawbridge */
                     (void) find_drawbridge(&x, &y);
                     maploc = &levl[x][y];
@@ -1254,11 +1254,11 @@ dokick()
  dumb:
         exercise(A_DEX, FALSE);
         if (martial() || ACURR(A_DEX) >= 16 || rn2(3)) {
-            You("kick at empty space.");
+            You("踢了个空。");
             if (Blind)
                 feel_location(x, y);
         } else {
-            pline("Dumb move!  You strain a muscle.");
+            pline("笨招！你拉伤了肌肉。");
             exercise(A_STR, FALSE);
             set_wounded_legs(RIGHT_SIDE, 5 + rnd(5));
         }
@@ -1278,16 +1278,16 @@ dokick()
         /* break the door */
         if (maploc->doormask & D_TRAPPED) {
             if (flags.verbose)
-                You("kick the door.");
+                You("踢了门。");
             exercise(A_STR, FALSE);
             maploc->doormask = D_NODOOR;
             b_trapped("door", FOOT);
         } else if (ACURR(A_STR) > 18 && !rn2(5) && !shopdoor) {
-            pline("As you kick the door, it shatters to pieces!");
+            pline("你踢门时，它碎成了碎片！");
             exercise(A_STR, TRUE);
             maploc->doormask = D_NODOOR;
         } else {
-            pline("As you kick the door, it crashes open!");
+            pline("你踢门时，它猛然撞开了！");
             exercise(A_STR, TRUE);
             maploc->doormask = D_BROKEN;
         }
@@ -1312,7 +1312,7 @@ dokick()
         if (Blind)
             feel_location(x, y); /* we know we hit it */
         exercise(A_STR, TRUE);
-        pline("WHAMMM!!!");
+        pline("轰！！！");
         if (in_town(x, y))
             for (mtmp = fmon; mtmp; mtmp = mtmp->nmon) {
                 if (DEADMONSTER(mtmp))
@@ -1458,7 +1458,7 @@ xchar dlev;          /* if !0 send to dlev near player */
         const char *what = (dct == 1L ? "object falls" : "objects fall");
 
         if (missile)
-            pline("From the impact, %sother %s.",
+            pline("冲击使%s另一个%s。",
                   dct == oct ? "the " : dct == 1L ? "an" : "", what);
         else if (oct == dct)
             pline("%s adjacent %s %s.", dct == 1L ? "The" : "All the", what,
@@ -1471,14 +1471,14 @@ xchar dlev;          /* if !0 send to dlev near player */
 
     if (costly && shkp && price) {
         if (ESHK(shkp)->robbed > robbed) {
-            You("removed %ld %s worth of goods!", price, currency(price));
+            You("移除了价值%ld%s的货物！", price, currency(price));
             if (cansee(shkp->mx, shkp->my)) {
                 if (ESHK(shkp)->customer[0] == 0)
                     (void) strncpy(ESHK(shkp)->customer, plname, PL_NSIZ);
                 if (angry)
-                    pline("%s is infuriated!", Monnam(shkp));
+                    pline("%s被激怒了！", Monnam(shkp));
                 else
-                    pline("\"%s, you are a thief!\"", plname);
+                    pline("%s，你是个小偷！", plname);
             } else
                 You_hear("a scream, \"Thief!\"");
             hot_pursuit(shkp);
@@ -1487,7 +1487,7 @@ xchar dlev;          /* if !0 send to dlev near player */
         }
         if (ESHK(shkp)->debit > debit) {
             long amt = (ESHK(shkp)->debit - debit);
-            You("owe %s %ld %s for goods lost.", Monnam(shkp), amt,
+            You("欠%s%ld%s作为货物损失的赔偿。", Monnam(shkp), amt,
                 currency(amt));
         }
     }

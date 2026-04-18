@@ -878,7 +878,7 @@ d_level *lev;
     ret = rename(tempname, fq_bones);
 #endif
     if (wizard && ret != 0)
-        pline("couldn't rename %s to %s.", tempname, fq_bones);
+        pline("无法将%s重命名为%s。", tempname, fq_bones);
 }
 
 int
@@ -1406,7 +1406,7 @@ boolean uncomp;
         nh_terminate(EXIT_FAILURE);
     } else if (f == -1) {
         perror((char *) 0);
-        pline("Fork to %scompress %s failed.", uncomp ? "un" : "", filename);
+        pline("分叉到%s压缩%s失败。", uncomp ? "un" : "", filename);
         return;
     }
 #ifndef NO_SIGNAL
@@ -1547,13 +1547,13 @@ boolean uncomp;
 
         uncompressedfile = fopen(filename, RDBMODE);
         if (!uncompressedfile) {
-            pline("Error in zlib docompress_file %s", filename);
+            pline("zlib解压缩文件%s时出错", filename);
             return;
         }
         compressedfile = gzopen(cfn, "wb");
         if (compressedfile == NULL) {
             if (errno == 0) {
-                pline("zlib failed to allocate memory");
+                pline("zlib分配内存失败");
             } else {
                 panic("Error in docompress_file %d", errno);
             }
@@ -1566,8 +1566,8 @@ boolean uncomp;
         while (1) {
             len = fread(buf, 1, sizeof(buf), uncompressedfile);
             if (ferror(uncompressedfile)) {
-                pline("Failure reading uncompressed file");
-                pline("Can't compress %s.", filename);
+                pline("读取未压缩文件失败");
+                pline("无法压缩%s。", filename);
                 fclose(uncompressedfile);
                 gzclose(compressedfile);
                 (void) unlink(cfn);
@@ -1578,8 +1578,8 @@ boolean uncomp;
 
             len2 = gzwrite(compressedfile, buf, len);
             if (len2 == 0) {
-                pline("Failure writing compressed file");
-                pline("Can't compress %s.", filename);
+                pline("写入压缩文件失败");
+                pline("无法压缩%s。", filename);
                 fclose(uncompressedfile);
                 gzclose(compressedfile);
                 (void) unlink(cfn);
@@ -1603,16 +1603,16 @@ boolean uncomp;
         compressedfile = gzopen(cfn, "rb");
         if (compressedfile == NULL) {
             if (errno == 0) {
-                pline("zlib failed to allocate memory");
+                pline("zlib分配内存失败");
             } else if (errno != ENOENT) {
-                panic("Error in zlib docompress_file %s, %d", filename,
+                panic("zlib解压缩文件%s时出错, %d", filename,
                       errno);
             }
             return;
         }
         uncompressedfile = fopen(filename, WRBMODE);
         if (!uncompressedfile) {
-            pline("Error in zlib docompress file uncompress %s", filename);
+            pline("zlib解压缩文件解压%s时出错", filename);
             gzclose(compressedfile);
             return;
         }
@@ -1622,8 +1622,8 @@ boolean uncomp;
         while (1) {
             len = gzread(compressedfile, buf, sizeof(buf));
             if (len == (unsigned) -1) {
-                pline("Failure reading compressed file");
-                pline("Can't uncompress %s.", filename);
+                pline("读取压缩文件失败");
+                pline("无法解压%s。", filename);
                 fclose(uncompressedfile);
                 gzclose(compressedfile);
                 (void) unlink(filename);
@@ -1634,8 +1634,8 @@ boolean uncomp;
 
             fwrite(buf, 1, len, uncompressedfile);
             if (ferror(uncompressedfile)) {
-                pline("Failure writing uncompressed file");
-                pline("Can't uncompress %s.", filename);
+                pline("写入未压缩文件失败");
+                pline("无法解压%s。", filename);
                 fclose(uncompressedfile);
                 gzclose(compressedfile);
                 (void) unlink(filename);
@@ -2903,7 +2903,7 @@ config_error_done()
         return 0;
     n = config_error_data->num_errors;
     if (n) {
-        pline("\n%d error%s in %s.\n", n,
+        pline("\n在%s中发现%d个错误%s。\n", n,
                    (n > 1) ? "s" : "",
                    *config_error_data->source
               ? config_error_data->source : configfile);
@@ -4357,7 +4357,7 @@ unsigned oid; /* book identifier */
     /* check for mandatories */
     if (!tribsection || !tribtitle) {
         if (!nowin_buf)
-            pline("It's %s of \"%s\"!", badtranslation, tribtitle);
+            pline("这是%s的%s！", badtranslation, tribtitle);
         return grasped;
     }
 
@@ -4368,7 +4368,7 @@ unsigned oid; /* book identifier */
     if (!fp) {
         /* this is actually an error - cannot open tribute file! */
         if (!nowin_buf)
-            pline("You feel too overwhelmed to continue!");
+            pline("你感觉太过压力重大，无法继续！");
         return grasped;
     }
 
@@ -4500,7 +4500,7 @@ unsigned oid; /* book identifier */
         }
         if (!grasped)
             /* multi-line window, problem */
-            pline("It seems to be %s of \"%s\"!", badtranslation, tribtitle);
+            pline("这似乎是%s的%s！", badtranslation, tribtitle);
     }
     return grasped;
 }

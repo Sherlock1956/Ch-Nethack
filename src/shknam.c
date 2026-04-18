@@ -633,13 +633,13 @@ struct mkroom *sroom;
         if (wizard) {
             register int j = sroom->doorct;
 
-            pline("Where is shopdoor?");
-            pline("Room at (%d,%d),(%d,%d).", sroom->lx, sroom->ly, sroom->hx,
+            pline("商店门在哪里？");
+            pline("房间在(%d,%d),(%d,%d)。", sroom->lx, sroom->ly, sroom->hx,
                   sroom->hy);
-            pline("doormax=%d doorct=%d fdoor=%d", doorindex, sroom->doorct,
+            pline("最大门数=%d 门数=%d 前门=%d", doorindex, sroom->doorct,
                   sh);
             while (j--) {
-                pline("door [%d,%d]", doors[sh].x, doors[sh].y);
+                pline("门 [%d,%d]", doors[sh].x, doors[sh].y);
                 sh++;
             }
             display_nhwindow(WIN_MESSAGE, FALSE);

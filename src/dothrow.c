@@ -71,22 +71,22 @@ int shotlimit;
     if (!canletgo(obj, "throw"))
         return 0;
     if (obj->oartifact == ART_MJOLLNIR && obj != uwep) {
-        pline("%s must be wielded before it can be thrown.", The(xname(obj)));
+        pline("%s必须先持握才能投掷。", The(xname(obj)));
         return 0;
     }
     if ((obj->oartifact == ART_MJOLLNIR && ACURR(A_STR) < STR19(25))
         || (obj->otyp == BOULDER && !throws_rocks(youmonst.data))) {
-        pline("It's too heavy.");
+        pline("太重了。");
         return 1;
     }
     if (!u.dx && !u.dy && !u.dz) {
-        You("cannot throw an object at yourself.");
+        You("不能对自己投掷物品。");
         return 0;
     }
     u_wipe_engr(2);
     if (!uarmg && obj->otyp == CORPSE && touch_petrifies(&mons[obj->corpsenm])
         && !Stone_resistance) {
-        You("throw %s with your bare %s.",
+        You("用赤裸的%s投掷了%s。",
             corpse_xname(obj, (const char *) 0, CXN_PFX_THE),
             /* throwing with one hand, but pluralize since the
                expression "with your bare hands" sounds better */
@@ -243,7 +243,7 @@ int *shotlimit_p; /* (see dothrow()) */
     multi = 0; /* reset; it's been used up */
 
     if (notake(youmonst.data)) {
-        You("are physically incapable of throwing or shooting anything.");
+        You("身体上无法投掷或射击任何东西。");
         return FALSE;
     } else if (nohands(youmonst.data)) {
         You_cant("throw or shoot without hands."); /* not body_part(HAND) */
@@ -375,11 +375,11 @@ dofire()
 
     if ((obj = uquiver) == 0) {
         if (!flags.autoquiver) {
-            You("have no ammunition readied.");
+            You("没有准备好弹药。");
         } else {
             autoquiver();
             if ((obj = uquiver) == 0)
-                You("have nothing appropriate for your quiver.");
+                You("没有适合箭袋的物品。");
         }
         /* if autoquiver is disabled or has failed, prompt for missile;
            fill quiver with it if it's not wielded or worn */
@@ -411,7 +411,7 @@ boolean verbose;
 {
     if (m_shot.i < m_shot.n) {
         if (verbose && !context.mon_moving) {
-            You("stop %s after the %d%s %s.",
+            You("第%d%s%s后停止%s。",
                 m_shot.s ? "firing" : "throwing", m_shot.i, ordin(m_shot.i),
                 m_shot.s ? "shot" : "toss");
         }
@@ -580,7 +580,7 @@ int x, y;
     int dmg = 0;
 
     if (!isok(x, y)) {
-        You_feel("the spirits holding you back.");
+        You_feel("有灵魂在阻止你。");
         return FALSE;
     } else if (!in_out_region(x, y)) {
         return FALSE;
@@ -599,8 +599,8 @@ int x, y;
             const char *s;
 
             if (odoor_diag)
-                You("hit the door edge!");
-            pline("Ouch!");
+                You("击中了门边！");
+            pline("哦！");
             if (IS_TREE(levl[x][y].typ))
                 s = "bumping into a tree";
             else if (IS_ROCK(levl[x][y].typ))
@@ -613,7 +613,7 @@ int x, y;
             return FALSE;
         }
         if (levl[x][y].typ == IRONBARS) {
-            You("crash into some iron bars.  Ouch!");
+            You("撞上了铁栅栏。疼！");
             dmg = rnd(2 + *range);
             losehp(Maybe_Half_Phys(dmg), "crashing into iron bars",
                    KILLED_BY);
@@ -621,7 +621,7 @@ int x, y;
             return FALSE;
         }
         if ((obj = sobj_at(BOULDER, x, y)) != 0) {
-            You("bump into a %s.  Ouch!", xname(obj));
+            You("撞到了%s。疼！", xname(obj));
             dmg = rnd(2 + *range);
             losehp(Maybe_Half_Phys(dmg), "bumping into a boulder", KILLED_BY);
             wake_nearto(x,y, 10);
@@ -629,7 +629,7 @@ int x, y;
         }
         if (!may_pass) {
             /* did we hit a no-dig non-wall position? */
-            You("smack into something!");
+            You("猛撞上了某个东西！");
             dmg = rnd(2 + *range);
             losehp(Maybe_Half_Phys(dmg), "touching the edge of the universe",
                    KILLED_BY);
@@ -673,9 +673,9 @@ int x, y;
             mnam = !strcmp(pronoun, "it") ? "something" : "someone";
         }
         if (!glyph_is_monster(glyph) && !glyph_is_invisible(glyph))
-            You("find %s by bumping into %s.", mnam, pronoun);
+            You("通过撞到%s发现了%s。", mnam, pronoun);
         else
-            You("bump into %s.", mnam);
+            You("撞到了%s。", mnam);
         wakeup(mon, FALSE);
         if (!canspotmon(mon))
             map_invisible(mon->mx, mon->my);
@@ -689,7 +689,7 @@ int x, y;
         && bad_rock(youmonst.data, x, u.uy)) {
         /* Move at a diagonal. */
         if (Sokoban) {
-            You("come to an abrupt halt!");
+            You("猛然停了下来！");
             return FALSE;
         }
     }
@@ -724,10 +724,10 @@ int x, y;
             (void) drown();
             return FALSE;
         } else if (!Is_waterlevel(&u.uz) && !stopping_short) {
-            Norep("You move over %s.", an(is_moat(x, y) ? "moat" : "pool"));
+            Norep("你经过%s。", an(is_moat(x, y) ? "moat" : "pool"));
        }
     } else if (is_lava(x, y) && !stopping_short) {
-        Norep("You move over some lava.");
+        Norep("你经过一些熔岩。");
     }
 
     /* FIXME:
@@ -744,7 +744,7 @@ int x, y;
             dotrap(ttmp, 0);
             return FALSE;
         } else if (ttmp->ttyp == VIBRATING_SQUARE) {
-            pline("The ground vibrates as you pass it.");
+            pline("当你经过时大地在震动。");
             dotrap(ttmp, 0); /* doesn't print messages */
         } else if (ttmp->ttyp == FIRE_TRAP) {
             dotrap(ttmp, 0);
@@ -758,7 +758,7 @@ int x, y;
             return TRUE;
         } else {
             if (ttmp->tseen)
-                You("pass right over %s.",
+                You("直接穿过了%s。",
                     an(defsyms[trap_to_defsym(ttmp->ttyp)].explanation));
         }
     }
@@ -814,11 +814,11 @@ boolean verbose;
      * for diagonal movement, give the player a message and return.
      */
     if (Punished && !carried(uball)) {
-        You_feel("a tug from the iron ball.");
+        You_feel("铁球传来一阵拉扯。");
         nomul(0);
         return;
     } else if (u.utrap) {
-        You("are anchored by the %s.",
+        You("被%s固定住了。",
             u.utraptype == TT_WEB
                 ? "web"
                 : u.utraptype == TT_LAVA
@@ -842,7 +842,7 @@ boolean verbose;
     multi_reason = "moving through the air";
     nomovemsg = ""; /* it just happens */
     if (verbose)
-        You("%s in the opposite direction.", range > 1 ? "hurtle" : "float");
+        You("%s到了相反的方向。", range > 1 ? "hurtle" : "float");
     /* if we're in the midst of shooting multiple projectiles, stop */
     endmultishot(TRUE);
     sokoban_guilt();
@@ -943,7 +943,7 @@ boolean hitsroof;
         action = "flies up into"; /* into "the sky" or "the water above" */
     } else if (hitsroof) {
         if (breaktest(obj)) {
-            pline("%s hits the %s.", Doname2(obj), ceiling(u.ux, u.uy));
+            pline("%s击中了%s。", Doname2(obj), ceiling(u.ux, u.uy));
             breakmsg(obj, !Blind);
             breakobj(obj, u.ux, u.uy, TRUE, TRUE);
             return FALSE;
@@ -952,7 +952,7 @@ boolean hitsroof;
     } else {
         action = "almost hits";
     }
-    pline("%s %s the %s, then falls back on top of your %s.", Doname2(obj),
+    pline("%s%s了%s，然后又落回了你的%s上。", Doname2(obj),
           action, ceiling(u.ux, u.uy), body_part(HEAD));
 
     /* object now hits you */
@@ -980,16 +980,16 @@ boolean hitsroof;
                 /* egg ends up "all over your face"; perhaps
                    visored helmet should still save you here */
                 if (uarmh)
-                    Your("%s fails to protect you.", helm_simple_name(uarmh));
+                    Your("%s没有保护你。", helm_simple_name(uarmh));
                 goto petrify;
             }
             /*FALLTHRU*/
         case CREAM_PIE:
         case BLINDING_VENOM:
-            pline("You've got it all over your %s!", body_part(FACE));
+            pline("你的%s上全是它！", body_part(FACE));
             if (blindinc) {
                 if (otyp == BLINDING_VENOM && !Blind)
-                    pline("It blinds you!");
+                    pline("它让你失明了！");
                 u.ucreamed += blindinc;
                 make_blinded(Blinded + (long) blindinc, FALSE);
                 if (!Blind)
@@ -1030,12 +1030,12 @@ boolean hitsroof;
         if (uarmh) {
             if (less_damage && dmg < (Upolyd ? u.mh : u.uhp)) {
                 if (!artimsg)
-                    pline("Fortunately, you are wearing a hard helmet.");
+                    pline("幸运的是，你戴着一顶坚硬的头盔。");
                 /* helmet definitely protects you when it blocks petrification
                  */
             } else if (!petrifier) {
                 if (flags.verbose)
-                    Your("%s does not protect you.", helm_simple_name(uarmh));
+                    Your("%s没有保护你。", helm_simple_name(uarmh));
             }
         } else if (petrifier && !Stone_resistance
                    && !(poly_when_stoned(youmonst.data)
@@ -1043,7 +1043,7 @@ boolean hitsroof;
  petrify:
             killer.format = KILLED_BY;
             Strcpy(killer.name, "elementary physics"); /* "what goes up..." */
-            You("turn to stone.");
+            You("变成了石头。");
             if (obj)
                 dropy(obj); /* bypass most of hitfloor() */
             thrownobj = 0;  /* now either gone or on floor */
@@ -1115,7 +1115,7 @@ boolean twoweap; /* used to restore twoweapon mode if wielded weapon returns */
             if (obj->greased || throwing_weapon(obj))
                 /* BUG: this message is grammatically incorrect if obj has
                    a plural name; greased gloves or boots for instance. */
-                pline("%s as you throw it!", Tobjnam(obj, "slip"));
+                pline("%s当你投掷它时！", Tobjnam(obj, "slip"));
             else
                 slipok = FALSE;
         }
@@ -1134,7 +1134,7 @@ boolean twoweap; /* used to restore twoweapon mode if wielded weapon returns */
                    : (u.uhp < 10 && u.uhp != u.uhpmax))
         && obj->owt > (unsigned) ((Upolyd ? u.mh : u.uhp) * 2)
         && !Is_airlevel(&u.uz)) {
-        You("have so little stamina, %s drops from your grasp.",
+        You("体力太差，%s从你手中掉了下来。",
             the(xname(obj)));
         exercise(A_CON, FALSE);
         u.dx = u.dy = 0;
@@ -1166,7 +1166,7 @@ boolean twoweap; /* used to restore twoweapon mode if wielded weapon returns */
                aklys must we wielded as primary to return when thrown */
             && iflags.returning_missile
             && !impaired) {
-            pline("%s the %s and returns to your hand!", Tobjnam(obj, "hit"),
+            pline("%s了%s并返回了你的手中！", Tobjnam(obj, "hit"),
                   ceiling(u.ux, u.uy));
             obj = addinv(obj);
             (void) encumber_msg();
@@ -1324,7 +1324,7 @@ boolean twoweap; /* used to restore twoweapon mode if wielded weapon returns */
                     sho_obj_return_to_u(obj); /* display its flight */
 
                 if (!impaired && rn2(100)) {
-                    pline("%s to your hand!", Tobjnam(obj, "return"));
+                    pline("%s到了你的手中！", Tobjnam(obj, "return"));
                     obj = addinv(obj);
                     (void) encumber_msg();
                     /* addinv autoquivers an aklys if quiver is empty;
@@ -1374,7 +1374,7 @@ boolean twoweap; /* used to restore twoweapon mode if wielded weapon returns */
                    that slot is empty at the time; since hero will need to
                    explicitly rewield the weapon to get throw-and-return
                    capability back anyway, quivered or not shouldn't matter */
-                pline("%s to return!", Tobjnam(obj, "fail"));
+                pline("%s回来！", Tobjnam(obj, "fail"));
 
                 if (u.uswallow)
                     goto swallowit;
@@ -1402,7 +1402,7 @@ boolean twoweap; /* used to restore twoweapon mode if wielded weapon returns */
         obj_no_longer_held(obj);
         if (mon && mon->isshk && is_pick(obj)) {
             if (cansee(bhitpos.x, bhitpos.y))
-                pline("%s snatches up %s.", Monnam(mon), the(xname(obj)));
+                pline("%s抢走了%s。", Monnam(mon), the(xname(obj)));
             if (*u.ushops || obj->unpaid)
                 check_shop_obj(obj, bhitpos.x, bhitpos.y, FALSE);
             (void) mpickobj(mon, obj); /* may merge and free obj */
@@ -1596,10 +1596,10 @@ register struct obj *obj; /* thrownobj or kickedobj or uwep */
             tmiss(obj, mon, FALSE);
             return 0;
         } else if (mon->mtame) {
-            pline("%s catches and drops %s.", Monnam(mon), the(xname(obj)));
+            pline("%s接住了%s又丢了下来。", Monnam(mon), the(xname(obj)));
             return 0;
         } else {
-            pline("%s catches %s.", Monnam(mon), the(xname(obj)));
+            pline("%s接住了%s。", Monnam(mon), the(xname(obj)));
             return gem_accept(mon, obj);
         }
     }
@@ -1614,12 +1614,12 @@ register struct obj *obj; /* thrownobj or kickedobj or uwep */
         mon->mstrategy &= ~STRAT_WAITMASK;
 
         if (mon->mcanmove) {
-            pline("%s catches %s.", Monnam(mon), the(xname(obj)));
+            pline("%s接住了%s。", Monnam(mon), the(xname(obj)));
             if (mon->mpeaceful) {
                 boolean next2u = monnear(mon, u.ux, u.uy);
 
                 finish_quest(obj); /* acknowledge quest completion */
-                pline("%s %s %s back to you.", Monnam(mon),
+                pline("%s%s%s回到了你这里。", Monnam(mon),
                       (next2u ? "hands" : "tosses"), the(xname(obj)));
                 if (!next2u)
                     sho_obj_return_to_u(obj);
@@ -1788,7 +1788,7 @@ register struct obj *obj; /* thrownobj or kickedobj or uwep */
                 }
             }
         }
-        pline("%s into %s %s.", Tobjnam(obj, "vanish"),
+        pline("%s进入了%s%s。", Tobjnam(obj, "vanish"),
               s_suffix(mon_nam(mon)),
               is_animal(u.ustuck->data) ? "entrails" : "currents");
     } else {
@@ -1949,7 +1949,7 @@ xchar x, y;
         && (mtmp = makemon(&mons[rn2(3) ? PM_HOMUNCULUS : PM_IMP], x, y,
                            NO_MM_FLAGS)) != 0) {
         if (canspotmon(mtmp))
-            pline("%s is released!", Hallucination
+            pline("%s被释放了！", Hallucination
                                          ? An(rndmonnam(NULL))
                                          : "The picture-painting demon");
         mtmp->mpeaceful = !obj->cursed;
@@ -1984,7 +1984,7 @@ boolean from_invent;
                 if (obj->otyp != POT_WATER) {
                     if (!breathless(youmonst.data)) {
                         /* [what about "familiar odor" when known?] */
-                        You("smell a peculiar odor...");
+                        You("闻到了一股奇怪的气味……");
                     } else {
                         const char *eyes = body_part(EYE);
 
@@ -2097,20 +2097,20 @@ boolean in_view;
         if (!in_view)
             You_hear("%s shatter!", something);
         else
-            pline("%s shatter%s%s!", Doname2(obj),
+            pline("%s碎了%s%s！", Doname2(obj),
                   (obj->quan == 1L) ? "s" : "", to_pieces);
         break;
     case EGG:
     case MELON:
-        pline("Splat!");
+        pline("啪！");
         break;
     case CREAM_PIE:
         if (in_view)
-            pline("What a mess!");
+            pline("一片混乱！");
         break;
     case ACID_VENOM:
     case BLINDING_VENOM:
-        pline("Splash!");
+        pline("溅水！");
         break;
     }
 }
@@ -2123,7 +2123,7 @@ struct obj *obj;
     register struct monst *mon;
 
     if (!u.dx && !u.dy && !u.dz) {
-        You("cannot throw gold at yourself.");
+        You("不能对自己投掷金币。");
         return 0;
     }
     freeinv(obj);
@@ -2138,11 +2138,11 @@ struct obj *obj;
     if (u.dz) {
         if (u.dz < 0 && !Is_airlevel(&u.uz) && !Underwater
             && !Is_waterlevel(&u.uz)) {
-            pline_The("gold hits the %s, then falls back on top of your %s.",
+            pline_The("金币击中了%s，然后又落回了你的%s上。",
                       ceiling(u.ux, u.uy), body_part(HEAD));
             /* some self damage? */
             if (uarmh)
-                pline("Fortunately, you are wearing %s!",
+                pline("幸运的是，你穿着%s！",
                       an(helm_simple_name(uarmh)));
         }
         bhitpos.x = u.ux;
@@ -2176,7 +2176,7 @@ struct obj *obj;
     if (flooreffects(obj, bhitpos.x, bhitpos.y, "fall"))
         return 1;
     if (u.dz > 0)
-        pline_The("gold hits the %s.", surface(bhitpos.x, bhitpos.y));
+        pline_The("金币击中了%s。", surface(bhitpos.x, bhitpos.y));
     place_object(obj, bhitpos.x, bhitpos.y);
     if (*u.ushops)
         sellobj(obj, bhitpos.x, bhitpos.y);

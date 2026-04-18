@@ -493,7 +493,7 @@ dodiscovered() /* free after Robert Viduya */
         }
     }
     if (ct == 0) {
-        You("haven't discovered anything yet...");
+        You("还没有发现任何东西……");
     } else
         display_nhwindow(tmpwin, TRUE);
     destroy_nhwindow(tmpwin);
@@ -732,9 +732,9 @@ rename_disco()
         }
     }
     if (ct == 0) {
-        You("haven't discovered anything yet...");
+        You("还没有发现任何东西……");
     } else if (mn == 0) {
-        pline("None of your discoveries can be assigned names...");
+        pline("你的发现中没有一个可以被命名……");
     } else {
         end_menu(tmpwin, "Pick an object type to name");
         dis = STRANGE_OBJECT;

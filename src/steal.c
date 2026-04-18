@@ -131,7 +131,7 @@ register struct monst *mtmp;
             setnotworn(ygold);
         freeinv(ygold);
         add_to_minv(mtmp, ygold);
-        Your("purse feels lighter.");
+        Your("钱袋感觉轻了。");
         if (!tele_restrict(mtmp))
             (void) rloc(mtmp, TRUE);
         monflee(mtmp, 0, FALSE, FALSE);
@@ -269,12 +269,12 @@ char *objnambuf;
  nothing_to_steal:
         /* Not even a thousand men in armor can strip a naked man. */
         if (Blind)
-            pline("Somebody tries to rob you, but finds nothing to steal.");
+            pline("有人试图偷你，但什么也没找到。");
         else if (inv_cnt(TRUE) > inv_cnt(FALSE)) /* ('icnt' might be stale) */
-            pline("%s tries to rob you, but isn't interested in gold.",
+            pline("%s试图偷你，但对金币不感兴趣。",
                   Monnam(mtmp));
         else
-            pline("%s tries to rob you, but there is nothing to steal!",
+            pline("%s试图偷你，但没有什么可偷的！",
                   Monnam(mtmp));
         return 1; /* let her flee */
     }
@@ -410,7 +410,7 @@ char *objnambuf;
                     unmul((char *) 0);
                 slowly = (armordelay >= 1 || multi < 0);
                 if (flags.female)
-                    pline("%s charms you.  You gladly %s your %s.",
+                    pline("%s迷惑了你。你开心地%s了你的%s。",
                           !seen ? "She" : Monnam(mtmp),
                           curssv ? "let her take"
                                  : !slowly ? "hand over"
@@ -418,7 +418,7 @@ char *objnambuf;
                                                          : "start removing",
                           equipname(otmp));
                 else
-                    pline("%s seduces you and %s off your %s.",
+                    pline("%s诱惑了你，并从你身上%s了%s。",
                           !seen ? "She" : Adjmonnam(mtmp, "beautiful"),
                           curssv
                               ? "helps you to take"
@@ -684,7 +684,7 @@ boolean verbosely;
     }
     /* obj_no_longer_held(obj); -- done by place_object */
     if (verbosely && cansee(omx, omy))
-        pline("%s drops %s.", Monnam(mon), distant_name(obj, doname));
+        pline("%s丢下了%s。", Monnam(mon), distant_name(obj, doname));
     if (!flooreffects(obj, omx, omy, "fall")) {
         place_object(obj, omx, omy);
         stackobj(obj);

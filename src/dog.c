@@ -89,7 +89,7 @@ boolean quietly;
                 if (!quietly)
                     /* have just been given "You <do something with>
                        the figurine and it transforms." message */
-                    pline("... into a pile of dust.");
+                    pline("……化成了一堆尘土。");
                 break; /* mtmp is null */
             }
         } else if (!rn2(3)) {
@@ -106,7 +106,7 @@ boolean quietly;
         mtmp = makemon(pm, x, y, MM_EDOG | MM_IGNOREWATER | NO_MINVENT);
         if (otmp && !mtmp) { /* monster was genocided or square occupied */
             if (!quietly)
-                pline_The("figurine writhes and then shatters into pieces!");
+                pline_The("小雕像扭动了一下，然后碎成了碎片！");
             break;
         }
     } while (!mtmp && --trycnt > 0);
@@ -128,7 +128,7 @@ boolean quietly;
             mtmp->mtame = 0;   /* not tame after all */
             if (chance == 2) { /* hostile (cursed figurine) */
                 if (!quietly)
-                    You("get a bad feeling about this.");
+                    You("对此有一种不好的预感。");
                 mtmp->mpeaceful = 0;
                 set_malign(mtmp);
             }
@@ -619,7 +619,7 @@ boolean pets_only; /* true for ascension or final escape */
             }
             if (stay_behind) {
                 if (mtmp->mleashed) {
-                    pline("%s leash suddenly comes loose.",
+                    pline("%s的皮带突然松了。",
                           humanoid(mtmp->data)
                               ? (mtmp->female ? "Her" : "His")
                               : "Its");
@@ -666,7 +666,7 @@ boolean pets_only; /* true for ascension or final escape */
         } else if (mtmp->mleashed) {
             /* this can happen if your quest leader ejects you from the
                "home" level while a leashed pet isn't next to you */
-            pline("%s leash goes slack.", s_suffix(Monnam(mtmp)));
+            pline("%s的皮带松了。", s_suffix(Monnam(mtmp)));
             m_unleash(mtmp, FALSE);
         }
     }
@@ -991,7 +991,7 @@ boolean was_dead;
                           mtmp->mpeaceful ? "seems unable" : "refuses",
                           body_part(EYE));
                 else
-                    pline("%s avoids your gaze.", Monnam(mtmp));
+                    pline("%s避开了你的目光。", Monnam(mtmp));
             }
         }
     } else {

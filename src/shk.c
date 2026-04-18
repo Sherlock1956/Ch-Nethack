@@ -150,7 +150,7 @@ long amount;
     obj_extract_self(mongold);
 
     if (!merge_choice(invent, mongold) && inv_cnt(FALSE) >= 52) {
-        You("have no room for the money!");
+        You("你没有空间放钱了！");
         dropy(mongold);
     } else {
         addinv(mongold);
@@ -345,7 +345,7 @@ register boolean nearshop;
         return;
 
     if (!Deaf)
-        pline("An alarm sounds!");
+        pline("警报响了！");
 
     nokops = ((mvitals[PM_KEYSTONE_KOP].mvflags & G_GONE)
               && (mvitals[PM_KOP_SERGEANT].mvflags & G_GONE)
@@ -354,7 +354,7 @@ register boolean nearshop;
 
     if (!angry_guards(!!Deaf) && nokops) {
         if (flags.verbose && !Deaf)
-            pline("But no one seems to respond to it.");
+            pline("但似乎没有人响应。");
         return;
     }
 
@@ -367,14 +367,14 @@ register boolean nearshop;
         if (nearshop) {
             /* Create swarm around you, if you merely "stepped out" */
             if (flags.verbose)
-                pline_The("Keystone Kops appear!");
+                pline_The("基石警察出现了！");
             mm.x = u.ux;
             mm.y = u.uy;
             makekops(&mm);
             return;
         }
         if (flags.verbose)
-            pline_The("Keystone Kops are after you!");
+            pline_The("基石警察在追你！");
         /* Create swarm near down staircase (hinders return to level) */
         mm.x = xdnstair;
         mm.y = ydnstair;
@@ -431,11 +431,11 @@ boolean newlev;
          * Try to intimidate him into paying his bill
          */
         if (!Deaf && !muteshk(shkp))
-            verbalize(NOTANGRY(shkp) ? "%s!  Please pay before leaving."
+            verbalize(NOTANGRY(shkp) ? "%s！请在离开前付款。"
                                  : "%s!  Don't you leave without paying!",
                       plname);
         else
-            pline("%s %s that you need to pay before leaving%s",
+            pline("%s%s你需要在离开前付款%s。",
                   Shknam(shkp),
                   NOTANGRY(shkp) ? "points out" : "makes it clear",
                   NOTANGRY(shkp) ? "." : "!");
@@ -482,11 +482,11 @@ struct monst *shkp;
     rouse_shk(shkp, TRUE);
     total = (addupbill(shkp) + eshkp->debit);
     if (eshkp->credit >= total) {
-        Your("credit of %ld %s is used to cover your shopping bill.",
+        Your("你的%ld %s信用被用来支付购物账单。",
              eshkp->credit, currency(eshkp->credit));
         total = 0L; /* credit gets cleared by setpaid() */
     } else {
-        You("escaped the shop without paying!");
+        You("你没付钱就逃出了商店！");
         total -= eshkp->credit;
     }
     setpaid(shkp);
@@ -495,7 +495,7 @@ struct monst *shkp;
 
     /* by this point, we know an actual robbery has taken place */
     eshkp->robbed += total;
-    You("stole %ld %s worth of merchandise.", total, currency(total));
+    You("你偷了价值%ld %s的商品。", total, currency(total));
     if (!Role_if(PM_ROGUE)) /* stealing is unlawful */
         adjalign(-sgn(u.ualign.type));
 
@@ -528,8 +528,8 @@ deserted_shop(enterstring)
     if (Blind && !(Blind_telepat || Detect_monsters))
         ++n; /* force feedback to be less specific */
 
-    pline("This shop %s %s.", (m < n) ? "seems to be" : "is",
-          !n ? "deserted" : "untended");
+    pline("这家商店%s%s。", (m < n) ? "似乎是" : "是",
+          !n ? "荒废的" : "无人看管的");
 }
 
 void
@@ -581,11 +581,11 @@ char *enterstring;
         return; /* no dialog */
 
     if (Invis) {
-        pline("%s senses your presence.", Shknam(shkp));
+        pline("%s察觉到了你的存在。", Shknam(shkp));
         if (!Deaf && !muteshk(shkp))
-            verbalize("Invisible customers are not welcome!");
+            verbalize("不欢迎隐形的顾客！");
         else
-            pline("%s stands firm as if %s knows you are there.",
+            pline("%s坚定地站着，仿佛%s知道你在那里。",
                   Shknam(shkp), noit_mhe(shkp));
         return;
     }
@@ -594,26 +594,26 @@ char *enterstring;
 
     if (ANGRY(shkp)) {
         if (!Deaf && !muteshk(shkp))
-            verbalize("So, %s, you dare return to %s %s?!", plname,
+            verbalize("好哇，%s，你竟敢回到%s %s？！", plname,
                       s_suffix(shkname(shkp)), shtypes[rt - SHOPBASE].name);
         else
-            pline("%s seems %s over your return to %s %s!",
+            pline("%s似乎对你的回到%s %s感到%s！",
                   Shknam(shkp), angrytexts[rn2(SIZE(angrytexts))],
                   noit_mhis(shkp), shtypes[rt - SHOPBASE].name);
     } else if (eshkp->robbed) {
         if (!Deaf)
-            pline("%s mutters imprecations against shoplifters.",
+            pline("%s低声咒骂着商店扒手。",
                   Shknam(shkp));
         else
-            pline("%s is combing through %s inventory list.",
+            pline("%s正在仔细查看%s的库存清单。",
                   Shknam(shkp), noit_mhis(shkp));
     } else {
         if (!Deaf && !muteshk(shkp))
-            verbalize("%s, %s!  Welcome%s to %s %s!", Hello(shkp), plname,
+            verbalize("%s，%s！欢迎%s来到%s %s！", Hello(shkp), plname,
                       eshkp->visitct++ ? " again" : "",
                       s_suffix(shkname(shkp)), shtypes[rt - SHOPBASE].name);
         else
-            You("enter %s %s%s!",
+            You("你进入了%s %s%s！",
                 s_suffix(shkname(shkp)),
                 shtypes[rt - SHOPBASE].name,
                 eshkp->visitct++ ? " again" : "");
@@ -652,18 +652,18 @@ char *enterstring;
                               : "Leave the %s%s outside.",
                           tool, plur(cnt));
             else
-                pline("%s %s to let you in with your %s%s.",
+                pline("%s%s让你带着你的%s%s进来。",
                       Shknam(shkp),
                       NOTANGRY(shkp) ? "is hesitant" : "refuses",
                       tool, plur(cnt));
             should_block = TRUE;
         } else if (u.usteed) {
             if (!Deaf && !muteshk(shkp))
-                verbalize(NOTANGRY(shkp) ? "Will you please leave %s outside?"
+                verbalize(NOTANGRY(shkp) ? "请你把 %s 留在外面好吗？"
                                      : "Leave %s outside.",
                           y_monnam(u.usteed));
             else
-                pline("%s %s to let you in while you're riding %s.",
+                pline("%s%s让你骑着%s进来。",
                       Shknam(shkp),
                       NOTANGRY(shkp) ? "doesn't want" : "refuses",
                       y_monnam(u.usteed));
@@ -696,10 +696,10 @@ struct obj *obj;
            don't repeat this N times when they're taken out */
         if (moves != pickmovetime) {
             if (!Deaf && !muteshk(shkp))
-                verbalize("You sneaky %s!  Get out of here with that pick!",
+                verbalize("你这个狡猾的%s！带着那把镐离开这里！",
                       cad(FALSE));
             else
-                pline("%s %s your pick!",
+                pline("%s%s了你的镐！",
                       Shknam(shkp),
                       haseyes(shkp->data) ? "glares at"
                                           : "is dismayed because of");
@@ -773,7 +773,7 @@ shopper_financial_report()
 
     eshkp = this_shkp ? ESHK(this_shkp) : 0;
     if (eshkp && !(eshkp->credit || shop_debt(eshkp))) {
-        You("have no credit or debt in here.");
+        You("你在这里没有信用或债务。");
         this_shkp = 0; /* skip first pass */
     }
 
@@ -786,15 +786,15 @@ shopper_financial_report()
                 continue;
             eshkp = ESHK(shkp);
             if ((amt = eshkp->credit) != 0)
-                You("have %ld %s credit at %s %s.", amt, currency(amt),
+                You("你有%ld %s信用在%s %s。", amt, currency(amt),
                     s_suffix(shkname(shkp)),
                     shtypes[eshkp->shoptype - SHOPBASE].name);
             else if (shkp == this_shkp)
-                You("have no credit in here.");
+                You("你在这里没有信用。");
             if ((amt = shop_debt(eshkp)) != 0)
-                You("owe %s %ld %s.", shkname(shkp), amt, currency(amt));
+                You("你欠%s %ld %s。", shkname(shkp), amt, currency(amt));
             else if (shkp == this_shkp)
-                You("don't owe any money here.");
+                You("你不欠这里任何钱。");
         }
 }
 
@@ -864,13 +864,13 @@ boolean silent;
         while (--ct >= 0)
             if (bp->bo_id == obj->o_id) {
                 if (!obj->unpaid)
-                    pline("onbill: paid obj on bill?");
+                    pline("onbill: 已付款物品在账单上？");
                 return bp;
             } else
                 bp++;
     }
     if (obj->unpaid && !silent)
-        pline("onbill: unpaid obj not on bill?");
+        pline("onbill: 未付款物品不在账单上？");
     return (struct bill_x *) 0;
 }
 
@@ -999,11 +999,11 @@ register struct monst *shkp;
     if (credit == 0L) {
         ; /* nothing to do; just 'return tmp;' */
     } else if (credit >= tmp) {
-        pline_The("price is deducted from your credit.");
+        pline_The("价格从你的信用中扣除了。");
         ESHK(shkp)->credit -= tmp;
         tmp = 0L;
     } else {
-        pline_The("price is partially covered by your credit.");
+        pline_The("价格部分由你的信用支付了。");
         ESHK(shkp)->credit = 0L;
         tmp -= credit;
     }
@@ -1107,7 +1107,7 @@ boolean verbosely;
     if (!shkp->mcanmove || shkp->msleeping) {
         /* greed induced recovery... */
         if (verbosely && canspotmon(shkp))
-            pline("%s %s.", Shknam(shkp),
+            pline("%s %s。", Shknam(shkp),
                   shkp->msleeping ? "wakes up" : "can move again");
         shkp->msleeping = 0;
         shkp->mfrozen = 0;
@@ -1152,9 +1152,9 @@ register boolean silentkops;
             eshkp->dismiss_kops = TRUE;
         }
         if (vanished)
-            pline("Satisfied, %s suddenly disappears!", shk_nam);
+            pline("心满意足地，%s突然消失了！", shk_nam);
     } else if (wasmad)
-        pline("%s calms down.", Shknam(shkp));
+        pline("%s平静了下来。", Shknam(shkp));
 
     make_happy_shoppers(silentkops);
 }
@@ -1204,7 +1204,7 @@ xchar oy UNUSED;
         setpaid(shkp);
     }
 
-    pline("%s %s!", Shknam(shkp), !ANGRY(shkp) ? "gets angry" : "is furious");
+    pline("%s %s！", Shknam(shkp), !ANGRY(shkp) ? "生气了" : "暴怒了");
     hot_pursuit(shkp);
 }
 
@@ -1263,7 +1263,7 @@ dopay()
     }
 
     if ((!sk && (!Blind || Blind_telepat)) || (!Blind && !seensk)) {
-        There("appears to be no shopkeeper here to receive your payment.");
+        There("这里没有店主来接收你的付款。");
         return 0;
     }
 
@@ -1286,7 +1286,7 @@ dopay()
             if (canspotmon(shkp))
                 break;
         if (shkp != resident && distu(shkp->mx, shkp->my) > 2) {
-            pline("%s is not near enough to receive your payment.",
+            pline("%s不够近，无法接收你的付款。",
                   Shknam(shkp));
             return 0;
         }
@@ -1295,7 +1295,7 @@ dopay()
         coord cc;
         int cx, cy;
 
-        pline("Pay whom?");
+        pline("付给谁？");
         cc.x = u.ux;
         cc.y = u.uy;
         if (getpos(&cc, TRUE, "the creature you want to pay") < 0)
@@ -1303,28 +1303,28 @@ dopay()
         cx = cc.x;
         cy = cc.y;
         if (cx < 0) {
-            pline("Try again...");
+            pline("再试一次……");
             return 0;
         }
         if (u.ux == cx && u.uy == cy) {
-            You("are generous to yourself.");
+            You("你对自己很大方。");
             return 0;
         }
         mtmp = m_at(cx, cy);
         if (!cansee(cx, cy) && (!mtmp || !canspotmon(mtmp))) {
-            You("can't %s anyone there.", !Blind ? "see" : "sense");
+            You("你不能向那里的任何人%s。", !Blind ? "看见" : "感知");
             return 0;
         }
         if (!mtmp) {
-            There("is no one there to receive your payment.");
+            There("那里没有人来接收你的付款。");
             return 0;
         }
         if (!mtmp->isshk) {
-            pline("%s is not interested in your payment.", Monnam(mtmp));
+            pline("%s对你的付款不感兴趣。", Monnam(mtmp));
             return 0;
         }
         if (mtmp != resident && distu(mtmp->mx, mtmp->my) > 2) {
-            pline("%s is too far to receive your payment.", Shknam(mtmp));
+            pline("%s太远了，无法接收你的付款。", Shknam(mtmp));
             return 0;
         }
         shkp = mtmp;
@@ -1343,7 +1343,7 @@ dopay()
         rouse_shk(shkp, TRUE);
 
     if (!shkp->mcanmove || shkp->msleeping) { /* still asleep/paralyzed */
-        pline("%s %s.", Shknam(shkp),
+        pline("%s %s。", Shknam(shkp),
               rn2(2) ? "seems to be napping" : "doesn't respond");
         return 0;
     }
@@ -1351,25 +1351,25 @@ dopay()
     if (shkp != resident && NOTANGRY(shkp)) {
         umoney = money_cnt(invent);
         if (!ltmp)
-            You("do not owe %s anything.", shkname(shkp));
+            You("你不欠%s任何东西。", shkname(shkp));
         else if (!umoney) {
-            You("%shave no money.", stashed_gold ? "seem to " : "");
+            You("%s没有钱。", stashed_gold ? "似乎" : "");
             if (stashed_gold)
-                pline("But you have some gold stashed away.");
+                pline("但你藏了一些金子。");
         } else {
             if (umoney > ltmp) {
-                You("give %s the %ld gold piece%s %s asked for.",
+                You("给 %s %ld 枚金币%s，这是 %s 要求的。",
                     shkname(shkp), ltmp, plur(ltmp), noit_mhe(shkp));
                 pay(ltmp, shkp);
             } else {
-                You("give %s all your%s gold.", shkname(shkp),
+                You("你给了%s你所有的%s金子。", shkname(shkp),
                     stashed_gold ? " openly kept" : "");
                 pay(umoney, shkp);
                 if (stashed_gold)
-                    pline("But you have hidden gold!");
+                    pline("但你有藏起来的金子！");
             }
             if ((umoney < ltmp / 2L) || (umoney < ltmp && stashed_gold))
-                pline("Unfortunately, %s doesn't look satisfied.",
+                pline("不幸的是，%s看起来不满意。",
                       noit_mhe(shkp));
             else
                 make_happy_shk(shkp, FALSE);
@@ -1381,37 +1381,37 @@ dopay()
     if (!eshkp->billct && !eshkp->debit) {
         umoney = money_cnt(invent);
         if (!ltmp && NOTANGRY(shkp)) {
-            You("do not owe %s anything.", shkname(shkp));
+            You("你不欠%s任何东西。", shkname(shkp));
             if (!umoney)
-                pline(no_money, stashed_gold ? " seem to" : "");
+                pline(no_money, stashed_gold ? "似乎" : "");
         } else if (ltmp) {
-            pline("%s is after blood, not money!", shkname(shkp));
+            pline("%s要的是血，不是钱！", shkname(shkp));
             if (umoney < ltmp / 2L || (umoney < ltmp && stashed_gold)) {
                 if (!umoney)
-                    pline(no_money, stashed_gold ? " seem to" : "");
+                    pline(no_money, stashed_gold ? "似乎" : "");
                 else
                     pline(not_enough_money, noit_mhim(shkp));
                 return 1;
             }
-            pline("But since %s shop has been robbed recently,",
+            pline("但由于%s的商店最近被抢了，",
                   noit_mhis(shkp));
-            pline("you %scompensate %s for %s losses.",
-                  (umoney < ltmp) ? "partially " : "", shkname(shkp),
+            pline("你%s赔偿%s的%s损失。",
+                  (umoney < ltmp) ? "部分" : "", shkname(shkp),
                   noit_mhis(shkp));
             pay(umoney < ltmp ? umoney : ltmp, shkp);
             make_happy_shk(shkp, FALSE);
         } else {
             /* shopkeeper is angry, but has not been robbed --
              * door broken, attacked, etc. */
-            pline("%s is after your hide, not your money!", Shknam(shkp));
+            pline("%s要的是你的命，不是你的钱！", Shknam(shkp));
             if (umoney < 1000L) {
                 if (!umoney)
-                    pline(no_money, stashed_gold ? " seem to" : "");
+                    pline(no_money, stashed_gold ? "似乎" : "");
                 else
                     pline(not_enough_money, noit_mhim(shkp));
                 return 1;
             }
-            You("try to appease %s by giving %s 1000 gold pieces.",
+            You("你试图给%s 1000枚金币来安抚%s。",
                 canspotmon(shkp)
                     ? x_monnam(shkp, ARTICLE_THE, "angry", 0, FALSE)
                     : shkname(shkp),
@@ -1420,7 +1420,7 @@ dopay()
             if (strncmp(eshkp->customer, plname, PL_NSIZ) || rn2(3))
                 make_happy_shk(shkp, FALSE);
             else
-                pline("But %s is as angry as ever.", shkname(shkp));
+                pline("但%s一如既往地愤怒。", shkname(shkp));
         }
         return 1;
     }
@@ -1449,8 +1449,8 @@ dopay()
             Strcat(sbuf, "for the use of merchandise.");
         pline1(sbuf);
         if (umoney + eshkp->credit < dtmp) {
-            pline("But you don't%s have enough gold%s.",
-                  stashed_gold ? " seem to" : "",
+            pline("但你%s没有足够的金子%s。",
+                  stashed_gold ? "似乎" : "",
                   eshkp->credit ? " or credit" : "");
             return 1;
         } else {
@@ -1458,12 +1458,12 @@ dopay()
                 eshkp->credit -= dtmp;
                 eshkp->debit = 0L;
                 eshkp->loan = 0L;
-                Your("debt is covered by your credit.");
+                Your("债务被你的信用覆盖了。");
             } else if (!eshkp->credit) {
                 money2mon(shkp, dtmp);
                 eshkp->debit = 0L;
                 eshkp->loan = 0L;
-                You("pay that debt.");
+                You("你支付了那笔债务。");
                 context.botl = 1;
             } else {
                 dtmp -= eshkp->credit;
@@ -1471,8 +1471,8 @@ dopay()
                 money2mon(shkp, dtmp);
                 eshkp->debit = 0L;
                 eshkp->loan = 0L;
-                pline("That debt is partially offset by your credit.");
-                You("pay the remainder.");
+                pline("那笔债务部分被你的信用抵消了。");
+                You("你支付了剩余部分。");
                 context.botl = 1;
             }
             paid = TRUE;
@@ -1485,15 +1485,15 @@ dopay()
 
         umoney = money_cnt(invent);
         if (!umoney && !eshkp->credit) {
-            You("%shave no money or credit%s.",
-                stashed_gold ? "seem to " : "", paid ? " left" : "");
+            You("%s没有钱或信用%s。",
+                stashed_gold ? "似乎" : "", paid ? " left" : "");
             return 0;
         }
         if ((umoney + eshkp->credit) < cheapest_item(shkp)) {
-            You("don't have enough money to buy%s the item%s you picked.",
+            You("你没有足够的钱购买%s你挑选的%s物品。",
                 eshkp->billct > 1 ? " any of" : "", plur(eshkp->billct));
             if (stashed_gold)
-                pline("Maybe you have some gold stashed away?");
+                pline("也许你藏了一些金子？");
             return 0;
         }
 
@@ -1559,11 +1559,11 @@ dopay()
     }
     if (!ANGRY(shkp) && paid) {
         if (!Deaf && !muteshk(shkp))
-            verbalize("Thank you for shopping in %s %s!",
+            verbalize("感谢你在%s %s购物！",
                       s_suffix(shkname(shkp)),
                       shtypes[eshkp->shoptype - SHOPBASE].name);
         else
-            pline("%s nods appreciatively at you for shopping in %s %s!",
+            pline("%s感激地向你点头，感谢你在%s %s购物！",
                   Shknam(shkp), noit_mhis(shkp),
                   shtypes[eshkp->shoptype - SHOPBASE].name);
     }
@@ -1595,8 +1595,8 @@ boolean itemize;
         return PAY_BUY;
     }
     if (itemize && umoney + ESHK(shkp)->credit == 0L) {
-        You("%shave no money or credit left.",
-            stashed_gold ? "seem to " : "");
+        You("%s没有钱或信用余额了。",
+            stashed_gold ? "似乎" : "");
         return PAY_BROKE;
     }
     /* we may need to temporarily adjust the object, if part of the
@@ -1623,18 +1623,18 @@ boolean itemize;
         Sprintf(qsfx, " for %ld %s.  Pay?", ltmp, currency(ltmp));
         (void) safe_qbuf(qbuf, (char *) 0, qsfx, obj,
                          (quan == 1L) ? Doname2 : doname, ansimpleoname,
-                         (quan == 1L) ? "that" : "those");
+                         (quan == 1L) ? "那个" : "those");
         if (yn(qbuf) == 'n') {
             buy = PAY_SKIP;                         /* don't want to buy */
         } else if (quan < bp->bquan && !consumed) { /* partly used goods */
             obj->quan = bp->bquan - save_quan;      /* used up amount */
             if (!Deaf && !muteshk(shkp)) {
-                verbalize("%s for the other %s before buying %s.",
+                verbalize("在购买%s之前先%s另一%s的账。",
                       ANGRY(shkp) ? "Pay" : "Please pay",
                       simpleonames(obj), /* short name suffices */
                       save_quan > 1L ? "these" : "this one");
             } else {
-                pline("%s %s%s your bill for the other %s first.",
+                pline("%s%s%s你先为另一%s付账。",
                       Shknam(shkp),
                       ANGRY(shkp) ? "angrily " : "",
                       nolimbs(shkp->data) ? "motions to" : "points out",
@@ -1644,8 +1644,8 @@ boolean itemize;
         }
     }
     if (buy == PAY_BUY && umoney + ESHK(shkp)->credit < ltmp) {
-        You("don't%s have gold%s enough to pay for %s.",
-            stashed_gold ? " seem to" : "",
+        You("你%s没有足够的金子%s来支付%s。",
+            stashed_gold ? "似乎" : "",
             (ESHK(shkp)->credit > 0L) ? " or credit" : "",
             thesimpleoname(obj));
         buy = itemize ? PAY_SKIP : PAY_CANT;
@@ -1806,7 +1806,7 @@ boolean silently;
             if (has_head(shkp->data) && !rn2(2))
                 Sprintf(takes, ", shakes %s %s,", noit_mhis(shkp),
                         mbodypart(shkp, HEAD));
-            pline("%s %slooks at your corpse%s and %s.", Shknam(shkp),
+            pline("%s%s看着你的尸体%s并且%s。", Shknam(shkp),
                   (!shkp->mcanmove || shkp->msleeping) ? "wakes up, " : "",
                   takes, !inhishop(shkp) ? "disappears" : "sighs");
         }
@@ -1822,7 +1822,7 @@ boolean silently;
         && !eshkp->following && u.ugrave_arise < LOW_PM) {
         taken = (invent != 0);
         if (taken && !silently)
-            pline("%s gratefully inherits all your possessions.",
+            pline("%s感激地继承了你的所有财产。",
                   Shknam(shkp));
         set_repo_loc(shkp);
         goto clear;
@@ -1856,7 +1856,7 @@ boolean silently;
                 context.botl = 1;
             }
             if (!silently)
-                pline("%s %s all your possessions.", Shknam(shkp), takes);
+                pline("%s%s了你的所有财产。", Shknam(shkp), takes);
             taken = TRUE;
             /* where to put player's invent (after disclosure) */
             set_repo_loc(shkp);
@@ -1864,9 +1864,9 @@ boolean silently;
             money2mon(shkp, loss);
             context.botl = 1;
             if (!silently)
-                pline("%s %s the %ld %s %sowed %s.", Shknam(shkp),
+                pline("%s %s 了 %ld %s（%s欠 %s 的）。", Shknam(shkp),
                       takes, loss, currency(loss),
-                      strncmp(eshkp->customer, plname, PL_NSIZ) ? "" : "you ",
+                      strncmp(eshkp->customer, plname, PL_NSIZ) ? "" : "你",
                       noit_mhim(shkp));
             /* shopkeeper has now been paid in full */
             pacify_shk(shkp);
@@ -2292,14 +2292,14 @@ boolean quietly;
         if (!quietly) {
             if (is_izchak(shkp, TRUE) && !u.uevent.invoked) {
                 if (Deaf || muteshk(shkp)) {
-                    pline("%s seems %s that you want to sell that.",
+                    pline("%s似乎对你想卖那个感到%s。",
                           Shknam(shkp),
                           (obj->spe < 7) ? "horrified" : "concerned");
                 } else {
-                    verbalize("No thanks, I'd hang onto that if I were you.");
+                    verbalize("不用了，如果我是你，我会留着它。");
                     if (obj->spe < 7)
                         verbalize(
-                             "You'll need %d%s candle%s to go along with it.",
+                             "你还需要%d个%s蜡烛来配合它。",
                                 (7 - obj->spe), (obj->spe > 0) ? " more" : "",
                                   plur(7 - obj->spe));
                     /* [what if hero is already carrying enough candles?
@@ -2307,9 +2307,9 @@ boolean quietly;
                 }
             } else {
                 if (!Deaf && !muteshk(shkp))
-                    verbalize("I won't stock that.  Take it out of here!");
+                    verbalize("我不会进货那个。把它从这里拿出去！");
                 else
-                    pline("%s shakes %s %s in refusal.",
+                    pline("%s摇着%s%s拒绝了。",
                           Shknam(shkp), noit_mhis(shkp),
                           mbodypart(shkp, HEAD));
             }
@@ -2483,7 +2483,7 @@ struct monst *shkp;
     eshkp = ESHK(shkp);
 
     if (eshkp->billct == BILLSZ) {
-        You("got that for free!");
+        You("免费得到了那个！");
         return;
     }
 
@@ -2576,7 +2576,7 @@ const char *arg;
     if (was_unknown) {
         Sprintf(fmtbuf, "%%s; you %s", fmt);
         obj_name[0] = highc(obj_name[0]);
-        pline(fmtbuf, obj_name, (obj->quan > 1L) ? "them" : "it", amt,
+        pline(fmtbuf, obj_name, (obj->quan > 1L) ? "它们" : "它", amt,
               plur(amt), arg);
     } else {
         You(fmt, obj_name, amt, plur(amt), arg);
@@ -2640,7 +2640,7 @@ boolean ininv, dummy, silent;
         return;
     } else if (ESHK(shkp)->billct == BILLSZ) {
         if (!silent)
-            You("got that for free!");
+            You("免费得到了那个！");
         return;
     }
 
@@ -2687,11 +2687,11 @@ boolean ininv, dummy, silent;
         char buf[BUFSZ];
 
         if (!ltmp) {
-            pline("%s has no interest in %s.", Shknam(shkp), the(xname(obj)));
+            pline("%s对%s没有兴趣。", Shknam(shkp), the(xname(obj)));
             return;
         }
         if (!ininv) {
-            pline("%s will cost you %ld %s%s.", The(xname(obj)), ltmp,
+            pline("%s将花费你%ld %s%s。", The(xname(obj)), ltmp,
                   currency(ltmp), (obj->quan > 1L) ? " each" : "");
         } else {
             long save_quan = obj->quan;
@@ -2715,13 +2715,13 @@ boolean ininv, dummy, silent;
         }
     } else if (!silent) {
         if (ltmp)
-            pline_The("list price of %s%s%s is %ld %s%s.",
+            pline_The("%s%s%s的标价是%ld %s%s。",
                       (contentscount && !obj->unpaid) ? the_contents_of : "",
                       the(xname(obj)),
                       (contentscount && obj->unpaid) ? and_its_contents : "",
                       ltmp, currency(ltmp), (obj->quan > 1L) ? " each" : "");
         else
-            pline("%s does not notice.", Shknam(shkp));
+            pline("%s没有注意到。", Shknam(shkp));
     }
 }
 
@@ -2961,11 +2961,11 @@ boolean peaceful, silent;
 
             if (credit_use) {
                 if (ESHK(shkp)->credit) {
-                    You("have %ld %s credit remaining.", ESHK(shkp)->credit,
+                    You("你还有%ld %s的信用。", ESHK(shkp)->credit,
                         currency(ESHK(shkp)->credit));
                     return value;
                 } else if (!value) {
-                    You("have no credit remaining.");
+                    You("你没有信用余额了。");
                     return 0;
                 }
                 still = "still ";
@@ -2978,19 +2978,19 @@ boolean peaceful, silent;
                         (c_count > u_count) ? "some of " : "");
             else if (obj->oclass != COIN_CLASS)
                 Sprintf(eos(buf), " for %s",
-                        (obj->quan > 1L) ? "them" : "it");
+                        (obj->quan > 1L) ? "它们" : "it");
 
-            You("%s!", buf); /* "You owe <shk> N zorkmids for it!" */
+            You("%s！", buf); /* "你欠店主 N 佐克米德！" */
         }
     } else {
         ESHK(shkp)->robbed += value;
 
         if (!silent) {
             if (canseemon(shkp)) {
-                Norep("%s booms: \"%s, you are a thief!\"",
+                Norep("%s 大声说：\"%s，你是个小偷！\"",
                       Shknam(shkp), plname);
             } else if (!Deaf) {
-                Norep("You hear a scream, \"Thief!\"");  /* Deaf-aware */
+                Norep("你听到一声尖叫，\"小偷！\"");  /* Deaf-aware */
             }
         }
         hot_pursuit(shkp);
@@ -3074,7 +3074,7 @@ xchar x, y;
 
         if (!unpaid && (sell_how != SELL_DONTSELL)
             && !special_stock(obj, shkp, FALSE))
-            pline("%s seems uninterested.", Shknam(shkp));
+            pline("%s似乎不感兴趣。", Shknam(shkp));
         return;
     }
 
@@ -3084,9 +3084,9 @@ xchar x, y;
 
     if (ANGRY(shkp)) { /* they become shop-objects, no pay */
         if (!Deaf && !muteshk(shkp))
-            verbalize("Thank you, scum!");
+            verbalize("谢谢你，渣滓！");
         else
-            pline("%s smirks with satisfaction.", Shknam(shkp));
+            pline("%s满意地得意笑着。", Shknam(shkp));
         subfrombill(obj, shkp);
         return;
     }
@@ -3099,8 +3099,7 @@ xchar x, y;
         if ((eshkp->robbed -= offer < 0L))
             eshkp->robbed = 0L;
         if (offer && !Deaf && !muteshk(shkp))
-            verbalize(
-  "Thank you for your contribution to restock this recently plundered shop.");
+            verbalize("感谢你为重新进货这家最近被洗劫的商店做出的贡献。");
         subfrombill(obj, shkp);
         return;
     }
@@ -3117,7 +3116,7 @@ xchar x, y;
                     eshkp->loan = 0L;
             }
             eshkp->debit -= gltmp;
-            Your("debt is %spaid off.", eshkp->debit ? "partially " : "");
+            Your("债务%s已还清。", eshkp->debit ? "部分" : "");
         } else {
             long delta = gltmp - eshkp->debit;
 
@@ -3125,13 +3124,13 @@ xchar x, y;
             if (eshkp->debit) {
                 eshkp->debit = 0L;
                 eshkp->loan = 0L;
-                Your("debt is paid off.");
+                Your("债务已还清。");
             }
             if (eshkp->credit == delta)
-                You("have established %ld %s credit.", delta,
+                You("你建立了%ld %s的信用。", delta,
                     currency(delta));
             else
-                pline("%ld %s added to your credit; total is now %ld %s.",
+                pline("增加了%ld %s到你的信用；总额现在是%ld %s。",
                       delta, currency(delta), eshkp->credit,
                       currency(eshkp->credit));
         }
@@ -3153,7 +3152,7 @@ xchar x, y;
         || offer == 0L || (obj->oclass == FOOD_CLASS && obj->oeaten)
         || (Is_candle(obj)
             && obj->age < 20L * (long) objects[obj->otyp].oc_cost)) {
-        pline("%s seems uninterested%s.", Shknam(shkp),
+        pline("%s似乎不感兴趣%s。", Shknam(shkp),
               cgold ? " in the rest" : "");
         if (container)
             dropped_container(obj, shkp, FALSE);
@@ -3169,11 +3168,11 @@ xchar x, y;
         if (sell_how == SELL_NORMAL || auto_credit) {
             c = sell_response = 'y';
         } else if (sell_response != 'n') {
-            pline("%s cannot pay you at present.", Shknam(shkp));
+            pline("%s目前无法付给你钱。", Shknam(shkp));
             Sprintf(qbuf, "Will you accept %ld %s in credit for ", tmpcr,
                     currency(tmpcr));
             c = ynaq(safe_qbuf(qbuf, qbuf, "?", obj, doname, thesimpleoname,
-                               (obj->quan == 1L) ? "that" : "those"));
+                               (obj->quan == 1L) ? "那个" : "those"));
             if (c == 'a') {
                 c = 'y';
                 auto_credit = TRUE;
@@ -3265,9 +3264,9 @@ xchar x, y;
                                                 : " and items inside")
                                : and_its_contents)
                         : "",
-                    one ? "it" : "them");
+                    one ? "it" : "它们");
             (void) safe_qbuf(qbuf, qbuf, qsfx, obj, xname, simpleonames,
-                             one ? "that" : "those");
+                             one ? "那个" : "those");
         } else
             qbuf[0] = '\0'; /* just to pacify lint */
 
@@ -3445,9 +3444,9 @@ register xchar x, y;
         /* if it is the shk's pos, you hit and anger him */
         && (shkp->mx != x || shkp->my != y)) {
         if (mnearto(shkp, x, y, TRUE) == 2 && !Deaf && !muteshk(shkp))
-            verbalize("Out of my way, scum!");
+            verbalize("滚开，渣滓！");
         if (cansee(x, y)) {
-            pline("%s nimbly%s catches %s.", Shknam(shkp),
+            pline("%s灵活地%s接住了%s。", Shknam(shkp),
                   (x == shkp->mx && y == shkp->my) ? "" : " reaches over and",
                   the(xname(obj)));
             if (!canspotmon(shkp))
@@ -3593,7 +3592,7 @@ boolean croaked;
     if (saw_untrap == 1 && shk_inv
         && (shk_inv->otyp == BEARTRAP || shk_inv->otyp == LAND_MINE)
         && canseemon(shkp)) {
-        pline("%s untraps %s.", Shknam(shkp), ansimpleoname(shk_inv));
+        pline("%s拆除了%s的陷阱。", Shknam(shkp), ansimpleoname(shk_inv));
         /* we've already reported this trap (and know it's the only one) */
         saw_untrap = 0;
         skip_msg = !(saw_walls || saw_door || saw_floor);
@@ -3602,7 +3601,7 @@ boolean croaked;
                 (saw_untrap > 3) ? "several" : (saw_untrap > 1) ? "some"
                                                                 : "a",
                 plur(saw_untrap));
-        Sprintf(eos(trapmsg), " %s", vtense(trapmsg, "are"));
+        Sprintf(eos(trapmsg), " %s", vtense(trapmsg, "是"));
         Sprintf(eos(trapmsg), " removed from the %s",
                 (doorway_trap && saw_untrap == 1) ? "doorway" : "floor");
     }
@@ -3613,19 +3612,19 @@ boolean croaked;
         char wallbuf[BUFSZ];
 
         Sprintf(wallbuf, "section%s", plur(saw_walls));
-        pline("Suddenly, %s %s of wall %s up!",
+        pline("突然，%s %s墙壁%s了起来！",
               (saw_walls == 1) ? "a" : (saw_walls <= 3) ? "some" : "several",
               wallbuf, vtense(wallbuf, "close"));
 
         if (saw_door)
-            pline_The("shop door reappears!");
+            pline_The("商店的门重新出现了！");
         if (saw_floor)
-            pline_The("floor is repaired!");
+            pline_The("地板修好了！");
         if (saw_untrap)
-            pline("%s!", upstart(trapmsg));
+            pline("%s！", upstart(trapmsg));
     } else {
         if (saw_door || saw_floor || saw_untrap)
-            pline("Suddenly, %s%s%s%s%s!",
+            pline("突然间，%s%s%s%s%s！",
                   saw_door ? "the shop door reappears" : "",
                   (saw_door && saw_floor) ? " and " : "",
                   saw_floor ? "the floor damage is gone" : "",
@@ -3636,9 +3635,9 @@ boolean croaked;
          *  for trap removal (except for hole and possibly trap door).
          */
         else if (inside_shop(u.ux, u.uy) == ESHK(shkp)->shoproom)
-            You_feel("more claustrophobic than before.");
+            You_feel("比以前更加幽闭恐惧。");
         else if (!Deaf && !rn2(10))
-            Norep("The dungeon acoustics noticeably change.");
+            Norep("地牢的声学效果明显改变了。");
     }
     if (stop_picking)
         stop_occupation();
@@ -3686,7 +3685,7 @@ boolean catchup; /* restoring a level */
            message for the only repair, but perhaps the shop repair
            incantation means that shk's untrap attempt will never fail */
         if (canseemon(shkp))
-            pline("%s whispers %s.", Shknam(shkp),
+            pline("%s低声说%s。", Shknam(shkp),
                   shk_closeby ? "an incantation" : "something");
         else if (!Deaf && shk_closeby)
             You_hear("someone muttering an incantation.");
@@ -3759,7 +3758,7 @@ boolean catchup; /* restoring a level */
              * has Passes_walls ability.
              */
             if (!Deaf && !muteshk(shkp))
-                verbalize("Get your junk out of my wall!");
+                verbalize("把你的垃圾从我的墙里弄出去！");
             unplacebc(); /* pick 'em up */
             placebc();   /* put 'em down */
         }
@@ -3838,29 +3837,29 @@ struct monst *shkp;
                                           || (omx == u.ux || omy == u.uy))) {
         if (ANGRY(shkp) || (Conflict && !resist(shkp, RING_CLASS, 0, 0))) {
             if (Displaced)
-                Your("displaced image doesn't fool %s!", shkname(shkp));
+                Your("位移的影像骗不了%s！", shkname(shkp));
             (void) mattacku(shkp);
             return 0;
         }
         if (eshkp->following) {
             if (strncmp(eshkp->customer, plname, PL_NSIZ)) {
                 if (!Deaf && !muteshk(shkp))
-                    verbalize("%s, %s!  I was looking for %s.", Hello(shkp),
+                    verbalize("%s，%s！我一直在找%s。", Hello(shkp),
                               plname, eshkp->customer);
                 eshkp->following = 0;
                 return 0;
             }
             if (moves > followmsg + 4) {
                 if (!Deaf && !muteshk(shkp))
-                    verbalize("%s, %s!  Didn't you forget to pay?",
+                    verbalize("%s，%s！你不是忘了付钱吧？",
                               Hello(shkp), plname);
                 else
-                    pline("%s holds out %s upturned %s.",
+                    pline("%s伸出%s翻转的%s。",
                           Shknam(shkp), noit_mhis(shkp),
                           mbodypart(shkp, HAND));
                 followmsg = moves;
                 if (!rn2(9)) {
-                    pline("%s doesn't like customers who don't pay.",
+                    pline("%s不喜欢不付钱的顾客。",
                           Shknam(shkp));
                     rile_shk(shkp);
                 }
@@ -3975,7 +3974,7 @@ register int fall;
 
     if (!inhishop(shkp)) {
         if (Role_if(PM_KNIGHT)) {
-            You_feel("like a common thief.");
+            You_feel("像个普通小偷。");
             adjalign(-sgn(u.ualign.type));
         }
         return;
@@ -3985,16 +3984,15 @@ register int fall;
         if (lang == 2) {
             if (!Deaf && !muteshk(shkp)) {
                 if (u.utraptype == TT_PIT)
-                    verbalize(
-                        "Be careful, %s, or you might fall through the floor.",
+                    verbalize("%s，小心点，不然你可能会从地板上掉下去。",
                         flags.female ? "madam" : "sir");
                 else
-                    verbalize("%s, do not damage the floor here!",
+                    verbalize("%s，不要损坏这里的地板！",
                         flags.female ? "Madam" : "Sir");
             }
         }
         if (Role_if(PM_KNIGHT)) {
-            You_feel("like a common thief.");
+            You_feel("像个普通小偷。");
             adjalign(-sgn(u.ualign.type));
         }
     } else if (!um_dist(shkp->mx, shkp->my, 5)
@@ -4009,7 +4007,7 @@ register int fall;
              * reasons, it isn't currently.
              */
             if (lang == 2)
-                pline("%s curses %s inability to grab your backpack!",
+                pline("%s咒骂%s无法抓住你的背包！",
                       Shknam(shkp), noit_mhim(shkp));
             rile_shk(shkp);
             return;
@@ -4020,17 +4018,17 @@ register int fall;
             /* for some reason the shopkeeper can't come next to you */
             if (distu(shkp->mx, shkp->my) > 2) {
                 if (lang == 2)
-                    pline("%s curses you in anger and frustration!",
+                    pline("%s愤怒而沮丧地咒骂你！",
                           Shknam(shkp));
                 else if (lang == 1)
                     growl(shkp);
                 rile_shk(shkp);
                 return;
             } else
-                pline("%s %s, and %s your backpack!", Shknam(shkp),
+                pline("%s %s，并且 %s 你的背包！", Shknam(shkp),
                       makeplural(locomotion(shkp->data, "leap")), grabs);
         } else
-            pline("%s %s your backpack!", Shknam(shkp), grabs);
+            pline("%s%s了你的背包！", Shknam(shkp), grabs);
 
         for (obj = invent; obj; obj = obj2) {
             obj2 = obj->nobj;
@@ -4162,7 +4160,7 @@ boolean cant_mollify;
     if (uinshp) {
         if (um_dist(shkp->mx, shkp->my, 1)
             && !um_dist(shkp->mx, shkp->my, 3)) {
-            pline("%s leaps towards you!", Shknam(shkp));
+            pline("%s朝你跳来！", Shknam(shkp));
             mnexto(shkp);
         }
         pursue = um_dist(shkp->mx, shkp->my, 1);
@@ -4179,7 +4177,7 @@ boolean cant_mollify;
             if (!animal) {
                 if (!Deaf && !muteshk(shkp)) {
                     You_hear("an angry voice:");
-                    verbalize("Out of my way, scum!");
+                    verbalize("滚开，渣滓！");
                 }
                 wait_synch();
 #if defined(UNIX) || defined(VMS)
@@ -4204,19 +4202,19 @@ boolean cant_mollify;
                 yelp(shkp);
         } else if (pursue || uinshp || !um_dist(x, y, 1)) {
             if (!Deaf)
-                verbalize("How dare you %s my %s?", dmgstr,
+                verbalize("你竟敢%s我的%s？", dmgstr,
                           dugwall ? "shop" : "door");
             else
-                pline("%s is %s that you decided to %s %s %s!",
+                pline("%s 很 %s 因为你决定 %s %s %s！",
                       Shknam(shkp), angrytexts[rn2(SIZE(angrytexts))],
                       dmgstr, noit_mhis(shkp), dugwall ? "shop" : "door");
         } else {
             if (!Deaf) {
-                pline("%s shouts:", Shknam(shkp));
-                verbalize("Who dared %s my %s?", dmgstr,
+                pline("%s喊道：", Shknam(shkp));
+                verbalize("谁竟敢%s我的%s？", dmgstr,
                           dugwall ? "shop" : "door");
             } else {
-                pline("%s is %s that someone decided to %s %s %s!",
+                pline("%s 很 %s 因为有人决定 %s %s %s！",
                       Shknam(shkp), angrytexts[rn2(SIZE(angrytexts))],
                       dmgstr, noit_mhis(shkp), dugwall ? "shop" : "door");
             }
@@ -4226,7 +4224,7 @@ boolean cant_mollify;
     }
 
     if (Invis)
-        Your("invisibility does not fool %s!", shkname(shkp));
+        Your("隐身骗不了%s！", shkname(shkp));
     Sprintf(qbuf, "%sYou did %ld %s worth of damage!%s  Pay?",
             !animal ? cad(TRUE) : "", cost_of_damage,
             currency(cost_of_damage), !animal ? "\"" : "");
@@ -4236,16 +4234,16 @@ boolean cant_mollify;
             money2mon(shkp, cost_of_damage);
             context.botl = 1;
         }
-        pline("Mollified, %s accepts your restitution.", shkname(shkp));
+        pline("被安抚后，%s接受了你的赔偿。", shkname(shkp));
         /* move shk back to his home loc */
         home_shk(shkp, FALSE);
         pacify_shk(shkp);
     } else {
         if (!animal) {
             if (!Deaf && !muteshk(shkp))
-                verbalize("Oh, yes!  You'll pay!");
+                verbalize("哦，是的！你会付钱的！");
             else
-                pline("%s lunges %s %s toward your %s!",
+                pline("%s朝你的%s猛扑%s%s！",
                       Shknam(shkp), noit_mhis(shkp),
                       mbodypart(shkp, HAND), body_part(NECK));
         } else
@@ -4337,13 +4335,13 @@ register struct obj *first_obj;
     } else if (cnt == 1) {
         if (!cost) {
             /* "<doname(obj)>, no charge" */
-            pline("%s!", upstart(buf)); /* buf still contains the string */
+            pline("%s！", upstart(buf)); /* buf still contains the string */
         } else {
             /* print cost in slightly different format, so can't reuse buf;
                cost and contentsonly are already set up */
             Sprintf(buf, "%s%s", contentsonly ? the_contents_of : "",
                     doname(first_obj));
-            pline("%s, price %ld %s%s%s", upstart(buf), cost, currency(cost),
+            pline("%s，价格%ld %s%s%s", upstart(buf), cost, currency(cost),
                   (first_obj->quan > 1L) ? " each" : "",
                   contentsonly ? "." : shk_embellish(first_obj, cost));
         }
@@ -4416,7 +4414,7 @@ struct monst *shkp;
            not actually a shk, which could happen if someone
            wishes for a shopkeeper statue and then animates it.
            (Note: shkname() would be "" in a case like this.) */
-        pline("%s asks whether you've seen any untended shops recently.",
+        pline("%s问你最近是否见过无人看管的商店。",
               Monnam(shkp));
         /* [Perhaps we ought to check whether this conversation
            is taking place inside an untended shop, but a shopless
@@ -4426,49 +4424,49 @@ struct monst *shkp;
 
     eshk = ESHK(shkp);
     if (ANGRY(shkp)) {
-        pline("%s %s how much %s dislikes %s customers.",
+        pline("%s%s%s有多不喜欢%s顾客。",
               Shknam(shkp),
               (!Deaf && !muteshk(shkp)) ? "mentions" : "indicates",
               noit_mhe(shkp), eshk->robbed ? "non-paying" : "rude");
     } else if (eshk->following) {
         if (strncmp(eshk->customer, plname, PL_NSIZ)) {
             if (!Deaf && !muteshk(shkp))
-                verbalize("%s %s!  I was looking for %s.",
+                verbalize("%s%s！我一直在找%s。",
                       Hello(shkp), plname, eshk->customer);
             eshk->following = 0;
         } else {
             if (!Deaf && !muteshk(shkp))
-                verbalize("%s %s!  Didn't you forget to pay?",
+                verbalize("%s%s！你不是忘了付钱吧？",
                           Hello(shkp), plname);
             else
-                pline("%s taps you on the %s.",
+                pline("%s轻拍你的%s。",
                       Shknam(shkp), body_part(ARM));
         }
     } else if (eshk->billct) {
         register long total = addupbill(shkp) + eshk->debit;
 
-        pline("%s %s that your bill comes to %ld %s.",
+        pline("%s%s你的账单总计%ld %s。",
               Shknam(shkp),
               (!Deaf && !muteshk(shkp)) ? "says" : "indicates",
               total, currency(total));
     } else if (eshk->debit) {
-        pline("%s %s that you owe %s %ld %s.",
+        pline("%s%s你欠%s %ld %s。",
               Shknam(shkp),
               (!Deaf && !muteshk(shkp)) ? "reminds you" : "indicates",
               noit_mhim(shkp), eshk->debit, currency(eshk->debit));
     } else if (eshk->credit) {
-        pline("%s encourages you to use your %ld %s of credit.",
+        pline("%s鼓励你使用你的%ld %s信用额度。",
               Shknam(shkp), eshk->credit, currency(eshk->credit));
     } else if (eshk->robbed) {
-        pline("%s %s about a recent robbery.",
+        pline("%s%s最近的一次抢劫。",
               Shknam(shkp),
               (!Deaf && !muteshk(shkp)) ? "complains" : "indicates concern");
     } else if ((shkmoney = money_cnt(shkp->minvent)) < 50L) {
-        pline("%s %s that business is bad.",
+        pline("%s%s生意不好。",
               Shknam(shkp),
               (!Deaf && !muteshk(shkp)) ? "complains" : "indicates");
     } else if (shkmoney > 4000) {
-        pline("%s %s that business is good.",
+        pline("%s%s生意很好。",
               Shknam(shkp),
               (!Deaf && !muteshk(shkp)) ? "says" : "indicates");
     } else if (is_izchak(shkp, FALSE)) {
@@ -4476,7 +4474,7 @@ struct monst *shkp;
             pline(Izchak_speaks[rn2(SIZE(Izchak_speaks))], shkname(shkp));
     } else {
         if (!Deaf && !muteshk(shkp))
-            pline("%s talks about the problem of shoplifters.", Shknam(shkp));
+            pline("%s谈论着商店扒手的问题。", Shknam(shkp));
     }
 }
 
@@ -4496,7 +4494,7 @@ boolean silent;
         }
     }
     if (cnt && !silent)
-        pline_The("Kop%s (disappointed) vanish%s into thin air.",
+        pline_The("警察%s（失望地）消失%s在空气中。",
                   plur(cnt), (cnt == 1) ? "es" : "");
 }
 
@@ -4632,18 +4630,18 @@ register long amount;
     eshkp = ESHK(shkp);
     if (eshkp->credit >= amount) {
         if (eshkp->credit > amount)
-            Your("credit is reduced by %ld %s.", amount, currency(amount));
+            Your("信用减少了%ld %s。", amount, currency(amount));
         else
-            Your("credit is erased.");
+            Your("信用被清除了。");
         eshkp->credit -= amount;
     } else {
         delta = amount - eshkp->credit;
         if (eshkp->credit)
-            Your("credit is erased.");
+            Your("信用被清除了。");
         if (eshkp->debit)
-            Your("debt increases by %ld %s.", delta, currency(delta));
+            Your("债务增加了%ld %s。", delta, currency(delta));
         else
-            You("owe %s %ld %s.", shkname(shkp), delta, currency(delta));
+            You("你欠%s %ld %s。", shkname(shkp), delta, currency(delta));
         eshkp->debit += delta;
         eshkp->loan += delta;
         eshkp->credit = 0L;
@@ -4678,7 +4676,7 @@ register xchar x, y;
         && ESHK(shkp)->shd.y == y
         && shkp->mcanmove && !shkp->msleeping
         && (ESHK(shkp)->debit || ESHK(shkp)->billct || ESHK(shkp)->robbed)) {
-        pline("%s%s blocks your way!", Shknam(shkp),
+        pline("%s%s挡住了你的路！", Shknam(shkp),
               Invis ? " senses your motion and" : "");
         return TRUE;
     }
@@ -4715,7 +4713,7 @@ register xchar x, y;
         && (x == sx - 1 || x == sx + 1 || y == sy - 1 || y == sy + 1)
         && (Invis || carrying(PICK_AXE) || carrying(DWARVISH_MATTOCK)
             || u.usteed)) {
-        pline("%s%s blocks your way!", Shknam(shkp),
+        pline("%s%s挡住了你的路！", Shknam(shkp),
               Invis ? " senses your motion and" : "");
         return TRUE;
     }
@@ -4920,9 +4918,9 @@ struct obj *obj_absorber, *obj_absorbed;
                         eshkp->loan = 0L;
                 }
                 eshkp->debit -= amount;
-                pline_The("donated %s %spays off your debt.",
+                pline_The("捐赠的%s%s还清了你的债务。",
                           obj_typename(obj_absorbed->otyp),
-                          eshkp->debit ? "partially " : "");
+                          eshkp->debit ? "部分" : "");
             } else {
                 long delta = amount - eshkp->debit;
 
@@ -4930,14 +4928,14 @@ struct obj *obj_absorber, *obj_absorbed;
                 if (eshkp->debit) {
                     eshkp->debit = 0L;
                     eshkp->loan = 0L;
-                    Your("debt is paid off.");
+                    Your("债务已还清。");
                 }
                 if (eshkp->credit == delta)
-                    pline_The("%s established %ld %s credit.",
+                    pline_The("%s建立了%ld %s的信用。",
                               obj_typename(obj_absorbed->otyp),
                               delta, currency(delta));
                 else
-                    pline_The("%s added %ld %s %s %ld %s.",
+                    pline_The("%s增加了%ld %s %s %ld %s。",
                               obj_typename(obj_absorbed->otyp),
                               delta, currency(delta),
                               "to your credit; total is now",
@@ -4957,7 +4955,7 @@ struct obj *obj_absorber, *obj_absorbed;
                || (floor_absorber && !costly_spot(x, y)))) {
         amount = bp->price;
         bill_dummy_object(obj_absorbed);
-        verbalize("You owe me %ld %s for my %s that you %s with your%s",
+        verbalize("你欠我%ld %s，因为你用你的%s%s了我的%s",
                   amount, currency(amount), obj_typename(obj_absorbed->otyp),
                   ANGRY(shkp) ? "had the audacity to mix" : "just mixed",
                   ANGRY(shkp) ? " stinking batch!" : "s.");

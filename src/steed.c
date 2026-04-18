@@ -16,7 +16,7 @@ STATIC_DCL void FDECL(maybewakesteed, (struct monst *));
 void
 rider_cant_reach()
 {
-    You("aren't skilled enough to reach from %s.", y_monnam(u.usteed));
+    You("没有足够的技能来从%s够到。", y_monnam(u.usteed));
 }
 
 /*** Putting the saddle on ***/
@@ -51,38 +51,38 @@ struct obj *otmp;
         return 0;
     }
     if (!u.dx && !u.dy) {
-        pline("Saddle yourself?  Very funny...");
+        pline("给自己装马鞋？真有趣……");
         return 0;
     }
     if (!isok(u.ux + u.dx, u.uy + u.dy)
         || !(mtmp = m_at(u.ux + u.dx, u.uy + u.dy)) || !canspotmon(mtmp)) {
-        pline("I see nobody there.");
+        pline("我看那里没人。");
         return 1;
     }
 
     /* Is this a valid monster? */
     if (mtmp->misc_worn_check & W_SADDLE || which_armor(mtmp, W_SADDLE)) {
-        pline("%s doesn't need another one.", Monnam(mtmp));
+        pline("%s不需要另一个。", Monnam(mtmp));
         return 1;
     }
     ptr = mtmp->data;
     if (touch_petrifies(ptr) && !uarmg && !Stone_resistance) {
         char kbuf[BUFSZ];
 
-        You("touch %s.", mon_nam(mtmp));
+        You("触碰了%s。", mon_nam(mtmp));
         if (!(poly_when_stoned(youmonst.data) && polymon(PM_STONE_GOLEM))) {
             Sprintf(kbuf, "attempting to saddle %s", an(mtmp->data->mname));
             instapetrify(kbuf);
         }
     }
     if (ptr == &mons[PM_INCUBUS] || ptr == &mons[PM_SUCCUBUS]) {
-        pline("Shame on you!");
+        pline("真为你感到羞耻！");
         exercise(A_WIS, FALSE);
         return 1;
     }
     if (mtmp->isminion || mtmp->isshk || mtmp->ispriest || mtmp->isgd
         || mtmp->iswiz) {
-        pline("I think %s would mind.", mon_nam(mtmp));
+        pline("我觉得%s会介意的。", mon_nam(mtmp));
         return 1;
     }
     if (!can_saddle(mtmp)) {
@@ -130,13 +130,13 @@ struct obj *otmp;
 
     /* Make the attempt */
     if (rn2(100) < chance) {
-        You("put the saddle on %s.", mon_nam(mtmp));
+        You("把马鞋放到了%s上。", mon_nam(mtmp));
         if (otmp->owornmask)
             remove_worn_item(otmp, FALSE);
         freeinv(otmp);
         put_saddle_on_mon(otmp, mtmp);
     } else
-        pline("%s resists!", Monnam(mtmp));
+        pline("%s抵抗了！", Monnam(mtmp));
     return 1;
 }
 
@@ -196,13 +196,13 @@ boolean force;      /* Quietly force this animal */
 
     /* Sanity checks */
     if (u.usteed) {
-        You("are already riding %s.", mon_nam(u.usteed));
+        You("已经在骑%s了。", mon_nam(u.usteed));
         return (FALSE);
     }
 
     /* Is the player in the right form? */
     if (Hallucination && !force) {
-        pline("Maybe you should find a designated driver.");
+        pline("也许你该找一个指定的驾驶员。");
         return (FALSE);
     }
     /* While riding Wounded_legs refers to the steed's,
@@ -219,7 +219,7 @@ boolean force;      /* Quietly force this animal */
      * temporary 1 point Dex loss become permanent.]
      */
     if (Wounded_legs) {
-        Your("%s are in no shape for riding.", makeplural(body_part(LEG)));
+        Your("%s的状态不适合骑乘。", makeplural(body_part(LEG)));
         if (force && wizard && yn("Heal your legs?") == 'y')
             HWounded_legs = EWounded_legs = 0L;
         else
@@ -228,7 +228,7 @@ boolean force;      /* Quietly force this animal */
 
     if (Upolyd && (!humanoid(youmonst.data) || verysmall(youmonst.data)
                    || bigmonst(youmonst.data) || slithy(youmonst.data))) {
-        You("won't fit on a saddle.");
+        You("装不上马鞋。");
         return (FALSE);
     }
     if (!force && (near_capacity() > SLT_ENCUMBER)) {
@@ -240,7 +240,7 @@ boolean force;      /* Quietly force this animal */
     if (!mtmp || (!force && ((Blind && !Blind_telepat) || mtmp->mundetected
                              || M_AP_TYPE(mtmp) == M_AP_FURNITURE
                              || M_AP_TYPE(mtmp) == M_AP_OBJECT))) {
-        pline("I see nobody there.");
+        pline("我看那里没人。");
         return (FALSE);
     }
     if (mtmp->data == &mons[PM_LONG_WORM]
@@ -250,35 +250,35 @@ boolean force;      /* Quietly force this animal */
            attempting to mount a tail segment when hero was not adjacent
            to worm's head could trigger an impossible() in worm_cross()
            called from test_move(), so handle not-on-head before that */
-        You("couldn't ride %s, let alone its tail.", a_monnam(mtmp));
+        You("不能骑%s，更别说它的尾巴了。", a_monnam(mtmp));
         return FALSE;
     }
     if (u.uswallow || u.ustuck || u.utrap || Punished
         || !test_move(u.ux, u.uy, mtmp->mx - u.ux, mtmp->my - u.uy,
                       TEST_MOVE)) {
         if (Punished || !(u.uswallow || u.ustuck || u.utrap))
-            You("are unable to swing your %s over.", body_part(LEG));
+            You("无法把你的%s挥过去。", body_part(LEG));
         else
-            You("are stuck here for now.");
+            You("暂时被困在这里。");
         return (FALSE);
     }
 
     /* Is this a valid monster? */
     otmp = which_armor(mtmp, W_SADDLE);
     if (!otmp) {
-        pline("%s is not saddled.", Monnam(mtmp));
+        pline("%s没有装马鞋。", Monnam(mtmp));
         return (FALSE);
     }
     ptr = mtmp->data;
     if (touch_petrifies(ptr) && !Stone_resistance) {
         char kbuf[BUFSZ];
 
-        You("touch %s.", mon_nam(mtmp));
+        You("触碰了%s。", mon_nam(mtmp));
         Sprintf(kbuf, "attempting to ride %s", an(mtmp->data->mname));
         instapetrify(kbuf);
     }
     if (!mtmp->mtame || mtmp->isminion) {
-        pline("I think %s would mind.", mon_nam(mtmp));
+        pline("我觉得%s会介意的。", mon_nam(mtmp));
         return (FALSE);
     }
     if (mtmp->mtrapped) {
@@ -292,7 +292,7 @@ boolean force;      /* Quietly force this animal */
     if (!force && !Role_if(PM_KNIGHT) && !(--mtmp->mtame)) {
         /* no longer tame */
         newsym(mtmp->mx, mtmp->my);
-        pline("%s resists%s!", Monnam(mtmp),
+        pline("%s抵抗%s了！", Monnam(mtmp),
               mtmp->mleashed ? " and its leash comes off" : "");
         if (mtmp->mleashed)
             m_unleash(mtmp, FALSE);
@@ -311,11 +311,11 @@ boolean force;      /* Quietly force this animal */
     /* Is the player impaired? */
     if (!force && !is_floater(ptr) && !is_flyer(ptr) && Levitation
         && !Lev_at_will) {
-        You("cannot reach %s.", mon_nam(mtmp));
+        You("够不到%s。", mon_nam(mtmp));
         return (FALSE);
     }
     if (!force && uarm && is_metallic(uarm) && greatest_erosion(uarm)) {
-        Your("%s armor is too stiff to be able to mount %s.",
+        Your("%s护甲太硬了，无法骑上%s。",
              uarm->oeroded ? "rusty" : "corroded", mon_nam(mtmp));
         return (FALSE);
     }
@@ -323,10 +323,10 @@ boolean force;      /* Quietly force this animal */
         && (Confusion || Fumbling || Glib || Wounded_legs || otmp->cursed
             || (u.ulevel + mtmp->mtame < rnd(MAXULEV / 2 + 5)))) {
         if (Levitation) {
-            pline("%s slips away from you.", Monnam(mtmp));
+            pline("%s从你手中滑走了。", Monnam(mtmp));
             return FALSE;
         }
-        You("slip while trying to get on %s.", mon_nam(mtmp));
+        You("试图骑上%s时滑倒了。", mon_nam(mtmp));
 
         Sprintf(buf, "slipped while mounting %s",
                 /* "a saddled mumak" or "a saddled pony called Dobbin" */
@@ -343,10 +343,10 @@ boolean force;      /* Quietly force this animal */
     if (!force) {
         if (Levitation && !is_floater(ptr) && !is_flyer(ptr))
             /* Must have Lev_at_will at this point */
-            pline("%s magically floats up!", Monnam(mtmp));
-        You("mount %s.", mon_nam(mtmp));
+            pline("%s魔法般地漂了起来！", Monnam(mtmp));
+        You("骑上了%s。", mon_nam(mtmp));
         if (Flying)
-            You("and %s take flight together.", mon_nam(mtmp));
+            You("和%s一起飞了起来。", mon_nam(mtmp));
     }
     /* setuwep handles polearms differently when you're mounted */
     if (uwep && is_pole(uwep))
@@ -398,11 +398,11 @@ kick_steed()
                 u.usteed->mcanmove = 1;
             }
             if (u.usteed->msleeping || !u.usteed->mcanmove)
-                pline("%s stirs.", He);
+                pline("%s动了一下。", He);
             else
-                pline("%s rouses %sself!", He, mhim(u.usteed));
+                pline("%s醒了过来！", He, mhim(u.usteed));
         } else
-            pline("%s does not respond.", He);
+            pline("%s没有响应。", He);
         return;
     }
 
@@ -418,7 +418,7 @@ kick_steed()
         return;
     }
 
-    pline("%s gallops!", Monnam(u.usteed));
+    pline("%s疾驰了！", Monnam(u.usteed));
     u.ugallop += rn1(20, 30);
     return;
 }
@@ -499,7 +499,7 @@ int reason; /* Player was thrown off etc. */
         verb = "are thrown";
         /*FALLTHRU*/
     case DISMOUNT_FELL:
-        You("%s off of %s!", verb, mon_nam(mtmp));
+        You("%s从%s上下来了！", verb, mon_nam(mtmp));
         if (!have_spot)
             have_spot = landing_spot(&cc, reason, 1);
         losehp(Maybe_Half_Phys(rn1(10, 10)), "riding accident", KILLED_BY_AN);
@@ -507,7 +507,7 @@ int reason; /* Player was thrown off etc. */
         repair_leg_damage = FALSE;
         break;
     case DISMOUNT_POLY:
-        You("can no longer ride %s.", mon_nam(u.usteed));
+        You("再也不能骑%s了。", mon_nam(u.usteed));
         if (!have_spot)
             have_spot = landing_spot(&cc, reason, 1);
         break;
@@ -523,22 +523,22 @@ int reason; /* Player was thrown off etc. */
     case DISMOUNT_BYCHOICE:
     default:
         if (otmp && otmp->cursed) {
-            You("can't.  The saddle %s cursed.",
+            You("不行。马鞋是%s被诅咒的。",
                 otmp->bknown ? "is" : "seems to be");
             otmp->bknown = 1; /* ok to skip set_bknown() here */
             return;
         }
         if (!have_spot) {
-            You("can't.  There isn't anywhere for you to stand.");
+            You("不行。没有地方让你站。");
             return;
         }
         if (!has_mname(mtmp)) {
-            pline("You've been through the dungeon on %s with no name.",
+            pline("你曾骑着无名的%s穿越地下城。",
                   an(mtmp->data->mname));
             if (Hallucination)
-                pline("It felt good to get out of the rain.");
+                pline("走出雨中感觉不错。");
         } else
-            You("dismount %s.", mon_nam(mtmp));
+            You("dis骑上了%s。", mon_nam(mtmp));
     }
     /* While riding, Wounded_legs refers to the steed's legs;
        after dismounting, it reverts to the hero's legs. */
@@ -604,14 +604,14 @@ int reason; /* Player was thrown off etc. */
             if (!is_flyer(mdat) && !is_floater(mdat) && !is_clinger(mdat)) {
                 if (is_pool(u.ux, u.uy)) {
                     if (!Underwater)
-                        pline("%s falls into the %s!", Monnam(mtmp),
+                        pline("%s掉进了%s！", Monnam(mtmp),
                               surface(u.ux, u.uy));
                     if (!is_swimmer(mdat) && !amphibious(mdat)) {
                         killed(mtmp);
                         adjalign(-1);
                     }
                 } else if (is_lava(u.ux, u.uy)) {
-                    pline("%s is pulled into the %s!", Monnam(mtmp),
+                    pline("%s被拉进了%s！", Monnam(mtmp),
                           hliquid("lava"));
                     if (!likes_lava(mdat)) {
                         killed(mtmp);
@@ -709,7 +709,7 @@ struct monst *steed;
         }
     }
     if (wasimmobile && !steed->msleeping && steed->mcanmove)
-        pline("%s wakes up.", Monnam(steed));
+        pline("%s醒了。", Monnam(steed));
     /* regardless of waking, terminate any meal in progress */
     finish_meating(steed);
 }
@@ -725,12 +725,12 @@ boolean checkfeeding;
     if (steed) {
         /* check whether steed can move */
         if (steed->msleeping || !steed->mcanmove) {
-            pline("%s won't move!", upstart(y_monnam(steed)));
+            pline("%s不动了！", upstart(y_monnam(steed)));
             return TRUE;
         }
         /* optionally check whether steed is in the midst of a meal */
         if (checkfeeding && steed->meating) {
-            pline("%s is still eating.", upstart(y_monnam(steed)));
+            pline("%s还在吃。", upstart(y_monnam(steed)));
             return TRUE;
         }
     }

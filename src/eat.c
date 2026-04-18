@@ -244,7 +244,7 @@ struct obj *food;
             return;
     } else if (Role_if(PM_KNIGHT) && u.ualign.type == A_LAWFUL) {
         adjalign(-1); /* gluttony is unchivalrous */
-        You_feel("like a glutton!");
+        You_feel("像个贪吃鬼！");
     }
 
     exercise(A_CON, FALSE);
@@ -252,10 +252,10 @@ struct obj *food;
     if (Breathless || (!Strangled && !rn2(20))) {
         /* choking by eating AoS doesn't involve stuffing yourself */
         if (food && food->otyp == AMULET_OF_STRANGULATION) {
-            You("choke, but recover your composure.");
+            You("你噎住了，但恢复了镇静。");
             return;
         }
-        You("stuff yourself and then vomit voluminously.");
+        You("你狼吞虎咽，然后大口呕吐。");
         morehungry(1000); /* you just got *very* sick! */
         vomit();
     } else {
@@ -265,7 +265,7 @@ struct obj *food;
          * high score list & tombstone.  So plan accordingly.
          */
         if (food) {
-            You("choke over your %s.", foodword(food));
+            You("你被%s噎住了。", foodword(food));
             if (food->oclass == COIN_CLASS) {
                 Strcpy(killer.name, "very rich meal");
             } else {
@@ -273,10 +273,10 @@ struct obj *food;
                 Strcpy(killer.name, killer_xname(food));
             }
         } else {
-            You("choke over it.");
+            You("你被它噎住了。");
             Strcpy(killer.name, "quick snack");
         }
-        You("die...");
+        You("你死了……");
         done(CHOKING);
     }
 }
@@ -463,7 +463,7 @@ boolean message;
             pline1(nomovemsg);
         nomovemsg = 0;
     } else if (message)
-        You("finish eating %s.", food_xname(piece, TRUE));
+        You("你吃完了%s。", food_xname(piece, TRUE));
 
     if (piece->otyp == CORPSE || piece->globby)
         cpostfx(piece->corpsenm);
@@ -504,16 +504,16 @@ int *dmg_p; /* for dishing out extra damage in lieu of Int loss */
 
     if (noncorporeal(pd)) {
         if (visflag)
-            pline("%s brain is unharmed.",
+            pline("%s的大脑安然无恙。",
                   (mdef == &youmonst) ? "Your" : s_suffix(Monnam(mdef)));
         return MM_MISS; /* side-effects can't occur */
     } else if (magr == &youmonst) {
-        You("eat %s brain!", s_suffix(mon_nam(mdef)));
+        You("吃掉了%s的大脑！", s_suffix(mon_nam(mdef)));
     } else if (mdef == &youmonst) {
-        Your("brain is eaten!");
+        Your("大脑被吃掉了！");
     } else { /* monster against monster */
         if (visflag && canspotmon(mdef))
-            pline("%s brain is eaten!", s_suffix(Monnam(mdef)));
+            pline("%s的大脑被吃掉了！", s_suffix(Monnam(mdef)));
     }
 
     if (flesh_petrifies(pd)) {
@@ -527,7 +527,7 @@ int *dmg_p; /* for dishing out extra damage in lieu of Int loss */
             /* no need to check for poly_when_stoned or Stone_resistance;
                mind flayers don't have those capabilities */
             if (visflag && canseemon(magr))
-                pline("%s turns to stone!", Monnam(magr));
+                pline("%s变成了石头！", Monnam(magr));
             monstone(magr);
             if (!DEADMONSTER(magr)) {
                 /* life-saved; don't continue eating the brains */
@@ -535,7 +535,7 @@ int *dmg_p; /* for dishing out extra damage in lieu of Int loss */
             } else {
                 if (magr->mtame && !visflag)
                     /* parallels mhitm.c's brief_feeling */
-                    You("have a sad thought for a moment, then it passes.");
+                    You("你有一阵悲伤的念头，但随即消失了。");
                 return MM_AGR_DIED;
             }
         }
@@ -547,11 +547,11 @@ int *dmg_p; /* for dishing out extra damage in lieu of Int loss */
          */
         eating_conducts(pd);
         if (mindless(pd)) { /* (cannibalism not possible here) */
-            pline("%s doesn't notice.", Monnam(mdef));
+            pline("%s没有注意到。", Monnam(mdef));
             /* all done; no extra harm inflicted upon target */
             return MM_MISS;
         } else if (is_rider(pd)) {
-            pline("Ingesting that is fatal.");
+            pline("吞食那个是致命的。");
             Sprintf(killer.name, "unwisely ate the brain of %s", pd->mname);
             killer.format = NO_KILLER_PREFIX;
             done(DIED);
@@ -587,12 +587,12 @@ int *dmg_p; /* for dishing out extra damage in lieu of Int loss */
                 killer.format = KILLED_BY;
                 done(DIED);
                 /* amulet of life saving has now been used up */
-                pline("Unfortunately your brain is still gone.");
+                pline("不幸的是，你的大脑仍然没有了。");
                 /* sanity check against adding other forms of life-saving */
                 u.uprops[LIFESAVED].extrinsic =
                     u.uprops[LIFESAVED].intrinsic = 0L;
             } else {
-                Your("last thought fades away.");
+                Your("最后的念头消逝了。");
             }
             Strcpy(killer.name, brainlessness);
             killer.format = KILLED_BY;
@@ -600,7 +600,7 @@ int *dmg_p; /* for dishing out extra damage in lieu of Int loss */
             /* can only get here when in wizard or explore mode and user has
                explicitly chosen not to die; arbitrarily boost intelligence */
             ABASE(A_INT) = ATTRMIN(A_INT) + 2;
-            You_feel("like a scarecrow.");
+            You_feel("像个稻草人。");
         }
         give_nutrit = TRUE; /* in case a conflicted pet is doing this */
         exercise(A_WIS, FALSE);
@@ -612,7 +612,7 @@ int *dmg_p; /* for dishing out extra damage in lieu of Int loss */
          */
         if (mindless(pd)) {
             if (visflag && canspotmon(mdef))
-                pline("%s doesn't notice.", Monnam(mdef));
+                pline("%s没有注意到。", Monnam(mdef));
             return MM_MISS;
         } else if (is_rider(pd)) {
             mondied(magr);
@@ -624,7 +624,7 @@ int *dmg_p; /* for dishing out extra damage in lieu of Int loss */
             *dmg_p += xtra_dmg;
             give_nutrit = TRUE;
             if (*dmg_p >= mdef->mhp && visflag && canspotmon(mdef))
-                pline("%s last thought fades away...",
+                pline("%s最后的念头消逝了……",
                       s_suffix(Monnam(mdef)));
         }
     }
@@ -663,8 +663,8 @@ boolean allowmsg;
             || (u.ulycn >= LOW_PM && were_beastie(pm) == u.ulycn))) {
         if (allowmsg) {
             if (Upolyd && your_race(fptr))
-                You("have a bad feeling deep inside.");
-            You("cannibal!  You will regret this!");
+                You("内心深处有一种不祥的预感。");
+            You("食人族！你会后悔的！");
         }
         HAggravate_monster |= FROMOUTSIDE;
         change_luck(-rn1(4, 2)); /* -5..-2 */
@@ -684,7 +684,7 @@ register int pm;
                  && polymon(PM_STONE_GOLEM))) {
             Sprintf(killer.name, "tasting %s meat", mons[pm].mname);
             killer.format = KILLED_BY;
-            You("turn to stone.");
+            You("你变成了石头。");
             done(STONING);
             if (context.victual.piece)
                 context.victual.eating = FALSE;
@@ -701,7 +701,7 @@ register int pm;
     case PM_LARGE_CAT:
         /* cannibals are allowed to eat domestic animals without penalty */
         if (!CANNIBAL_ALLOWED()) {
-            You_feel("that eating the %s was a bad idea.", mons[pm].mname);
+            You_feel("吃了%s是个坏主意。", mons[pm].mname);
             HAggravate_monster |= FROMOUTSIDE;
         }
         break;
@@ -712,7 +712,7 @@ register int pm;
     case PM_DEATH:
     case PM_PESTILENCE:
     case PM_FAMINE: {
-        pline("Eating that is instantly fatal.");
+        pline("吃那个会立即致命。");
         Sprintf(killer.name, "unwisely ate the body of %s", mons[pm].mname);
         killer.format = NO_KILLER_PREFIX;
         done(DIED);
@@ -729,7 +729,7 @@ register int pm;
     }
     case PM_GREEN_SLIME:
         if (!Slimed && !Unchanging && !slimeproof(youmonst.data)) {
-            You("don't feel very well.");
+            You("你感觉不太舒服。");
             make_slimed(10L, (char *) 0);
             delayed_killer(SLIMED, KILLED_BY_AN, "");
         }
@@ -866,28 +866,28 @@ register struct permonst *ptr;
     case FIRE_RES:
         debugpline0("Trying to give fire resistance");
         if (!(HFire_resistance & FROMOUTSIDE)) {
-            You(Hallucination ? "be chillin'." : "feel a momentary chill.");
+            You(Hallucination ? "很酷。" : "感到一阵寒意。");
             HFire_resistance |= FROMOUTSIDE;
         }
         break;
     case SLEEP_RES:
         debugpline0("Trying to give sleep resistance");
         if (!(HSleep_resistance & FROMOUTSIDE)) {
-            You_feel("wide awake.");
+            You_feel("非常清醒。");
             HSleep_resistance |= FROMOUTSIDE;
         }
         break;
     case COLD_RES:
         debugpline0("Trying to give cold resistance");
         if (!(HCold_resistance & FROMOUTSIDE)) {
-            You_feel("full of hot air.");
+            You_feel("充满了热气。");
             HCold_resistance |= FROMOUTSIDE;
         }
         break;
     case DISINT_RES:
         debugpline0("Trying to give disintegration resistance");
         if (!(HDisint_resistance & FROMOUTSIDE)) {
-            You_feel(Hallucination ? "totally together, man." : "very firm.");
+            You_feel(Hallucination ? "完全凝聚了，老兄。" : "非常结实。");
             HDisint_resistance |= FROMOUTSIDE;
         }
         break;
@@ -895,39 +895,39 @@ register struct permonst *ptr;
         debugpline0("Trying to give shock resistance");
         if (!(HShock_resistance & FROMOUTSIDE)) {
             if (Hallucination)
-                You_feel("grounded in reality.");
+                You_feel("脚踏实地。");
             else
-                Your("health currently feels amplified!");
+                Your("你的健康感觉被增强了！");
             HShock_resistance |= FROMOUTSIDE;
         }
         break;
     case POISON_RES:
         debugpline0("Trying to give poison resistance");
         if (!(HPoison_resistance & FROMOUTSIDE)) {
-            You_feel(Poison_resistance ? "especially healthy." : "healthy.");
+            You_feel(Poison_resistance ? "特别健康。" : "很健康。");
             HPoison_resistance |= FROMOUTSIDE;
         }
         break;
     case TELEPORT:
         debugpline0("Trying to give teleport");
         if (!(HTeleportation & FROMOUTSIDE)) {
-            You_feel(Hallucination ? "diffuse." : "very jumpy.");
+            You_feel(Hallucination ? "弥散了。" : "非常焦躁。");
             HTeleportation |= FROMOUTSIDE;
         }
         break;
     case TELEPORT_CONTROL:
         debugpline0("Trying to give teleport control");
         if (!(HTeleport_control & FROMOUTSIDE)) {
-            You_feel(Hallucination ? "centered in your personal space."
-                                   : "in control of yourself.");
+            You_feel(Hallucination ? "在自己的空间里找到了平衡。"
+                                   : "能够控制自己了。");
             HTeleport_control |= FROMOUTSIDE;
         }
         break;
     case TELEPAT:
         debugpline0("Trying to give telepathy");
         if (!(HTelepat & FROMOUTSIDE)) {
-            You_feel(Hallucination ? "in touch with the cosmos."
-                                   : "a strange mental acuity.");
+            You_feel(Hallucination ? "与宇宙有了联系。"
+                                   : "头脑异常敏锐。");
             HTelepat |= FROMOUTSIDE;
             /* If blind, make sure monsters show up. */
             if (Blind)
@@ -967,7 +967,7 @@ int pm;
                 u.uen = u.uenmax;
             }
             if (old_uen != u.uen) {
-                You_feel("a mild buzz.");
+                You_feel("一阵轻微的震颤。");
                 context.botl = 1;
             }
         }
@@ -1000,7 +1000,7 @@ int pm;
                 self_invis_message();
         } else {
             if (!(HInvis & INTRINSIC))
-                You_feel("hidden!");
+                You_feel("藏起来了！");
             HInvis |= FROMOUTSIDE;
             HSee_invisible |= FROMOUTSIDE;
         }
@@ -1050,13 +1050,13 @@ int pm;
         }
         break;
     case PM_QUANTUM_MECHANIC:
-        Your("velocity suddenly seems very uncertain!");
+        Your("你的速度突然变得很不确定！");
         if (HFast & INTRINSIC) {
             HFast &= ~INTRINSIC;
-            You("seem slower.");
+            You("你变慢了。");
         } else {
             HFast |= FROMOUTSIDE;
-            You("seem faster.");
+            You("你变快了。");
         }
         break;
     case PM_LIZARD:
@@ -1069,9 +1069,9 @@ int pm;
     case PM_DOPPELGANGER:
     case PM_SANDESTIN: /* moot--they don't leave corpses */
         if (Unchanging) {
-            You_feel("momentarily different."); /* same as poly trap */
+            You_feel("暂时变得不同了。"); /* same as poly trap */
         } else {
-            You_feel("a change coming over you.");
+            You_feel("一种变化正在降临。");
             polyself(0);
         }
         break;
@@ -1085,12 +1085,12 @@ int pm;
     case PM_MASTER_MIND_FLAYER:
         if (ABASE(A_INT) < ATTRMAX(A_INT)) {
             if (!rn2(2)) {
-                pline("Yum!  That was real brain food!");
+                pline("好吃！那真是补脑的食物！");
                 (void) adjattrib(A_INT, 1, FALSE);
                 break; /* don't give them telepathy, too */
             }
         } else {
-            pline("For some reason, that tasted bland.");
+            pline("不知为何，那个尝起来很淡。");
         }
     /*FALLTHRU*/
     default:
@@ -1106,7 +1106,7 @@ int pm;
 
         if (dmgtype(ptr, AD_STUN) || dmgtype(ptr, AD_HALU)
             || pm == PM_VIOLET_FUNGUS) {
-            pline("Oh wow!  Great stuff!");
+            pline("哇哦！好东西！");
             (void) make_hallucinated((HHallucination & TIMEOUT) + 200L, FALSE,
                                      0L);
         }
@@ -1160,7 +1160,7 @@ violated_vegetarian()
 {
     u.uconduct.unvegetarian++;
     if (Role_if(PM_MONK)) {
-        You_feel("guilty.");
+        You_feel("感到内疚。");
         adjalign(-1);
     }
     return;
@@ -1319,7 +1319,7 @@ const char *mesg;
     if (r != SPINACH_TIN) {
         mnum = tin->corpsenm;
         if (mnum == NON_PM) {
-            pline("It turns out to be empty.");
+            pline("原来是空的。");
             tin->dknown = tin->known = 1;
             tin = costly_tin(COST_OPEN);
             goto use_up_tin;
@@ -1344,10 +1344,10 @@ const char *mesg;
         else if (which == 2)
             what = the(what);
 
-        pline("It smells like %s.", what);
+        pline("闻起来像%s。", what);
         if (yn("Eat it?") == 'n') {
             if (flags.verbose)
-                You("discard the open tin.");
+                You("你丢弃了打开的罐头。");
             if (!Hallucination)
                 tin->dknown = tin->known = 1;
             tin = costly_tin(COST_OPEN);
@@ -1360,7 +1360,7 @@ const char *mesg;
         context.victual.fullwarn = context.victual.eating =
             context.victual.doreset = FALSE;
 
-        You("consume %s %s.", tintxts[r].txt, mons[mnum].mname);
+        You("你吃掉了%s %s。", tintxts[r].txt, mons[mnum].mname);
 
         eating_conducts(&mons[mnum]);
 
@@ -1379,22 +1379,22 @@ const char *mesg;
         if (tintxts[r].greasy) {
             /* Assume !Glib, because you can't open tins when Glib. */
             make_glib(rn1(11, 5)); /* 5..15 */
-            pline("Eating %s food made your %s very slippery.",
+            pline("吃了%s食物让你的%s变得非常滑。",
                   tintxts[r].txt, fingers_or_gloves(TRUE));
         }
 
     } else { /* spinach... */
         if (tin->cursed) {
-            pline("It contains some decaying%s%s substance.",
+            pline("里面有一些腐烂的%s%s物质。",
                   Blind ? "" : " ", Blind ? "" : hcolor(NH_GREEN));
         } else {
-            pline("It contains spinach.");
+            pline("里面是菠菜。");
             tin->dknown = tin->known = 1;
         }
 
         if (yn("Eat it?") == 'n') {
             if (flags.verbose)
-                You("discard the open tin.");
+                You("你丢弃了打开的罐头。");
             tin = costly_tin(COST_OPEN);
             goto use_up_tin;
         }
@@ -1405,7 +1405,7 @@ const char *mesg;
          */
         u.uconduct.food++; /* don't need vegetarian checks for spinach */
         if (!tin->cursed)
-            pline("This makes you feel like %s!",
+            pline("这让你感觉像%s！",
                   /* "Swee'pea" is a character from the Popeye cartoons */
                   Hallucination ? "Swee'pea"
                   /* "feel like Popeye" unless sustain ability suppresses
@@ -1442,7 +1442,7 @@ opentin(VOID_ARGS)
         && (!obj_here(context.tin.tin, u.ux, u.uy) || !can_reach_floor(TRUE)))
         return 0; /* %% probably we should use tinoid */
     if (context.tin.usedtime++ >= 50) {
-        You("give up your attempt to open the tin.");
+        You("你放弃了打开罐头的尝试。");
         return 0;
     }
     if (context.tin.usedtime < context.tin.reqtime)
@@ -1464,7 +1464,7 @@ struct obj *otmp;
         mesg = "You bite right into the metal tin...";
         tmp = 0;
     } else if (cantwield(youmonst.data)) { /* nohands || verysmall */
-        You("cannot handle the tin properly to open it.");
+        You("你无法正确地处理这个罐头来打开它。");
         return;
     } else if (otmp->blessed) {
         /* 50/50 chance for immediate access vs 1 turn delay (unless
@@ -1476,7 +1476,7 @@ struct obj *otmp;
         if (!tmp)
             mesg = "The tin opens like magic!";
         else
-            pline_The("tin seems easy to open.");
+            pline_The("罐头似乎很容易打开。");
     } else if (uwep) {
         switch (uwep->otyp) {
         case TIN_OPENER:
@@ -1500,12 +1500,12 @@ struct obj *otmp;
         default:
             goto no_opener;
         }
-        pline("Using %s you try to open the tin.", yobjnam(uwep, (char *) 0));
+        pline("你用%s尝试打开罐头。", yobjnam(uwep, (char *) 0));
     } else {
  no_opener:
-        pline("It is not so easy to open this tin.");
+        pline("打开这个罐头不太容易。");
         if (Glib) {
-            pline_The("tin slips from your %s.", fingers_or_gloves(FALSE));
+            pline_The("罐头从你的%s滑落了。", fingers_or_gloves(FALSE));
             if (otmp->quan > 1L) {
                 otmp = splitobj(otmp, 1L);
             }
@@ -1547,15 +1547,15 @@ STATIC_OVL int
 rottenfood(obj)
 struct obj *obj;
 {
-    pline("Blecch!  Rotten %s!", foodword(obj));
+    pline("呸！腐烂的%s！", foodword(obj));
     if (!rn2(4)) {
         if (Hallucination)
-            You_feel("rather trippy.");
+            You_feel("相当恍惚。");
         else
-            You_feel("rather %s.", body_part(LIGHT_HEADED));
+            You_feel("相当头晕。");
         make_confused(HConfusion + d(2, 4), FALSE);
     } else if (!rn2(4) && !Blind) {
-        pline("Everything suddenly goes dark.");
+        pline("一切突然变得黑暗。");
         /* hero is not Blind, but Blinded timer might be nonzero if
            blindness is being overridden by the Eyes of the Overworld */
         make_blinded((Blinded & TIMEOUT) + (long) d(2, 10), FALSE);
@@ -1572,7 +1572,7 @@ struct obj *obj;
         else
             what = "you slap against the",
             where = (u.usteed) ? "saddle" : surface(u.ux, u.uy);
-        pline_The("world spins and %s %s.", what, where);
+        pline_The("世界在旋转，%s %s。", what, where);
         incr_itimeout(&HDeaf, duration);
         context.botl = TRUE;
         nomul(-duration);
@@ -1616,14 +1616,14 @@ struct obj *otmp;
     if (mnum != PM_ACID_BLOB && !stoneable && !slimeable && rotted > 5L) {
         boolean cannibal = maybe_cannibal(mnum, FALSE);
 
-        pline("Ulch - that %s was tainted%s!",
+        pline("呃——那个%s被污染了%s！",
               (mons[mnum].mlet == S_FUNGUS) ? "fungoid vegetation"
                   : glob ? "glob"
                       : vegetarian(&mons[mnum]) ? "protoplasm"
                           : "meat",
               cannibal ? ", you cannibal" : "");
         if (Sick_resistance) {
-            pline("It doesn't seem at all sickening, though...");
+            pline("不过，它看起来一点也不令人恶心……");
         } else {
             long sick_time;
 
@@ -1634,7 +1634,7 @@ struct obj *otmp;
             make_sick(sick_time, corpse_xname(otmp, "rotted", CXN_NORMAL),
                       TRUE, SICK_VOMITABLE);
 
-            pline("(It must have died too long ago to be safe to eat.)");
+            pline("（它一定死了太久，吃起来不安全了。）");
         }
         if (carried(otmp))
             useup(otmp);
@@ -1643,22 +1643,22 @@ struct obj *otmp;
         return 2;
     } else if (acidic(&mons[mnum]) && !Acid_resistance) {
         tp++;
-        You("have a very bad case of stomach acid.");   /* not body_part() */
+        You("你的胃酸非常难受。");   /* not body_part() */
         losehp(rnd(15), !glob ? "acidic corpse" : "acidic glob",
                KILLED_BY_AN); /* acid damage */
     } else if (poisonous(&mons[mnum]) && rn2(5)) {
         tp++;
-        pline("Ecch - that must have been poisonous!");
+        pline("呃——那一定是有毒的！");
         if (!Poison_resistance) {
             losestr(rnd(4));
             losehp(rnd(15), !glob ? "poisonous corpse" : "poisonous glob",
                    KILLED_BY_AN);
         } else
-            You("seem unaffected by the poison.");
+            You("你似乎不受毒素影响。");
     /* now any corpse left too long will make you mildly ill */
     } else if ((rotted > 5L || (rotted > 3L && rn2(5))) && !Sick_resistance) {
         tp++;
-        You_feel("%ssick.", (Sick) ? "very " : "");
+        You_feel("%s难受。", (Sick) ? "非常" : "");
         losehp(rnd(8), !glob ? "cadaver" : "rotted glob", KILLED_BY_AN);
     }
 
@@ -1675,7 +1675,7 @@ struct obj *otmp;
         if (!mons[otmp->corpsenm].cnutrit) {
             /* no nutrition: rots away, no message if you passed out */
             if (!retcode)
-                pline_The("corpse rots away completely.");
+                pline_The("尸体完全腐烂了。");
             if (carried(otmp))
                 useup(otmp);
             else
@@ -1687,9 +1687,9 @@ struct obj *otmp;
             consume_oeaten(otmp, 2); /* oeaten >>= 2 */
     } else if ((mnum == PM_COCKATRICE || mnum == PM_CHICKATRICE)
                && (Stone_resistance || Hallucination)) {
-        pline("This tastes just like chicken!");
+        pline("这尝起来就像鸡肉！");
     } else if (mnum == PM_FLOATING_EYE && u.umonnum == PM_RAVEN) {
-        You("peck the eyeball with delight.");
+        You("你高兴地啄食眼球。");
     } else {
         /* yummy is always False for omnivores, palatable always True */
         boolean yummy = (vegan(&mons[mnum])
@@ -1794,23 +1794,23 @@ struct obj *otmp;
     case FOOD_RATION: /* nutrition 800 */
         /* 200+800 remains below 1000+1, the satiation threshold */
         if (u.uhunger <= 200)
-            pline("%s!", Hallucination ? "Oh wow, like, superior, man"
+            pline("%s！", Hallucination ? "哦哇，真厉害，伙计"
                                        : "This food really hits the spot");
 
         /* 700-1+800 remains below 1500, the choking threshold which
            triggers "you're having a hard time getting it down" feedback */
         else if (u.uhunger < 700)
-            pline("This satiates your %s!", body_part(STOMACH));
+            pline("这满足了你的%s！", body_part(STOMACH));
         /* [satiation message may be inaccurate if eating gets interrupted] */
         break;
     case TRIPE_RATION:
         if (carnivorous(youmonst.data) && !humanoid(youmonst.data)) {
-            pline("This tripe ration is surprisingly good!");
+            pline("这份肚条口粮出奇地好吃！");
         } else if (maybe_polyd(is_orc(youmonst.data), Race_if(PM_ORC))) {
-            pline(Hallucination ? "Tastes great!  Less filling!"
+            pline(Hallucination ? "味道好极了！更不多占肚！"
                                 : "Mmm, tripe... not bad!");
         } else {
-            pline("Yak - dog food!");
+            pline("呸——狗粮！");
             more_experienced(1, 0);
             newexplevel();
             /* not cannibalism, but we use similar criteria
@@ -1821,10 +1821,10 @@ struct obj *otmp;
         break;
     case LEMBAS_WAFER:
         if (maybe_polyd(is_orc(youmonst.data), Race_if(PM_ORC))) {
-            pline("%s", "!#?&* elf kibble!");
+            pline("%s", "!#?&* 精灵饲料！");
             break;
         } else if (maybe_polyd(is_elf(youmonst.data), Race_if(PM_ELF))) {
-            pline("A little goes a long way.");
+            pline("一点点就能维持很久。");
             break;
         }
         goto give_feedback;
@@ -1842,7 +1842,7 @@ struct obj *otmp;
     default:
         if (otmp->otyp == SLIME_MOLD && !otmp->cursed
             && otmp->spe == context.current_fruit) {
-            pline("My, this is a %s %s!",
+            pline("天哪，这是%s %s！",
                   Hallucination ? "primo" : "yummy",
                   singular(otmp, xname));
         } else if (otmp->otyp == APPLE && otmp->cursed && !Sleep_resistance) {
@@ -1853,18 +1853,18 @@ struct obj *otmp;
            We check MACOSX before UNIX to get the Apple-specific apple
            message; the '#if UNIX' code will still kick in for pear. */
         } else if (otmp->otyp == APPLE) {
-            pline("Delicious!  Must be a Macintosh!");
+            pline("美味！一定是Macintosh！");
 #endif
 
 #ifdef UNIX
         } else if (otmp->otyp == APPLE || otmp->otyp == PEAR) {
             if (!Hallucination) {
-                pline("Core dumped.");
+                pline("核心已转储。");
             } else {
                 /* based on an old Usenet joke, a fake a.out manual page */
                 int x = rnd(100);
 
-                pline("%s -- core dumped.",
+                pline("%s——核心已转储。",
                       (x <= 75)
                          ? "Segmentation fault"
                          : (x <= 99)
@@ -1873,14 +1873,14 @@ struct obj *otmp;
             }
 #endif
         } else if (otmp->otyp == EGG && stale_egg(otmp)) {
-            pline("Ugh.  Rotten egg."); /* perhaps others like it */
+            pline("呃。腐烂的蛋。"); /* perhaps others like it */
             /* increasing existing nausea means that it will take longer
                before eventual vomit, but also means that constitution
                will be abused more times before illness completes */
             make_vomiting((Vomiting & TIMEOUT) + (long) d(10, 4), TRUE);
         } else {
  give_feedback:
-            pline("This %s is %s", singular(otmp, xname),
+            pline("这个 %s 是 %s", singular(otmp, xname),
                   otmp->cursed
                      ? (Hallucination ? "grody!" : "terrible!")
                      : (otmp->otyp == CRAM_RATION
@@ -1936,7 +1936,7 @@ STATIC_OVL void
 accessory_has_effect(otmp)
 struct obj *otmp;
 {
-    pline("Magic spreads through your body as you digest the %s.",
+    pline("当你消化%s时，魔力蔓延至你的全身。",
           (otmp->oclass == RING_CLASS) ? "ring" : "amulet");
 }
 
@@ -1974,7 +1974,7 @@ struct obj *otmp;
                 if (Invis && !oldprop && !ESee_invisible
                     && !perceives(youmonst.data) && !Blind) {
                     newsym(u.ux, u.uy);
-                    pline("Suddenly you can see yourself.");
+                    pline("突然你能看到自己了。");
                     makeknown(typ);
                 }
                 break;
@@ -1982,7 +1982,7 @@ struct obj *otmp;
                 if (!oldprop && !EInvis && !BInvis && !See_invisible
                     && !Blind) {
                     newsym(u.ux, u.uy);
-                    Your("body takes on a %s transparency...",
+                    Your("身体呈现出%s的透明……",
                          Hallucination ? "normal" : "strange");
                     makeknown(typ);
                 }
@@ -2039,14 +2039,14 @@ struct obj *otmp;
             if (!(HSleep_resistance & FROMOUTSIDE))
                 accessory_has_effect(otmp);
             if (!Sleep_resistance)
-                You_feel("wide awake.");
+                You_feel("非常清醒。");
             HSleep_resistance |= FROMOUTSIDE;
             break;
         case AMULET_OF_CHANGE:
             accessory_has_effect(otmp);
             makeknown(typ);
             change_sex();
-            You("are suddenly very %s!",
+            You("突然变得非常%s！",
                 flags.female ? "feminine" : "masculine");
             context.botl = 1;
             break;
@@ -2109,18 +2109,18 @@ eatspecial()
 #ifdef MAIL
         if (otmp->otyp == SCR_MAIL)
             /* no nutrition */
-            pline("This junk mail is less than satisfying.");
+            pline("这份垃圾邮件不太令人满意。");
         else
 #endif
         if (otmp->otyp == SCR_SCARE_MONSTER)
             /* to eat scroll, hero is currently polymorphed into a monster */
-            pline("Yuck%c", otmp->blessed ? '!' : '.');
+            pline("呸%c", otmp->blessed ? '!' : '.');
         else if (otmp->oclass == SCROLL_CLASS
                  /* check description after checking for specific scrolls */
                  && !strcmpi(OBJ_DESCR(objects[otmp->otyp]), "YUM YUM"))
-            pline("Yum%c", otmp->blessed ? '!' : '.');
+            pline("好吃%c", otmp->blessed ? '!' : '.');
         else
-            pline("Needs salt...");
+            pline("需要加点盐……");
     }
     if (otmp->oclass == POTION_CLASS) {
         otmp->quan++; /* dopotion() does a useup() */
@@ -2134,13 +2134,13 @@ eatspecial()
     /* KMH -- idea by "Tommy the Terrorist" */
     if (otmp->otyp == TRIDENT && !otmp->cursed) {
         /* sugarless chewing gum which used to be heavily advertised on TV */
-        pline(Hallucination ? "Four out of five dentists agree."
+        pline(Hallucination ? "五分之四的牙医都同意。"
                             : "That was pure chewing satisfaction!");
         exercise(A_WIS, TRUE);
     }
     if (otmp->otyp == FLINT && !otmp->cursed) {
         /* chewable vitamin for kids based on "The Flintstones" TV cartoon */
-        pline("Yabba-dabba delicious!");
+        pline("Yabba-dabba 美味！");
         exercise(A_CON, TRUE);
     }
 
@@ -2255,9 +2255,9 @@ struct obj *otmp;
                not food, so we substitute cursed; fortunately our hero
                won't have to wait for a prince to be rescued/revived */
             if (Race_if(PM_DWARF) && Hallucination)
-                verbalize("Heigh-ho, ho-hum, I think I'll skip work today.");
+                verbalize("嘿嗬，哈嗯，我想我今天要翘班了。");
             else if (Deaf || !flags.acoustics)
-                You("fall asleep.");
+                You("你睡着了。");
             else
                 You_hear("sinister laughter as you fall asleep...");
             fall_asleep(-rn1(11, 20), TRUE);
@@ -2450,7 +2450,7 @@ doeat()
             already_partly_eaten;
 
     if (Strangled) {
-        pline("If you can't breathe air, how can you consume solids?");
+        pline("如果你不能呼吸空气，怎么能吃固体食物呢？");
         return 0;
     }
     if (!(otmp = floorfood("eat", 0)))
@@ -2462,8 +2462,7 @@ doeat()
         int res = edibility_prompts(otmp);
 
         if (res) {
-            Your(
-               "%s stops tingling and your sense of smell returns to normal.",
+            Your("%s不再刺痛，你的嗅觉恢复正常。",
                  body_part(NOSE));
             u.uedibility = 0;
             if (res == 1)
@@ -2477,7 +2476,7 @@ doeat()
      * metallic meal, etc....
      */
     if (!is_edible(otmp)) {
-        You("cannot eat that!");
+        You("你不能吃那个！");
         return 0;
     } else if ((otmp->owornmask & (W_ARMOR | W_TOOL | W_AMUL | W_SADDLE))
                != 0) {
@@ -2497,7 +2496,7 @@ doeat()
             else
                 otmp = splitobj(otmp, 1L);
         }
-        pline("Ulch - that %s was rustproofed!", xname(otmp));
+        pline("呃——那个%s是防锈的！", xname(otmp));
         /* The regurgitated object's rustproofing is gone now */
         otmp->oerodeproof = 0;
         make_stunned((HStun & TIMEOUT) + (long) rn2(10), TRUE);
@@ -2508,9 +2507,9 @@ doeat()
          */
         if (welded(otmp) || (otmp->cursed && (otmp->owornmask & W_RING))) {
             set_bknown(otmp, 1); /* for ring; welded() does this for weapon */
-            You("spit out %s.", the(xname(otmp)));
+            You("你把%s吐了出来。", the(xname(otmp)));
         } else {
-            You("spit %s out onto the %s.", the(xname(otmp)),
+            You("你把%s吐到了%s上。", the(xname(otmp)),
                 surface(u.ux, u.uy));
             if (carried(otmp)) {
                 /* no need to check for leash in use; it's not metallic */
@@ -2525,7 +2524,7 @@ doeat()
     }
     /* KMH -- Slow digestion is... indigestible */
     if (otmp->otyp == RIN_SLOW_DIGESTION) {
-        pline("This ring is indigestible!");
+        pline("这枚戒指无法消化！");
         (void) rottenfood(otmp);
         if (otmp->dknown && !objects[otmp->otyp].oc_name_known
             && !objects[otmp->otyp].oc_uname)
@@ -2577,14 +2576,14 @@ doeat()
             nodelicious = TRUE;
 
         if (otmp->oclass == WEAPON_CLASS && otmp->opoisoned) {
-            pline("Ecch - that must have been poisonous!");
+            pline("呃——那一定是有毒的！");
             if (!Poison_resistance) {
                 losestr(rnd(4));
                 losehp(rnd(15), xname(otmp), KILLED_BY_AN);
             } else
-                You("seem unaffected by the poison.");
+                You("你似乎不受毒素影响。");
         } else if (!nodelicious) {
-            pline("%s%s is delicious!",
+            pline("%s%s很美味！",
                   (obj_is_pname(otmp)
                    && otmp->oartifact < ART_ORB_OF_DETECTION)
                       ? ""
@@ -2609,7 +2608,7 @@ doeat()
         context.victual.piece = touchfood(otmp);
         if (context.victual.piece)
             context.victual.o_id = context.victual.piece->o_id;
-        You("resume %syour meal.",
+        You("继续%s你的餐食。",
             (context.victual.usedtime + 1 >= context.victual.reqtime)
             ? "the last bite of " : "");
         start_eating(context.victual.piece, FALSE);
@@ -2684,7 +2683,7 @@ doeat()
         } else if (!already_partly_eaten) {
             fprefx(otmp);
         } else {
-            You("%s %s.",
+            You("%s %s。",
                 (context.victual.reqtime == 1) ? "eat" : "begin eating",
                 doname(otmp));
         }
@@ -2731,7 +2730,7 @@ struct obj *obj;
     int res = 0;
 
     if (!carrying(TIN)) {
-        You("have no tin to open.");
+        You("你没有罐头可以打开。");
         return 0;
     }
 
@@ -2740,7 +2739,7 @@ struct obj *obj;
             char qbuf[QBUFSZ];
 
             if (ynq(safe_qbuf(qbuf, "Really wield ", "?",
-                              obj, doname, thesimpleoname, "that")) != 'y')
+                              obj, doname, thesimpleoname, "那个")) != 'y')
                 return 0;
         }
         if (!wield_tool(obj, "use"))
@@ -2878,7 +2877,7 @@ int num;
         if (u.uhunger >= 1500
             && (!context.victual.eating
                 || (context.victual.eating && !context.victual.fullwarn))) {
-            pline("You're having a hard time getting all of it down.");
+            pline("你很难把它全部咽下去。");
             nomovemsg = "You're finally finished.";
             if (!context.victual.eating) {
                 multi = -2;
@@ -2986,7 +2985,7 @@ boolean incr;
 
                 /* stop what you're doing, then faint */
                 stop_occupation();
-                You("faint from lack of food.");
+                You("你因缺乏食物而昏倒了。");
                 incr_itimeout(&HDeaf, duration);
                 context.botl = TRUE;
                 nomul(-duration);
@@ -3005,7 +3004,7 @@ boolean incr;
             u.uhs = STARVED;
             context.botl = 1;
             bot();
-            You("die from starvation.");
+            You("你饿死了。");
             killer.format = KILLED_BY;
             Strcpy(killer.name, "starvation");
             done(STARVING);
@@ -3035,10 +3034,10 @@ boolean incr;
         switch (newhs) {
         case HUNGRY:
             if (Hallucination) {
-                You((!incr) ? "now have a lesser case of the munchies."
+                You((!incr) ? "现在没那么想吃了。"
                             : "are getting the munchies.");
             } else
-                You((!incr) ? "only feel hungry now."
+                You((!incr) ? "现在只觉得饿了。"
                             : (u.uhunger < 145)
                                   ? "feel hungry."
                                   : "are beginning to feel hungry.");
@@ -3049,11 +3048,11 @@ boolean incr;
             break;
         case WEAK:
             if (Hallucination)
-                pline((!incr) ? "You still have the munchies."
+                pline((!incr) ? "你还是想吃零食。"
               : "The munchies are interfering with your motor capabilities.");
             else if (incr && (Role_if(PM_WIZARD) || Race_if(PM_ELF)
                               || Role_if(PM_VALKYRIE)))
-                pline("%s needs food, badly!",
+                pline("%s急需食物！",
                       (Role_if(PM_WIZARD) || Role_if(PM_VALKYRIE))
                           ? urole.name.m
                           : "Elf");
@@ -3072,7 +3071,7 @@ boolean incr;
         context.botl = 1;
         bot();
         if ((Upolyd ? u.mh : u.uhp) < 1) {
-            You("die from hunger and exhaustion.");
+            You("你死于饥饿和精疲力竭。");
             killer.format = KILLED_BY;
             Strcpy(killer.name, "exhaustion");
             done(STARVING);
@@ -3162,7 +3161,7 @@ int corpsecheck; /* 0, no check, 1, corpses, 2, tinnable corpses */
             }
             /* "There is <an object> here; <verb> it?" or
                "There are <N objects> here; <verb> one?" */
-            Sprintf(qbuf, "There %s ", otense(otmp, "are"));
+            Sprintf(qbuf, "There %s ", otense(otmp, "是"));
             Sprintf(qsfx, " here; %s %s?", verb, one ? "it" : "one");
             (void) safe_qbuf(qbuf, qbuf, qsfx, otmp, doname, ansimpleoname,
                              one ? something : (const char *) "things");
@@ -3195,7 +3194,7 @@ vomit() /* A good idea from David Neves */
     if (cantvomit(youmonst.data)) {
         /* doesn't cure food poisoning; message assumes that we aren't
            dealing with some esoteric body_part() */
-        Your("jaw gapes convulsively.");
+        Your("你的下巴痉挛地张开。");
     } else {
         if (Sick && (u.usick_type & SICK_VOMITABLE) != 0)
             make_sick(0L, (char *) 0, TRUE, SICK_VOMITABLE);
@@ -3203,7 +3202,7 @@ vomit() /* A good idea from David Neves */
            vomiting_dialog() gives a vomit message when its countdown
            reaches 0, but only if u.uhs < FAINTING (and !cantvomit()) */
         if (u.uhs >= FAINTING)
-            Your("%s heaves convulsively!", body_part(STOMACH));
+            Your("%s痉挛地抽搐！", body_part(STOMACH));
     }
 
     /* nomul()/You_can_move_again used to be unconditional, which was

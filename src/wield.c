@@ -95,7 +95,7 @@ register struct obj *obj;
     if (uwep == obj && artifact_light(olduwep) && olduwep->lamplit) {
         end_burn(olduwep, FALSE);
         if (!Blind)
-            pline("%s shining.", Tobjnam(olduwep, "stop"));
+            pline("%s闪烁着。", Tobjnam(olduwep, "stop"));
     }
     if (uwep == obj
         && ((uwep && uwep->oartifact == ART_OGRESMASHER)
@@ -125,7 +125,7 @@ struct obj *obj;
         return FALSE;
 
     /* Prevent wielding cockatrice when not wearing gloves --KAA */
-    You("wield %s in your bare %s.",
+    You("用赤裸的%s持握了%s。",
         corpse_xname(obj, (const char *) 0, CXN_PFX_THE),
         makeplural(body_part(HAND)));
     Sprintf(kbuf, "wielding %s bare-handed", killer_xname(obj));
@@ -143,16 +143,16 @@ struct obj *wep;
     if (!wep) {
         /* No weapon */
         if (uwep) {
-            You("are empty %s.", body_part(HANDED));
+            You("是空%s。", body_part(HANDED));
             setuwep((struct obj *) 0);
             res++;
         } else
-            You("are already empty %s.", body_part(HANDED));
+            You("已经是空%s了。", body_part(HANDED));
     } else if (wep->otyp == CORPSE && cant_wield_corpse(wep)) {
         /* hero must have been life-saved to get here; use a turn */
         res++; /* corpse won't be wielded */
     } else if (uarms && bimanual(wep)) {
-        You("cannot wield a two-handed %s while wearing a shield.",
+        You("穿着盾牌时无法持握双手%s。",
             is_sword(wep) ? "sword" : wep->otyp == BATTLE_AXE ? "axe"
                                                               : "weapon");
     } else if (!retouch_object(&wep, FALSE)) {
@@ -187,7 +187,7 @@ struct obj *wep;
 
             wep->owornmask |= W_WEP;
             if (wep->otyp == AKLYS && (wep->owornmask & W_WEP) != 0)
-                You("secure the tether.");
+                You("系紧了缰绳。");
             prinv((char *) 0, wep, 0L);
             wep->owornmask = dummy;
         }
@@ -199,7 +199,7 @@ struct obj *wep;
         if (artifact_light(wep) && !wep->lamplit) {
             begin_burn(wep, FALSE);
             if (!Blind)
-                pline("%s to shine %s!", Tobjnam(wep, "begin"),
+                pline("%s在%s闪耀！", Tobjnam(wep, "begin"),
                       arti_light_description(wep));
         }
 #if 0
@@ -207,7 +207,7 @@ struct obj *wep;
         if (Race_if(PM_ELF) && !wep->oartifact
             && objects[wep->otyp].oc_material == IRON) {
             /* Elves are averse to wielding cold iron */
-            You("have an uneasy feeling about wielding cold iron.");
+            You("持握寒铁让你感到不安。");
             change_luck(-1);
         }
 #endif
@@ -264,7 +264,7 @@ dowield()
     /* May we attempt this? */
     multi = 0;
     if (cantwield(youmonst.data)) {
-        pline("Don't be ridiculous!");
+        pline("别胡闹！");
         return 0;
     }
 
@@ -273,7 +273,7 @@ dowield()
         /* Cancelled */
         return 0;
     else if (wep == uwep) {
-        You("are already wielding that!");
+        You("已经在持握那个了！");
         if (is_weptool(wep) || is_wet_towel(wep))
             unweapon = FALSE; /* [see setuwep()] */
         return 0;
@@ -292,7 +292,7 @@ dowield()
     else if (wep == uquiver)
         setuqwep((struct obj *) 0);
     else if (wep->owornmask & (W_ARMOR | W_ACCESSORY | W_SADDLE)) {
-        You("cannot wield that!");
+        You("无法持握那个！");
         return 0;
     }
 
@@ -315,7 +315,7 @@ doswapweapon()
     /* May we attempt this? */
     multi = 0;
     if (cantwield(youmonst.data)) {
-        pline("Don't be ridiculous!");
+        pline("别胡闹！");
         return 0;
     }
     if (welded(uwep)) {
@@ -340,7 +340,7 @@ doswapweapon()
         if (uswapwep)
             prinv((char *) 0, uswapwep, 0L);
         else
-            You("have no secondary weapon readied.");
+            You("没有准备好副手武器。");
     }
 
     if (u.twoweap && !can_twoweapon())
@@ -381,11 +381,11 @@ dowieldquiver()
     } else if (newquiver == &zeroobj) { /* no object */
         /* Explicitly nothing */
         if (uquiver) {
-            You("now have no ammunition readied.");
+            You("现在没有准备好弹药。");
             /* skip 'quivering: prinv()' */
             setuqwep((struct obj *) 0);
         } else {
-            You("already have no ammunition readied!");
+            You("已经没有准备好弹药！");
         }
         return 0;
     } else if (newquiver->o_id == context.objsplit.child_oid) {
@@ -399,10 +399,10 @@ dowieldquiver()
         finish_splitting = TRUE;
     } else if (newquiver == uquiver) {
     already_quivered:
-        pline("That ammunition is already readied!");
+        pline("那种弹药已经准备好了！");
         return 0;
     } else if (newquiver->owornmask & (W_ARMOR | W_ACCESSORY | W_SADDLE)) {
-        You("cannot ready that!");
+        You("无法准备那个！");
         return 0;
     } else if (newquiver == uwep) {
         int weld_res = !uwep->bknown;
@@ -506,10 +506,10 @@ dowieldquiver()
        something we're wielding that's vulnerable to its damage) */
     res = 0;
     if (was_uwep) {
-        You("are now empty %s.", body_part(HANDED));
+        You("现在是空%s了。", body_part(HANDED));
         res = 1;
     } else if (was_twoweap && !u.twoweap) {
-        You("are no longer wielding two weapons at once.");
+        You("不再同时持握两把武器了。");
         res = 1;
     }
     return res;
@@ -547,7 +547,7 @@ const char *verb; /* "rub",&c */
             if (strstri(what, "pair of ") != 0)
                 more_than_1 = FALSE;
             pline(
-               "Since your weapon is welded to your %s, you cannot %s %s %s.",
+               "由于你的武器焊在了你的%s上，你不能%s%s%s。",
                   hand, verb, more_than_1 ? "those" : "that", xname(obj));
         } else {
             You_cant("do that.");
@@ -560,7 +560,7 @@ const char *verb; /* "rub",&c */
     }
     /* check shield */
     if (uarms && bimanual(obj)) {
-        You("cannot %s a two-handed %s while wearing a shield.", verb,
+        You("戴着盾牌时不能%s双手%s。", verb,
             (obj->oclass == WEAPON_CLASS) ? "weapon" : "tool");
         return FALSE;
     }
@@ -579,7 +579,7 @@ const char *verb; /* "rub",&c */
             /* hope none of ready_weapon()'s early returns apply here... */
             (void) ready_weapon(obj);
         } else {
-            You("now wield %s.", doname(obj));
+            You("现在持握了%s。", doname(obj));
             setuwep(obj);
         }
         if (flags.pushweapon && oldwep && uwep != oldwep)
@@ -605,7 +605,7 @@ can_twoweapon()
         if (Upolyd)
             You_cant("use two weapons in your current form.");
         else
-            pline("%s aren't able to use two weapons at once.",
+            pline("%s无法同时使用两把武器。",
                   makeplural((flags.female && urole.name.f) ? urole.name.f
                                                             : urole.name.m));
     } else if (!uwep || !uswapwep)
@@ -652,7 +652,7 @@ dotwoweapon()
 {
     /* You can always toggle it off */
     if (u.twoweap) {
-        You("switch to your primary weapon.");
+        You("切换到了你的主手武器。");
         u.twoweap = 0;
         update_inventory();
         return 0;
@@ -661,7 +661,7 @@ dotwoweapon()
     /* May we use two weapons? */
     if (can_twoweapon()) {
         /* Success! */
-        You("begin two-weapon combat.");
+        You("开始了双武战斗。");
         u.twoweap = 1;
         update_inventory();
         return (rnd(20) > ACURR(A_DEX));
@@ -682,7 +682,7 @@ uwepgone()
         if (artifact_light(uwep) && uwep->lamplit) {
             end_burn(uwep, FALSE);
             if (!Blind)
-                pline("%s shining.", Tobjnam(uwep, "stop"));
+                pline("%s闪烁着。", Tobjnam(uwep, "stop"));
         }
         setworn((struct obj *) 0, W_WEP);
         unweapon = TRUE;
@@ -712,7 +712,7 @@ void
 untwoweapon()
 {
     if (u.twoweap) {
-        You("can no longer use two weapons at once.");
+        You("不再能同时使用两把武器了。");
         u.twoweap = FALSE;
         update_inventory();
     }
@@ -758,7 +758,7 @@ register int amount;
     if (uwep->otyp == WORM_TOOTH && amount >= 0) {
         multiple = (uwep->quan > 1L);
         /* order: message, transformation, shop handling */
-        Your("%s %s much sharper now.", simpleonames(uwep),
+        Your("%s现在%s锋利多了。", simpleonames(uwep),
              multiple ? "fuse, and become" : "is");
         uwep->otyp = CRYSKNIFE;
         uwep->oerodeproof = 0;
@@ -779,7 +779,7 @@ register int amount;
     } else if (uwep->otyp == CRYSKNIFE && amount < 0) {
         multiple = (uwep->quan > 1L);
         /* order matters: message, shop handling, transformation */
-        Your("%s %s much duller now.", simpleonames(uwep),
+        Your("%s现在%s钒得多了。", simpleonames(uwep),
              multiple ? "fuse, and become" : "is");
         costly_alteration(uwep, COST_DEGRD); /* DECHNT? other? */
         uwep->otyp = WORM_TOOTH;
@@ -841,7 +841,7 @@ register int amount;
      * spe dependent.  Give an obscure clue here.
      */
     if (uwep->oartifact == ART_MAGICBANE && uwep->spe >= 0) {
-        Your("right %s %sches!", body_part(HAND),
+        Your("右%s%s了！", body_part(HAND),
              (((amount > 1) && (uwep->spe > 1)) ? "flin" : "it"));
     }
 
@@ -849,7 +849,7 @@ register int amount;
     /* elven weapons vibrate warningly when enchanted beyond a limit */
     if ((uwep->spe > 5)
         && (is_elven_weapon(uwep) || uwep->oartifact || !rn2(7)))
-        pline("%s unexpectedly.", Yobjnam2(uwep, "suddenly vibrate"));
+        pline("%s出乎意料地。", Yobjnam2(uwep, "suddenly vibrate"));
 
     return 1;
 }
@@ -872,7 +872,7 @@ register struct obj *obj;
     long savewornmask;
 
     savewornmask = obj->owornmask;
-    pline("%s welded to your %s!", Yobjnam2(obj, "are"),
+    pline("%s焊在了你的%s上！", Yobjnam2(obj, "are"),
           bimanual(obj) ? (const char *) makeplural(body_part(HAND))
                         : body_part(HAND));
     obj->owornmask = savewornmask;

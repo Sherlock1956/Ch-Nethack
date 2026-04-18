@@ -606,10 +606,10 @@ VA_DECL(const char *, str)
                                      : "\nand it may be possible to rebuild.";
 
         if (sysopt.support)
-            raw_printf("To report this error, %s%s", sysopt.support,
+            raw_printf("要报告此错误，%s%s", sysopt.support,
                        maybe_rebuild);
         else if (sysopt.fmtd_wizard_list) /* formatted SYSCF WIZARDS */
-            raw_printf("To report this error, contact %s%s",
+            raw_printf("要报告此错误，请联系%s%s",
                        sysopt.fmtd_wizard_list, maybe_rebuild);
         else
             raw_printf("Report error to \"%s\"%s", WIZARD_NAME,
@@ -900,9 +900,9 @@ int how;
         expels(u.ustuck, u.ustuck->data, TRUE);
     } else if (u.ustuck) {
         if (Upolyd && sticks(youmonst.data))
-            You("release %s.", mon_nam(u.ustuck));
+            You("释放了%s。", mon_nam(u.ustuck));
         else
-            pline("%s releases you.", Monnam(u.ustuck));
+            pline("%s释放了你。", Monnam(u.ustuck));
         unstuck(u.ustuck);
     }
 }
@@ -1107,7 +1107,7 @@ int how;
             killer.name[0] = '\0';
         }
         if (wizard) {
-            You("are a very tricky wizard, it seems.");
+            You("看来你是个很狡猾的巫师。");
             killer.format = KILLED_BY_AN; /* reset to 0 */
             return;
         }
@@ -1166,20 +1166,20 @@ int how;
         }
     }
     if (Lifesaved && (how <= GENOCIDED)) {
-        pline("But wait...");
+        pline("但是等等……");
         makeknown(AMULET_OF_LIFE_SAVING);
-        Your("medallion %s!", !Blind ? "begins to glow" : "feels warm");
+        Your("护符%s！", !Blind ? "begins to glow" : "feels warm");
         if (how == CHOKING)
-            You("vomit ...");
-        You_feel("much better!");
-        pline_The("medallion crumbles to dust!");
+            You("咕吐……");
+        You_feel("好多了！");
+        pline_The("护符碎成了尘土！");
         if (uamul)
             useup(uamul);
 
         (void) adjattrib(A_CON, -1, TRUE);
         savelife(how);
         if (how == GENOCIDED) {
-            pline("Unfortunately you are still genocided...");
+            pline("不幸的是你仍然被灭绝了……");
         } else {
             survive = TRUE;
         }
@@ -1187,7 +1187,7 @@ int how;
     /* explore and wizard modes offer player the option to keep playing */
     if (!survive && (wizard || discover) && how <= GENOCIDED
         && !paranoid_query(ParanoidDie, "Die?")) {
-        pline("OK, so you don't %s.", (how == CHOKING) ? "choke" : "die");
+        pline("好吧，所以你不%s。", (how == CHOKING) ? "choke" : "die");
         iflags.last_msg = PLNMSG_OK_DONT_DIE;
         savelife(how);
         survive = TRUE;
@@ -1251,7 +1251,7 @@ int how;
      * smiling... :-)  -3.
      */
     if (moves <= 1 && how < PANICKED && !done_stopprint)
-        pline("Do not pass Go.  Do not collect 200 %s.", currency(200L));
+        pline("不要经过起点。不要收集200%s。", currency(200L));
 
     if (have_windows)
         wait_synch(); /* flush screen output */
@@ -1410,7 +1410,7 @@ int how;
         /* give this feedback even if bones aren't going to be created,
            so that its presence or absence doesn't tip off the player to
            new bones or their lack; it might be a lie if makemon fails */
-        Your("%s as %s...",
+        Your("%s作为%s……",
              (u.ugrave_arise != PM_GREEN_SLIME)
                  ? "body rises from the dead"
                  : "revenant persists",
@@ -1694,7 +1694,7 @@ boolean identified, all_containers, reportempty;
                     container_contents(box->cobj, identified, TRUE,
                                        reportempty);
             } else if (reportempty) {
-                pline("%s is empty.", upstart(thesimpleoname(box)));
+                pline("%s是空的。", upstart(thesimpleoname(box)));
                 display_nhwindow(WIN_MESSAGE, FALSE);
             }
         }
@@ -2008,7 +2008,7 @@ boolean ask;
         }
     } else if (defquery == 'a') {
         /* #dovanquished rather than final disclosure, so pline() is ok */
-        pline("No creatures have been vanquished.");
+        pline("没有生物被击败。");
 #ifdef DUMPLOG
     } else if (dumping) {
         putstr(0, 0, "No creatures were vanquished."); /* not pline() */

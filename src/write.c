@@ -105,10 +105,10 @@ register struct obj *pen;
     const char *typeword;
 
     if (nohands(youmonst.data)) {
-        You("need hands to be able to write!");
+        You("需要手才能写字！");
         return 0;
     } else if (Glib) {
-        pline("%s from your %s.", Tobjnam(pen, "slip"),
+        pline("%s从你的%s中。", Tobjnam(pen, "slip"),
               fingers_or_gloves(FALSE));
         dropx(pen);
         return 1;
@@ -127,18 +127,18 @@ register struct obj *pen;
                      : "scroll";
     if (Blind) {
         if (!paper->dknown) {
-            You("don't know if that %s is blank or not.", typeword);
+            You("不知道那个%s是空白的还是有内容的。", typeword);
             return 0;
         } else if (paper->oclass == SPBOOK_CLASS) {
             /* can't write a magic book while blind */
-            pline("%s can't create braille text.",
+            pline("%s无法创建盲文文本。",
                   upstart(ysimple_name(pen)));
             return 0;
         }
     }
     paper->dknown = 1;
     if (paper->otyp != SCR_BLANK_PAPER && paper->otyp != SPE_BLANK_PAPER) {
-        pline("That %s is not blank!", typeword);
+        pline("那个%s不是空白的！", typeword);
         exercise(A_WIS, FALSE);
         return 1;
     }
@@ -210,15 +210,15 @@ found:
 
     if (i == SCR_BLANK_PAPER || i == SPE_BLANK_PAPER) {
         You_cant("write that!");
-        pline("It's obscene!");
+        pline("这太淫秽了！");
         return 1;
     } else if (i == SPE_BOOK_OF_THE_DEAD) {
-        pline("No mere dungeon adventurer could write that.");
+        pline("没有哪个普通的地下城冒险者能写出那个。");
         return 1;
     } else if (by_descr && paper->oclass == SPBOOK_CLASS
                && !objects[i].oc_name_known) {
         /* can't write unknown spellbooks by description */
-        pline("Unfortunately you don't have enough information to go on.");
+        pline("不幸的是你没有足够的信息继续下去。");
         return 1;
     }
 
@@ -234,7 +234,7 @@ found:
     /* see if there's enough ink */
     basecost = cost(new_obj);
     if (pen->spe < basecost / 2) {
-        Your("marker is too dry to write that!");
+        Your("记号笔太干了，写不了那个！");
         obfree(new_obj, (struct obj *) 0);
         return 1;
     }
@@ -247,13 +247,13 @@ found:
     /* dry out marker */
     if (pen->spe < actualcost) {
         pen->spe = 0;
-        Your("marker dries out!");
+        Your("记号笔干了！");
         /* scrolls disappear, spellbooks don't */
         if (paper->oclass == SPBOOK_CLASS) {
-            pline_The("spellbook is left unfinished and your writing fades.");
+            pline_The("法术书没有写完，你的字迹消退了。");
             update_inventory(); /* pen charges */
         } else {
-            pline_The("scroll is now useless and disappears!");
+            pline_The("卷轴现在没用了并消失了！");
             useup(paper);
         }
         obfree(new_obj, (struct obj *) 0);
@@ -290,11 +290,11 @@ found:
         && !(by_descr && label_known(new_obj->otyp, invent))
         /* and Luck might override after both checks have failed */
         && rnl(Role_if(PM_WIZARD) ? 5 : 15)) {
-        You("%s to write that.", by_descr ? "fail" : "don't know how");
+        You("%s来写那个。", by_descr ? "fail" : "don't know how");
         /* scrolls disappear, spellbooks don't */
         if (paper->oclass == SPBOOK_CLASS) {
             You(
-      "write in your best handwriting:  \"My Diary\", but it quickly fades.");
+      "用最好的字迹写下：我的日记，但它很快就消失了。");
             update_inventory(); /* pen charges */
         } else {
             if (by_descr) {
@@ -302,7 +302,7 @@ found:
                 wipeout_text(namebuf, (6 + MAXULEV - u.ulevel) / 6, 0);
             } else
                 Sprintf(namebuf, "%s was here!", plname);
-            You("write \"%s\" and the scroll disappears.", namebuf);
+            You("写下%s，卷轴消失了。", namebuf);
             useup(paper);
         }
         obfree(new_obj, (struct obj *) 0);
@@ -316,7 +316,7 @@ found:
            have passed the write-an-unknown scroll test
            above we can still fail this one, so it's doubly
            hard to write an unknown scroll while blind */
-        You("fail to write the scroll correctly and it disappears.");
+        You("没能正确写出卷轴，它消失了。");
         useup(paper);
         obfree(new_obj, (struct obj *) 0);
         return 1;
@@ -328,7 +328,7 @@ found:
     /* success */
     if (new_obj->oclass == SPBOOK_CLASS) {
         /* acknowledge the change in the object's description... */
-        pline_The("spellbook warps strangely, then turns %s.",
+        pline_The("法术书奇怪地扭曲了，然后变成了%s。",
                   new_book_description(new_obj->otyp, namebuf));
     }
     new_obj->blessed = (curseval > 0);

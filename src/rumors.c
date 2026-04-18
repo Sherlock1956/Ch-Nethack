@@ -190,7 +190,7 @@ rumor_check()
 
     if (true_rumor_size < 0L) { /* we couldn't open RUMORFILE */
  no_rumors:
-        pline("rumors not accessible.");
+        pline("传闻不可访问。");
         return;
     }
 
@@ -344,7 +344,7 @@ int mechanism;
         else if (Blind) {
             if (mechanism == BY_COOKIE)
                 pline(fortune_msg);
-            pline("What a pity that you cannot read it!");
+            pline("多可惜你读不懂它！");
             return;
         }
     }
@@ -354,7 +354,7 @@ int mechanism;
     switch (mechanism) {
     case BY_ORACLE:
         /* Oracle delivers the rumor */
-        pline("True to her word, the Oracle %ssays: ",
+        pline("神谕守信用，%s说道： ",
               (!rn2(4) ? "offhandedly "
                        : (!rn2(3) ? "casually "
                                   : (rn2(2) ? "nonchalantly " : ""))));
@@ -365,7 +365,7 @@ int mechanism;
         pline(fortune_msg);
     /* FALLTHRU */
     case BY_PAPER:
-        pline("It reads:");
+        pline("上面写着：");
         break;
     }
     pline1(line);
@@ -497,10 +497,10 @@ struct monst *oracl;
         There("is no one here to consult.");
         return 0;
     } else if (!oracl->mpeaceful) {
-        pline("%s is in no mood for consultations.", Monnam(oracl));
+        pline("%s没有心情接待咨询。", Monnam(oracl));
         return 0;
     } else if (!umoney) {
-        You("have no money.");
+        You("没有钱。");
         return 0;
     }
 
@@ -512,7 +512,7 @@ struct monst *oracl;
         return 0;
     case 'y':
         if (umoney < (long) minor_cost) {
-            You("don't even have enough money for that!");
+            You("连那个的钱都不够！");
             return 0;
         }
         u_pay = minor_cost;

@@ -170,7 +170,7 @@ cant_reach_floor(x, y, up, check_pit)
 int x, y;
 boolean up, check_pit;
 {
-    You("can't reach the %s.",
+    You("够不到%s。",
         up ? ceiling(x, y)
            : (check_pit && can_reach_floor(FALSE))
                ? "bottom of the pit"
@@ -325,7 +325,7 @@ int x, y;
         case DUST:
             if (!Blind) {
                 sensed = 1;
-                pline("%s is written here in the %s.", Something,
+                pline("%s被写在这里的%s上。", Something,
                       is_ice(x, y) ? "frost" : "dust");
             }
             break;
@@ -333,21 +333,21 @@ int x, y;
         case HEADSTONE:
             if (!Blind || can_reach_floor(TRUE)) {
                 sensed = 1;
-                pline("%s is engraved here on the %s.", Something,
+                pline("%s被刻在这里的%s上。", Something,
                       surface(x, y));
             }
             break;
         case BURN:
             if (!Blind || can_reach_floor(TRUE)) {
                 sensed = 1;
-                pline("Some text has been %s into the %s here.",
+                pline("一些文字被%s进了这里的%s。",
                       is_ice(x, y) ? "melted" : "burned", surface(x, y));
             }
             break;
         case MARK:
             if (!Blind) {
                 sensed = 1;
-                pline("There's some graffiti on the %s here.", surface(x, y));
+                pline("这里的%s上有一些涂鸦。", surface(x, y));
             }
             break;
         case ENGR_BLOOD:
@@ -511,7 +511,7 @@ doengrave()
 
     if (u.uswallow) {
         if (is_animal(u.ustuck->data)) {
-            pline("What would you write?  \"Jonah was here\"?");
+            pline("你想写什么？约拿曾到此一游？");
             return 0;
         } else if (is_whirly(u.ustuck->data)) {
             cant_reach_floor(u.ux, u.uy, FALSE, FALSE);
@@ -558,13 +558,13 @@ doengrave()
      * while both your hands are tied up.
      */
     if (!freehand() && otmp != uwep && !otmp->owornmask) {
-        You("have no free %s to write with!", body_part(HAND));
+        You("没有空闲的%s可以写字！", body_part(HAND));
         return 0;
     }
 
     if (jello) {
-        You("tickle %s with %s.", mon_nam(u.ustuck), writer);
-        Your("message dissolves...");
+        You("用%s扔了%s。", mon_nam(u.ustuck), writer);
+        Your("信息消散了……");
         return 0;
     }
     if (otmp->oclass != WAND_CLASS && !can_reach_floor(TRUE)) {
@@ -572,17 +572,17 @@ doengrave()
         return 0;
     }
     if (IS_ALTAR(levl[u.ux][u.uy].typ)) {
-        You("make a motion towards the altar with %s.", writer);
+        You("用%s向祭坛做了一个动作。", writer);
         altar_wrath(u.ux, u.uy);
         return 0;
     }
     if (IS_GRAVE(levl[u.ux][u.uy].typ)) {
         if (otmp == &zeroobj) { /* using only finger */
-            You("would only make a small smudge on the %s.",
+            You("只会在%s上留下一个小污点。",
                 surface(u.ux, u.uy));
             return 0;
         } else if (!levl[u.ux][u.uy].disturbed) {
-            You("disturb the undead!");
+            You("打扰了亡灵！");
             levl[u.ux][u.uy].disturbed = 1;
             (void) makemon(&mons[PM_GHOUL], u.ux, u.uy, NO_MM_FLAGS);
             exercise(A_WIS, FALSE);
@@ -624,7 +624,7 @@ doengrave()
     case FOOD_CLASS:
     case SCROLL_CLASS:
     case SPBOOK_CLASS:
-        pline("%s would get %s.", Yname2(otmp),
+        pline("%s会变得%s。", Yname2(otmp),
               is_ice(u.ux, u.uy) ? "all frosty" : "too dirty");
         ptext = FALSE;
         break;
@@ -732,7 +732,7 @@ doengrave()
             case WAN_MAKE_INVISIBLE:
                 if (oep && oep->engr_type != HEADSTONE) {
                     if (!Blind)
-                        pline_The("engraving on the %s vanishes!",
+                        pline_The("%s上的刻字消失了！",
                                   surface(u.ux, u.uy));
                     dengr = TRUE;
                 }
@@ -740,7 +740,7 @@ doengrave()
             case WAN_TELEPORTATION:
                 if (oep && oep->engr_type != HEADSTONE) {
                     if (!Blind)
-                        pline_The("engraving on the %s vanishes!",
+                        pline_The("%s上的刻字消失了！",
                                   surface(u.ux, u.uy));
                     teleengr = TRUE;
                 }
@@ -751,7 +751,7 @@ doengrave()
                 type = ENGRAVE;
                 if (!objects[otmp->otyp].oc_name_known) {
                     if (flags.verbose)
-                        pline("This %s is a wand of digging!", xname(otmp));
+                        pline("这%s是一根挖掘魔杖！", xname(otmp));
                     doknown = TRUE;
                 }
                 Strcpy(post_engr_text,
@@ -774,7 +774,7 @@ doengrave()
                 type = BURN;
                 if (!objects[otmp->otyp].oc_name_known) {
                     if (flags.verbose)
-                        pline("This %s is a wand of fire!", xname(otmp));
+                        pline("这%s是一根火焰魔杖！", xname(otmp));
                     doknown = TRUE;
                 }
                 Strcpy(post_engr_text, Blind ? "You feel the wand heat up."
@@ -785,7 +785,7 @@ doengrave()
                 type = BURN;
                 if (!objects[otmp->otyp].oc_name_known) {
                     if (flags.verbose)
-                        pline("This %s is a wand of lightning!", xname(otmp));
+                        pline("这%s是一根闪电魔杖！", xname(otmp));
                     doknown = TRUE;
                 }
                 if (!Blind) {
@@ -811,7 +811,7 @@ doengrave()
                     zapwand = TRUE;
                 /* empty wand just doesn't write */
                 else
-                    pline_The("wand is too worn out to engrave.");
+                    pline_The("魔杖磨损太严重，无法刻字。");
             }
         }
         break;
@@ -821,20 +821,20 @@ doengrave()
             if ((int) otmp->spe > -3)
                 type = ENGRAVE;
             else
-                pline("%s too dull for engraving.", Yobjnam2(otmp, "are"));
+                pline("%s太钒了，无法刻字。", Yobjnam2(otmp, "are"));
         }
         break;
 
     case TOOL_CLASS:
         if (otmp == ublindf) {
             pline(
-                "That is a bit difficult to engrave with, don't you think?");
+                "那东西刻字有点困难，你不觉得吗？");
             return 0;
         }
         switch (otmp->otyp) {
         case MAGIC_MARKER:
             if (otmp->spe <= 0)
-                Your("marker has dried out.");
+                Your("记号笔已经干了。");
             else
                 type = MARK;
             break;
@@ -848,13 +848,13 @@ doengrave()
                     if (is_wet_towel(otmp))
                         dry_a_towel(otmp, -1, TRUE);
                     if (!Blind)
-                        You("wipe out the message here.");
+                        You("擦掉了这里的信息。");
                     else
                         pline("%s %s.", Yobjnam2(otmp, "get"),
                               is_ice(u.ux, u.uy) ? "frosty" : "dusty");
                     dengr = TRUE;
                 } else
-                    pline("%s can't wipe out this engraving.", Yname2(otmp));
+                    pline("%s无法擦掉这个刻字。", Yname2(otmp));
             else
                 pline("%s %s.", Yobjnam2(otmp, "get"),
                       is_ice(u.ux, u.uy) ? "frosty" : "dusty");
@@ -866,7 +866,7 @@ doengrave()
 
     case VENOM_CLASS:
         if (wizard) {
-            pline("Writing a poison pen letter??");
+            pline("在写一封毒笔信？？");
             break;
         }
         /*FALLTHRU*/
@@ -913,11 +913,11 @@ doengrave()
         ptext = FALSE;
     }
     if (zapwand && (otmp->spe < 0)) {
-        pline("%s %sturns to dust.", The(xname(otmp)),
+        pline("%s%s化为了尘土。", The(xname(otmp)),
               Blind ? "" : "glows violently, then ");
         if (!IS_GRAVE(levl[u.ux][u.uy].typ))
             You(
-    "are not going to get anywhere trying to write in the %s with your dust.",
+    "试图用你的尘埃在%s上写字是不会有任何结果的。",
                 is_ice(u.ux, u.uy) ? "frost" : "dust");
         useup(otmp);
         otmp = 0; /* wand is now gone */
@@ -956,7 +956,7 @@ doengrave()
                 || oep->engr_type == ENGR_BLOOD
                 || oep->engr_type == MARK) {
                 if (!Blind) {
-                    You("wipe out the message that was %s here.",
+                    You("擦掉了%s在这里的信息。",
                         (oep->engr_type == DUST)
                             ? "written in the dust"
                             : (oep->engr_type == ENGR_BLOOD)
@@ -969,7 +969,7 @@ doengrave()
                      */
                     eow = TRUE;
             } else if (type == DUST || type == MARK || type == ENGR_BLOOD) {
-                You("cannot wipe out the message that is %s the %s here.",
+                You("无法擦掉%s在这里%s上的信息。",
                     oep->engr_type == BURN
                         ? (is_ice(u.ux, u.uy) ? "melted into" : "burned into")
                         : "engraved in",
@@ -977,7 +977,7 @@ doengrave()
                 return 1;
             } else if (type != oep->engr_type || c == 'n') {
                 if (!Blind || can_reach_floor(TRUE))
-                    You("will overwrite the current message.");
+                    You("将覆盖当前的信息。");
                 eow = TRUE;
             }
         }
@@ -1015,9 +1015,9 @@ doengrave()
 
     /* Tell adventurer what is going on */
     if (otmp != &zeroobj)
-        You("%s the %s with %s.", everb, eloc, doname(otmp));
+        You("%s用%s在%s上。", everb, eloc, doname(otmp));
     else
-        You("%s the %s with your %s.", everb, eloc, body_part(FINGERTIP));
+        You("%s用你的%s在%s上。", everb, eloc, body_part(FINGERTIP));
 
     /* Prompt for engraving! */
     Sprintf(qbuf, "What do you want to %s the %s here?", everb, eloc);
@@ -1034,7 +1034,7 @@ doengrave()
     if (len == 0 || index(ebuf, '\033')) {
         if (zapwand) {
             if (!Blind)
-                pline("%s, then %s.", Tobjnam(otmp, "glow"),
+                pline("%s，然后%s。", Tobjnam(otmp, "glow"),
                       otense(otmp, "fade"));
             return 1;
         } else {
@@ -1091,7 +1091,7 @@ doengrave()
              * to engrave "Elbereth" all at once.
              * However, you can engrave "Elb", then "ere", then "th".
              */
-            pline("%s dull.", Yobjnam2(otmp, "get"));
+            pline("%s钒了。", Yobjnam2(otmp, "get"));
             costly_alteration(otmp, COST_DEGRD);
             if (len > maxelen) {
                 multi = -maxelen;
@@ -1118,7 +1118,7 @@ doengrave()
         if (otmp->otyp == MAGIC_MARKER) {
             maxelen = otmp->spe * 2; /* one charge / 2 letters */
             if (len > maxelen) {
-                Your("marker dries out.");
+                Your("记号笔干了。");
                 otmp->spe = 0;
                 multi = -(maxelen / 10);
             } else if (len > 1)
@@ -1145,7 +1145,7 @@ doengrave()
             *sp = '\0';
             if (multi)
                 nomovemsg = "You cannot write any more.";
-            You("are only able to write \"%s\".", ebuf);
+            You("只能写下%s。", ebuf);
         }
     }
 
@@ -1158,7 +1158,7 @@ doengrave()
     if (post_engr_text[0])
         pline("%s", post_engr_text);
     if (doblind && !resists_blnd(&youmonst)) {
-        You("are blinded by the flash!");
+        You("被闪光致盲了！");
         make_blinded((long) rnd(50), FALSE);
         if (!Blind)
             Your1(vision_clears);

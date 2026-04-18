@@ -86,7 +86,7 @@ dosave()
             nomul(0);
     } else {
         clear_nhwindow(WIN_MESSAGE);
-        pline("Saving...");
+        pline("正在保存……");
 #if defined(UNIX) || defined(VMS) || defined(__EMX__)
         program_state.done_hup = 0;
 #endif
@@ -157,7 +157,7 @@ dosave0()
 
     fd = create_savefile();
     if (fd < 0) {
-        HUP pline("Cannot open save file.");
+        HUP pline("无法打开存档文件。");
         (void) delete_savefile(); /* ab@unido */
         return 0;
     }
@@ -197,7 +197,7 @@ dosave0()
             HUP
             {
                 There("is insufficient space on SAVE disk.");
-                pline("Require %ld bytes but only have %ld.", needed, fds);
+                pline("需要%ld字节但只有%ld。", needed, fds);
             }
             flushout();
             (void) nhclose(fd);
@@ -360,7 +360,7 @@ char *whynot;
 {
     if (fd < 0) {
         pline1(whynot);
-        pline("Probably someone removed it.");
+        pline("可能有人删除了它。");
         Strcpy(killer.name, whynot);
         done(TRICKED);
         return TRUE;
@@ -1409,7 +1409,7 @@ int lev;
                 return FALSE;
     }
     if (wizard) {
-        pline("Swapping in `%s'.", from);
+        pline("正在调入`%s'。", from);
         wait_synch();
     }
     copyfile(from, to);
@@ -1440,7 +1440,7 @@ swapout_oldest()
     set_levelfile_name(from, oldest);
     set_levelfile_name(to, oldest);
     if (wizard) {
-        pline("Swapping out `%s'.", from);
+        pline("正在调出`%s'。", from);
         wait_synch();
     }
     copyfile(from, to);

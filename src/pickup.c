@@ -232,7 +232,7 @@ int *menu_on_demand;
                     if (*where)
                         There("are no %c's %s.", sym, where);
                     else
-                        You("have no %c's.", sym);
+                        You("没有 %c。", sym);
                     not_everything = TRUE;
                 }
             }
@@ -268,7 +268,7 @@ boolean remotely;
         return FALSE;
     }
 
-    pline("Touching %s is a fatal mistake.",
+    pline("触摸 %s 是一个致命的错误。",
           corpse_xname(obj, (const char *) 0, CXN_SINGULAR | CXN_ARTICLE));
     instapetrify(killer_xname(obj));
     return TRUE;
@@ -283,7 +283,7 @@ boolean remotely;
     if (!obj || obj->otyp != CORPSE || !is_rider(&mons[obj->corpsenm]))
         return FALSE;
 
-    pline("At your %s, the corpse suddenly moves...",
+    pline("在你的 %s 旁，尸体突然动了……",
           remotely ? "attempted acquisition" : "touch");
     (void) revive_corpse(obj);
     exercise(A_WIS, FALSE);
@@ -535,7 +535,7 @@ int what; /* should be a long */
         }
         if (notake(youmonst.data)) {
             if (!autopickup)
-                You("are physically incapable of picking anything up.");
+                You("身体无法捡起任何东西。");
             else
                 check_here(FALSE);
             return 0;
@@ -1362,7 +1362,7 @@ int *wt_before, *wt_after;
     /* we can carry qq of them */
     if (qq > 0) {
         if (qq < count)
-            You("can only %s %s of the %s %s.", verb,
+            You("只能 %s %s 的 %s %s。", verb,
                 (qq == 1L) ? "one" : "some", obj_nambuf, where);
         *wt_after = wt;
         return qq;
@@ -1397,7 +1397,7 @@ boolean telekinesis;
     int result, old_wt, new_wt, prev_encumbr, next_encumbr;
 
     if (obj->otyp == BOULDER && Sokoban) {
-        You("cannot get your %s around this %s.", body_part(HAND),
+        You("无法用 %s 抱住这个 %s。", body_part(HAND),
             xname(obj));
         return -1;
     }
@@ -1411,7 +1411,7 @@ boolean telekinesis;
             return 1; /* lift regardless of current situation */
         /* if we reach here, we're out of slots and already have at least
            one of these, so treat this one more like a normal item */
-        You("are carrying too much stuff to pick up %s %s.",
+        You("携带的东西太多了，无法捡起 %s %s。",
             (obj->quan == 1L) ? "another" : "more", simpleonames(obj));
         return -1;
     }
@@ -1428,7 +1428,7 @@ boolean telekinesis;
            we aren't limited by the 52 item limit for it, but caller and
            "grandcaller" aren't prepared to skip stuff and then pickup
            just gold, so the best we can do here is vary the message */
-        Your("knapsack cannot accommodate any more items%s.",
+        Your("背包再也装不下更多物品%s。",
              /* floor follows by nexthere, otherwise container so by nobj */
              nxtobj(obj, GOLD_PIECE, (boolean) (obj->where == OBJ_FLOOR))
                  ? " (except gold)" : "");
@@ -1613,17 +1613,17 @@ encumber_msg()
     if (oldcap < newcap) {
         switch (newcap) {
         case 1:
-            Your("movements are slowed slightly because of your load.");
+            Your("由于负重，你的移动稍微变慢了。");
             break;
         case 2:
-            You("rebalance your load.  Movement is difficult.");
+            You("重新平衡负重。移动变得困难。");
             break;
         case 3:
-            You("%s under your heavy load.  Movement is very hard.",
+            You("在重压下%s。移动变得非常困难。",
                 stagger(youmonst.data, "stagger"));
             break;
         default:
-            You("%s move a handspan with this load!",
+            You("负重这么大，%s 移动寸步都难！",
                 newcap == 4 ? "can barely" : "can't even");
             break;
         }
@@ -1631,16 +1631,16 @@ encumber_msg()
     } else if (oldcap > newcap) {
         switch (newcap) {
         case 0:
-            Your("movements are now unencumbered.");
+            Your("移动不再受负重影响。");
             break;
         case 1:
-            Your("movements are only slowed slightly by your load.");
+            Your("负重只是稍微减慢了你的移动。");
             break;
         case 2:
-            You("rebalance your load.  Movement is still difficult.");
+            You("重新平衡负重。移动仍然困难。");
             break;
         case 3:
-            You("%s under your load.  Movement is still very hard.",
+            You("在负重下%s。移动仍然非常困难。",
                 stagger(youmonst.data, "stagger"));
             break;
         }
@@ -1687,14 +1687,14 @@ boolean looting; /* loot vs tip */
     } else if ((is_pool(x, y) && (looting || !Underwater)) || is_lava(x, y)) {
         /* at present, can't loot in water even when Underwater;
            can tip underwater, but not when over--or stuck in--lava */
-        You("cannot %s things that are deep in the %s.", verb,
+        You("无法 %s 深藏在 %s 里的东西。", verb,
             hliquid(is_lava(x, y) ? "lava" : "water"));
         return FALSE;
     } else if (nolimbs(youmonst.data)) {
-        pline("Without limbs, you cannot %s anything.", verb);
+        pline("没有肢体，你无法 %s 任何东西。", verb);
         return FALSE;
     } else if (looting && !freehand()) {
-        pline("Without a free %s, you cannot loot anything.",
+        pline("没有空闲的 %s，你无法搜刮任何东西。",
               body_part(HAND));
         return FALSE;
     }
@@ -1728,12 +1728,12 @@ int cindex, ccount; /* index of this container (1..N), number of them (N) */
         return 0;
     if (cobj->olocked) {
         if (ccount < 2)
-            pline("%s locked.",
+            pline("%s 锁着。",
                   cobj->lknown ? "It is" : "Hmmm, it turns out to be");
         else if (cobj->lknown)
-            pline("%s is locked.", The(xname(cobj)));
+            pline("%s 是锁着的。", The(xname(cobj)));
         else
-            pline("Hmmm, %s turns out to be locked.", the(xname(cobj)));
+            pline("嗯，%s 原来是锁着的。", the(xname(cobj)));
         cobj->lknown = 1;
         return 0;
     }
@@ -1742,8 +1742,8 @@ int cindex, ccount; /* index of this container (1..N), number of them (N) */
     if (cobj->otyp == BAG_OF_TRICKS) {
         int tmp;
 
-        You("carefully open %s...", the(xname(cobj)));
-        pline("It develops a huge set of teeth and bites you!");
+        You("小心地打开 %s……", the(xname(cobj)));
+        pline("它长出了一排巨大的牙齿并咬了你！");
         tmp = rnd(10);
         losehp(Maybe_Half_Phys(tmp), "carnivorous bag", KILLED_BY_AN);
         makeknown(BAG_OF_TRICKS);
@@ -1751,7 +1751,7 @@ int cindex, ccount; /* index of this container (1..N), number of them (N) */
         return 1;
     }
 
-    You("%sopen %s...", (!cobj->cknown || !cobj->lknown) ? "carefully " : "",
+    You("%s打开 %s……", (!cobj->cknown || !cobj->lknown) ? "carefully " : "",
         the(xname(cobj)));
     return use_container(cobjp, 0, (boolean) (cindex < ccount));
 }
@@ -1779,14 +1779,14 @@ doloot()
         return 0;
     }
     if (nohands(youmonst.data)) {
-        You("have no hands!"); /* not `body_part(HAND)' */
+        You("没有手！"); /* not `body_part(HAND)' */
         return 0;
     }
     if (Confusion) {
         if (rn2(6) && reverse_loot())
             return 1;
         if (rn2(2)) {
-            pline("Being confused, you find nothing to loot.");
+            pline("由于混乱，你找不到任何东西可搜刮。");
             return 1; /* costs a turn */
         }             /* else fallthrough to normal looting */
     }
@@ -1877,7 +1877,7 @@ doloot()
                 c = 'y';
         }
     } else if (IS_GRAVE(levl[cc.x][cc.y].typ)) {
-        You("need to dig up the grave to effectively loot it...");
+        You("需要挖开坟墓才能有效搜刮……");
     }
 
     /*
@@ -1895,7 +1895,7 @@ doloot()
         } else
             underfoot = FALSE;
         if (u.dz < 0) {
-            You("%s to loot on the %s.", dont_find_anything,
+            You("%s 在 %s 上搜刮。", dont_find_anything,
                 ceiling(cc.x, cc.y));
             timepassed = 1;
             return timepassed;
@@ -1920,16 +1920,16 @@ doloot()
                              prev_inquiry ? "else " : "", mon_nam(mtmp));
                     return timepassed;
                 } else {
-                    You("have to be at a container to loot it.");
+                    You("必须站在容器旁才能搜刮它。");
                 }
             } else {
-                You("%s %sthere to loot.", dont_find_anything,
+                You("%s %s那里可搜刮。", dont_find_anything,
                     (prev_inquiry || prev_loot) ? "else " : "");
                 return timepassed;
             }
         }
     } else if (c != 'y' && c != 'n') {
-        You("%s %s to loot.", dont_find_anything,
+        You("%s %s 可搜刮。", dont_find_anything,
             underfoot ? "here" : "there");
     }
     return timepassed;
@@ -1970,7 +1970,7 @@ reverse_loot()
         dropx(goldob);
         /* the dropped gold might have fallen to lower level */
         if (g_at(x, y))
-            pline("Ok, now there is loot here.");
+            pline("好，现在这里有战利品了。");
     } else {
         /* find original coffers chest if present, otherwise use nearest one */
         otmp = 0;
@@ -1987,7 +1987,7 @@ reverse_loot()
             coffers = otmp;
 
         if (coffers) {
-            verbalize("Thank you for your contribution to reduce the debt.");
+            verbalize("感谢你的贡献以减少债务。");
             freeinv(goldob);
             (void) add_to_container(coffers, goldob);
             coffers->owt = weight(coffers);
@@ -2000,11 +2000,11 @@ reverse_loot()
                    && (mon = makemon(courtmon(), x, y, NO_MM_FLAGS)) != 0) {
             freeinv(goldob);
             add_to_minv(mon, goldob);
-            pline("The exchequer accepts your contribution.");
+            pline("国库接受了你的贡献。");
             if (!rn2(10))
                 levl[x][y].looted = T_LOOTED;
         } else {
-            You("drop %s.", doname(goldob));
+            You("丢掉了 %s。", doname(goldob));
             dropx(goldob);
         }
     }
@@ -2042,7 +2042,7 @@ boolean *prev_loot;
                 return 0;
             }
             if (otmp->cursed) {
-                You("can't.  The saddle seems to be stuck to %s.",
+                You("不行。马鞍似乎卡在 %s 上了。",
                     x_monnam(mtmp, ARTICLE_THE, (char *) 0,
                              SUPPRESS_SADDLE, FALSE));
                 /* the attempt costs you time */
@@ -2136,18 +2136,18 @@ register struct obj *obj;
         impossible("<in> no current_container?");
         return 0;
     } else if (obj == uball || obj == uchain) {
-        You("must be kidding.");
+        You("一定是在开玩笑。");
         return 0;
     } else if (obj == current_container) {
-        pline("That would be an interesting topological exercise.");
+        pline("那会是一个有趣的拓扑学练习。");
         return 0;
     } else if (obj->owornmask & (W_ARMOR | W_ACCESSORY)) {
-        Norep("You cannot %s %s you are wearing.",
+        Norep("你无法 %s 你正穿着的 %s。",
               Icebox ? "refrigerate" : "stash", something);
         return 0;
     } else if ((obj->otyp == LOADSTONE) && obj->cursed) {
         set_bknown(obj, 1);
-        pline_The("stone%s won't leave your person.", plur(obj->quan));
+        pline_The("石头%s 不愿离开你的身体。", plur(obj->quan));
         return 0;
     } else if (obj->otyp == AMULET_OF_YENDOR
                || obj->otyp == CANDELABRUM_OF_INVOCATION
@@ -2157,10 +2157,10 @@ register struct obj *obj;
          * steal them.  It also becomes a pain to check to see if someone
          * has the Amulet.  Ditto for the Candelabrum, the Bell and the Book.
          */
-        pline("%s cannot be confined in such trappings.", The(xname(obj)));
+        pline("%s 无法被这样的束缚装下。", The(xname(obj)));
         return 0;
     } else if (obj->otyp == LEASH && obj->leashmon != 0) {
-        pline("%s attached to your pet.", Tobjnam(obj, "are"));
+        pline("%s 系在你的宠物身上。", Tobjnam(obj, "are"));
         return 0;
     } else if (obj == uwep) {
         if (welded(obj)) {
@@ -2193,7 +2193,7 @@ register struct obj *obj;
          *  of evaluation of the parameters is undefined.
          */
         Strcpy(buf, the(xname(obj)));
-        You("cannot fit %s into %s.", buf, the(xname(current_container)));
+        You("无法将 %s 放入 %s。", buf, the(xname(current_container)));
         return 0;
     }
 
@@ -2228,7 +2228,7 @@ register struct obj *obj;
         }
     } else if (Is_mbag(current_container) && mbag_explodes(obj, 0)) {
         /* explicitly mention what item is triggering the explosion */
-        pline("As you put %s inside, you are blasted by a magical explosion!",
+        pline("当你把 %s 放进去时，你被魔法爆炸击中了！",
               doname(obj));
         /* did not actually insert obj yet */
         if (was_unpaid)
@@ -2261,7 +2261,7 @@ register struct obj *obj;
 
     if (current_container) {
         Strcpy(buf, the(xname(current_container)));
-        You("put %s into %s.", doname(obj), buf);
+        You("把 %s 放入了 %s。", doname(obj), buf);
 
         /* gold in container always needs to be added to credit */
         if (floor_container && obj->oclass == COIN_CLASS)
@@ -2371,9 +2371,9 @@ struct obj *item;
     long loss = 0L;
 
     if (item->dknown)
-        pline("%s %s vanished!", Doname2(item), otense(item, "have"));
+        pline("%s %s 消失了！", Doname2(item), otense(item, "have"));
     else
-        You("%s %s disappear!", Blind ? "notice" : "see", doname(item));
+        You("%s %s 消失了！", Blind ? "notice" : "see", doname(item));
 
     if (*u.ushops && (shkp = shop_keeper(*u.ushops)) != 0) {
         if (held ? (boolean) item->unpaid : costly_spot(u.ux, u.uy))
@@ -2415,10 +2415,10 @@ boolean makecat, givemsg;
             set_malign(livecat);
             if (givemsg) {
                 if (!canspotmon(livecat))
-                    You("think %s brushed your %s.", something,
+                    You("觉得 %s 擦过了你的 %s。", something,
                         body_part(FOOT));
                 else
-                    pline("%s inside the box is still alive!",
+                    pline("%s 在箱子里还活着！",
                           Monnam(livecat));
             }
             (void) christen_monst(livecat, sc);
@@ -2440,7 +2440,7 @@ boolean makecat, givemsg;
             deadcat = oname(deadcat, sc);
         }
         if (givemsg)
-            pline_The("%s inside the box is dead!",
+            pline_The("%s 在箱子里死了！",
                       Hallucination ? rndmonnam((char *) 0) : "housecat");
     }
     nhUse(deadcat);
@@ -2496,10 +2496,10 @@ boolean
 u_handsy()
 {
     if (nohands(youmonst.data)) {
-        You("have no hands!"); /* not `body_part(HAND)' */
+        You("没有手！"); /* not `body_part(HAND)' */
         return FALSE;
     } else if (!freehand()) {
-        You("have no free %s.", body_part(HAND));
+        You("没有空闲的 %s。", body_part(HAND));
         return FALSE;
     }
     return TRUE;
@@ -2532,13 +2532,13 @@ boolean more_containers; /* True iff #loot multiple and this isn't last one */
             update_inventory();
     }
     if (obj->olocked) {
-        pline("%s locked.", Tobjnam(obj, "are"));
+        pline("%s 锁着。", Tobjnam(obj, "are"));
         if (held)
-            You("must put it down to unlock.");
+            You("必须把它放下才能解锁。");
         return 0;
     } else if (obj->otrapped) {
         if (held)
-            You("open %s...", the(xname(obj)));
+            You("打开 %s……", the(xname(obj)));
         (void) chest_trap(obj, HAND, FALSE);
         /* even if the trap fails, you've used up this turn */
         if (multi >= 0) { /* in case we didn't become paralyzed */
@@ -2568,7 +2568,7 @@ boolean more_containers; /* True iff #loot multiple and this isn't last one */
     if (cursed_mbag
         && (loss = boh_loss(current_container, held)) != 0) {
         used = 1;
-        You("owe %ld %s for lost merchandise.", loss, currency(loss));
+        You("欠 %ld %s 的损坏商品赔偿。", loss, currency(loss));
         current_container->owt = weight(current_container);
     }
     inokay = (invent != 0
@@ -2683,7 +2683,7 @@ boolean more_containers; /* True iff #loot multiple and this isn't last one */
 
     if ((loot_in || stash_one)
         && (!invent || (invent == current_container && !invent->nobj))) {
-        You("don't have anything%s to %s.", invent ? " else" : "",
+        You("没有什么%s可 %s。", invent ? " else" : "",
             stash_one ? "stash" : "put in");
         loot_in = stash_one = FALSE;
     }
@@ -3091,7 +3091,7 @@ dotip()
         else if (is_lava(u.ux, u.uy))
             Sprintf(buf, " and immediately %s away",
                     vtense(spillage, "burn"));
-        pline("Some %s %s onto the %s%s.", spillage,
+        pline("一些 %s %s 到了 %s%s 上。", spillage,
               vtense(spillage, "spill"), surface(u.ux, u.uy), buf);
         /* shop usage message comes after the spill message */
         if (cobj->otyp == CAN_OF_GREASE && cobj->spe > 0) {
@@ -3102,9 +3102,9 @@ dotip()
     }
     /* anything not covered yet */
     if (cobj->oclass == POTION_CLASS) /* can't pour potions... */
-        pline_The("%s %s securely sealed.", xname(cobj), otense(cobj, "are"));
+        pline_The("%s %s 被牢牢封住了。", xname(cobj), otense(cobj, "are"));
     else if (cobj->otyp == STATUE)
-        pline("Nothing interesting happens.");
+        pline("没什么有趣的事发生。");
     else
         pline1(nothing_happens);
     return 0;
@@ -3146,7 +3146,7 @@ struct obj *box; /* or bag */
             update_inventory(); /* jumping the gun slightly; hope that's ok */
     }
     if (box->olocked) {
-        pline("It's locked.");
+        pline("它锁着。");
     } else if (box->otrapped) {
         /* we're not reaching inside but we're still handling it... */
         (void) chest_trap(box, HAND, FALSE);
@@ -3189,13 +3189,13 @@ struct obj *box; /* or bag */
         observe_quantum_cat(box, TRUE, TRUE);
         if (!Has_contents(box)) /* evidently a live cat came out */
             /* container type of "large box" is inferred */
-            pline("%sbox is now empty.", Shk_Your(yourbuf, box));
+            pline("%s箱子现在是空的。", Shk_Your(yourbuf, box));
         else /* holds cat corpse */
             empty_it = TRUE;
         box->cknown = 1;
     } else if (!Has_contents(box)) {
         box->cknown = 1;
-        pline("It's empty.");
+        pline("它是空的。");
     } else {
         empty_it = TRUE;
     }
@@ -3217,7 +3217,7 @@ struct obj *box; /* or bag */
          * If any other messages intervene between objects, we revert to
          * "ObjK drops to the floor.", "ObjL drops to the floor.", &c.
          */
-        pline("%s out%c",
+        pline("%s 出来了%c",
               box->cobj->nobj ? "Objects spill" : "An object spills",
               terse ? ':' : '.');
         for (otmp = box->cobj; otmp; otmp = nobj) {
@@ -3246,7 +3246,7 @@ struct obj *box; /* or bag */
                 if (altarizing) {
                     doaltarobj(otmp);
                 } else if (!terse) {
-                    pline("%s %s to the %s.", Doname2(otmp),
+                    pline("%s %s 到了 %s。", Doname2(otmp),
                           otense(otmp, "drop"), surface(ox, oy));
                 } else {
                     pline("%s%c", doname(otmp), nobj ? ',' : '.');
@@ -3260,7 +3260,7 @@ struct obj *box; /* or bag */
                 iflags.suppress_price--; /* reset */
         }
         if (loss) /* magic bag lost some shop goods */
-            You("owe %ld %s for lost merchandise.", loss, currency(loss));
+            You("欠 %ld %s 的损坏商品赔偿。", loss, currency(loss));
         box->owt = weight(box); /* mbag_item_gone() doesn't update this */
         if (held)
             (void) encumber_msg();

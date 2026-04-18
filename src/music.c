@@ -130,9 +130,9 @@ int distance;
             newsym(mtmp->mx, mtmp->my);
             if (canseemon(mtmp)) {
                 if (!could_see_mon)
-                    You("notice %s, swaying with the music.", a_monnam(mtmp));
+                    You("注意到%s随着音乐摇晃。", a_monnam(mtmp));
                 else
-                    pline("%s freezes, then sways with the music%s.",
+                    pline("%s僵住了，然后随着音乐摇晃%s。",
                           Monnam(mtmp),
                           was_peaceful ? "" : ", and now seems quieter");
             }
@@ -161,7 +161,7 @@ int distance;
             mtmp->mstrategy &= ~STRAT_WAITMASK;
             if (canseemon(mtmp))
                 pline(
-                    "%s listens cheerfully to the music, then seems quieter.",
+                    "%s开心地听着音乐，然后似乎安静了下来。",
                       Monnam(mtmp));
         }
     }
@@ -186,9 +186,9 @@ struct monst *bugler; /* monster that played instrument */
             mtmp->mcanmove = 1;
             mtmp->mstrategy &= ~STRAT_WAITMASK;
             if (canseemon(mtmp))
-                pline("%s is now ready for battle!", Monnam(mtmp));
+                pline("%s现在已经准备好战斗了！", Monnam(mtmp));
             else if (!Deaf)
-                Norep("%s the rattle of battle gear being readied.",
+                Norep("%s战斗装备准备好的咯啪声。",
                       "You hear");  /* Deaf-aware */
         } else if ((distm = ((bugler == &youmonst)
                                  ? distu(mtmp->mx, mtmp->my)
@@ -266,12 +266,12 @@ int force;
                 if (mtmp->mundetected && is_hider(mtmp->data)) {
                     mtmp->mundetected = 0;
                     if (cansee(x, y))
-                        pline("%s is shaken loose from the ceiling!",
+                        pline("%s从天花板上震落下来了！",
                               Amonnam(mtmp));
                     else
                         You_hear("a thumping sound.");
                     if (x == u.ux && y == u.uy)
-                        You("easily dodge the falling %s.", mon_nam(mtmp));
+                        You("轻松躲开了掉落的%s。", mon_nam(mtmp));
                     newsym(x, y);
                 }
             }
@@ -279,26 +279,26 @@ int force;
                 switch (levl[x][y].typ) {
                 case FOUNTAIN: /* Make the fountain disappear */
                     if (cansee(x, y))
-                        pline_The("fountain falls into a chasm.");
+                        pline_The("喷泉掉进了裂缝。");
                     goto do_pit;
                 case SINK:
                     if (cansee(x, y))
-                        pline_The("kitchen sink falls into a chasm.");
+                        pline_The("水槽掉进了裂缝。");
                     goto do_pit;
                 case ALTAR:
                     if (Is_astralevel(&u.uz) || Is_sanctum(&u.uz))
                         break;
 
                     if (cansee(x, y))
-                        pline_The("altar falls into a chasm.");
+                        pline_The("祭坛掉进了裂缝。");
                     goto do_pit;
                 case GRAVE:
                     if (cansee(x, y))
-                        pline_The("headstone topples into a chasm.");
+                        pline_The("墓碑倒进了裂缝。");
                     goto do_pit;
                 case THRONE:
                     if (cansee(x, y))
-                        pline_The("throne falls into a chasm.");
+                        pline_The("王座掉进了裂缝。");
                     /*FALLTHRU*/
                 case ROOM:
                 case CORR: /* Try to make a pit */
@@ -329,7 +329,7 @@ int force;
 
                     if ((otmp = sobj_at(BOULDER, x, y)) != 0) {
                         if (cansee(x, y))
-                            pline("KADOOM!  The boulder falls into a chasm%s!",
+                            pline("咚！巨石掉进了裂缝%s！",
                                   (x == u.ux && y == u.uy) ? " below you"
                                                            : "");
                         if (mtmp)
@@ -349,7 +349,7 @@ int force;
                             mtmp->mtrapped = 1;
                             if (!m_already_trapped) { /* suppress messages */
                                 if (cansee(x, y))
-                                    pline("%s falls into a chasm!",
+                                    pline("%s掉进了裂缝！",
                                           Monnam(mtmp));
                                 else if (humanoid(mtmp->data))
                                     You_hear("a scream!");
@@ -361,9 +361,9 @@ int force;
                                 mtmp->mhp -= rnd(m_already_trapped ? 4 : 6);
                                 if (DEADMONSTER(mtmp)) {
                                     if (!cansee(x, y)) {
-                                        pline("It is destroyed!");
+                                        pline("它被毁了！");
                                     } else {
-                                        You("destroy %s!",
+                                        You("毁了%s！",
                                             mtmp->mtame
                                               ? x_monnam(mtmp, ARTICLE_THE,
                                                          "poor",
@@ -385,20 +385,20 @@ int force;
                                things this way, entering the new pit below
                                will override current trap anyway, but too
                                late to get Lev and Fly handling. */
-                            Your("chain breaks!");
+                            Your("链子断了！");
                             reset_utrap(TRUE);
                         }
                         if (Levitation || Flying
                             || is_clinger(youmonst.data)) {
                             if (!tu_pit) { /* no pit here previously */
-                                pline("A chasm opens up under you!");
-                                You("don't fall in!");
+                                pline("一道裂缝在你脚下张开了！");
+                                You("没有掉进去！");
                             }
                         } else if (!tu_pit || !u.utrap
                                    || (u.utrap && u.utraptype != TT_PIT)) {
                             /* no pit here previously, or you were
                                not in it even if there was */
-                            You("fall into a chasm!");
+                            You("掉进了裂缝！");
                             set_utrap(rn1(6, 2), TT_PIT);
                             losehp(Maybe_Half_Phys(rnd(6)),
                                    "fell into a chasm", NO_KILLER_PREFIX);
@@ -409,7 +409,7 @@ int force;
                                  || (!rnl(Role_if(PM_ARCHEOLOGIST) ? 3 : 9))
                                  || ((ACURR(A_DEX) > 7) && rn2(5)));
 
-                            You("are jostled around violently!");
+                            You("被猛烈地挤来挤去！");
                             set_utrap(rn1(6, 2), TT_PIT);
                             losehp(Maybe_Half_Phys(rnd(keepfooting ? 2 : 4)),
                                    "hurt in a chasm", NO_KILLER_PREFIX);
@@ -429,7 +429,7 @@ int force;
                     if (levl[x][y].doormask == D_NODOOR)
                         goto do_pit;
                     if (cansee(x, y))
-                        pline_The("door collapses.");
+                        pline_The("门倒塌了。");
                     if (*in_rooms(x, y, SHOPBASE))
                         add_damage(x, y, 0L);
                     levl[x][y].doormask = D_NODOOR;
@@ -530,22 +530,22 @@ struct obj *instr;
        now use a different verb here */
     switch (mode) {
     case PLAY_NORMAL:
-        You("start playing %s.", yname(instr));
+        You("开始演奏%s。", yname(instr));
         break;
     case PLAY_STUNNED:
         if (!Deaf)
-            You("radiate an obnoxious droning sound.");
+            You("发出了令人讨厌的嗡嗡声。");
         else
-            You_feel("a monotonous vibration.");
+            You_feel("一阵单调的振动。");
         break;
     case PLAY_CONFUSED:
         if (!Deaf)
-            You("generate a raucous noise.");
+            You("发出了一阵嘲杂的噪音。");
         else
-            You_feel("a jarring vibration.");
+            You_feel("一阵刺耳的振动。");
         break;
     case PLAY_HALLU:
-        You("disseminate a kaleidoscopic display of floating butterflies.");
+        You("散布出一片五彩斑斓飘舞的蝴蝶。");
         break;
     /* TODO? give some or all of these combinations their own feedback;
        hallucination ones should reference senses other than hearing... */
@@ -554,7 +554,7 @@ struct obj *instr;
     case PLAY_CONFUSED | PLAY_HALLU:
     case PLAY_STUNNED | PLAY_CONFUSED | PLAY_HALLU:
     default:
-        pline("What you perform is quite far from music...");
+        pline("你演奏的东西离音乐相当遗远……");
         break;
     }
 #undef PLAY_NORMAL
@@ -603,17 +603,17 @@ struct obj *instr;
         break;
     case TOOLED_HORN: /* Awaken or scare monsters */
         if (!Deaf)
-            You("produce a frightful, grave sound.");
+            You("发出了一阵可怕、沉重的声音。");
         else
-            You("blow into the horn.");
+            You("吹响了号角。");
         awaken_monsters(u.ulevel * 30);
         exercise(A_WIS, FALSE);
         break;
     case BUGLE: /* Awaken & attract soldiers */
         if (!Deaf)
-            You("extract a loud noise from %s.", yname(instr));
+            You("从%s中发出了巨响。", yname(instr));
         else
-            You("blow into the bugle.");
+            You("吹响了军号。");
         awaken_soldiers(&youmonst);
         exercise(A_WIS, FALSE);
         break;
@@ -623,7 +623,7 @@ struct obj *instr;
         if (!Deaf)
             pline("%s very attractive music.", Tobjnam(instr, "produce"));
         else
-            You_feel("very soothing vibrations.");
+            You_feel("非常舒缓的振动。");
         charm_monsters((u.ulevel - 1) / 3 + 1);
         exercise(A_DEX, TRUE);
         break;
@@ -633,7 +633,7 @@ struct obj *instr;
             pline("%s %s.", Yname2(instr),
                   do_spec ? "produces a lilting melody" : "twangs");
         else
-            You_feel("soothing vibrations.");
+            You_feel("舒缓的振动。");
         if (do_spec)
             calm_nymphs(u.ulevel * 3);
         exercise(A_DEX, TRUE);
@@ -645,8 +645,8 @@ struct obj *instr;
            mundane is flagged */
         consume_obj_charge(instr, TRUE);
 
-        You("produce a heavy, thunderous rolling!");
-        pline_The("entire %s is shaking around you!", generic_lvl_desc());
+        You("发出了沉重的雷鸣声！");
+        pline_The("整个%s在你周围震动！", generic_lvl_desc());
         do_earthquake((u.ulevel - 1) / 3 + 1);
         /* shake up monsters in a much larger radius... */
         awaken_monsters(ROWNO * COLNO);
@@ -655,10 +655,10 @@ struct obj *instr;
     case LEATHER_DRUM: /* Awaken monsters */
         if (!mundane) {
             if (!Deaf) {
-                You("beat a deafening row!");
+                You("敲出了震耳欲聋的噪音！");
                 incr_itimeout(&HDeaf, rn1(20, 30));
             } else {
-                You("pound on the drum.");
+                You("猛击鼓面。");
             }
             exercise(A_WIS, FALSE);
         } else
@@ -694,7 +694,7 @@ struct obj *instr;
                 || instr->otyp == TOOLED_HORN || instr->otyp == FROST_HORN
                 || instr->otyp == FIRE_HORN || instr->otyp == BUGLE)
                && !can_blow(&youmonst)) {
-        You("are incapable of playing %s.", the(distant_name(instr, xname)));
+        You("无法演奏%s。", the(distant_name(instr, xname)));
         return 0;
     }
     if (instr->otyp != LEATHER_DRUM && instr->otyp != DRUM_OF_EARTHQUAKE

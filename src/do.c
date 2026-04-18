@@ -80,10 +80,10 @@ boolean pushing;
                 Strcpy(whobuf, "you");
                 if (u.usteed)
                     Strcpy(whobuf, y_monnam(u.usteed));
-                pline("%s %s %s into the %s.", upstart(whobuf),
+                pline("%s %s %s 进入了 %s。", upstart(whobuf),
                       vtense(whobuf, "push"), the(xname(otmp)), what);
                 if (flags.verbose && !Blind)
-                    pline("Now you can cross it!");
+                    pline("现在你可以穿过它了！");
                 /* no splashing in this case */
             }
         }
@@ -102,10 +102,10 @@ boolean pushing;
                 u.uinwater = 0;
                 docrt();
                 vision_full_recalc = 1;
-                You("find yourself on dry land again!");
+                You("发现自己又回到了陆地上！");
             } else if (lava && distu(rx, ry) <= 2) {
                 int dmg;
-                You("are hit by molten %s%c",
+                You("被熔化的 %s 击中了%c",
                     hliquid("lava"), Fire_resistance ? '.' : '!');
                 burn_away_slime();
                 dmg = d((Fire_resistance ? 1 : 3), 6);
@@ -113,7 +113,7 @@ boolean pushing;
                        "molten lava", KILLED_BY);
             } else if (!fills_up && flags.verbose
                        && (pushing ? !Blind : cansee(rx, ry)))
-                pline("It sinks without a trace!");
+                pline("它沉下去，消失得无影无踪！");
         }
 
         /* boulder is now gone */
@@ -157,7 +157,7 @@ const char *verb;
         if (((mtmp = m_at(x, y)) && mtmp->mtrapped)
             || (u.utrap && u.ux == x && u.uy == y)) {
             if (*verb && (cansee(x, y) || distu(x, y) == 0))
-                pline("%s boulder %s into the pit%s.",
+                pline("%s 巨石 %s 掉进了坑里%s。",
                       Blind ? "A" : "The",
                       vtense((const char *) 0, verb),
                       mtmp ? "" : " with you");
@@ -179,7 +179,7 @@ const char *verb;
                         mtmp->mhp -= damage;
                         if (DEADMONSTER(mtmp)) {
                             if (canspotmon(mtmp))
-                                pline("%s is %s!", Monnam(mtmp),
+                                pline("%s 是 %s！", Monnam(mtmp),
                                       (nonliving(mtmp->data)
                                        || is_vampshifter(mtmp))
                                       ? "destroyed" : "killed");
@@ -205,7 +205,7 @@ const char *verb;
             if (Blind && (x == u.ux) && (y == u.uy)) {
                 You_hear("a CRASH! beneath you.");
             } else if (!Blind && cansee(x, y)) {
-                pline_The("boulder %s%s.",
+                pline_The("巨石 %s%s。",
                           (ttyp == TRAPDOOR && !tseen)
                               ? "triggers and " : "",
                           (ttyp == TRAPDOOR)
@@ -236,9 +236,9 @@ const char *verb;
             && ((x == u.ux) && (y == u.uy))) {
             if (!Underwater) {
                 if (weight(obj) > 9) {
-                    pline("Splash!");
+                    pline("扑通！");
                 } else if (Levitation || Flying) {
-                    pline("Plop!");
+                    pline("啪嗒！");
                 }
             }
             map_background(x, y, 0);
@@ -250,7 +250,7 @@ const char *verb;
         if (Blind && !Deaf)
             You_hear("%s tumble downwards.", the(xname(obj)));
         else
-            pline("%s %s into %s %s.", The(xname(obj)),
+            pline("%s %s 进入了 %s %s。", The(xname(obj)),
                   otense(obj, "tumble"), the_your[t->madeby_u],
                   is_pit(t->ttyp) ? "pit" : "hole");
     } else if (obj->globby) {
@@ -289,7 +289,7 @@ register struct obj *obj;
         if (!Hallucination)
             obj->bknown = 1; /* ok to bypass set_bknown() */
     } else {
-        pline("%s %s on the altar.", Doname2(obj), otense(obj, "land"));
+        pline("%s %s 落在了祭坛上。", Doname2(obj), otense(obj, "land"));
         if (obj->oclass != COIN_CLASS)
             obj->bknown = 1; /* ok to bypass set_bknown() */
     }
@@ -354,9 +354,9 @@ polymorph_sink()
     /* give message even if blind; we know we're not levitating,
        so can feel the outcome even if we can't directly see it */
     if (levl[u.ux][u.uy].typ != ROOM)
-        pline_The("sink transforms into %s!", an(defsyms[sym].explanation));
+        pline_The("水槽变成了 %s！", an(defsyms[sym].explanation));
     else
-        pline_The("sink vanishes.");
+        pline_The("水槽消失了。");
     newsym(u.ux, u.uy);
 }
 
@@ -401,37 +401,37 @@ register struct obj *obj;
     boolean ideed = TRUE;
     boolean nosink = FALSE;
 
-    You("drop %s down the drain.", doname(obj));
+    You("把 %s 掉进了下水道。", doname(obj));
     obj->in_use = TRUE;  /* block free identification via interrupt */
     switch (obj->otyp) { /* effects that can be noticed without eyes */
     case RIN_SEARCHING:
-        You("thought %s got lost in the sink, but there it is!", yname(obj));
+        You("以为 %s 在水槽里丢了，但它还在那里！", yname(obj));
         goto giveback;
     case RIN_SLOW_DIGESTION:
-        pline_The("ring is regurgitated!");
+        pline_The("戒指被吐了出来！");
  giveback:
         obj->in_use = FALSE;
         dropx(obj);
         trycall(obj);
         return;
     case RIN_LEVITATION:
-        pline_The("sink quivers upward for a moment.");
+        pline_The("水槽向上颤动了一会儿。");
         break;
     case RIN_POISON_RESISTANCE:
-        You("smell rotten %s.", makeplural(fruitname(FALSE)));
+        You("闻到了腐烂的 %s 的气味。", makeplural(fruitname(FALSE)));
         break;
     case RIN_AGGRAVATE_MONSTER:
-        pline("Several %s buzz angrily around the sink.",
+        pline("几只 %s 愤怒地在水槽周围嗡嗡作响。",
               Hallucination ? makeplural(rndmonnam(NULL)) : "flies");
         break;
     case RIN_SHOCK_RESISTANCE:
-        pline("Static electricity surrounds the sink.");
+        pline("静电包围了水槽。");
         break;
     case RIN_CONFLICT:
         You_hear("loud noises coming from the drain.");
         break;
     case RIN_SUSTAIN_ABILITY: /* KMH */
-        pline_The("%s flow seems fixed.", hliquid("water"));
+        pline_The("%s 的水流似乎修好了。", hliquid("water"));
         break;
     case RIN_GAIN_STRENGTH:
         pline_The("%s flow seems %ser now.",
@@ -459,7 +459,7 @@ register struct obj *obj;
             if (otmp != uball && otmp != uchain
                 && !obj_resists(otmp, 1, 99)) {
                 if (!Blind) {
-                    pline("Suddenly, %s %s from the sink!", doname(otmp),
+                    pline("突然，%s %s 从水槽里出来了！", doname(otmp),
                           otense(otmp, "vanish"));
                     ideed = TRUE;
                 }
@@ -469,13 +469,13 @@ register struct obj *obj;
         break;
     case MEAT_RING:
         /* Not the same as aggravate monster; besides, it's obvious. */
-        pline("Several flies buzz around the sink.");
+        pline("几只苍蝇在水槽周围嗡嗡飞。");
         break;
     case RIN_TELEPORTATION:
         nosink = teleport_sink();
         /* give message even if blind; we know we're not levitating,
            so can feel the outcome even if we can't directly see it */
-        pline_The("sink %svanishes.", nosink ? "" : "momentarily ");
+        pline_The("水槽%s消失了。", nosink ? "" : "momentarily ");
         ideed = FALSE;
         break;
     case RIN_POLYMORPH:
@@ -492,13 +492,13 @@ register struct obj *obj;
         ideed = TRUE;
         switch (obj->otyp) { /* effects that need eyes */
         case RIN_ADORNMENT:
-            pline_The("faucets flash brightly for a moment.");
+            pline_The("水龙头闪亮了一会儿。");
             break;
         case RIN_REGENERATION:
-            pline_The("sink looks as good as new.");
+            pline_The("水槽看起来焕然一新。");
             break;
         case RIN_INVISIBILITY:
-            You("don't see anything happen to the sink.");
+            You("没看到水槽有什么变化。");
             break;
         case RIN_FREE_ACTION:
             You_see("the ring slide right down the drain!");
@@ -508,32 +508,32 @@ register struct obj *obj;
                     Hallucination ? "oxygen molecules" : "air");
             break;
         case RIN_STEALTH:
-            pline_The("sink seems to blend into the floor for a moment.");
+            pline_The("水槽似乎暂时与地板融为一体。");
             break;
         case RIN_FIRE_RESISTANCE:
-            pline_The("hot %s faucet flashes brightly for a moment.",
+            pline_The("热水%s 水龙头闪亮了一会儿。",
                       hliquid("water"));
             break;
         case RIN_COLD_RESISTANCE:
-            pline_The("cold %s faucet flashes brightly for a moment.",
+            pline_The("冷水%s 水龙头闪亮了一会儿。",
                       hliquid("water"));
             break;
         case RIN_PROTECTION_FROM_SHAPE_CHAN:
-            pline_The("sink looks nothing like a fountain.");
+            pline_The("水槽看起来一点也不像喷泉。");
             break;
         case RIN_PROTECTION:
-            pline_The("sink glows %s for a moment.",
+            pline_The("水槽发出 %s 的光芒，持续了一会儿。",
                       hcolor((obj->spe < 0) ? NH_BLACK : NH_SILVER));
             break;
         case RIN_WARNING:
-            pline_The("sink glows %s for a moment.", hcolor(NH_WHITE));
+            pline_The("水槽发出 %s 的光芒，持续了一会儿。", hcolor(NH_WHITE));
             break;
         case RIN_TELEPORT_CONTROL:
-            pline_The("sink looks like it is being beamed aboard somewhere.");
+            pline_The("水槽看起来像是被传送到某个地方去了。");
             break;
         case RIN_POLYMORPH_CONTROL:
             pline_The(
-                  "sink momentarily looks like a regularly erupting geyser.");
+                  "水槽暂时看起来像一个定期喷发的间歇泉。");
             break;
         default:
             break;
@@ -545,7 +545,7 @@ register struct obj *obj;
         You_hear("the ring bouncing down the drainpipe.");
 
     if (!rn2(20) && !nosink) {
-        pline_The("sink backs up, leaving %s.", doname(obj));
+        pline_The("水槽堵塞了，留下了 %s。", doname(obj));
         obj->in_use = FALSE;
         dropx(obj);
     } else if (!rn2(5)) {
@@ -566,7 +566,7 @@ const char *word;
 {
     if (obj->owornmask & (W_ARMOR | W_ACCESSORY)) {
         if (*word)
-            Norep("You cannot %s %s you are wearing.", word, something);
+            Norep("你无法 %s 你正穿着的 %s。", word, something);
         return FALSE;
     }
     if (obj->otyp == LOADSTONE && obj->cursed) {
@@ -577,7 +577,7 @@ const char *word;
                implicitly forced to be 1; replicate its kludge... */
             if (!strcmp(word, "throw") && obj->quan > 1L)
                 obj->corpsenm = 1;
-            pline("For some reason, you cannot %s%s the stone%s!", word,
+            pline("由于某种原因，你无法 %s%s 这块石头%s！", word,
                   obj->corpsenm ? " any of" : "", plur(obj->quan));
         }
         obj->corpsenm = 0; /* reset */
@@ -586,12 +586,12 @@ const char *word;
     }
     if (obj->otyp == LEASH && obj->leashmon != 0) {
         if (*word)
-            pline_The("leash is tied around your %s.", body_part(HAND));
+            pline_The("皮带系在你的 %s 上。", body_part(HAND));
         return FALSE;
     }
     if (obj->owornmask & W_SADDLE) {
         if (*word)
-            You("cannot %s %s you are sitting on.", word, something);
+            You("无法 %s 你正坐在上面的 %s。", word, something);
         return FALSE;
     }
     return TRUE;
@@ -627,7 +627,7 @@ register struct obj *obj;
             /* doname can call s_suffix, reusing its buffer */
             Strcpy(monbuf, s_suffix(mon_nam(u.ustuck)));
             onam_p = is_unpaid(obj) ? yobjnam(obj, (char *) 0) : doname(obj);
-            You("drop %s into %s %s.", onam_p, monbuf,
+            You("把 %s 掉进了 %s %s。", onam_p, monbuf,
                 mbodypart(u.ustuck, STOMACH));
         }
     } else {
@@ -645,7 +645,7 @@ register struct obj *obj;
             if (levhack)
                 ELevitation = W_ART; /* other than W_ARTI */
             if (flags.verbose)
-                You("drop %s.", doname(obj));
+                You("丢掉了 %s。", doname(obj));
             /* Ensure update when we drop gold objects */
             if (obj->oclass == COIN_CLASS)
                 context.botl = 1;
@@ -656,7 +656,7 @@ register struct obj *obj;
             return 1;
         }
         if (!IS_ALTAR(levl[u.ux][u.uy].typ) && flags.verbose)
-            You("drop %s.", doname(obj));
+            You("丢掉了 %s。", doname(obj));
     }
     dropx(obj);
     return 1;
@@ -800,7 +800,7 @@ doddrop()
     int result = 0;
 
     if (!invent) {
-        You("have nothing to drop.");
+        You("没什么可丢的。");
         return 0;
     }
     add_valid_menu_class(0); /* clear any classes already there */
@@ -971,7 +971,7 @@ dodown()
             if (float_down(I_SPECIAL | TIMEOUT, W_ARTI)) {
                 return 1; /* came down, so moved */
             } else if (!HLevitation && !ELevitation) {
-                Your("latent levitation ceases.");
+                Your("潜在的漂浮能力停止了。");
                 return 1; /* did something, effectively moved */
             }
         }
@@ -990,9 +990,9 @@ dodown()
                     (glyph_to_cmap(levl[u.ux][u.uy].glyph) == S_dnladder);
         }
         if (Is_airlevel(&u.uz))
-            You("are floating in the %s.", surface(u.ux, u.uy));
+            You("正在 %s 上漂浮。", surface(u.ux, u.uy));
         else if (Is_waterlevel(&u.uz))
-            You("are floating in %s.",
+            You("正在 %s 中漂浮。",
                 is_pool(u.ux, u.uy) ? "the water" : "a bubble of air");
         else
             floating_above(stairs_down ? "stairs" : ladder_down
@@ -1004,9 +1004,9 @@ dodown()
     if (Upolyd && ceiling_hider(&mons[u.umonnum]) && u.uundetected) {
         u.uundetected = 0;
         if (Flying) { /* lurker above */
-            You("fly out of hiding.");
+            You("从藏身处飞了出来。");
         } else { /* piercer */
-            You("drop to the %s.", surface(u.ux, u.uy));
+            You("掉到了 %s 上。", surface(u.ux, u.uy));
             if (is_pool_or_lava(u.ux, u.uy)) {
                 pooleffects(FALSE);
             } else {
@@ -1034,24 +1034,24 @@ dodown()
         }
     }
     if (u.ustuck) {
-        You("are %s, and cannot go down.",
+        You("你%s，无法下去。",
             !u.uswallow ? "being held" : is_animal(u.ustuck->data)
                                              ? "swallowed"
                                              : "engulfed");
         return 1;
     }
     if (on_level(&valley_level, &u.uz) && !u.uevent.gehennom_entered) {
-        You("are standing at the gate to Gehennom.");
-        pline("Unspeakable cruelty and harm lurk down there.");
+        You("正站在 Gehennom 的大门前。");
+        pline("下面潜伏着难以言喻的残酷与伤害。");
         if (yn("Are you sure you want to enter?") != 'y')
             return 0;
         else
-            pline("So be it.");
+            pline("就这样吧。");
         u.uevent.gehennom_entered = 1; /* don't ask again */
     }
 
     if (!next_to_u()) {
-        You("are held back by your pet!");
+        You("被你的宠物拖住了！");
         return 0;
     }
 
@@ -1062,7 +1062,7 @@ dodown()
         if (youmonst.data->msize >= MZ_HUGE) {
             char qbuf[QBUFSZ];
 
-            You("don't fit %s easily.", down_or_thru);
+            You("不太容易通过 %s。", down_or_thru);
             Sprintf(qbuf, "Try to squeeze %s?", down_or_thru);
             if (yn(qbuf) == 'y') {
                 if (!rn2(3)) {
@@ -1070,14 +1070,14 @@ dodown()
                     losehp(Maybe_Half_Phys(rnd(4)),
                            "contusion from a small passage", KILLED_BY);
                 } else {
-                    You("were unable to fit %s.", down_or_thru);
+                    You("无法通过 %s。", down_or_thru);
                     return 0;
                 }
             } else {
                 return 0;
             }
         }
-        You("%s %s the %s.", actn, down_or_thru,
+        You("%s %s %s。", actn, down_or_thru,
             trap->ttyp == HOLE ? "hole" : "trap door");
     }
     if (trap && Is_stronghold(&u.uz)) {
@@ -1114,7 +1114,7 @@ doup()
         return 0;
     }
     if (u.ustuck) {
-        You("are %s, and cannot go up.",
+        You("你%s，无法上去。",
             !u.uswallow ? "being held" : is_animal(u.ustuck->data)
                                              ? "swallowed"
                                              : "engulfed");
@@ -1122,7 +1122,7 @@ doup()
     }
     if (near_capacity() > SLT_ENCUMBER) {
         /* No levitation check; inv_weight() already allows for it */
-        Your("load is too heavy to climb the %s.",
+        Your("负重太重，无法爬上 %s。",
              levl[u.ux][u.uy].typ == STAIRS ? "stairs" : "ladder");
         return 1;
     }
@@ -1133,7 +1133,7 @@ doup()
             return 0;
     }
     if (!next_to_u()) {
-        You("are held back by your pet!");
+        You("被你的宠物拖住了！");
         return 0;
     }
     at_ladder = (boolean) (levl[u.ux][u.uy].typ == LADDER);
@@ -1172,8 +1172,8 @@ currentlevel_rewrite()
     if (!savelev(fd, ledger_no(&u.uz), COUNT_SAVE)) {
         (void) nhclose(fd);
         delete_levelfile(ledger_no(&u.uz));
-        pline("NetHack is out of disk space for making levels!");
-        You("can save, quit, or continue playing.");
+        pline("NetHack 创建关卡时磁盘空间不足！");
+        You("可以保存、退出或继续游戏。");
         return -1;
     }
 #endif
@@ -1245,7 +1245,7 @@ struct monst *mtmp;
            here, but it's not impossible and we're prepared to cope
            with the situation, so only say something when debugging */
         if (wizard)
-            pline("(monster in hero's way)");
+            pline("（怪物挡住了英雄的去路）");
         if (!rloc(mtmp, TRUE) || (mtmp = m_at(u.ux, u.uy)) != 0)
             /* no room to move it; send it away, to return later */
             m_into_limbo(mtmp);
@@ -1313,7 +1313,7 @@ boolean at_stairs, falling, portal;
 
             new_ledger = ledger_no(newlevel);
 
-            pline("A mysterious force momentarily surrounds you...");
+            pline("一股神秘的力量暂时包围了你……");
             if (on_level(newlevel, &u.uz)) {
                 (void) safe_teleds(FALSE);
                 (void) next_to_u();
@@ -1327,7 +1327,7 @@ boolean at_stairs, falling, portal;
      * (s)he has been given the go-ahead by the leader.
      */
     if (on_level(&u.uz, &qstart_level) && !newdungeon && !ok_to_quest()) {
-        pline("A mysterious force prevents you from descending.");
+        pline("一股神秘的力量阻止了你向下走。");
         return;
     }
 
@@ -1497,7 +1497,7 @@ boolean at_stairs, falling, portal;
                fly up the stairs; fly up along the ladder */
             great_effort = (Punished && !Levitation);
             if (flags.verbose || great_effort)
-                pline("%s %s up%s the %s.",
+                pline("%s %s 向上 %s %s。",
                       great_effort ? "With great effort, you" : "You",
                       Levitation ? "float" : Flying ? "fly" : "climb",
                       (Flying && at_ladder) ? " along" : "",
@@ -1513,11 +1513,11 @@ boolean at_stairs, falling, portal;
                 ; /* stayed on same level? (no transit effects) */
             } else if (Flying) {
                 if (flags.verbose)
-                    You("fly down %s.",
+                    You("飞下 %s。",
                         at_ladder ? "along the ladder" : "the stairs");
             } else if (near_capacity() > UNENCUMBERED
                        || Punished || Fumbling) {
-                You("fall down the %s.", at_ladder ? "ladder" : "stairs");
+                You("掉下了 %s。", at_ladder ? "ladder" : "stairs");
                 if (Punished) {
                     drag_down();
                     ballrelease(FALSE);
@@ -1533,7 +1533,7 @@ boolean at_stairs, falling, portal;
                 selftouch("Falling, you");
             } else { /* ordinary descent */
                 if (flags.verbose)
-                    You("%s.", at_ladder ? "climb down the ladder"
+                    You("%s。", at_ladder ? "climb down the ladder"
                                          : "descend the stairs");
             }
         }
@@ -1599,14 +1599,14 @@ boolean at_stairs, falling, portal;
     /* Check whether we just entered Gehennom. */
     if (!In_hell(&u.uz0) && Inhell) {
         if (Is_valley(&u.uz)) {
-            You("arrive at the Valley of the Dead...");
-            pline_The("odor of burnt flesh and decay pervades the air.");
+            You("抵达了死亡之谷……");
+            pline_The("烧焦的肉和腐烂的气味弥漫在空气中。");
 #ifdef MICRO
             display_nhwindow(WIN_MESSAGE, FALSE);
 #endif
             You_hear("groans and moans everywhere.");
         } else
-            pline("It is hot here.  You smell smoke...");
+            pline("这里很热。你闻到了烟味……");
         u.uachieve.enter_gehennom = 1;
     }
     /* in case we've managed to bypass the Valley's stairway down */
@@ -1650,12 +1650,12 @@ boolean at_stairs, falling, portal;
         onquest(); /* might be reaching locate|goal level */
     } else if (In_V_tower(&u.uz)) {
         if (newdungeon && In_hell(&u.uz0))
-            pline_The("heat and smoke are gone.");
+            pline_The("热气和烟消失了。");
     } else if (Is_knox(&u.uz)) {
         /* alarm stops working once Croesus has died */
         if (new || !mvitals[PM_CROESUS].died) {
-            You("have penetrated a high security area!");
-            pline("An alarm sounds!");
+            You("闯入了一个高度警戒区域！");
+            pline("警报响了！");
             for (mtmp = fmon; mtmp; mtmp = mtmp->nmon) {
                 if (DEADMONSTER(mtmp))
                     continue;
@@ -1664,7 +1664,7 @@ boolean at_stairs, falling, portal;
         }
     } else {
         if (new && Is_rogue_level(&u.uz))
-            You("enter what seems to be an older, more primitive world.");
+            You("进入了一个似乎更古老、更原始的世界。");
         /* main dungeon message from your quest leader */
         if (!In_quest(&u.uz0) && at_dgn_entrance("The Quest")
             && !(u.uevent.qcompleted || u.uevent.qexpelled
@@ -1684,7 +1684,7 @@ boolean at_stairs, falling, portal;
 #endif
 
     if ((annotation = get_annotation(&u.uz)) != 0)
-        You("remember this level as %s.", annotation);
+        You("将这个楼层标记为 %s。", annotation);
 
     /* assume this will always return TRUE when changing level */
     (void) in_out_region(u.ux, u.uy);
@@ -1811,14 +1811,14 @@ struct obj *corpse;
         switch (where) {
         case OBJ_INVENT:
             if (is_uwep)
-                pline_The("%s writhes out of your grasp!", cname);
+                pline_The("%s 从你手中挣脱了！", cname);
             else
-                You_feel("squirming in your backpack!");
+                You_feel("背包里有东西在蠕动！");
             break;
 
         case OBJ_FLOOR:
             if (cansee(mtmp->mx, mtmp->my))
-                pline("%s rises from the dead!",
+                pline("%s 从死里复活了！",
                       chewed ? Adjmonnam(mtmp, "bite-covered")
                              : Monnam(mtmp));
             break;
@@ -1826,10 +1826,10 @@ struct obj *corpse;
         case OBJ_MINVENT: /* probably a nymph's */
             if (cansee(mtmp->mx, mtmp->my)) {
                 if (canseemon(mcarry))
-                    pline("Startled, %s drops %s as it revives!",
+                    pline("受惊的 %s 在复活时丢掉了 %s！",
                           mon_nam(mcarry), an(cname));
                 else
-                    pline("%s suddenly appears!",
+                    pline("%s 突然出现！",
                           chewed ? Adjmonnam(mtmp, "bite-covered")
                                  : Monnam(mtmp));
             }
@@ -1839,17 +1839,17 @@ struct obj *corpse;
 
             if (container_where == OBJ_MINVENT && cansee(mtmp->mx, mtmp->my)
                 && mcarry && canseemon(mcarry) && container) {
-                pline("%s writhes out of %s!", Amonnam(mtmp),
+                pline("%s 从 %s 中挣脱了！", Amonnam(mtmp),
                       yname(container));
             } else if (container_where == OBJ_INVENT && container) {
                 Strcpy(sackname, an(xname(container)));
-                pline("%s %s out of %s in your pack!",
+                pline("%s %s 从你背包里的 %s 中出来了！",
                       Blind ? Something : Amonnam(mtmp),
                       locomotion(mtmp->data, "writhes"), sackname);
             } else if (container_where == OBJ_FLOOR && container
                        && cansee(mtmp->mx, mtmp->my)) {
                 Strcpy(sackname, an(xname(container)));
-                pline("%s escapes from %s!", Amonnam(mtmp), sackname);
+                pline("%s 从 %s 中逃了出来！", Amonnam(mtmp), sackname);
             }
             break;
         }
@@ -1884,11 +1884,11 @@ long timeout UNUSED;
 
         if (rloc(mtmp, TRUE)) {
             if (notice_it && !canseemon(mtmp))
-                pline("%s vanishes.", monname);
+                pline("%s 消失了。", monname);
             else if (!notice_it && canseemon(mtmp))
-                pline("%s appears.", Monnam(mtmp)); /* not pre-rloc monname */
+                pline("%s 出现了。", Monnam(mtmp)); /* not pre-rloc monname */
             else if (notice_it && dist2(mtmp->mx, mtmp->my, x, y) > 2)
-                pline("%s teleports.", monname); /* saw it and still see it */
+                pline("%s 传送走了。", monname); /* saw it and still see it */
         }
     }
 
@@ -1903,7 +1903,7 @@ long timeout UNUSED;
                 if (!rn2(3))
                     break;
         } else { /* rot this corpse away */
-            You_feel("%sless hassled.", is_rider(mptr) ? "much " : "");
+            You_feel("%s不再受到纠缠。", is_rider(mptr) ? "much " : "");
             action = ROT_CORPSE;
             when = 250L - (monstermoves - body->age);
             if (when < 1L)
@@ -1931,7 +1931,7 @@ wipeoff(VOID_ARGS)
     else
         Blinded -= 4;
     if (!Blinded) {
-        pline("You've got the glop off.");
+        pline("你把黏液弄掉了。");
         u.ucreamed = 0;
         if (!gulp_blnd_check()) {
             Blinded = 1;
@@ -1939,7 +1939,7 @@ wipeoff(VOID_ARGS)
         }
         return 0;
     } else if (!u.ucreamed) {
-        Your("%s feels clean now.", body_part(FACE));
+        Your("%s 现在感觉很干净。", body_part(FACE));
         return 0;
     }
     return 1; /* still busy */
@@ -1958,7 +1958,7 @@ dowipe()
          */
         return 1;
     }
-    Your("%s is already clean.", body_part(FACE));
+    Your("%s 已经很干净了。", body_part(FACE));
     return 1;
 }
 
@@ -2005,7 +2005,7 @@ int how; /* 0: ordinary, 1: dismounting steed, 2: limbs turn to stone */
                 legs = makeplural(legs);
             /* this used to say "somewhat better" but that was
                misleading since legs are being fully healed */
-            Your("%s %s better.", legs, vtense(legs, "feel"));
+            Your("%s %s 好些了。", legs, vtense(legs, "feel"));
         }
 
         HWounded_legs = EWounded_legs = 0L;

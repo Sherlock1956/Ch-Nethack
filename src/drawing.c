@@ -123,88 +123,88 @@ const struct class_sym def_monsyms[MAXMCLASSES] = {
 
 const struct symdef def_warnsyms[WARNCOUNT] = {
     /* white warning  */
-    { '0', "unknown creature causing you worry",    C(CLR_WHITE) },
+    { '0', "使你担忧的未知生物",    C(CLR_WHITE) },
     /* pink warning   */
-    { '1', "unknown creature causing you concern",  C(CLR_RED) },
+    { '1', "使你关切的未知生物",  C(CLR_RED) },
     /* red warning    */
-    { '2', "unknown creature causing you anxiety",  C(CLR_RED) },
+    { '2', "使你焦虑的未知生物",  C(CLR_RED) },
     /* ruby warning   */
-    { '3', "unknown creature causing you disquiet", C(CLR_RED) },
+    { '3', "使你不安的未知生物", C(CLR_RED) },
     /* purple warning */
-    { '4', "unknown creature causing you alarm",    C(CLR_MAGENTA) },
+    { '4', "使你警觉的未知生物",    C(CLR_MAGENTA) },
     /* black warning  */
-    { '5', "unknown creature causing you dread",    C(CLR_BRIGHT_MAGENTA) },
+    { '5', "使你恐惧的未知生物",    C(CLR_BRIGHT_MAGENTA) },
 };
 
 /*
  *  Default screen symbols with explanations and colors.
  */
 const struct symdef defsyms[MAXPCHARS] = {
-/* 0*/ { ' ', "dark part of a room", C(NO_COLOR) },  /* stone */
-       { '|', "wall", C(CLR_GRAY) },                 /* vwall */
-       { '-', "wall", C(CLR_GRAY) },                 /* hwall */
-       { '-', "wall", C(CLR_GRAY) },                 /* tlcorn */
-       { '-', "wall", C(CLR_GRAY) },                 /* trcorn */
-       { '-', "wall", C(CLR_GRAY) },                 /* blcorn */
-       { '-', "wall", C(CLR_GRAY) },                 /* brcorn */
-       { '-', "wall", C(CLR_GRAY) },                 /* crwall */
-       { '-', "wall", C(CLR_GRAY) },                 /* tuwall */
-       { '-', "wall", C(CLR_GRAY) },                 /* tdwall */
-/*10*/ { '|', "wall", C(CLR_GRAY) },                 /* tlwall */
-       { '|', "wall", C(CLR_GRAY) },                 /* trwall */
-       { '.', "doorway", C(CLR_GRAY) },              /* ndoor */
-       { '-', "open door", C(CLR_BROWN) },           /* vodoor */
-       { '|', "open door", C(CLR_BROWN) },           /* hodoor */
-       { '+', "closed door", C(CLR_BROWN) },         /* vcdoor */
-       { '+', "closed door", C(CLR_BROWN) },         /* hcdoor */
-       { '#', "iron bars", C(HI_METAL) },            /* bars */
-       { '#', "tree", C(CLR_GREEN) },                /* tree */
-       { '.', "floor of a room", C(CLR_GRAY) },      /* room */
-/*20*/ { '.', "dark part of a room", C(CLR_BLACK) }, /* dark room */
-       { '#', "corridor", C(CLR_GRAY) },             /* dark corr */
-       { '#', "lit corridor", C(CLR_GRAY) },   /* lit corr (see mapglyph.c) */
-       { '<', "staircase up", C(CLR_GRAY) },         /* upstair */
-       { '>', "staircase down", C(CLR_GRAY) },       /* dnstair */
-       { '<', "ladder up", C(CLR_BROWN) },           /* upladder */
-       { '>', "ladder down", C(CLR_BROWN) },         /* dnladder */
-       { '_', "altar", C(CLR_GRAY) },                /* altar */
-       { '|', "grave", C(CLR_WHITE) },               /* grave */
-       { '\\', "opulent throne", C(HI_GOLD) },       /* throne */
-/*30*/ { '#', "sink", C(CLR_GRAY) },                 /* sink */
-       { '{', "fountain", C(CLR_BRIGHT_BLUE) },      /* fountain */
-       { '}', "water", C(CLR_BLUE) },                /* pool */
-       { '.', "ice", C(CLR_CYAN) },                  /* ice */
-       { '}', "molten lava", C(CLR_RED) },           /* lava */
-       { '.', "lowered drawbridge", C(CLR_BROWN) },  /* vodbridge */
-       { '.', "lowered drawbridge", C(CLR_BROWN) },  /* hodbridge */
-       { '#', "raised drawbridge", C(CLR_BROWN) },   /* vcdbridge */
-       { '#', "raised drawbridge", C(CLR_BROWN) },   /* hcdbridge */
-       { ' ', "air", C(CLR_CYAN) },                  /* open air */
-/*40*/ { '#', "cloud", C(CLR_GRAY) },                /* [part of] a cloud */
-       { '}', "water", C(CLR_BLUE) },                /* under water */
-       { '^', "arrow trap", C(HI_METAL) },           /* trap */
-       { '^', "dart trap", C(HI_METAL) },            /* trap */
-       { '^', "falling rock trap", C(CLR_GRAY) },    /* trap */
-       { '^', "squeaky board", C(CLR_BROWN) },       /* trap */
-       { '^', "bear trap", C(HI_METAL) },            /* trap */
-       { '^', "land mine", C(CLR_RED) },             /* trap */
-       { '^', "rolling boulder trap", C(CLR_GRAY) }, /* trap */
-       { '^', "sleeping gas trap", C(HI_ZAP) },      /* trap */
-/*50*/ { '^', "rust trap", C(CLR_BLUE) },            /* trap */
-       { '^', "fire trap", C(CLR_ORANGE) },          /* trap */
-       { '^', "pit", C(CLR_BLACK) },                 /* trap */
-       { '^', "spiked pit", C(CLR_BLACK) },          /* trap */
-       { '^', "hole", C(CLR_BROWN) },                /* trap */
-       { '^', "trap door", C(CLR_BROWN) },           /* trap */
-       { '^', "teleportation trap", C(CLR_MAGENTA) },  /* trap */
-       { '^', "level teleporter", C(CLR_MAGENTA) },    /* trap */
-       { '^', "magic portal", C(CLR_BRIGHT_MAGENTA) }, /* trap */
-       { '"', "web", C(CLR_GRAY) },                    /* web */
-/*60*/ { '^', "statue trap", C(CLR_GRAY) },            /* trap */
-       { '^', "magic trap", C(HI_ZAP) },               /* trap */
-       { '^', "anti-magic field", C(HI_ZAP) },         /* trap */
-       { '^', "polymorph trap", C(CLR_BRIGHT_GREEN) }, /* trap */
-       { '~', "vibrating square", C(CLR_MAGENTA) },    /* "trap" */
+/* 0*/ { ' ', "房间的黑暗区域", C(NO_COLOR) },  /* stone */
+       { '|', "墙壁", C(CLR_GRAY) },                 /* vwall */
+       { '-', "墙壁", C(CLR_GRAY) },                 /* hwall */
+       { '-', "墙壁", C(CLR_GRAY) },                 /* tlcorn */
+       { '-', "墙壁", C(CLR_GRAY) },                 /* trcorn */
+       { '-', "墙壁", C(CLR_GRAY) },                 /* blcorn */
+       { '-', "墙壁", C(CLR_GRAY) },                 /* brcorn */
+       { '-', "墙壁", C(CLR_GRAY) },                 /* crwall */
+       { '-', "墙壁", C(CLR_GRAY) },                 /* tuwall */
+       { '-', "墙壁", C(CLR_GRAY) },                 /* tdwall */
+/*10*/ { '|', "墙壁", C(CLR_GRAY) },                 /* tlwall */
+       { '|', "墙壁", C(CLR_GRAY) },                 /* trwall */
+       { '.', "门口", C(CLR_GRAY) },              /* ndoor */
+       { '-', "敞开的门", C(CLR_BROWN) },           /* vodoor */
+       { '|', "敞开的门", C(CLR_BROWN) },           /* hodoor */
+       { '+', "关闭的门", C(CLR_BROWN) },         /* vcdoor */
+       { '+', "关闭的门", C(CLR_BROWN) },         /* hcdoor */
+       { '#', "铁栅栏", C(HI_METAL) },            /* bars */
+       { '#', "树", C(CLR_GREEN) },                /* tree */
+       { '.', "房间地板", C(CLR_GRAY) },      /* room */
+/*20*/ { '.', "房间的黑暗区域", C(CLR_BLACK) }, /* dark room */
+       { '#', "走廊", C(CLR_GRAY) },             /* dark corr */
+       { '#', "明亮的走廊", C(CLR_GRAY) },   /* lit corr (see mapglyph.c) */
+       { '<', "向上楼梯", C(CLR_GRAY) },         /* upstair */
+       { '>', "向下楼梯", C(CLR_GRAY) },       /* dnstair */
+       { '<', "向上梯子", C(CLR_BROWN) },           /* upladder */
+       { '>', "向下梯子", C(CLR_BROWN) },         /* dnladder */
+       { '_', "祭坛", C(CLR_GRAY) },                /* altar */
+       { '|', "坟墓", C(CLR_WHITE) },               /* grave */
+       { '\\', "华丽的王座", C(HI_GOLD) },       /* throne */
+/*30*/ { '#', "水槽", C(CLR_GRAY) },                 /* sink */
+       { '{', "喷泉", C(CLR_BRIGHT_BLUE) },      /* fountain */
+       { '}', "水域", C(CLR_BLUE) },                /* pool */
+       { '.', "冰面", C(CLR_CYAN) },                  /* ice */
+       { '}', "熔岩", C(CLR_RED) },           /* lava */
+       { '.', "放下的吊桥", C(CLR_BROWN) },  /* vodbridge */
+       { '.', "放下的吊桥", C(CLR_BROWN) },  /* hodbridge */
+       { '#', "升起的吊桥", C(CLR_BROWN) },   /* vcdbridge */
+       { '#', "升起的吊桥", C(CLR_BROWN) },   /* hcdbridge */
+       { ' ', "空气", C(CLR_CYAN) },                  /* open air */
+/*40*/ { '#', "云雾", C(CLR_GRAY) },                /* [part of] a cloud */
+       { '}', "水域", C(CLR_BLUE) },                /* under water */
+       { '^', "箭陷阱", C(HI_METAL) },           /* trap */
+       { '^', "飞镖陷阱", C(HI_METAL) },            /* trap */
+       { '^', "落石陷阱", C(CLR_GRAY) },    /* trap */
+       { '^', "吱呀地板", C(CLR_BROWN) },       /* trap */
+       { '^', "捕兽夹", C(HI_METAL) },            /* trap */
+       { '^', "地雷", C(CLR_RED) },             /* trap */
+       { '^', "滚石陷阱", C(CLR_GRAY) }, /* trap */
+       { '^', "催眠瓦斯陷阱", C(HI_ZAP) },      /* trap */
+/*50*/ { '^', "生锈陷阱", C(CLR_BLUE) },            /* trap */
+       { '^', "火焰陷阱", C(CLR_ORANGE) },          /* trap */
+       { '^', "坑", C(CLR_BLACK) },                 /* trap */
+       { '^', "尖刺坑", C(CLR_BLACK) },          /* trap */
+       { '^', "洞", C(CLR_BROWN) },                /* trap */
+       { '^', "陷阱门", C(CLR_BROWN) },           /* trap */
+       { '^', "传送陷阱", C(CLR_MAGENTA) },  /* trap */
+       { '^', "楼层传送器", C(CLR_MAGENTA) },    /* trap */
+       { '^', "魔法传送门", C(CLR_BRIGHT_MAGENTA) }, /* trap */
+       { '"', "蛛网", C(CLR_GRAY) },                    /* web */
+/*60*/ { '^', "雕像陷阱", C(CLR_GRAY) },            /* trap */
+       { '^', "魔法陷阱", C(HI_ZAP) },               /* trap */
+       { '^', "反魔法场", C(HI_ZAP) },         /* trap */
+       { '^', "变形陷阱", C(CLR_BRIGHT_GREEN) }, /* trap */
+       { '~', "振动方块", C(CLR_MAGENTA) },    /* "trap" */
        /* zap colors are changed by mapglyph() to match type of beam */
        { '|', "", C(CLR_GRAY) },                /* vbeam */
        { '-', "", C(CLR_GRAY) },                /* hbeam */
@@ -218,8 +218,8 @@ const struct symdef defsyms[MAXPCHARS] = {
        { '#', "", C(HI_ZAP) },
        { '@', "", C(HI_ZAP) },
        { '*', "", C(HI_ZAP) },
-       { '#', "poison cloud", C(CLR_BRIGHT_GREEN) },   /* part of a cloud */
-       { '?', "valid position", C(CLR_BRIGHT_GREEN) }, /*  target position */
+       { '#', "毒云", C(CLR_BRIGHT_GREEN) },   /* part of a cloud */
+       { '?', "有效位置", C(CLR_BRIGHT_GREEN) }, /*  target position */
        /* swallow colors are changed by mapglyph() to match engulfing monst */
        { '/', "", C(CLR_GREEN) },         /* swallow top left      */
        { '-', "", C(CLR_GREEN) },         /* swallow top center    */

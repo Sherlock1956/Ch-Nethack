@@ -46,10 +46,10 @@ OBJECT:('(',"chest"),$niches[1]
 OBJECT:('(',"chest"),$niches[2]
 OBJECT:('(',"chest"),$niches[3]
 CONTAINER:('(',"chest"),$niches[4] {
-  OBJECT:('(', "wax candle"), quantity:4d2
+  OBJECT:('(',"wax candle"), quantity:4d2
 }
 CONTAINER:('(',"chest"),$niches[5] {
-  OBJECT:('(', "tallow candle"), quantity:4d2
+  OBJECT:('(',"tallow candle"), quantity:4d2
 }
 # We have to protect the tower against outside attacks
 NON_DIGGABLE:(00,00,14,10)

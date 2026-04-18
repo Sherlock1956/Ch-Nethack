@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "zh_translate.h"
 
 /* "an uncursed greased partly eaten guardian naga hatchling [corpse]" */
 #define PREFIX 80 /* (56) */
@@ -110,7 +111,7 @@ register int otyp;
 {
     char *buf = nextobuf();
     struct objclass *ocl = &objects[otyp];
-    const char *actualn = OBJ_NAME(*ocl);
+    const char *actualn = zh_obj_name(OBJ_NAME(*ocl));
     const char *dn = OBJ_DESCR(*ocl);
     const char *un = ocl->oc_uname;
     int nn = ocl->oc_name_known;
@@ -446,7 +447,7 @@ unsigned cxn_flags; /* bitmask of CXN_xxx values */
     register int typ = obj->otyp;
     register struct objclass *ocl = &objects[typ];
     int nn = ocl->oc_name_known, omndx = obj->corpsenm;
-    const char *actualn = OBJ_NAME(*ocl);
+    const char *actualn = zh_obj_name(OBJ_NAME(*ocl));
     const char *dn = OBJ_DESCR(*ocl);
     const char *un = ocl->oc_uname;
     boolean pluralize = (obj->quan != 1L) && !(cxn_flags & CXN_SINGULAR);
@@ -3719,7 +3720,7 @@ struct obj *no_wish;
                 pline("%s%s.", An(tname),
                       (trap != MAGIC_PORTAL) ? "" : " to nowhere");
             } else
-                pline("Creation of %s failed.", an(tname));
+                pline("创建%s失败。", an(tname));
             return (struct obj *) &zeroobj;
         }
 
@@ -3732,16 +3733,16 @@ struct obj *no_wish;
             level.flags.nfountains++;
             if (!strncmpi(bp, "magic ", 6))
                 lev->blessedftn = 1;
-            pline("A %sfountain.", lev->blessedftn ? "magic " : "");
+            pline("一个%s喷泉。", lev->blessedftn ? "magic " : "");
             madeterrain = TRUE;
         } else if (!BSTRCMPI(bp, p - 6, "throne")) {
             lev->typ = THRONE;
-            pline("A throne.");
+            pline("一个王座。");
             madeterrain = TRUE;
         } else if (!BSTRCMPI(bp, p - 4, "sink")) {
             lev->typ = SINK;
             level.flags.nsinks++;
-            pline("A sink.");
+            pline("一个水槽。");
             madeterrain = TRUE;
 
         /* ("water" matches "potion of water" rather than terrain) */
@@ -3749,7 +3750,7 @@ struct obj *no_wish;
                    || !BSTRCMPI(bp, p - 4, "moat")) {
             lev->typ = !BSTRCMPI(bp, p - 4, "pool") ? POOL : MOAT;
             del_engr_at(x, y);
-            pline("A %s.", (lev->typ == POOL) ? "pool" : "moat");
+            pline("一个%s。", (lev->typ == POOL) ? "pool" : "moat");
             /* Must manually make kelp! */
             water_damage_chain(level.objects[x][y], TRUE);
             madeterrain = TRUE;
@@ -3758,7 +3759,7 @@ struct obj *no_wish;
         } else if (!BSTRCMPI(bp, p - 4, "lava")) {
             lev->typ = LAVAPOOL;
             del_engr_at(x, y);
-            pline("A pool of molten lava.");
+            pline("一池熔岩。");
             if (!(Levitation || Flying))
                 pooleffects(FALSE);
             madeterrain = TRUE;
@@ -3777,7 +3778,7 @@ struct obj *no_wish;
             else /* -1 - A_CHAOTIC, 0 - A_NEUTRAL, 1 - A_LAWFUL */
                 al = !rn2(6) ? A_NONE : (rn2((int) A_LAWFUL + 2) - 1);
             lev->altarmask = Align2amask(al);
-            pline("%s altar.", An(align_str(al)));
+            pline("%s祭坛。", An(align_str(al)));
             madeterrain = TRUE;
         } else if (!BSTRCMPI(bp, p - 5, "grave")
                    || !BSTRCMPI(bp, p - 9, "headstone")) {
@@ -3787,12 +3788,12 @@ struct obj *no_wish;
             madeterrain = TRUE;
         } else if (!BSTRCMPI(bp, p - 4, "tree")) {
             lev->typ = TREE;
-            pline("A tree.");
+            pline("一棵树。");
             block_point(x, y);
             madeterrain = TRUE;
         } else if (!BSTRCMPI(bp, p - 4, "bars")) {
             lev->typ = IRONBARS;
-            pline("Iron bars.");
+            pline("铁栅栏。");
             madeterrain = TRUE;
         }
 
@@ -4119,7 +4120,7 @@ struct obj *no_wish;
         artifact_exists(otmp, safe_oname(otmp), FALSE);
         obfree(otmp, (struct obj *) 0);
         otmp = (struct obj *) &zeroobj;
-        pline("For a moment, you feel %s in your %s, but it disappears!",
+        pline("一瞬间，你感觉%s在你的%s里，但它消失了！",
               something, makeplural(body_part(HAND)));
         return otmp;
     }

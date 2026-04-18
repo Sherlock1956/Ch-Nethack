@@ -88,19 +88,19 @@ picklock(VOID_ARGS)
         }
         switch (xlock.door->doormask) {
         case D_NODOOR:
-            pline("This doorway has no door.");
+            pline("这个门洞没有门。");
             return ((xlock.usedtime = 0));
         case D_ISOPEN:
-            You("cannot lock an open door.");
+            You("不能锁上一扇开着的门。");
             return ((xlock.usedtime = 0));
         case D_BROKEN:
-            pline("This door is broken.");
+            pline("这扇门坏了。");
             return ((xlock.usedtime = 0));
         }
     }
 
     if (xlock.usedtime++ >= 50 || nohands(youmonst.data)) {
-        You("give up your attempt at %s.", lock_action());
+        You("放弃了%s的尝试。", lock_action());
         exercise(A_DEX, TRUE); /* even if you don't succeed */
         return ((xlock.usedtime = 0));
     }
@@ -132,17 +132,17 @@ picklock(VOID_ARGS)
                 what = (xlock.box->otyp == CHEST) ? "chest" : "box";
                 alreadyunlocked = !xlock.box->olocked;
             }
-            You("succeed in disarming the trap.  The %s is still %slocked.",
+            You("成功解除了陷阱。%s仍然%s锁着。",
                 what, alreadyunlocked ? "un" : "");
             exercise(A_WIS, TRUE);
         } else {
-            You("stop %s.", lock_action());
+            You("停止了%s。", lock_action());
             exercise(A_WIS, FALSE);
         }
         return ((xlock.usedtime = 0));
     }
 
-    You("succeed in %s.", lock_action());
+    You("成功地%s。", lock_action());
     if (xlock.door) {
         if (xlock.door->doormask & D_TRAPPED) {
             b_trapped("door", FINGER);
@@ -188,7 +188,7 @@ boolean destroyit;
                 peaceful_shk = costly && (boolean) shkp->mpeaceful;
         long loss = 0L;
 
-        pline("In fact, you've totally destroyed %s.", the(xname(box)));
+        pline("事实上，你完全毁了%s。", the(xname(box)));
         /* Put the contents on ground at the hero's feet. */
         while ((otmp = box->cobj) != 0) {
             obj_extract_self(otmp);
@@ -214,7 +214,7 @@ boolean destroyit;
         if (costly)
             loss += stolen_value(box, u.ux, u.uy, peaceful_shk, TRUE);
         if (loss)
-            You("owe %ld %s for objects destroyed.", loss, currency(loss));
+            You("因损坏物品欠了%ld%s。", loss, currency(loss));
         delobj(box);
     }
 }
@@ -227,7 +227,7 @@ forcelock(VOID_ARGS)
         return ((xlock.usedtime = 0)); /* you or it moved */
 
     if (xlock.usedtime++ >= 50 || !uwep || nohands(youmonst.data)) {
-        You("give up your attempt to force the lock.");
+        You("放弃了强行打开锁的尝试。");
         if (xlock.usedtime >= 50) /* you made the effort */
             exercise((xlock.picktyp) ? A_DEX : A_STR, TRUE);
         return ((xlock.usedtime = 0));
@@ -242,7 +242,7 @@ forcelock(VOID_ARGS)
             pline("%sour %s broke!", (uwep->quan > 1L) ? "One of y" : "Y",
                   xname(uwep));
             useup(uwep);
-            You("give up your attempt to force the lock.");
+            You("放弃了强行打开锁的尝试。");
             exercise(A_DEX, TRUE);
             return ((xlock.usedtime = 0));
         }
@@ -252,7 +252,7 @@ forcelock(VOID_ARGS)
     if (rn2(100) >= xlock.chance)
         return 1; /* still busy */
 
-    You("succeed in forcing the lock.");
+    You("成功地打开了锁。");
     exercise(xlock.picktyp ? A_DEX : A_STR, TRUE);
     /* breakchestlock() might destroy xlock.box; if so, xlock context will
        be cleared (delobj -> obfree -> maybe_reset_pick); but it might not,
@@ -333,7 +333,7 @@ struct obj *pick;
         } else {
             const char *action = lock_action();
 
-            You("resume your attempt at %s.", action);
+            You("继续%s的尝试。", action);
             xlock.magic_key = is_magic_key(&youmonst, pick);
             set_occupation(picklock, action, 0);
             return PICKLOCK_DID_SOMETHING;
@@ -371,10 +371,10 @@ struct obj *pick;
                   Levitation ? "here" : "there");
             return PICKLOCK_LEARNED_SOMETHING;
         } else if (is_lava(u.ux, u.uy)) {
-            pline("Doing that would probably melt %s.", yname(pick));
+            pline("那样做可能会熔化%s。", yname(pick));
             return PICKLOCK_LEARNED_SOMETHING;
         } else if (is_pool(u.ux, u.uy) && !Underwater) {
-            pline_The("%s has no lock.", hliquid("water"));
+            pline_The("%s没有锁。", hliquid("water"));
             return PICKLOCK_LEARNED_SOMETHING;
         }
 
@@ -457,9 +457,9 @@ struct obj *pick;
             && M_AP_TYPE(mtmp) != M_AP_OBJECT) {
             if (picktyp == CREDIT_CARD
                 && (mtmp->isshk || mtmp->data == &mons[PM_ORACLE]))
-                verbalize("No checks, no credit, no problem.");
+                verbalize("不支票，不贷款，没问题。");
             else
-                pline("I don't think %s would appreciate that.",
+                pline("我觉得%s不会喜欢这样。",
                       mon_nam(mtmp));
             return PICKLOCK_LEARNED_SOMETHING;
         } else if (mtmp && is_door_mappear(mtmp)) {
@@ -471,20 +471,20 @@ struct obj *pick;
         }
         if (!IS_DOOR(door->typ)) {
             if (is_drawbridge_wall(cc.x, cc.y) >= 0)
-                You("%s no lock on the drawbridge.", Blind ? "feel" : "see");
+                You("%s吊桥上没有锁。", Blind ? "feel" : "see");
             else
-                You("%s no door there.", Blind ? "feel" : "see");
+                You("%s那里没有门。", Blind ? "feel" : "see");
             return PICKLOCK_LEARNED_SOMETHING;
         }
         switch (door->doormask) {
         case D_NODOOR:
-            pline("This doorway has no door.");
+            pline("这个门洞没有门。");
             return PICKLOCK_LEARNED_SOMETHING;
         case D_ISOPEN:
-            You("cannot lock an open door.");
+            You("不能锁上一扇开着的门。");
             return PICKLOCK_LEARNED_SOMETHING;
         case D_BROKEN:
-            pline("This door is broken.");
+            pline("这扇门坏了。");
             return PICKLOCK_LEARNED_SOMETHING;
         default:
             /* credit cards are only good for unlocking */
@@ -558,7 +558,7 @@ doforce()
 
     picktyp = is_blade(uwep) && !is_pick(uwep);
     if (xlock.usedtime && xlock.box && picktyp == xlock.picktyp) {
-        You("resume your attempt to force the lock.");
+        You("继续尝试强行打开锁。");
         set_occupation(forcelock, "forcing the lock", 0);
         return 1;
     }
@@ -589,9 +589,9 @@ doforce()
                 continue;
 
             if (picktyp)
-                You("force %s into a crack and pry.", yname(uwep));
+                You("把%s插进裂缝中撬。", yname(uwep));
             else
-                You("start bashing it with %s.", yname(uwep));
+                You("开始用%s猛敲。", yname(uwep));
             xlock.box = otmp;
             xlock.chance = objects[uwep->otyp].oc_wldam * 2;
             xlock.picktyp = picktyp;
@@ -603,7 +603,7 @@ doforce()
     if (xlock.box)
         set_occupation(forcelock, "forcing the lock", 0);
     else
-        You("decide not to force the issue.");
+        You("决定不再强行继续。");
     return 1;
 }
 
@@ -683,12 +683,12 @@ int x, y;
         if (is_db_wall(cc.x, cc.y) || door->typ == DRAWBRIDGE_UP)
             There("is no obvious way to open the drawbridge.");
         else if (portcullis || door->typ == DRAWBRIDGE_DOWN)
-            pline_The("drawbridge is already open.");
+            pline_The("吊桥已经是开着的了。");
         else if (container_at(cc.x, cc.y, TRUE))
-            pline("%s like something lootable over there.",
+            pline("%s那边似乎有什么可以抢的东西。",
                   Blind ? "Feels" : "Seems");
         else
-            You("%s no door there.", Blind ? "feel" : "see");
+            You("%s那里没有门。", Blind ? "feel" : "see");
         return res;
     }
 
@@ -709,18 +709,18 @@ int x, y;
             mesg = " is locked";
             break;
         }
-        pline("This door%s.", mesg);
+        pline("这扇门%s。", mesg);
         return res;
     }
 
     if (verysmall(youmonst.data)) {
-        pline("You're too small to pull the door open.");
+        pline("你太小了，拉不开这扇门。");
         return res;
     }
 
     /* door is known to be CLOSED */
     if (rnl(20) < (ACURRSTR + ACURR(A_DEX) + ACURR(A_CON)) / 3) {
-        pline_The("door opens.");
+        pline_The("门开了。");
         if (door->doormask & D_TRAPPED) {
             b_trapped("door", FINGER);
             door->doormask = D_NODOOR;
@@ -732,7 +732,7 @@ int x, y;
         unblock_point(cc.x, cc.y); /* vision: new see through there */
     } else {
         exercise(A_STR, TRUE);
-        pline_The("door resists!");
+        pline_The("门抵抗了！");
     }
 
     return 1;
@@ -751,11 +751,11 @@ boolean quietly;
         if (!quietly) {
             if ((mtmp->mx != x) || (mtmp->my != y)) {
                 /* worm tail */
-                pline("%s%s blocks the way!",
+                pline("%s%s挡住了路！",
                       !canspotmon(mtmp) ? Something : s_suffix(Monnam(mtmp)),
                       !canspotmon(mtmp) ? "" : " tail");
             } else {
-                pline("%s blocks the way!",
+                pline("%s挡住了路！",
                       !canspotmon(mtmp) ? "Some creature" : Monnam(mtmp));
             }
         }
@@ -766,7 +766,7 @@ boolean quietly;
     if (OBJ_AT(x, y)) {
  objhere:
         if (!quietly)
-            pline("%s's in the way.", Something);
+            pline("%s挡住了路。", Something);
         return TRUE;
     }
     return FALSE;
@@ -797,7 +797,7 @@ doclose()
     x = u.ux + u.dx;
     y = u.uy + u.dy;
     if ((x == u.ux) && (y == u.uy)) {
-        You("are in the way!");
+        You("挡住了路！");
         return 1;
     }
 
@@ -826,43 +826,43 @@ doclose()
     if (portcullis || !IS_DOOR(door->typ)) {
         /* is_db_wall: closed portcullis */
         if (is_db_wall(x, y) || door->typ == DRAWBRIDGE_UP)
-            pline_The("drawbridge is already closed.");
+            pline_The("吊桥已经是关闭的了。");
         else if (portcullis || door->typ == DRAWBRIDGE_DOWN)
             There("is no obvious way to close the drawbridge.");
         else {
  nodoor:
-            You("%s no door there.", Blind ? "feel" : "see");
+            You("%s那里没有门。", Blind ? "feel" : "see");
         }
         return res;
     }
 
     if (door->doormask == D_NODOOR) {
-        pline("This doorway has no door.");
+        pline("这个门洞没有门。");
         return res;
     } else if (obstructed(x, y, FALSE)) {
         return res;
     } else if (door->doormask == D_BROKEN) {
-        pline("This door is broken.");
+        pline("这扇门坏了。");
         return res;
     } else if (door->doormask & (D_CLOSED | D_LOCKED)) {
-        pline("This door is already closed.");
+        pline("这扇门已经是关着的了。");
         return res;
     }
 
     if (door->doormask == D_ISOPEN) {
         if (verysmall(youmonst.data) && !u.usteed) {
-            pline("You're too small to push the door closed.");
+            pline("你太小了，推不动这扇门。");
             return res;
         }
         if (u.usteed
             || rn2(25) < (ACURRSTR + ACURR(A_DEX) + ACURR(A_CON)) / 3) {
-            pline_The("door closes.");
+            pline_The("门关了。");
             door->doormask = D_CLOSED;
             feel_newsym(x, y); /* the hero knows she closed it */
             block_point(x, y); /* vision:  no longer see there */
         } else {
             exercise(A_STR, TRUE);
-            pline_The("door resists!");
+            pline_The("门抵抗了！");
         }
     }
 
@@ -881,7 +881,7 @@ struct obj *obj, *otmp; /* obj *is* a box */
     case WAN_LOCKING:
     case SPE_WIZARD_LOCK:
         if (!obj->olocked) { /* lock it; fix if broken */
-            pline("Klunk!");
+            pline("咚！");
             obj->olocked = 1;
             obj->obroken = 0;
             if (Role_if(PM_WIZARD))
@@ -894,7 +894,7 @@ struct obj *obj, *otmp; /* obj *is* a box */
     case WAN_OPENING:
     case SPE_KNOCK:
         if (obj->olocked) { /* unlock; couldn't be broken */
-            pline("Klick!");
+            pline("咔！");
             obj->olocked = 0;
             res = 1;
             if (Role_if(PM_WIZARD))
@@ -940,7 +940,7 @@ int x, y;
             door->doormask = D_CLOSED | (door->doormask & D_TRAPPED);
             newsym(x, y);
             if (cansee(x, y))
-                pline("A door appears in the wall!");
+                pline("墙上出现了一扇门！");
             if (otmp->otyp == WAN_OPENING || otmp->otyp == SPE_KNOCK)
                 return TRUE;
             break; /* striking: continue door handling below */
@@ -958,19 +958,19 @@ int x, y;
             boolean vis = cansee(x, y);
             /* Can't have real locking in Rogue, so just hide doorway */
             if (vis)
-                pline("%s springs up in the older, more primitive doorway.",
+                pline("%s在这个更古老、更原始的门洞中弹了起来。",
                       dustcloud);
             else
                 You_hear("a swoosh.");
             if (obstructed(x, y, mysterywand)) {
                 if (vis)
-                    pline_The("cloud %s.", quickly_dissipates);
+                    pline_The("云雾%s。", quickly_dissipates);
                 return FALSE;
             }
             block_point(x, y);
             door->typ = SDOOR, door->doormask = D_NODOOR;
             if (vis)
-                pline_The("doorway vanishes!");
+                pline_The("门洞消失了！");
             newsym(x, y);
             return TRUE;
         }
@@ -980,7 +980,7 @@ int x, y;
         /* & trap doors, but is it ever OK for anything else? */
         if (t_at(x, y)) {
             /* maketrap() clears doormask, so it should be NODOOR */
-            pline("%s springs up in the doorway, but %s.", dustcloud,
+            pline("%s在门洞中弹了起来，但%s。", dustcloud,
                   quickly_dissipates);
             return FALSE;
         }
@@ -1023,7 +1023,7 @@ int x, y;
                     (void) mb_trapped(m_at(x, y));
                 else if (flags.verbose) {
                     if (cansee(x, y))
-                        pline("KABOOM!!  You see a door explode.");
+                        pline("轰！！你看见一扇门爆炸了。");
                     else
                         You_hear("a distant explosion.");
                 }
@@ -1036,7 +1036,7 @@ int x, y;
             door->doormask = D_BROKEN;
             if (flags.verbose) {
                 if (cansee(x, y))
-                    pline_The("door crashes open!");
+                    pline_The("门猛然撞开了！");
                 else
                     You_hear("a crashing sound.");
             }
@@ -1079,7 +1079,7 @@ struct obj *otmp;
     long save_Blinded;
 
     if (otmp->oclass == POTION_CLASS) {
-        You("%s %s shatter!", Blind ? "hear" : "see", an(bottlename()));
+        You("%s%s碎了！", Blind ? "hear" : "see", an(bottlename()));
         if (!breathless(youmonst.data) || haseyes(youmonst.data))
             potionbreathe(otmp);
         return;
@@ -1113,7 +1113,7 @@ struct obj *otmp;
         disposition = "is destroyed";
         break;
     }
-    pline("%s %s!", An(thing), disposition);
+    pline("%s%s！", An(thing), disposition);
 }
 
 /*lock.c*/

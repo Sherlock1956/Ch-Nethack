@@ -270,7 +270,7 @@ const char *s;
         windowprocs.win_wait_synch = def_wait_synch;
 
     if (!winchoices[0].procs) {
-        raw_printf("No window types supported?");
+        raw_printf("没有支持的窗口类型？");
         nh_terminate(EXIT_FAILURE);
     }
     /* 50: arbitrary, no real window_type names are anywhere near that long;
@@ -337,7 +337,7 @@ const char *s;
 
     windowprocs.win_raw_print = def_raw_print;
 
-    raw_printf("Window processor %s not recognized.  Choices are:", s);
+    raw_printf("未识别的窗口处理器%s。可选择的有：", s);
     for (i = 0; winchoices[i].procs; i++) {
         if ('+' != winchoices[i].procs->name[0])
             continue;
@@ -365,7 +365,7 @@ commit_windowchain()
     p = wl_new();
     p->wincp = win_choices_find("-chainin");
     if (!p->wincp) {
-        raw_printf("Can't locate processor '-chainin'");
+        raw_printf("无法定位处理器'-chainin'");
         exit(EXIT_FAILURE);
     }
     wl_addhead(p);
@@ -373,7 +373,7 @@ commit_windowchain()
     p = wl_new();
     p->wincp = win_choices_find("-chainout");
     if (!p->wincp) {
-        raw_printf("Can't locate processor '-chainout'");
+        raw_printf("无法定位处理器'-chainout'");
         exit(EXIT_FAILURE);
     }
     wl_addtail(p);

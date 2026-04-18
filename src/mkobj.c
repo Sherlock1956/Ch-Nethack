@@ -743,7 +743,7 @@ int alter_type;
     case OBJ_INVENT:
         if (learn_bknown)
             set_bknown(obj, 1);
-        verbalize("You %s %s %s, you pay for %s!",
+        verbalize("你%s%s%s，你得付%s的钱！",
                   alteration_verbs[alter_type], those, simpleonames(obj),
                   them);
         bill_dummy_object(obj);
@@ -752,7 +752,7 @@ int alter_type;
         if (learn_bknown)
             obj->bknown = 1; /* ok to bypass set_bknown() here */
         if (costly_spot(u.ux, u.uy) && objroom == *u.ushops) {
-            verbalize("You %s %s, you pay for %s!",
+            verbalize("你%s%s，你得付%s的钱！",
                       alteration_verbs[alter_type], those, them);
             bill_dummy_object(obj);
         } else {
@@ -2949,7 +2949,7 @@ struct obj *otmp2;
             if (onfloor) {
                 You_see("parts of the floor melting!");
             } else if (inpack) {
-                Your("pack reaches out and grabs something!");
+                Your("背包伸出去抓了些什么！");
             }
             /* even though we can see where they should be,
              * they'll be out of our view (minvent or container)
@@ -2958,7 +2958,7 @@ struct obj *otmp2;
             boolean adj = ((otmp->ox != u.ux || otmp->oy != u.uy)
                            && (otmp2->ox != u.ux || otmp2->oy != u.uy));
 
-            pline("The %s%s coalesce%s.",
+            pline("%s%s聚合了起来%s。",
                   (onfloor && adj) ? "adjacent " : "",
                   makeplural(obj_typename(otmp->otyp)),
                   inpack ? " inside your pack" : "");

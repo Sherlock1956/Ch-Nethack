@@ -153,7 +153,7 @@ boolean on;
         if (Strangled && !can_be_strangled(&youmonst)) {
             Strangled = 0L;
             context.botl = TRUE;
-            You("are no longer being strangled.");
+            You("不再被咬住了。");
         }
     }
 }
@@ -355,7 +355,7 @@ newman()
         } else {
         dead: /* we come directly here if their experience level went to 0 or
                  less */
-            Your("new form doesn't seem healthy enough to survive.");
+            Your("新形态似乎不太健康，难以存活。");
             killer.format = KILLED_BY_AN;
             Strcpy(killer.name, "unsuccessful polymorph");
             done(DIED);
@@ -372,7 +372,7 @@ newman()
                    ? urace.individual.m
                    : urace.noun);
     if (Slimed) {
-        Your("body transforms, but there is still slime on you.");
+        Your("身体变形了，但你身上仍然有粘液。");
         make_slimed(10L, (const char *) 0);
     }
 
@@ -397,7 +397,7 @@ int psflags;
             controllable_poly = Polymorph_control && !(Stunned || Unaware);
 
     if (Unchanging) {
-        pline("You fail to transform!");
+        pline("变形失败！");
         return;
     }
     /* being Stunned|Unaware doesn't negate this aspect of Poly_control */
@@ -445,7 +445,7 @@ int psflags;
             }
             if (mntmp < LOW_PM) {
                 if (!class)
-                    pline("I've never heard of such monsters.");
+                    pline("我从未听说过这种怪物。");
                 else
                     You_cant("polymorph into any of those.");
             } else if (iswere && (were_beastie(mntmp) == u.ulycn
@@ -497,7 +497,7 @@ int psflags;
                 /* allow G_EXTINCT */
                 if (Is_dragon_scales(uarm)) {
                     /* dragon scales remain intact as uskin */
-                    You("merge with your scaly armor.");
+                    You("与你的鳞甲融合了。");
                 } else { /* dragon scale mail */
                     /* d.scale mail first reverts to scales */
                     char *p, *dsmail;
@@ -510,7 +510,7 @@ int psflags;
                             ++p;
                     /* tricky phrasing; dragon scale mail
                        is singular, dragon scales are plural */
-                    Your("%s reverts to scales as you merge with them.",
+                    Your("%s在你与之融合时变回了鳞片。",
                          dsmail);
                     /* uarm->spe enchantment remains unchanged;
                        re-converting scales to mail poses risk
@@ -600,7 +600,7 @@ int mntmp;
     int mlvl;
 
     if (mvitals[mntmp].mvflags & G_GENOD) { /* allow G_EXTINCT */
-        You_feel("rather %s-ish.", mons[mntmp].mname);
+        You_feel("有点%s的感觉。", mons[mntmp].mname);
         exercise(A_WIS, TRUE);
         return 0;
     }
@@ -679,7 +679,7 @@ int mntmp;
     }
     if (Sick_resistance && Sick) {
         make_sick(0L, (char *) 0, FALSE, SICK_ALL);
-        You("no longer feel sick.");
+        You("不再感到不适了。");
     }
     if (Slimed) {
         if (flaming(youmonst.data)) {
@@ -750,7 +750,7 @@ int mntmp;
 
     if (u.usteed) {
         if (touch_petrifies(u.usteed->data) && !Stone_resistance && rnl(3)) {
-            pline("%s touch %s.", no_longer_petrify_resistant,
+            pline("%s触碰了%s。", no_longer_petrify_resistant,
                   mon_nam(u.usteed));
             Sprintf(buf, "riding %s", an(u.usteed->data->mname));
             instapetrify(buf);
@@ -809,24 +809,24 @@ int mntmp;
     if (Passes_walls && u.utrap
         && (u.utraptype == TT_INFLOOR || u.utraptype == TT_BURIEDBALL)) {
         if (u.utraptype == TT_INFLOOR) {
-            pline_The("rock seems to no longer trap you.");
+            pline_The("岩石似乎不再困住你了。");
         } else {
-            pline_The("buried ball is no longer bound to you.");
+            pline_The("埋藏的铁球不再束缚着你了。");
             buried_ball_to_freedom();
         }
         reset_utrap(TRUE);
     } else if (likes_lava(youmonst.data) && u.utrap
                && u.utraptype == TT_LAVA) {
-        pline_The("%s now feels soothing.", hliquid("lava"));
+        pline_The("%s现在感觉很舒适。", hliquid("lava"));
         reset_utrap(TRUE);
     }
     if (amorphous(youmonst.data) || is_whirly(youmonst.data)
         || unsolid(youmonst.data)) {
         if (Punished) {
-            You("slip out of the iron chain.");
+            You("从铁链中滑了出来。");
             unpunish();
         } else if (u.utrap && u.utraptype == TT_BURIEDBALL) {
-            You("slip free of the buried ball and chain.");
+            You("从埋藏的铁球和链子中滑脱了。");
             buried_ball_to_freedom();
         }
     }
@@ -834,13 +834,13 @@ int mntmp;
         && (amorphous(youmonst.data) || is_whirly(youmonst.data)
             || unsolid(youmonst.data) || (youmonst.data->msize <= MZ_SMALL
                                           && u.utraptype == TT_BEARTRAP))) {
-        You("are no longer stuck in the %s.",
+        You("不再被困在%s里了。",
             u.utraptype == TT_WEB ? "web" : "bear trap");
         /* probably should burn webs too if PM_FIRE_ELEMENTAL */
         reset_utrap(TRUE);
     }
     if (webmaker(youmonst.data) && u.utrap && u.utraptype == TT_WEB) {
-        You("orient yourself on the web.");
+        You("在网上找到了方向。");
         reset_utrap(TRUE);
     }
     check_strangling(TRUE); /* maybe start strangling */
@@ -895,47 +895,47 @@ break_armor()
         if ((otmp = uarm) != 0) {
             if (donning(otmp))
                 cancel_don();
-            You("break out of your armor!");
+            You("振脱了你的护甲！");
             exercise(A_STR, FALSE);
             (void) Armor_gone();
             useup(otmp);
         }
         if ((otmp = uarmc) != 0) {
             if (otmp->oartifact) {
-                Your("%s falls off!", cloak_simple_name(otmp));
+                Your("%s掉了下来！", cloak_simple_name(otmp));
                 (void) Cloak_off();
                 dropp(otmp);
             } else {
-                Your("%s tears apart!", cloak_simple_name(otmp));
+                Your("%s撕裂了！", cloak_simple_name(otmp));
                 (void) Cloak_off();
                 useup(otmp);
             }
         }
         if (uarmu) {
-            Your("shirt rips to shreds!");
+            Your("衬衫撕成了碎片！");
             useup(uarmu);
         }
     } else if (sliparm(youmonst.data)) {
         if (((otmp = uarm) != 0) && (racial_exception(&youmonst, otmp) < 1)) {
             if (donning(otmp))
                 cancel_don();
-            Your("armor falls around you!");
+            Your("护甲掉在了你周围！");
             (void) Armor_gone();
             dropp(otmp);
         }
         if ((otmp = uarmc) != 0) {
             if (is_whirly(youmonst.data))
-                Your("%s falls, unsupported!", cloak_simple_name(otmp));
+                Your("%s失去了支撑掉了下来！", cloak_simple_name(otmp));
             else
-                You("shrink out of your %s!", cloak_simple_name(otmp));
+                You("缩小了，从%s中滑了出来！", cloak_simple_name(otmp));
             (void) Cloak_off();
             dropp(otmp);
         }
         if ((otmp = uarmu) != 0) {
             if (is_whirly(youmonst.data))
-                You("seep right through your shirt!");
+                You("直接渗透了你的衬衫！");
             else
-                You("become much too small for your shirt!");
+                You("变得对你的衬衫来说太小了！");
             setworn((struct obj *) 0, otmp->owornmask & W_ARMU);
             dropp(otmp);
         }
@@ -952,7 +952,7 @@ break_armor()
             } else {
                 if (donning(otmp))
                     cancel_don();
-                Your("%s falls to the %s!", helm_simple_name(otmp),
+                Your("%s掉到了%s！", helm_simple_name(otmp),
                      surface(u.ux, u.uy));
                 (void) Helmet_off();
                 dropp(otmp);
@@ -964,21 +964,21 @@ break_armor()
             if (donning(otmp))
                 cancel_don();
             /* Drop weapon along with gloves */
-            You("drop your gloves%s!", uwep ? " and weapon" : "");
+            You("脱下了手套%s！", uwep ? " and weapon" : "");
             drop_weapon(0);
             (void) Gloves_off();
             /* Glib manipulation (ends immediately) handled by Gloves_off */
             dropp(otmp);
         }
         if ((otmp = uarms) != 0) {
-            You("can no longer hold your shield!");
+            You("再也无法持握盾牌了！");
             (void) Shield_off();
             dropp(otmp);
         }
         if ((otmp = uarmh) != 0) {
             if (donning(otmp))
                 cancel_don();
-            Your("%s falls to the %s!", helm_simple_name(otmp),
+            Your("%s掉到了%s！", helm_simple_name(otmp),
                  surface(u.ux, u.uy));
             (void) Helmet_off();
             dropp(otmp);
@@ -990,9 +990,9 @@ break_armor()
             if (donning(otmp))
                 cancel_don();
             if (is_whirly(youmonst.data))
-                Your("boots fall away!");
+                Your("靴子掉了！");
             else
-                Your("boots %s off your feet!",
+                Your("靴子%s从脚上掉了下来！",
                      verysmall(youmonst.data) ? "slide" : "are pushed");
             (void) Boots_off();
             dropp(otmp);
@@ -1028,7 +1028,7 @@ int alone;
                 if (uwep->quan != 1L || u.twoweap)
                     which = makeplural(which);
 
-                You("find you must %s %s %s!", what,
+                You("发现你必须%s%s%s！", what,
                     the_your[!!strncmp(which, "corpse", 6)], which);
             }
             /* if either uwep or wielded uswapwep is flagged as 'in_use'
@@ -1086,7 +1086,7 @@ rehumanize()
     if (u.uhp < 1) {
         /* can only happen if some bit of code reduces u.uhp
            instead of u.mh while poly'd */
-        Your("old form was not healthy enough to survive.");
+        Your("旧形态不太健康，难以存活。");
         Sprintf(killer.name, "reverting to unhealthy %s form", urace.adj);
         killer.format = KILLED_BY;
         done(DIED);
@@ -1097,7 +1097,7 @@ rehumanize()
     vision_full_recalc = 1;
     (void) encumber_msg();
     if (was_flying && !Flying && u.usteed)
-        You("and %s return gently to the %s.",
+        You("和%s平稳地回到了%s。",
             mon_nam(u.usteed), surface(u.ux, u.uy));
     retouch_equipment(2);
     if (!uarmg)
@@ -1114,7 +1114,7 @@ dobreathe()
         return 0;
     }
     if (u.uen < 15) {
-        You("don't have enough energy to breathe!");
+        You("没有足够的能量来呼吸！");
         return 0;
     }
     u.uen -= 15;
@@ -1169,11 +1169,11 @@ doremove()
 {
     if (!Punished) {
         if (u.utrap && u.utraptype == TT_BURIEDBALL) {
-            pline_The("ball and chain are buried firmly in the %s.",
+            pline_The("铁球和链子牢牢地埋在%s里。",
                       surface(u.ux, u.uy));
             return 0;
         }
-        You("are not chained to anything!");
+        You("没有被链子束缚住任何东西！");
         return 0;
     }
     unpunish();
@@ -1187,11 +1187,11 @@ dospinweb()
 
     if (Levitation || Is_airlevel(&u.uz) || Underwater
         || Is_waterlevel(&u.uz)) {
-        You("must be on the ground to spin a web.");
+        You("必须在地面上才能编网。");
         return 0;
     }
     if (u.uswallow) {
-        You("release web fluid inside %s.", mon_nam(u.ustuck));
+        You("在%s内释放了蜘丝液。", mon_nam(u.ustuck));
         if (is_animal(u.ustuck->data)) {
             expels(u.ustuck, u.ustuck->data, TRUE);
             return 0;
@@ -1219,15 +1219,15 @@ dospinweb()
                     Strcpy(sweep, "freezes, shatters and ");
                     break;
                 }
-                pline_The("web %sis swept away!", sweep);
+                pline_The("蜘网%s被清除了！", sweep);
             }
             return 0;
         } /* default: a nasty jelly-like creature */
-        pline_The("web dissolves into %s.", mon_nam(u.ustuck));
+        pline_The("蜘网溶解成了%s。", mon_nam(u.ustuck));
         return 0;
     }
     if (u.utrap) {
-        You("cannot spin webs while stuck in a trap.");
+        You("被陷阱困住时无法编网。");
         return 0;
     }
     exercise(A_DEX, TRUE);
@@ -1235,13 +1235,13 @@ dospinweb()
         switch (ttmp->ttyp) {
         case PIT:
         case SPIKED_PIT:
-            You("spin a web, covering up the pit.");
+            You("编了一张网，盖住了坑。");
             deltrap(ttmp);
             bury_objs(u.ux, u.uy);
             newsym(u.ux, u.uy);
             return 1;
         case SQKY_BOARD:
-            pline_The("squeaky board is muffled.");
+            pline_The("吱呀作响的地板被消音了。");
             deltrap(ttmp);
             newsym(u.ux, u.uy);
             return 1;
@@ -1249,20 +1249,20 @@ dospinweb()
         case LEVEL_TELEP:
         case MAGIC_PORTAL:
         case VIBRATING_SQUARE:
-            Your("webbing vanishes!");
+            Your("蜘网消失了！");
             return 0;
         case WEB:
-            You("make the web thicker.");
+            You("把网编得更厚了。");
             return 1;
         case HOLE:
         case TRAPDOOR:
-            You("web over the %s.",
+            You("在%s上编网。",
                 (ttmp->ttyp == TRAPDOOR) ? "trap door" : "hole");
             deltrap(ttmp);
             newsym(u.ux, u.uy);
             return 1;
         case ROLLING_BOULDER_TRAP:
-            You("spin a web, jamming the trigger.");
+            You("编了一张网，卡住了触发器。");
             deltrap(ttmp);
             newsym(u.ux, u.uy);
             return 1;
@@ -1277,7 +1277,7 @@ dospinweb()
         case MAGIC_TRAP:
         case ANTI_MAGIC:
         case POLY_TRAP:
-            You("have triggered a trap!");
+            You("触发了一个陷阱！");
             dotrap(ttmp, 0);
             return 1;
         default:
@@ -1286,7 +1286,7 @@ dospinweb()
         }
     } else if (On_stairs(u.ux, u.uy)) {
         /* cop out: don't let them hide the stairs */
-        Your("web fails to impede access to the %s.",
+        Your("蜘网没能阻止进入%s。",
              (levl[u.ux][u.uy].typ == STAIRS) ? "stairs" : "ladder");
         return 1;
     }
@@ -1303,16 +1303,16 @@ dosummon()
 {
     int placeholder;
     if (u.uen < 10) {
-        You("lack the energy to send forth a call for help!");
+        You("没有足够的能量发出求助信号！");
         return 0;
     }
     u.uen -= 10;
     context.botl = 1;
 
-    You("call upon your brethren for help!");
+    You("向你的同族求助！");
     exercise(A_WIS, TRUE);
     if (!were_summon(youmonst.data, TRUE, &placeholder, (char *) 0))
-        pline("But none arrive.");
+        pline("但没有人来。");
     return 1;
 }
 
@@ -1344,7 +1344,7 @@ dogaze()
         return 0;
     }
     if (u.uen < 15) {
-        You("lack the energy to use your special gaze!");
+        You("没有足够的能量使用你的特殊目光！");
         return 0;
     }
     u.uen -= 15;
@@ -1356,7 +1356,7 @@ dogaze()
         if (canseemon(mtmp) && couldsee(mtmp->mx, mtmp->my)) {
             looked++;
             if (Invis && !perceives(mtmp->data)) {
-                pline("%s seems not to notice your gaze.", Monnam(mtmp));
+                pline("%s似乎没有注意到你的目光。", Monnam(mtmp));
             } else if (mtmp->minvis && !See_invisible) {
                 You_cant("see where to gaze at %s.", Monnam(mtmp));
             } else if (M_AP_TYPE(mtmp) == M_AP_FURNITURE
@@ -1364,7 +1364,7 @@ dogaze()
                 looked--;
                 continue;
             } else if (flags.safe_dog && mtmp->mtame && !Confusion) {
-                You("avoid gazing at %s.", y_monnam(mtmp));
+                You("避免盯着%s。", y_monnam(mtmp));
             } else {
                 if (flags.confirm && mtmp->mpeaceful && !Confusion) {
                     Sprintf(qbuf, "Really %s %s?",
@@ -1384,17 +1384,17 @@ dogaze()
                  */
                 if (adtyp == AD_CONF) {
                     if (!mtmp->mconf)
-                        Your("gaze confuses %s!", mon_nam(mtmp));
+                        Your("目光让%s混乱了！", mon_nam(mtmp));
                     else
-                        pline("%s is getting more and more confused.",
+                        pline("%s越来越混乱。",
                               Monnam(mtmp));
                     mtmp->mconf = 1;
                 } else if (adtyp == AD_FIRE) {
                     int dmg = d(2, 6), lev = (int) u.ulevel;
 
-                    You("attack %s with a fiery gaze!", mon_nam(mtmp));
+                    You("用烈火般的目光攻击%s！", mon_nam(mtmp));
                     if (resists_fire(mtmp)) {
-                        pline_The("fire doesn't burn %s!", mon_nam(mtmp));
+                        pline_The("火焰烧不伤%s！", mon_nam(mtmp));
                         dmg = 0;
                     }
                     if (lev > rn2(20))
@@ -1416,7 +1416,7 @@ dogaze()
 
                 if (mtmp->data == &mons[PM_FLOATING_EYE] && !mtmp->mcan) {
                     if (!Free_action) {
-                        You("are frozen by %s gaze!",
+                        You("被%s的目光冻住了！",
                             s_suffix(mon_nam(mtmp)));
                         nomul((u.ulevel > 6 || rn2(4))
                                   ? -d((int) mtmp->m_lev + 1,
@@ -1426,7 +1426,7 @@ dogaze()
                         nomovemsg = 0;
                         return 1;
                     } else
-                        You("stiffen momentarily under %s gaze.",
+                        You("在%s的目光下短暂僵硬了。",
                             s_suffix(mon_nam(mtmp)));
                 }
                 /* Technically this one shouldn't affect you at all because
@@ -1435,10 +1435,10 @@ dogaze()
                  * effect would be too weird.
                  */
                 if (mtmp->data == &mons[PM_MEDUSA] && !mtmp->mcan) {
-                    pline("Gazing at the awake %s is not a very good idea.",
+                    pline("盯着醒着的%s不是个好主意。",
                           l_monnam(mtmp));
                     /* as if gazing at a sleeping anything is fruitful... */
-                    You("turn to stone...");
+                    You("变成了石头……");
                     killer.format = KILLED_BY;
                     Strcpy(killer.name, "deliberately meeting Medusa's gaze");
                     done(STONING);
@@ -1447,7 +1447,7 @@ dogaze()
         }
     }
     if (!looked)
-        You("gaze at no place in particular.");
+        You("盯着某个不确定的地方。");
     return 1;
 }
 
@@ -1530,7 +1530,7 @@ dopoly()
     if (is_vampire(youmonst.data)) {
         polyself(2);
         if (savedat != youmonst.data) {
-            You("transform into %s.", an(youmonst.data->mname));
+            You("变成了%s。", an(youmonst.data->mname));
             newsym(u.ux, u.uy);
         }
     }
@@ -1543,14 +1543,14 @@ domindblast()
     struct monst *mtmp, *nmon;
 
     if (u.uen < 10) {
-        You("concentrate but lack the energy to maintain doing so.");
+        You("集中精神，但没有足够的能量维持。");
         return 0;
     }
     u.uen -= 10;
     context.botl = 1;
 
-    You("concentrate.");
-    pline("A wave of psychic energy pours out.");
+    You("集中了精神。");
+    pline("一股心灵能量涌出。");
     for (mtmp = fmon; mtmp; mtmp = nmon) {
         int u_sen;
 
@@ -1563,7 +1563,7 @@ domindblast()
             continue;
         u_sen = telepathic(mtmp->data) && !mtmp->mcansee;
         if (u_sen || (telepathic(mtmp->data) && rn2(2)) || !rn2(10)) {
-            You("lock in on %s %s.", s_suffix(mon_nam(mtmp)),
+            You("锁定了%s%s。", s_suffix(mon_nam(mtmp)),
                 u_sen ? "telepathy"
                       : telepathic(mtmp->data) ? "latent telepathy" : "mind");
             mtmp->mhp -= rnd(15);
@@ -1581,7 +1581,7 @@ uunstick()
         impossible("uunstick: no ustuck?");
         return;
     }
-    pline("%s is no longer in your clutches.", Monnam(u.ustuck));
+    pline("%s不再在你的掌控之中。", Monnam(u.ustuck));
     u.ustuck = 0;
 }
 
@@ -1591,7 +1591,7 @@ boolean silently;
 {
     if (uskin) {
         if (!silently)
-            Your("skin returns to its original form.");
+            Your("皮肤恢复了原来的形态。");
         uarm = uskin;
         uskin = (struct obj *) 0;
         /* undo save/restore hack */
@@ -1802,7 +1802,7 @@ int damtype, dam;
         if (u.mh > u.mhmax)
             u.mh = u.mhmax;
         context.botl = 1;
-        pline("Strangely, you feel better than before.");
+        pline("奇怪，你感觉比以前更好了。");
         exercise(A_STR, TRUE);
     }
 }

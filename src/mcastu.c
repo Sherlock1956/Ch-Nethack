@@ -72,7 +72,7 @@ boolean undirected;
         pline("%s points %s.", Monnam(mtmp), point_msg);
     } else if ((!(moves % 4) || !rn2(4))) {
         if (!Deaf)
-            Norep("You hear a mumbled curse.");   /* Deaf-aware */
+            Norep("你听到一声含糊的诅咒。");   /* Deaf-aware */
     }
 }
 
@@ -246,7 +246,7 @@ boolean foundyou;
        penalizing mspec_used. */
     if (!foundyou && thinks_it_foundyou
         && !is_undirected_spell(mattk->adtyp, spellnum)) {
-        pline("%s casts a spell at %s!",
+        pline("%s向%s施展了法术！",
               canseemon(mtmp) ? Monnam(mtmp) : "Something",
               levl[mtmp->mux][mtmp->muy].typ == WATER ? "empty water"
                                                       : "thin air");
@@ -256,11 +256,11 @@ boolean foundyou;
     nomul(0);
     if (rn2(ml * 10) < (mtmp->mconf ? 100 : 20)) { /* fumbled attack */
         if (canseemon(mtmp) && !Deaf)
-            pline_The("air crackles around %s.", mon_nam(mtmp));
+            pline_The("%s周围的空气喷喷作响。", mon_nam(mtmp));
         return (0);
     }
     if (canspotmon(mtmp) || !is_undirected_spell(mattk->adtyp, spellnum)) {
-        pline("%s casts a spell%s!",
+        pline("%s施展了法术%s！",
               canspotmon(mtmp) ? Monnam(mtmp) : "Something",
               is_undirected_spell(mattk->adtyp, spellnum)
                   ? ""
@@ -296,27 +296,27 @@ boolean foundyou;
 
     switch (mattk->adtyp) {
     case AD_FIRE:
-        pline("You're enveloped in flames.");
+        pline("你被火焰包围了。");
         if (Fire_resistance) {
             shieldeff(u.ux, u.uy);
-            pline("But you resist the effects.");
+            pline("但你抵抗了效果。");
             dmg = 0;
         }
         burn_away_slime();
         break;
     case AD_COLD:
-        pline("You're covered in frost.");
+        pline("你被霜雪覆盖了。");
         if (Cold_resistance) {
             shieldeff(u.ux, u.uy);
-            pline("But you resist the effects.");
+            pline("但你抵抗了效果。");
             dmg = 0;
         }
         break;
     case AD_MAGM:
-        You("are hit by a shower of missiles!");
+        You("被一阵导弹雨击中了！");
         if (Antimagic) {
             shieldeff(u.ux, u.uy);
-            pline_The("missiles bounce off!");
+            pline_The("导弹被弹开了！");
             dmg = 0;
         } else
             dmg = d((int) mtmp->m_lev / 2 + 1, 6);
@@ -344,7 +344,7 @@ int dmg;
 {
     if (mtmp->mhp < mtmp->mhpmax) {
         if (canseemon(mtmp))
-            pline("%s looks better.", Monnam(mtmp));
+            pline("%s看起来好多了。", Monnam(mtmp));
         /* note: player healing does 6d4; this used to do 1d8 */
         if ((mtmp->mhp += d(3, 6)) > mtmp->mhpmax)
             mtmp->mhp = mtmp->mhpmax;
@@ -376,12 +376,12 @@ int spellnum;
 
     switch (spellnum) {
     case MGC_DEATH_TOUCH:
-        pline("Oh no, %s's using the touch of death!", mhe(mtmp));
+        pline("哦不，%s在使用死亡之触！", mhe(mtmp));
         if (nonliving(youmonst.data) || is_demon(youmonst.data)) {
-            You("seem no deader than before.");
+            You("似乎和以前一样没死。");
         } else if (!Antimagic && rn2(mtmp->m_lev) > 12) {
             if (Hallucination) {
-                You("have an out of body experience.");
+                You("经历了一次灵魂出究。");
             } else {
                 killer.format = KILLED_BY_AN;
                 Strcpy(killer.name, "touch of death");
@@ -390,13 +390,13 @@ int spellnum;
         } else {
             if (Antimagic)
                 shieldeff(u.ux, u.uy);
-            pline("Lucky for you, it didn't work!");
+            pline("你真走运，它没起作用！");
         }
         dmg = 0;
         break;
     case MGC_CLONE_WIZ:
         if (mtmp->iswiz && context.no_of_wizards == 1) {
-            pline("Double Trouble...");
+            pline("双倍麻烦……");
             clonewiz();
             dmg = 0;
         } else
@@ -407,7 +407,7 @@ int spellnum;
 
         count = nasty(mtmp); /* summon something nasty */
         if (mtmp->iswiz) {
-            verbalize("Destroy the thief, my pet%s!", plur(count));
+            verbalize("毁灭那个小偷，我的宠物%s！", plur(count));
         } else {
             const char *mappear = (count == 1) ? "A monster appears"
                                                : "Monsters appear";
@@ -416,40 +416,40 @@ int spellnum;
                only a single monster is seen */
             if (Invis && !perceives(mtmp->data)
                 && (mtmp->mux != u.ux || mtmp->muy != u.uy))
-                pline("%s around a spot near you!", mappear);
+                pline("%s在你附近的某个位置周围！", mappear);
             else if (Displaced && (mtmp->mux != u.ux || mtmp->muy != u.uy))
-                pline("%s around your displaced image!", mappear);
+                pline("%s在你位移的影像周围！", mappear);
             else
-                pline("%s from nowhere!", mappear);
+                pline("%s出现在虚空中！", mappear);
         }
         dmg = 0;
         break;
     }
     case MGC_AGGRAVATION:
-        You_feel("that monsters are aware of your presence.");
+        You_feel("怪物已经察觉到了你的存在。");
         aggravate();
         dmg = 0;
         break;
     case MGC_CURSE_ITEMS:
-        You_feel("as if you need some help.");
+        You_feel("好像你需要帮助。");
         rndcurse();
         dmg = 0;
         break;
     case MGC_DESTRY_ARMR:
         if (Antimagic) {
             shieldeff(u.ux, u.uy);
-            pline("A field of force surrounds you!");
+            pline("一股力场包围了你！");
         } else if (!destroy_arm(some_armor(&youmonst))) {
-            Your("skin itches.");
+            Your("皮肤发痒。");
         }
         dmg = 0;
         break;
     case MGC_WEAKEN_YOU: /* drain strength */
         if (Antimagic) {
             shieldeff(u.ux, u.uy);
-            You_feel("momentarily weakened.");
+            You_feel("一时变得虚弱。");
         } else {
-            You("suddenly feel weaker!");
+            You("突然感到更虚弱了！");
             dmg = mtmp->m_lev - 6;
             if (Half_spell_damage)
                 dmg = (dmg + 1) / 2;
@@ -462,7 +462,7 @@ int spellnum;
     case MGC_DISAPPEAR: /* makes self invisible */
         if (!mtmp->minvis && !mtmp->invis_blkd) {
             if (canseemon(mtmp))
-                pline("%s suddenly %s!", Monnam(mtmp),
+                pline("%s突然%s！", Monnam(mtmp),
                       !See_invisible ? "disappears" : "becomes transparent");
             mon_set_minvis(mtmp);
             if (cansee(mtmp->mx, mtmp->my) && !canspotmon(mtmp))
@@ -475,7 +475,7 @@ int spellnum;
         if (Antimagic || Free_action) {
             shieldeff(u.ux, u.uy);
             if (!Stunned)
-                You_feel("momentarily disoriented.");
+                You_feel("一时迷失方向。");
             make_stunned(1L, FALSE);
         } else {
             You(Stunned ? "struggle to keep your balance." : "reel...");
@@ -501,13 +501,13 @@ int spellnum;
             dmg = (dmg + 1) / 2;
         }
         if (dmg <= 5)
-            You("get a slight %sache.", body_part(HEAD));
+            You("感到轻微的%s痛。", body_part(HEAD));
         else if (dmg <= 10)
-            Your("brain is on fire!");
+            Your("大脑在燃烧！");
         else if (dmg <= 20)
-            Your("%s suddenly aches painfully!", body_part(HEAD));
+            Your("%s突然剧痛不已！", body_part(HEAD));
         else
-            Your("%s suddenly aches very painfully!", body_part(HEAD));
+            Your("%s突然痛得要命！", body_part(HEAD));
         break;
     default:
         impossible("mcastu: invalid magic spell (%d)", spellnum);
@@ -536,13 +536,13 @@ int spellnum;
         /* this is physical damage (force not heat),
          * not magical damage or fire damage
          */
-        pline("A sudden geyser slams into you from nowhere!");
+        pline("一道突如其来的间泉猛然冲击了你！");
         dmg = d(8, 6);
         if (Half_physical_damage)
             dmg = (dmg + 1) / 2;
         break;
     case CLC_FIRE_PILLAR:
-        pline("A pillar of fire strikes all around you!");
+        pline("一根火柱击中了你周围的一切！");
         if (Fire_resistance) {
             shieldeff(u.ux, u.uy);
             dmg = 0;
@@ -560,7 +560,7 @@ int spellnum;
     case CLC_LIGHTNING: {
         boolean reflects;
 
-        pline("A bolt of lightning strikes down at you from above!");
+        pline("一道闪电从天而降击中了你！");
         reflects = ureflects("It bounces off your %s%s.", "");
         if (reflects || Shock_resistance) {
             shieldeff(u.ux, u.uy);
@@ -577,7 +577,7 @@ int spellnum;
         break;
     }
     case CLC_CURSE_ITEMS:
-        You_feel("as if you need some help.");
+        You_feel("好像你需要帮助。");
         rndcurse();
         dmg = 0;
         break;
@@ -657,7 +657,7 @@ int spellnum;
         /* note: resists_blnd() doesn't apply here */
         if (!Blinded) {
             int num_eyes = eyecount(youmonst.data);
-            pline("Scales cover your %s!", (num_eyes == 1)
+            pline("鳞片覆盖了你的%s！", (num_eyes == 1)
                                                ? body_part(EYE)
                                                : makeplural(body_part(EYE)));
             make_blinded(Half_spell_damage ? 100L : 200L, FALSE);
@@ -671,12 +671,12 @@ int spellnum;
         if (Antimagic || Free_action) {
             shieldeff(u.ux, u.uy);
             if (multi >= 0)
-                You("stiffen briefly.");
+                You("短暂地僵硬了。");
             nomul(-1);
             multi_reason = "paralyzed by a monster";
         } else {
             if (multi >= 0)
-                You("are frozen in place!");
+                You("被冻在了原地！");
             dmg = 4 + (int) mtmp->m_lev;
             if (Half_spell_damage)
                 dmg = (dmg + 1) / 2;
@@ -689,7 +689,7 @@ int spellnum;
     case CLC_CONFUSE_YOU:
         if (Antimagic) {
             shieldeff(u.ux, u.uy);
-            You_feel("momentarily dizzy.");
+            You_feel("一时头晕目眩。");
         } else {
             boolean oldprop = !!Confusion;
 
@@ -700,7 +700,7 @@ int spellnum;
             if (Hallucination)
                 You_feel("%s!", oldprop ? "trippier" : "trippy");
             else
-                You_feel("%sconfused!", oldprop ? "more " : "");
+                You_feel("%s混乱了！", oldprop ? "more " : "");
         }
         dmg = 0;
         break;
@@ -713,13 +713,13 @@ int spellnum;
             dmg = (dmg + 1) / 2;
         }
         if (dmg <= 5)
-            Your("skin itches badly for a moment.");
+            Your("皮肤剧烈发痒了一会儿。");
         else if (dmg <= 10)
-            pline("Wounds appear on your body!");
+            pline("伤口出现在你的身体上！");
         else if (dmg <= 20)
-            pline("Severe wounds appear on your body!");
+            pline("严重的伤口出现在你的身体上！");
         else
-            Your("body is covered with painful wounds!");
+            Your("身体布满了疼痛的伤口！");
         break;
     default:
         impossible("mcastu: invalid clerical spell (%d)", spellnum);
@@ -855,7 +855,7 @@ register struct attack *mattk;
         nomul(0);
         if (mattk->adtyp && (mattk->adtyp < 11)) { /* no cf unsigned >0 */
             if (canseemon(mtmp))
-                pline("%s zaps you with a %s!", Monnam(mtmp),
+                pline("%s用%s对你放电！", Monnam(mtmp),
                       flash_types[ad_to_typ(mattk->adtyp)]);
             buzz(-ad_to_typ(mattk->adtyp), (int) mattk->damn, mtmp->mx,
                  mtmp->my, sgn(tbx), sgn(tby));

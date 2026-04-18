@@ -104,13 +104,13 @@ boolean forceshow;
         egrd->fcbeg++;
     }
     if (sawcorridor && !silently)
-        pline_The("corridor disappears.");
+        pline_The("走廊消失了。");
     /* only give encased message if hero is still alive (might get here
        via paygd() -> mongone() -> grddead() when game is over;
        died: no message, quit: message) */
     if (IS_ROCK(levl[u.ux][u.uy].typ) && (Upolyd ? u.mh : u.uhp) > 0
         && !silently)
-        You("are encased in rock.");
+        You("被岩石包围了。");
     return TRUE;
 }
 
@@ -253,7 +253,7 @@ struct monst *grd;
         && um_dist(grd->mx, grd->my, 1)) {
         if (grd->mpeaceful) {
             if (canspotmon(grd)) /* see or sense via telepathy */
-                pline("%s becomes irate.", Monnam(grd));
+                pline("%s变得愤怒了。", Monnam(grd));
             grd->mpeaceful = 0; /* bypass setmangry() */
         }
         /* if arriving outside guard's temporary corridor, give the
@@ -399,17 +399,17 @@ invault()
         reset_faint(); /* if fainted - wake up */
         gsensed = !canspotmon(guard);
         if (!gsensed)
-            pline("Suddenly one of the Vault's %s enters!",
+            pline("突然，宝库的一个%s进来了！",
                   makeplural(guard->data->mname));
         else
-            pline("Someone else has entered the Vault.");
+            pline("有人进入了宝库。");
         newsym(guard->mx, guard->my);
         if (u.uswallow) {
             /* can't interrogate hero, don't interrogate engulfer */
             if (!Deaf)
-                verbalize("What's going on here?");
+                verbalize("这里发生了什么事？");
             if (gsensed)
-                pline_The("other presence vanishes.");
+                pline_The("另一个存在消失了。");
             mongone(guard);
             return;
         }
@@ -417,10 +417,10 @@ invault()
             if (U_AP_TYPE == M_AP_OBJECT
                 && youmonst.mappearance != GOLD_PIECE)
                 if (!Deaf)
-                    verbalize("Hey!  Who left that %s in here?",
+                    verbalize("嘿！谁把那个%s留在这里的？",
                               mimic_obj_name(&youmonst));
             /* You're mimicking some object or you're hidden. */
-            pline("Puzzled, %s turns around and leaves.", mhe(guard));
+            pline("%s困惑地转身离开了。", mhe(guard));
             mongone(guard);
             return;
         }
@@ -429,9 +429,9 @@ invault()
                been given in order to vary it upon repeat visits, but
                discarding the monster and its egd data renders that hard] */
             if (Deaf)
-                pline("%s huffs and turns to leave.", noit_Monnam(guard));
+                pline("%s呼呼地转身离开。", noit_Monnam(guard));
             else
-                verbalize("I'll be back when you're ready to speak to me!");
+                verbalize("当你准备好和我说话时，我会回来的！");
             mongone(guard);
             return;
         }
@@ -460,21 +460,21 @@ invault()
             if (!mvitals[PM_CROESUS].died) {
                 if (Deaf) {
                     if (!Blind)
-                        pline("%s waves goodbye.", noit_Monnam(guard));
+                        pline("%s挥手告别。", noit_Monnam(guard));
                 } else {
                     verbalize(
-                         "Oh, yes, of course.  Sorry to have disturbed you.");
+                         "哦，是的，当然。很抱歉打扰了你。");
                 }
                 mongone(guard);
             } else {
                 setmangry(guard, FALSE);
                 if (Deaf) {
                    if (!Blind)
-                        pline("%s mouths something and looks very angry!",
+                        pline("%s嘴里喋喋有词，看起来非常愤怒！",
                               noit_Monnam(guard));
                 } else {
                    verbalize(
-                           "Back from the dead, are you?  I'll remedy that!");
+                           "从死亡中复活了，是吗？我会让你再死一次！");
                 }
                 /* don't want guard to waste next turn wielding a weapon */
                 if (!MON_WEP(guard)) {
@@ -485,37 +485,37 @@ invault()
             return;
         }
         if (Deaf)
-            pline("%s doesn't %srecognize you.", noit_Monnam(guard),
+            pline("%s不%s认识你。", noit_Monnam(guard),
                     (Blind) ? "" : "appear to ");
         else
-            verbalize("I don't know you.");
+            verbalize("我不认识你。");
         umoney = money_cnt(invent);
         if (!umoney && !hidden_gold()) {
             if (Deaf)
-                pline("%s stomps%s.", noit_Monnam(guard),
+                pline("%s重重地踩%s。", noit_Monnam(guard),
                       (Blind) ? "" : " and beckons");
             else
-                verbalize("Please follow me.");
+                verbalize("请跟我来。");
         } else {
             if (!umoney) {
                 if (Deaf) {
                     if (!Blind)
-                        pline("%s glares at you%s.", noit_Monnam(guard),
+                        pline("%s怒视着你%s。", noit_Monnam(guard),
                               invent ? "r stuff" : "");
                 } else {
-                   verbalize("You have hidden gold.");
+                   verbalize("你藏有金币。");
                 }
             }
             if (Deaf) {
                 if (!Blind)
                     pline(
-                       "%s holds out %s palm and beckons with %s other hand.",
+                       "%s伸出%s手心，用%s另一只手招了招。",
                           noit_Monnam(guard), noit_mhis(guard),
                           noit_mhis(guard));
             } else {
                 verbalize(
-                    "Most likely all your gold was stolen from this vault.");
-                verbalize("Please drop that gold and follow me.");
+                    "你的金币很可能都是从这个宝库偷来的。");
+                verbalize("请放下那些金币，然后跟我来。");
             }
         }
         EGD(guard)->gdx = gx;
@@ -625,13 +625,13 @@ struct monst *grd;
 
     if (movedgold || fixed) {
         if (in_fcorridor(grd, grd->mx, grd->my) || cansee(grd->mx, grd->my))
-            pline("%s whispers an incantation.", noit_Monnam(grd));
+            pline("%s低声念诵着咒语。", noit_Monnam(grd));
         else
             You_hear("a distant chant.");
         if (movedgold)
-            pline("A mysterious force moves the gold into the vault.");
+            pline("一股神秘的力量将金币移入了宝库。");
         if (fixed)
-            pline_The("damaged vault's walls are magically restored!");
+            pline_The("受损宝库的墙壁被魔法修复了！");
     }
 }
 
@@ -642,7 +642,7 @@ int nx, ny;
 {
     if (MON_AT(nx, ny) && !(nx == grd->mx && ny == grd->my)) {
         if (!Deaf)
-            verbalize("Out of my way, scum!");
+            verbalize("给我滚开，渣淤！");
         if (!rloc(m_at(nx, ny), FALSE) || MON_AT(nx, ny))
             m_into_limbo(m_at(nx, ny));
     }
@@ -723,7 +723,7 @@ int goldx, goldy; /* <gold->ox, gold->oy> */
         Strcpy(monnambuf, Monnam(grd));
         if (!strcmpi(monnambuf, "It"))
             Strcpy(monnambuf, "Someone");
-        pline("%s%s picks up the gold%s.", monnambuf,
+        pline("%s%s拾起了金币%s。", monnambuf,
               (grd->mpeaceful && EGD(grd)->warncnt > 5)
                  ? " calms down and" : "",
               under_u ? " from beneath you" : "");
@@ -790,7 +790,7 @@ register struct monst *grd;
 
     if (egrd->witness) {
         if (!Deaf)
-            verbalize("How dare you %s that gold, scoundrel!",
+            verbalize("你怎敢%s那些金币，流氓！",
                       (egrd->witness & GD_EATGOLD) ? "consume" : "destroy");
         egrd->witness = 0;
         grd->mpeaceful = 0;
@@ -802,7 +802,7 @@ register struct monst *grd;
     if (egrd->fcend == 1) {
         if (u_in_vault && (u_carry_gold || um_dist(grd->mx, grd->my, 1))) {
             if (egrd->warncnt == 3 && !Deaf)
-                verbalize("I repeat, %sfollow me!",
+                verbalize("我再重复一遍，%s跟我来！",
                           u_carry_gold
                               ? (!umoney ? "drop that hidden money and "
                                          : "drop that money and ")
@@ -811,7 +811,7 @@ register struct monst *grd;
                 m = grd->mx;
                 n = grd->my;
                 if (!Deaf)
-                    verbalize("You've been warned, knave!");
+                    verbalize("你已经被警告过了，无赖！");
                 mnexto(grd);
                 levl[m][n].typ = egrd->fakecorr[0].ftyp;
                 newsym(m, n);
@@ -847,7 +847,7 @@ register struct monst *grd;
                 return -1;
             } else {
                 if (!Deaf)
-                    verbalize("Well, begone.");
+                    verbalize("好吧，滚吧。");
                 egrd->gddone = 1;
                 goto cleanup;
             }
@@ -859,7 +859,7 @@ register struct monst *grd;
             && !egrd->gddone && !in_fcorridor(grd, u.ux, u.uy)
             && levl[egrd->fakecorr[0].fx][egrd->fakecorr[0].fy].typ
                    == egrd->fakecorr[0].ftyp) {
-            pline("%s, confused, disappears.", noit_Monnam(grd));
+            pline("%s困惑地消失了。", noit_Monnam(grd));
             disappear_msg_seen = TRUE;
             goto cleanup;
         }
@@ -874,19 +874,19 @@ register struct monst *grd;
                 egrd->warncnt = 6;
                 if (Deaf) {
                     if (!Blind)
-                        pline("%s holds out %s palm demandingly!",
+                        pline("%s要求式地伸出了%s手心！",
                               noit_Monnam(grd), noit_mhis(grd));
                 } else {
-                    verbalize("Drop all your gold, scoundrel!");
+                    verbalize("放下你所有的金币，流氓！");
                 }
                 return 0;
             } else {
                 if (Deaf) {
                     if (!Blind)
-                        pline("%s rubs %s hands with enraged delight!",
+                        pline("%s愤怒而心满意足地揉着%s的手！",
                               noit_Monnam(grd), noit_mhis(grd));
                 } else {
-                    verbalize("So be it, rogue!");
+                    verbalize("那就这样吧，流氓！");
                 }
                 grd->mpeaceful = 0;
                 return -1;
@@ -912,7 +912,7 @@ register struct monst *grd;
     if (um_dist(grd->mx, grd->my, 1) || egrd->gddone) {
         if (!egrd->gddone && !rn2(10) && !Deaf && !u.uswallow
             && !(u.ustuck && !sticks(youmonst.data)))
-            verbalize("Move along!");
+            verbalize("走开！");
         restfakecorr(grd);
         return 0; /* didn't move */
     }
@@ -1013,7 +1013,7 @@ register struct monst *grd;
         /* We're stuck, so try to find a new destination. */
         if (!find_guard_dest(grd, &egrd->gdx, &egrd->gdy)
             || (egrd->gdx == gx && egrd->gdy == gy)) {
-            pline("%s, confused, disappears.", Monnam(grd));
+            pline("%s困惑地消失了。", Monnam(grd));
             disappear_msg_seen = TRUE;
             goto cleanup;
         } else
@@ -1042,7 +1042,7 @@ register struct monst *grd;
                     grd->isgd ? " attempt" : "");
         if (!semi_dead && (in_fcorridor(grd, u.ux, u.uy) || cansee(x, y))) {
             if (!disappear_msg_seen && see_guard)
-                pline("Suddenly, %s disappears.", noit_mon_nam(grd));
+                pline("突然，%s消失了。", noit_mon_nam(grd));
             return 1;
         }
         return -2;
@@ -1057,7 +1057,7 @@ register struct monst *grd;
            it and give an inappropriate message */
         mpickgold(grd);
         if (canspotmon(grd))
-            pline("%s picks up some gold.", Monnam(grd));
+            pline("%s拾起了一些金币。", Monnam(grd));
     } else
         newsym(grd->mx, grd->my);
     restfakecorr(grd);
@@ -1080,7 +1080,7 @@ boolean silently;
 
     if (u.uinvault) {
         if (!silently)
-            Your("%ld %s goes into the Magic Memory Vault.",
+            Your("%ld%s进入了魔法记忆宝库。",
                  umoney, currency(umoney));
         gx = u.ux;
         gy = u.uy;
@@ -1090,7 +1090,7 @@ boolean silently;
 
         mnexto(grd);
         if (!silently)
-            pline("%s remits your gold to the vault.", Monnam(grd));
+            pline("%s将你的金币转入了宝库。", Monnam(grd));
         gx = rooms[EGD(grd)->vroom].lx + rn2(2);
         gy = rooms[EGD(grd)->vroom].ly + rn2(2);
         Sprintf(buf, "To Croesus: here's the gold recovered from %s the %s.",

@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "zh_translate.h"
 
 STATIC_DCL char *NDECL(nextmbuf);
 STATIC_DCL void FDECL(getpos_help, (BOOLEAN_P, const char *));
@@ -578,7 +579,7 @@ int gloc;
 
     if (gcount < 2) { /* gcount always includes the hero */
         free((genericptr_t) garr);
-        You("cannot %s %s.",
+        You("不能%s%s。",
             iflags.getloc_filter == GFILTER_VIEW ? "see" : "detect",
             gloc_descr[gloc][0]);
         return FALSE;
@@ -677,7 +678,7 @@ const char *goal;
     if (!goal)
         goal = "desired location";
     if (flags.verbose) {
-        pline("(For instructions type a '%s')",
+        pline("（按'%s'获取说明）",
               visctrl(Cmd.spkeys[NHKF_GETPOS_HELP]));
         msg_given = TRUE;
     }
@@ -693,7 +694,7 @@ const char *goal;
 #endif
     for (;;) {
         if (show_goal_msg) {
-            pline("Move cursor to %s:", goal);
+            pline("将光标移动到%s：", goal);
             curs(WIN_MAP, cx, cy);
             flush_screen(0);
             show_goal_msg = FALSE;
@@ -801,7 +802,7 @@ const char *goal;
             goto nxtc;
         } else if (c == Cmd.spkeys[NHKF_GETPOS_AUTODESC]) {
             iflags.autodescribe = !iflags.autodescribe;
-            pline("Automatic description %sis %s.",
+            pline("自动描述%s是%s。",
                   flags.verbose ? "of features under cursor " : "",
                   iflags.autodescribe ? "on" : "off");
             if (!iflags.autodescribe)
@@ -937,7 +938,7 @@ const char *goal;
                             } /* column */
                         }     /* row */
                     }         /* pass */
-                    pline("Can't find dungeon feature '%c'.", c);
+                    pline("找不到地牢特征'%c'。", c);
                     msg_given = TRUE;
                     goto nxtc;
                 } else {
@@ -949,14 +950,14 @@ const char *goal;
                         Sprintf(note, "use '%c', '%c', '%c', '%c' or '%s'",
                                 Cmd.move_W, Cmd.move_S, Cmd.move_N, Cmd.move_E,
                                 visctrl(Cmd.spkeys[NHKF_GETPOS_PICK]));
-                    pline("Unknown direction: '%s' (%s).", visctrl((char) c),
+                    pline("未知方向：'%s' (%s)。", visctrl((char) c),
                           note);
                     msg_given = TRUE;
                 } /* k => matching */
             }     /* !quitchars */
             if (force)
                 goto nxtc;
-            pline("Done.");
+            pline("完成。");
             msg_given = FALSE; /* suppress clear */
             cx = -1;
             cy = 0;
@@ -1154,7 +1155,7 @@ do_mname()
     struct monst *mtmp = 0;
 
     if (Hallucination) {
-        You("would never recognize it anyway.");
+        You("反正永远也认不出来。");
         return;
     }
     cc.x = u.ux;
@@ -1168,7 +1169,7 @@ do_mname()
         if (u.usteed && canspotmon(u.usteed)) {
             mtmp = u.usteed;
         } else {
-            pline("This %s creature is called %s and cannot be renamed.",
+            pline("这只%s生物叫做%s，不能改名。",
                   beautiful(), plname);
             return;
         }
@@ -1181,7 +1182,7 @@ do_mname()
                 || mtmp->mundetected || M_AP_TYPE(mtmp) == M_AP_FURNITURE
                 || M_AP_TYPE(mtmp) == M_AP_OBJECT
                 || (mtmp->minvis && !See_invisible)))) {
-        pline("I see no monster there.");
+        pline("那里没有怪物。");
         return;
     }
     /* special case similar to the one in lookat() */
@@ -1208,7 +1209,7 @@ do_mname()
                && !(Deaf || mtmp->msleeping || !mtmp->mcanmove
                     || mtmp->data->msound <= MS_ANIMAL)) {
         if (!alreadynamed(mtmp, monnambuf, buf))
-            verbalize("I'm %s, not %s.", shkname(mtmp), buf);
+            verbalize("我是%s，不是%s。", shkname(mtmp), buf);
     } else if (mtmp->ispriest || mtmp->isminion || mtmp->isshk) {
         if (!alreadynamed(mtmp, monnambuf, buf))
             pline("%s will not accept the name %s.", upstart(monnambuf), buf);
@@ -1280,9 +1281,9 @@ register struct obj *obj;
         do {
             wipeout_text(bufp, rn2_on_display_rng(2), (unsigned) 0);
         } while (!strcmp(buf, bufcpy));
-        pline("While engraving, your %s slips.", body_part(HAND));
+        pline("刻字时，你的%s滑落了。", body_part(HAND));
         display_nhwindow(WIN_MESSAGE, FALSE);
-        You("engrave: \"%s\".", buf);
+        You("刻字：\"%s\"。", buf);
         /* violate illiteracy conduct since hero attempted to write
            a valid artifact name */
         u.uconduct.literate++;
@@ -1421,10 +1422,10 @@ docallcmd()
             (void) xname(obj);
 
             if (!obj->dknown) {
-                You("would never recognize another one.");
+                You("永远也认不出另一个。");
 #if 0
             } else if (!objtyp_is_callable(obj->otyp)) {
-                You("know those as well as you ever will.");
+                You("对这些的了解已经到尽头了。");
 #endif
             } else {
                 docall(obj);
@@ -1547,7 +1548,7 @@ namefloorobj()
     }
     if (!obj) {
         /* "under you" is safe here since there's no object to hide under */
-        pline("There doesn't seem to be any object %s.",
+        pline("那里似乎没有任何物品%s。",
               (cc.x == u.ux && cc.y == u.uy) ? "under you" : "there");
         return;
     }
@@ -1589,7 +1590,7 @@ namefloorobj()
         pline("%s %s can't be assigned a type name.",
               use_plural ? "Those" : "That", buf);
     } else if (!obj->dknown) {
-        You("don't know %s %s well enough to name %s.",
+        You("对%s%s了解不够，无法命名%s。",
             use_plural ? "those" : "that", buf, use_plural ? "them" : "it");
     } else {
         docall(obj);
@@ -1660,7 +1661,7 @@ boolean called;
 {
     char *buf = nextmbuf();
     struct permonst *mdat = mtmp->data;
-    const char *pm_name = mdat->mname;
+    const char *pm_name = zh_mon_name(mdat->mname);
     boolean do_hallu, do_invis, do_it, do_saddle, do_name;
     boolean name_at_start, has_adjectives;
     char *bp;
@@ -1708,9 +1709,9 @@ boolean called;
     /* an "aligned priest" not flagged as a priest or minion should be
        "priest" or "priestess" (normally handled by priestname()) */
     if (mdat == &mons[PM_ALIGNED_PRIEST])
-        pm_name = mtmp->female ? "priestess" : "priest";
+        pm_name = mtmp->female ? "女祭司" : "祭司";
     else if (mdat == &mons[PM_HIGH_PRIEST] && mtmp->female)
-        pm_name = "high priestess";
+        pm_name = "高阶女祭司";
 
     /* Shopkeepers: use shopkeeper name.  For normal shopkeepers, just
      * "Asidonhopo"; for unusual ones, "Asidonhopo the invisible

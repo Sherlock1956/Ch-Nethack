@@ -533,7 +533,7 @@ IF [50%] {
   OBJECT:('"',"amulet of reflection"),$place[0]
 }
 ENGRAVING:$place[0],burn,"Elbereth"
-OBJECT:('?', "scare monster"),$place[0],cursed
+OBJECT:('?',"scare monster"),$place[0],cursed
 
 
 MAZE:"soko1-2",' '
@@ -634,4 +634,4 @@ IF [50%] {
   OBJECT:('"',"amulet of reflection"),$place[0]
 }
 ENGRAVING:$place[0],burn,"Elbereth"
-OBJECT:('?', "scare monster"),$place[0],cursed
+OBJECT:('?',"scare monster"),$place[0],cursed

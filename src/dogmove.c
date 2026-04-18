@@ -274,12 +274,12 @@ boolean devour;
            pet eats visible food. */
         if (sawpet || (seeobj && canspotmon(mtmp))) {
             if (tunnels(mtmp->data))
-                pline("%s digs in.", noit_Monnam(mtmp));
+                pline("%s挖了起来。", noit_Monnam(mtmp));
             else
                 pline("%s %s %s.", noit_Monnam(mtmp),
                       devour ? "devours" : "eats", distant_name(obj, doname));
         } else if (seeobj)
-            pline("It %s %s.", devour ? "devours" : "eats",
+            pline("它%s%s。", devour ? "devours" : "eats",
                   distant_name(obj, doname));
     }
     if (obj->unpaid) {
@@ -302,7 +302,7 @@ boolean devour;
         obj->oerodeproof = 0;
         mtmp->mstun = 1;
         if (canseemon(mtmp) && flags.verbose) {
-            pline("%s spits %s out in disgust!", Monnam(mtmp),
+            pline("%s恶心地吐出了%s！", Monnam(mtmp),
                   distant_name(obj, doname));
         }
     } else if (obj == uball) {
@@ -315,7 +315,7 @@ boolean devour;
             /* edible item owned by shop has been thrown or kicked
                by hero and caught by tame or food-tameable monst */
             oprice = unpaid_cost(obj, TRUE);
-            pline("That %s will cost you %ld %s.", objnambuf, oprice,
+            pline("那%s将花费你%ld%s。", objnambuf, oprice,
                   currency(oprice));
             /* delobj->obfree will handle actual shop billing update */
         }
@@ -373,19 +373,19 @@ struct edog *edog;
             if (DEADMONSTER(mtmp))
                 goto dog_died;
             if (cansee(mtmp->mx, mtmp->my))
-                pline("%s is confused from hunger.", Monnam(mtmp));
+                pline("%s因饥饿而混乱。", Monnam(mtmp));
             else if (couldsee(mtmp->mx, mtmp->my))
                 beg(mtmp);
             else
-                You_feel("worried about %s.", y_monnam(mtmp));
+                You_feel("为%s担心。", y_monnam(mtmp));
             stop_occupation();
         } else if (monstermoves > edog->hungrytime + 750
                    || DEADMONSTER(mtmp)) {
  dog_died:
             if (mtmp->mleashed && mtmp != u.usteed)
-                Your("leash goes slack.");
+                Your("的绳索松弛了下来。");
             else if (cansee(mtmp->mx, mtmp->my))
-                pline("%s starves.", Monnam(mtmp));
+                pline("%s饿死了。", Monnam(mtmp));
             else
                 You_feel("%s for a moment.",
                          Hallucination ? "bummed" : "sad");
@@ -451,7 +451,7 @@ int udist;
                         if (carryamt != obj->quan)
                             otmp = splitobj(obj, carryamt);
                         if (cansee(omx, omy) && flags.verbose)
-                            pline("%s picks up %s.", Monnam(mtmp),
+                            pline("%s拾起了%s。", Monnam(mtmp),
                                   distant_name(otmp, doname));
                         obj_extract_self(otmp);
                         newsym(omx, omy);
@@ -949,7 +949,7 @@ int after; /* this is extra fast monster movement */
     if (!Conflict && !mtmp->mconf
         && mtmp == u.ustuck && !sticks(youmonst.data)) {
         unstuck(mtmp); /* swallowed case handled above */
-        You("get released!");
+        You("被释放了！");
     }
 #endif
     if (!nohands(mtmp->data) && !verysmall(mtmp->data)) {
@@ -1188,7 +1188,7 @@ int after; /* this is extra fast monster movement */
 
         if (info[chi] & ALLOW_U) {
             if (mtmp->mleashed) { /* play it safe */
-                pline("%s breaks loose of %s leash!", Monnam(mtmp),
+                pline("%s振脱了%s的皮带！", Monnam(mtmp),
                       mhis(mtmp));
                 m_unleash(mtmp, FALSE);
             }

@@ -48,7 +48,7 @@ void FDECL(amii_speaker, (struct obj *, char *, int));
 #endif
 
 static const char no_elbow_room[] =
-    "don't have enough elbow-room to maneuver.";
+    "没有足够的空间来操作。";
 
 STATIC_OVL int
 use_camera(obj)
@@ -57,7 +57,7 @@ struct obj *obj;
     struct monst *mtmp;
 
     if (Underwater) {
-        pline("Using your camera underwater would void the warranty.");
+        pline("在水下使用相机会使保修失效。");
         return 0;
     }
     if (!getdir((char *) 0))
@@ -72,10 +72,10 @@ struct obj *obj;
     if (obj->cursed && !rn2(2)) {
         (void) zapyourself(obj, TRUE);
     } else if (u.uswallow) {
-        You("take a picture of %s %s.", s_suffix(mon_nam(u.ustuck)),
+        You("给%s %s拍了一张照片。", s_suffix(mon_nam(u.ustuck)),
             mbodypart(u.ustuck, STOMACH));
     } else if (u.dz) {
-        You("take a picture of the %s.",
+        You("给%s拍了一张照片。",
             (u.dz > 0) ? surface(u.ux, u.uy) : ceiling(u.ux, u.uy));
     } else if (!u.dx && !u.dy) {
         (void) zapyourself(obj, TRUE);
@@ -95,10 +95,10 @@ struct obj *obj;
     boolean drying_feedback = (obj == uwep);
 
     if (!freehand()) {
-        You("have no free %s!", body_part(HAND));
+        You("没有空闲的%s！", body_part(HAND));
         return 0;
     } else if (obj == ublindf) {
-        You("cannot use it while you're wearing it!");
+        You("戴着它的时候无法使用！");
         return 0;
     } else if (obj->cursed) {
         long old;
@@ -108,7 +108,7 @@ struct obj *obj;
             old = (Glib & TIMEOUT);
             make_glib((int) old + rn1(10, 3)); /* + 3..12 */
             Your("%s %s!", makeplural(body_part(HAND)),
-                 (old ? "are filthier than ever" : "get slimy"));
+                 (old ? "比以前更脏了" : "变得黏糊糊的"));
             if (is_wet_towel(obj))
                 dry_a_towel(obj, -1, drying_feedback);
             return 1;
@@ -116,8 +116,8 @@ struct obj *obj;
             if (!ublindf) {
                 old = u.ucreamed;
                 u.ucreamed += rn1(10, 3);
-                pline("Yecch!  Your %s %s gunk on it!", body_part(FACE),
-                      (old ? "has more" : "now has"));
+                pline("呸！你的%s上%s黏糊糊的脏东西！", body_part(FACE),
+                      (old ? "有更多" : "现在有"));
                 make_blinded(Blinded + (long) u.ucreamed - old, TRUE);
             } else {
                 const char *what;
@@ -127,11 +127,11 @@ struct obj *obj;
                            : (obj->otyp == ublindf->otyp) ? "other towel"
                                                           : "blindfold";
                 if (ublindf->cursed) {
-                    You("push your %s %s.", what,
-                        rn2(2) ? "cock-eyed" : "crooked");
+                    You("把你的%s推得%s。", what,
+                        rn2(2) ? "歪歪扭扭" : "歪斜");
                 } else {
                     struct obj *saved_ublindf = ublindf;
-                    You("push your %s off.", what);
+                    You("把你的%s推掉了。", what);
                     Blindf_off(ublindf);
                     dropx(saved_ublindf);
                 }
@@ -146,7 +146,7 @@ struct obj *obj;
 
     if (Glib) {
         make_glib(0);
-        You("wipe off your %s.",
+        You("擦掉了你%s上的东西。",
             !uarmg ? makeplural(body_part(HAND)) : gloves_simple_name(uarmg));
         if (is_wet_towel(obj))
             dry_a_towel(obj, -1, drying_feedback);
@@ -155,20 +155,20 @@ struct obj *obj;
         Blinded -= u.ucreamed;
         u.ucreamed = 0;
         if (!Blinded) {
-            pline("You've got the glop off.");
+            pline("你把黏糊糊的东西擦掉了。");
             if (!gulp_blnd_check()) {
                 Blinded = 1;
                 make_blinded(0L, TRUE);
             }
         } else {
-            Your("%s feels clean now.", body_part(FACE));
+            Your("%s现在感觉干净了。", body_part(FACE));
         }
         if (is_wet_towel(obj))
             dry_a_towel(obj, -1, drying_feedback);
         return 1;
     }
 
-    Your("%s and %s are already clean.", body_part(FACE),
+    Your("%s和%s已经很干净了。", body_part(FACE),
          makeplural(body_part(HAND)));
 
     return 0;
@@ -208,7 +208,7 @@ int rx, ry, *resp;
     } else if (Hallucination) {
         if (!corpse) {
             /* it's a statue */
-            Strcpy(buf, "You're both stoned");
+            Strcpy(buf, "你们都石化了");
         } else if (corpse->quan == 1L && !more_corpses) {
             int gndr = 2; /* neuter: "it" */
             struct monst *mtmp = get_mtraits(corpse, FALSE);
@@ -226,13 +226,13 @@ int rx, ry, *resp;
                 else if (is_male(mptr))
                     gndr = 0;
             }
-            Sprintf(buf, "%s's dead", genders[gndr].he); /* "he"/"she"/"it" */
+            Sprintf(buf, "%s死了", genders[gndr].he); /* "he"/"she"/"it" */
             buf[0] = highc(buf[0]);
         } else { /* plural */
-            Strcpy(buf, "They're dead");
+            Strcpy(buf, "它们死了");
         }
         /* variations on "He's dead, Jim." (Star Trek's Dr McCoy) */
-        You_hear("a voice say, \"%s, Jim.\"", buf);
+        You_hear("一个声音说道：\"%s，吉姆。\"", buf);
         *resp = 1;
         return TRUE;
 
@@ -256,9 +256,9 @@ int rx, ry, *resp;
                     corpse = nxtobj(corpse, CORPSE, TRUE);
             } while (corpse && !reviver);
         }
-        You("determine that %s unfortunate being%s %s%s dead.",
-            one ? (here ? "this" : "that") : (here ? "these" : "those"),
-            one ? "" : "s", one ? "is" : "are", reviver ? " mostly" : "");
+        You("确定%s不幸的生灵%s%s%s死了。",
+            one ? (here ? "这" : "那") : (here ? "这些" : "那些"),
+            one ? "" : "们", one ? "已经" : "已经", reviver ? "大部分" : "");
         return TRUE;
 
     } else { /* statue */
@@ -266,32 +266,32 @@ int rx, ry, *resp;
 
         mptr = &mons[statue->corpsenm];
         if (Blind) { /* ignore statue->dknown; it'll always be set */
-            Sprintf(buf, "%s %s",
-                    (rx == u.ux && ry == u.uy) ? "This" : "That",
-                    humanoid(mptr) ? "person" : "creature");
+            Sprintf(buf, "%s%s",
+                    (rx == u.ux && ry == u.uy) ? "这" : "那",
+                    humanoid(mptr) ? "个人" : "个生物");
             what = buf;
         } else {
             what = mptr->mname;
             if (!type_is_pname(mptr))
                 what = The(what);
         }
-        how = "fine";
+        how = "良好";
         if (Role_if(PM_HEALER)) {
             struct trap *ttmp = t_at(rx, ry);
 
             if (ttmp && ttmp->ttyp == STATUE_TRAP)
-                how = "extraordinary";
+                how = "非凡";
             else if (Has_contents(statue))
-                how = "remarkable";
+                how = "惊人";
         }
 
-        pline("%s is in %s health for a statue.", what, how);
+        pline("作为一座雕像，%s的健康状况%s。", what, how);
         return TRUE;
     }
     return FALSE; /* no corpse or statue */
 }
 
-static const char hollow_str[] = "a hollow sound.  This must be a secret %s!";
+static const char hollow_str[] = "空洞的声音。这一定是个秘密%s！";
 
 /* Strictly speaking it makes no sense for usage of a stethoscope to
    not take any time; however, unless it did, the stethoscope would be
@@ -308,13 +308,13 @@ register struct obj *obj;
                             && !rn2(Role_if(PM_HEALER) ? 10 : 3));
 
     if (nohands(youmonst.data)) {
-        You("have no hands!"); /* not `body_part(HAND)' */
+        You("没有手！"); /* not `body_part(HAND)' */
         return 0;
     } else if (Deaf) {
-        You_cant("hear anything!");
+        You_cant("什么也听不见！");
         return 0;
     } else if (!freehand()) {
-        You("have no free %s.", body_part(HAND));
+        You("没有空闲的%s。", body_part(HAND));
         return 0;
     }
     if (!getdir((char *) 0))
@@ -329,7 +329,7 @@ register struct obj *obj;
     notonhead = u.uswallow;
     if (u.usteed && u.dz > 0) {
         if (interference) {
-            pline("%s interferes.", Monnam(u.ustuck));
+            pline("%s干扰了你。", Monnam(u.ustuck));
             mstatusline(u.ustuck);
         } else
             mstatusline(u.usteed);
@@ -343,18 +343,18 @@ register struct obj *obj;
         return res;
     } else if (u.dz) {
         if (Underwater)
-            You_hear("faint splashing.");
+            You_hear("微弱的水花声。");
         else if (u.dz < 0 || !can_reach_floor(TRUE))
             cant_reach_floor(u.ux, u.uy, (u.dz < 0), TRUE);
         else if (its_dead(u.ux, u.uy, &res))
             ; /* message already given */
         else if (Is_stronghold(&u.uz))
-            You_hear("the crackling of hellfire.");
+            You_hear("地狱之火噼啪作响。");
         else
-            pline_The("%s seems healthy enough.", surface(u.ux, u.uy));
+            pline_The("%s似乎足够健康。", surface(u.ux, u.uy));
         return res;
     } else if (obj->cursed && !rn2(2)) {
-        You_hear("your heart beat.");
+        You_hear("你的心跳声。");
         return res;
     }
     if (Stunned || (Confusion && !rn2(5)))
@@ -366,7 +366,7 @@ register struct obj *obj;
     rx = u.ux + u.dx;
     ry = u.uy + u.dy;
     if (!isok(rx, ry)) {
-        You_hear("a faint typing noise.");
+        You_hear("微弱的打字声。");
         return 0;
     }
     if ((mtmp = m_at(rx, ry)) != 0) {
@@ -379,11 +379,11 @@ register struct obj *obj;
 
         if (mtmp->mundetected) {
             if (!canspotmon(mtmp))
-                There("is %s hidden there.", mnm);
+                There("有%s藏在那里。", mnm);
             mtmp->mundetected = 0;
             newsym(mtmp->mx, mtmp->my);
         } else if (mtmp->mappearance) {
-            const char *what = "thing";
+            const char *what = "东西";
             boolean use_plural = FALSE;
             struct obj dummyobj, *odummy;
 
@@ -415,10 +415,10 @@ register struct obj *obj;
             }
             seemimic(mtmp);
             pline("%s %s %s really %s.",
-                  use_plural ? "Those" : "That", what,
-                  use_plural ? "are" : "is", mnm);
+                  use_plural ? "那些" : "那个", what,
+                  use_plural ? "其实是" : "其实是", mnm);
         } else if (flags.verbose && !canspotmon(mtmp)) {
-            There("is %s there.", mnm);
+            There("那里有%s。", mnm);
         }
 
         mstatusline(mtmp);
@@ -427,17 +427,17 @@ register struct obj *obj;
         return res;
     }
     if (unmap_invisible(rx,ry))
-        pline_The("invisible monster must have moved.");
+        pline_The("隐形的怪物一定已经移动了。");
 
     lev = &levl[rx][ry];
     switch (lev->typ) {
     case SDOOR:
-        You_hear(hollow_str, "door");
+        You_hear(hollow_str, "门");
         cvt_sdoor_to_door(lev); /* ->typ = DOOR */
         feel_newsym(rx, ry);
         return res;
     case SCORR:
-        You_hear(hollow_str, "passage");
+        You_hear(hollow_str, "通道");
         lev->typ = CORR, lev->flags = 0;
         unblock_point(rx, ry);
         feel_newsym(rx, ry);
@@ -445,26 +445,26 @@ register struct obj *obj;
     }
 
     if (!its_dead(rx, ry, &res))
-        You("hear nothing special."); /* not You_hear()  */
+        You("没有听到什么特别的。"); /* not You_hear()  */
     return res;
 }
 
-static const char whistle_str[] = "produce a %s whistling sound.",
-                  alt_whistle_str[] = "produce a %s, sharp vibration.";
+static const char whistle_str[] = "发出%s的哨声。",
+                  alt_whistle_str[] = "发出%s的尖锐震动声。";
 
 STATIC_OVL void
 use_whistle(obj)
 struct obj *obj;
 {
     if (!can_blow(&youmonst)) {
-        You("are incapable of using the whistle.");
+        You("无法使用这个哨子。");
     } else if (Underwater) {
-        You("blow bubbles through %s.", yname(obj));
+        You("透过%s吹泡泡。", yname(obj));
     } else {
         if (Deaf)
-            You_feel("rushing air tickle your %s.", body_part(NOSE));
+            You_feel("流动的空气挠着你的%s。", body_part(NOSE));
         else
-            You(whistle_str, obj->cursed ? "shrill" : "high");
+            You(whistle_str, obj->cursed ? "刺耳" : "高亢");
         wake_nearby();
         if (obj->cursed)
             vault_summon_gd();
@@ -478,19 +478,19 @@ struct obj *obj;
     register struct monst *mtmp, *nextmon;
 
     if (!can_blow(&youmonst)) {
-        You("are incapable of using the whistle.");
+        You("无法使用这个哨子。");
     } else if (obj->cursed && !rn2(2)) {
-        You("produce a %shigh-%s.", Underwater ? "very " : "",
-            Deaf ? "frequency vibration" : "pitched humming noise");
+        You("发出%s高%s。", Underwater ? "非常" : "",
+            Deaf ? "频震动" : "音嗡嗡声");
         wake_nearby();
     } else {
         int pet_cnt = 0, omx, omy;
 
         /* it's magic!  it works underwater too (at a higher pitch) */
         You(Deaf ? alt_whistle_str : whistle_str,
-            Hallucination ? "normal"
-            : (Underwater && !Deaf) ? "strange, high-pitched"
-              : "strange");
+            Hallucination ? "正常"
+            : (Underwater && !Deaf) ? "奇怪、高亢"
+              : "奇怪");
         for (mtmp = fmon; mtmp; mtmp = nextmon) {
             nextmon = mtmp->nmon; /* trap might kill mon */
             if (DEADMONSTER(mtmp))
@@ -567,9 +567,9 @@ boolean feedback;
 
     if (feedback) {
         if (canseemon(mtmp))
-            pline("%s pulls free of %s leash!", Monnam(mtmp), mhis(mtmp));
+            pline("%s挣脱了%s的皮带！", Monnam(mtmp), mhis(mtmp));
         else
-            Your("leash falls slack.");
+            Your("皮带松了下来。");
     }
     for (otmp = invent; otmp; otmp = otmp->nobj)
         if (otmp->otyp == LEASH && otmp->leashmon == (int) mtmp->m_id) {
@@ -620,15 +620,15 @@ struct obj *obj;
            (note: the two in-use cases can't actually occur; all
            leashes are released when the hero gets engulfed) */
         You_cant((!obj->leashmon
-                  ? "leash %s from inside."
+                  ? "不能在里面给%s系皮带。"
                   : (obj->leashmon == (int) u.ustuck->m_id)
-                    ? "unleash %s from inside."
-                    : "unleash anything from inside %s."),
+                    ? "不能在里面解开%s的皮带。"
+                    : "不能在里面解开任何东西的皮带%s。"),
                  noit_mon_nam(u.ustuck));
         return 0;
     }
     if (!obj->leashmon && number_leashed() >= MAXLEASHED) {
-        You("cannot leash any more pets.");
+        You("不能再给更多宠物系皮带了。");
         return 0;
     }
 
@@ -641,7 +641,7 @@ struct obj *obj;
             spotmon = 1;
             goto got_target;
         }
-        pline("Leash yourself?  Very funny...");
+        pline("给自己系皮带？真有意思……");
         return 0;
     }
 
@@ -650,7 +650,7 @@ struct obj *obj;
      */
 
     if (!(mtmp = m_at(cc.x, cc.y))) {
-        There("is no creature there.");
+        There("那里没有生物。");
         (void) unmap_invisible(cc.x, cc.y);
         return 1;
     }
@@ -661,28 +661,28 @@ struct obj *obj;
     if (!spotmon && !glyph_is_invisible(levl[cc.x][cc.y].glyph)) {
         /* for the unleash case, we don't verify whether this unseen
            monster is the creature attached to the current leash */
-        You("fail to %sleash something.", obj->leashmon ? "un" : "");
+        You("未能%s某样东西的皮带。", obj->leashmon ? "解开" : "系上");
         /* trying again will work provided the monster is tame
            (and also that it doesn't change location by retry time) */
         map_invisible(cc.x, cc.y);
     } else if (!mtmp->mtame) {
-        pline("%s %s leashed!", Monnam(mtmp),
-              (!obj->leashmon) ? "cannot be" : "is not");
+        pline("%s%s系上皮带！", Monnam(mtmp),
+              (!obj->leashmon) ? "无法被" : "没有被");
     } else if (!obj->leashmon) {
         /* applying a leash which isn't currently in use */
         if (mtmp->mleashed) {
-            pline("This %s is already leashed.",
-                  spotmon ? l_monnam(mtmp) : "creature");
+            pline("这%s已经系上皮带了。",
+                  spotmon ? l_monnam(mtmp) : "个生物");
         } else if (unsolid(mtmp->data)) {
-            pline("The leash would just fall off.");
+            pline("皮带会直接滑落。");
         } else if (nolimbs(mtmp->data) && !has_head(mtmp->data)) {
-            pline("%s has no extremities the leash would fit.",
+            pline("%s没有可以系皮带的地方。",
                   Monnam(mtmp));
         } else if (!leashable(mtmp)) {
-            pline("The leash won't fit onto %s%s.", spotmon ? "your " : "",
+            pline("皮带无法系到%s%s上。", spotmon ? "你的" : "",
                   l_monnam(mtmp));
         } else {
-            You("slip the leash around %s%s.", spotmon ? "your " : "",
+            You("将皮带系到%s%s身上。", spotmon ? "你的" : "",
                 l_monnam(mtmp));
             mtmp->mleashed = 1;
             obj->leashmon = (int) mtmp->m_id;
@@ -691,15 +691,15 @@ struct obj *obj;
     } else {
         /* applying a leash which is currently in use */
         if (obj->leashmon != (int) mtmp->m_id) {
-            pline("This leash is not attached to that creature.");
+            pline("这条皮带没有系在那个生物身上。");
         } else if (obj->cursed) {
-            pline_The("leash would not come off!");
+            pline_The("皮带解不下来！");
             set_bknown(obj, 1);
         } else {
             mtmp->mleashed = 0;
             obj->leashmon = 0;
-            You("remove the leash from %s%s.",
-                spotmon ? "your " : "", l_monnam(mtmp));
+            You("从%s%s身上解下皮带。",
+                spotmon ? "你的" : "", l_monnam(mtmp));
         }
     }
     return 1;
@@ -783,7 +783,7 @@ register xchar x, y;
                     || (mtmp->mhp -= rnd(2)) <= 0) {
                     long save_pacifism = u.uconduct.killer;
 
-                    Your("leash chokes %s to death!", mon_nam(mtmp));
+                    Your("皮带把%s勒死了！", mon_nam(mtmp));
                     /* hero might not have intended to kill pet, but
                        that's the result of his actions; gain experience,
                        lose pacifism, take alignment and luck hit, make
@@ -793,17 +793,17 @@ register xchar x, y;
                     if (!DEADMONSTER(mtmp))
                         u.uconduct.killer = save_pacifism;
                 } else {
-                    pline("%s is choked by the leash!", Monnam(mtmp));
+                    pline("%s被皮带勒住了！", Monnam(mtmp));
                     /* tameness eventually drops to 1 here (never 0) */
                     if (mtmp->mtame && rn2(mtmp->mtame))
                         mtmp->mtame--;
                 }
             } else {
                 if (um_dist(mtmp->mx, mtmp->my, 5)) {
-                    pline("%s leash snaps loose!", s_suffix(Monnam(mtmp)));
+                    pline("%s皮带断了！", s_suffix(Monnam(mtmp)));
                     m_unleash(mtmp, FALSE);
                 } else {
-                    You("pull on the leash.");
+                    You("拉了拉皮带。");
                     if (mtmp->data->msound != MS_SILENT)
                         switch (rn2(3)) {
                         case 0:
@@ -827,12 +827,12 @@ beautiful()
 {
     return ((ACURR(A_CHA) > 14)
                ? ((poly_gender() == 1)
-                     ? "beautiful"
-                     : "handsome")
-               : "ugly");
+                     ? "美丽"
+                     : "英俊")
+               : "丑陋");
 }
 
-static const char look_str[] = "look %s.";
+static const char look_str[] = "看起来%s。";
 
 STATIC_OVL int
 use_mirror(obj)
@@ -852,58 +852,58 @@ struct obj *obj;
     mirror = simpleonames(obj); /* "mirror" or "looking glass" */
     if (obj->cursed && !rn2(2)) {
         if (!Blind)
-            pline_The("%s fogs up and doesn't reflect!", mirror);
+            pline_The("%s起雾了，无法反射！", mirror);
         return 1;
     }
     if (!u.dx && !u.dy && !u.dz) {
         if (!useeit) {
-            You_cant("see your %s %s.", uvisage, body_part(FACE));
+            You_cant("看见你%s的%s。", uvisage, body_part(FACE));
         } else {
             if (u.umonnum == PM_FLOATING_EYE) {
                 if (Free_action) {
-                    You("stiffen momentarily under your gaze.");
+                    You("在你的注视下短暂僵住了。");
                 } else {
                     if (Hallucination)
-                        pline("Yow!  The %s stares back!", mirror);
+                        pline("哟！%s也盯着你！", mirror);
                     else
-                        pline("Yikes!  You've frozen yourself!");
+                        pline("哎呀！你把自己冻住了！");
                     if (!Hallucination || !rn2(4)) {
                         nomul(-rnd(MAXULEV + 6 - u.ulevel));
-                        multi_reason = "gazing into a mirror";
+                        multi_reason = "凝视镜子";
                     }
                     nomovemsg = 0; /* default, "you can move again" */
                 }
             } else if (youmonst.data->mlet == S_VAMPIRE)
-                You("don't have a reflection.");
+                You("没有倒影。");
             else if (u.umonnum == PM_UMBER_HULK) {
-                pline("Huh?  That doesn't look like you!");
+                pline("嗯？那看起来不像你！");
                 make_confused(HConfusion + d(3, 4), FALSE);
             } else if (Hallucination)
                 You(look_str, hcolor((char *) 0));
             else if (Sick)
-                You(look_str, "peaked");
+                You(look_str, "消瘦");
             else if (u.uhs >= WEAK)
-                You(look_str, "undernourished");
+                You(look_str, "营养不良");
             else
-                You("look as %s as ever.", uvisage);
+                You("看起来和往常一样%s。", uvisage);
         }
         return 1;
     }
     if (u.uswallow) {
         if (useeit)
-            You("reflect %s %s.", s_suffix(mon_nam(u.ustuck)),
+            You("反射出%s%s。", s_suffix(mon_nam(u.ustuck)),
                 mbodypart(u.ustuck, STOMACH));
         return 1;
     }
     if (Underwater) {
         if (useeit)
-            You(Hallucination ? "give the fish a chance to fix their makeup."
-                              : "reflect the murky water.");
+            You(Hallucination ? "给鱼儿一个补妆的机会。"
+                              : "反射出浑浊的水。");
         return 1;
     }
     if (u.dz) {
         if (useeit)
-            You("reflect the %s.",
+            You("反射出%s。",
                 (u.dz > 0) ? surface(u.ux, u.uy) : ceiling(u.ux, u.uy));
         return 1;
     }
@@ -925,28 +925,28 @@ struct obj *obj;
     mlet = mtmp->data->mlet;
     if (mtmp->msleeping) {
         if (vis)
-            pline("%s is too tired to look at your %s.", Monnam(mtmp),
+            pline("%s太累了，无法看着你的%s。", Monnam(mtmp),
                   mirror);
     } else if (!mtmp->mcansee) {
         if (vis)
-            pline("%s can't see anything right now.", Monnam(mtmp));
+            pline("%s现在什么也看不见。", Monnam(mtmp));
     } else if (invis_mirror && !perceives(mtmp->data)) {
         if (vis)
-            pline("%s fails to notice your %s.", Monnam(mtmp), mirror);
+            pline("%s没有注意到你的%s。", Monnam(mtmp), mirror);
         /* infravision doesn't produce an image in the mirror */
     } else if ((how_seen & SEENMON) == MONSEEN_INFRAVIS) {
         if (vis) /* (redundant) */
-            pline("%s is too far away to see %sself in the dark.",
-                  Monnam(mtmp), mhim(mtmp));
+            pline("%s太远，无法在黑暗中看见自己。",
+                  Monnam(mtmp));
         /* some monsters do special things */
     } else if (mlet == S_VAMPIRE || mlet == S_GHOST || is_vampshifter(mtmp)) {
         if (vis)
-            pline("%s doesn't have a reflection.", Monnam(mtmp));
+            pline("%s没有倒影。", Monnam(mtmp));
     } else if (monable && mtmp->data == &mons[PM_MEDUSA]) {
-        if (mon_reflects(mtmp, "The gaze is reflected away by %s %s!"))
+        if (mon_reflects(mtmp, "目光被%s%s反射开了！"))
             return 1;
         if (vis)
-            pline("%s is turned to stone!", Monnam(mtmp));
+            pline("%s变成了石头！", Monnam(mtmp));
         stoned = TRUE;
         killed(mtmp);
     } else if (monable && mtmp->data == &mons[PM_FLOATING_EYE]) {
@@ -954,24 +954,24 @@ struct obj *obj;
         if (!rn2(4))
             tmp = 120;
         if (vis)
-            pline("%s is frozen by its reflection.", Monnam(mtmp));
+            pline("%s被自己的倒影冻住了。", Monnam(mtmp));
         else
-            You_hear("%s stop moving.", something);
+            You_hear("%s停止移动。", something);
         paralyze_monst(mtmp, (int) mtmp->mfrozen + tmp);
     } else if (monable && mtmp->data == &mons[PM_UMBER_HULK]) {
         if (vis)
-            pline("%s confuses itself!", Monnam(mtmp));
+            pline("%s把自己弄混乱了！", Monnam(mtmp));
         mtmp->mconf = 1;
     } else if (monable && (mlet == S_NYMPH || mtmp->data == &mons[PM_SUCCUBUS]
                            || mtmp->data == &mons[PM_INCUBUS])) {
         if (vis) {
             char buf[BUFSZ]; /* "She" or "He" */
 
-            pline("%s admires %sself in your %s.", Monnam(mtmp), mhim(mtmp),
+            pline("%s在你的%s中欣赏自己。", Monnam(mtmp),
                   mirror);
-            pline("%s takes it!", upstart(strcpy(buf, mhe(mtmp))));
+            pline("%s拿走了它！", upstart(strcpy(buf, mhe(mtmp))));
         } else
-            pline("It steals your %s!", mirror);
+            pline("它偷走了你的%s！", mirror);
         setnotworn(obj); /* in case mirror was wielded */
         freeinv(obj);
         (void) mpickobj(mtmp, obj);
@@ -983,14 +983,14 @@ struct obj *obj;
 
         if (mtmp->mfrozen) {
             if (vis)
-                You("discern no obvious reaction from %s.", mon_nam(mtmp));
+                You("没有从%s身上察觉到明显的反应。", mon_nam(mtmp));
             else
-                You_feel("a bit silly gesturing the mirror in that direction.");
+                You_feel("朝那个方向挥舞镜子有点傻。");
             do_react = FALSE;
         }
         if (do_react) {
             if (vis)
-                pline("%s is frightened by its reflection.", Monnam(mtmp));
+                pline("%s被自己的倒影吓到了。", Monnam(mtmp));
             monflee(mtmp, d(2, 4), FALSE, FALSE);
         }
     } else if (!Blind) {
@@ -999,10 +999,10 @@ struct obj *obj;
         else if ((mtmp->minvis && !perceives(mtmp->data))
                  /* redundant: can't get here if these are true */
                  || !haseyes(mtmp->data) || notonhead || !mtmp->mcansee)
-            pline("%s doesn't seem to notice %s reflection.", Monnam(mtmp),
+            pline("%s似乎没有注意到%s的倒影。", Monnam(mtmp),
                   mhis(mtmp));
         else
-            pline("%s ignores %s reflection.", Monnam(mtmp), mhis(mtmp));
+            pline("%s无视了%s的倒影。", Monnam(mtmp), mhis(mtmp));
     }
     return 1;
 }
@@ -1019,17 +1019,17 @@ struct obj **optr;
                 (obj->otyp == BELL_OF_OPENING && invocation_pos(u.ux, u.uy)
                  && !On_stairs(u.ux, u.uy));
 
-    You("ring %s.", the(xname(obj)));
+    You("摇响了%s。", the(xname(obj)));
 
     if (Underwater || (u.uswallow && ordinary)) {
 #ifdef AMIGA
         amii_speaker(obj, "AhDhGqEqDhEhAqDqFhGw", AMII_MUFFLED_VOLUME);
 #endif
-        pline("But the sound is muffled.");
+        pline("但声音被 muffled 了。");
 
     } else if (invoking && ordinary) {
         /* needs to be recharged... */
-        pline("But it makes no sound.");
+        pline("但它没有发出声音。");
         learno = TRUE; /* help player figure out why */
 
     } else if (ordinary) {
@@ -1043,9 +1043,9 @@ struct obj **optr;
             && !(mvitals[PM_MOUNTAIN_NYMPH].mvflags & G_GONE)
             && (mtmp = makemon(mkclass(S_NYMPH, 0), u.ux, u.uy, NO_MINVENT))
                    != 0) {
-            You("summon %s!", a_monnam(mtmp));
+            You("召唤了%s！", a_monnam(mtmp));
             if (!obj_resists(obj, 93, 100)) {
-                pline("%s shattered!", Tobjnam(obj, "have"));
+                pline("%s碎了！", Tobjnam(obj, "have"));
                 useup(obj);
                 *optr = 0;
             } else
@@ -1083,7 +1083,7 @@ struct obj **optr;
             wakem = TRUE;
 
         } else if (invoking) {
-            pline("%s an unsettling shrill sound...", Tobjnam(obj, "issue"));
+            pline("%s令人不安的尖锐声音……", Tobjnam(obj, "issue"));
 #ifdef AMIGA
             amii_speaker(obj, "aefeaefeaefeaefeaefe", AMII_LOUDER_VOLUME);
 #endif
@@ -1110,11 +1110,11 @@ struct obj **optr;
                 pline1(nothing_happens);
                 break;
             case 1:
-                pline("%s opens...", Something);
+                pline("%s打开了……", Something);
                 learno = TRUE;
                 break;
             default:
-                pline("Things open around you...");
+                pline("周围的东西打开了……");
                 learno = TRUE;
                 break;
             }
@@ -1146,36 +1146,34 @@ register struct obj *obj;
     const char *s = (obj->spe != 1) ? "candles" : "candle";
 
     if (obj->lamplit) {
-        You("snuff the %s.", s);
+        You("吹灭了%s。", s);
         end_burn(obj, TRUE);
         return;
     }
     if (obj->spe <= 0) {
-        pline("This %s has no %s.", xname(obj), s);
+        pline("这个%s没有%s。", xname(obj), s);
         return;
     }
     if (Underwater) {
-        You("cannot make fire under water.");
+        You("无法在水下生火。");
         return;
     }
     if (u.uswallow || obj->cursed) {
         if (!Blind)
-            pline_The("%s %s for a moment, then %s.", s, vtense(s, "flicker"),
-                      vtense(s, "die"));
+            pline_The("%s闪烁了一下，然后熄灭了。", s);
         return;
     }
     if (obj->spe < 7) {
-        There("%s only %d %s in %s.", vtense(s, "are"), obj->spe, s,
-              the(xname(obj)));
+        There("%s里只有%d根%s。", the(xname(obj)), obj->spe, s);
         if (!Blind)
-            pline("%s lit.  %s dimly.", obj->spe == 1 ? "It is" : "They are",
+            pline("%s亮了。%s微弱地发光。", obj->spe == 1 ? "它" : "它们",
                   Tobjnam(obj, "shine"));
     } else {
-        pline("%s's %s burn%s", The(xname(obj)), s,
-              (Blind ? "." : " brightly!"));
+        pline("%s的%s燃烧%s", The(xname(obj)), s,
+              (Blind ? "。" : "得很明亮！"));
     }
     if (!invocation_pos(u.ux, u.uy) || On_stairs(u.ux, u.uy)) {
-        pline_The("%s %s being rapidly consumed!", s, vtense(s, "are"));
+        pline_The("%s迅速燃尽了！", s);
         /* this used to be obj->age /= 2, rounding down; an age of
            1 would yield 0, confusing begin_burn() and producing an
            unlightable, unrefillable candelabrum; round up instead */
@@ -1183,9 +1181,9 @@ register struct obj *obj;
     } else {
         if (obj->spe == 7) {
             if (Blind)
-                pline("%s a strange warmth!", Tobjnam(obj, "radiate"));
+                pline("%s一种奇怪的温暖！", Tobjnam(obj, "radiate"));
             else
-                pline("%s with a strange light!", Tobjnam(obj, "glow"));
+                pline("%s出奇怪的光芒！", Tobjnam(obj, "glow"));
         }
         obj->known = 1;
     }
@@ -1215,7 +1213,7 @@ struct obj **optr;
     /* first, minimal candelabrum suffix for formatting candles */
     Sprintf(qsfx, " to\033%s?", thesimpleoname(otmp));
     /* next, format the candles as a prefix for the candelabrum */
-    (void) safe_qbuf(qbuf, "Attach ", qsfx, obj, yname, thesimpleoname, s);
+    (void) safe_qbuf(qbuf, "装上", qsfx, obj, yname, thesimpleoname, s);
     /* strip temporary candelabrum suffix */
     if ((q = strstri(qbuf, " to\033")) != 0)
         Strcpy(q, " to ");
@@ -1232,23 +1230,23 @@ struct obj **optr;
             s = (obj->quan != 1) ? "candles" : "candle";
         } else
             *optr = 0;
-        You("attach %ld%s %s to %s.", obj->quan, !otmp->spe ? "" : " more", s,
+        You("将%ld%s%s装到%s上。", obj->quan, !otmp->spe ? "" : "更多", s,
             the(xname(otmp)));
         if (!otmp->spe || otmp->age > obj->age)
             otmp->age = obj->age;
         otmp->spe += (int) obj->quan;
         if (otmp->lamplit && !obj->lamplit)
-            pline_The("new %s magically %s!", s, vtense(s, "ignite"));
+            pline_The("新的%s神奇地%s！", s, vtense(s, "ignite"));
         else if (!otmp->lamplit && obj->lamplit)
-            pline("%s out.", (obj->quan > 1L) ? "They go" : "It goes");
+            pline("%s灭了。", (obj->quan > 1L) ? "它们" : "它");
         if (obj->unpaid)
-            verbalize("You %s %s, you bought %s!",
-                      otmp->lamplit ? "burn" : "use",
-                      (obj->quan > 1L) ? "them" : "it",
-                      (obj->quan > 1L) ? "them" : "it");
+            verbalize("你%s了%s，就得付%s的钱！",
+                      otmp->lamplit ? "烧" : "用",
+                      (obj->quan > 1L) ? "它们" : "它",
+                      (obj->quan > 1L) ? "它们" : "它");
         if (obj->quan < 7L && otmp->spe == 7)
-            pline("%s now has seven%s candles attached.", The(xname(otmp)),
-                  otmp->lamplit ? " lit" : "");
+            pline("%s现在装了七根%s蜡烛。", The(xname(otmp)),
+                  otmp->lamplit ? "点燃的" : "");
         /* candelabrum's light range might increase */
         if (otmp->lamplit)
             obj_merge_light_sources(otmp, otmp);
@@ -1278,9 +1276,9 @@ struct obj *otmp;
 
         (void) get_obj_location(otmp, &x, &y, 0);
         if (otmp->where == OBJ_MINVENT ? cansee(x, y) : !Blind)
-            pline("%s%scandle%s flame%s extinguished.", Shk_Your(buf, otmp),
-                  (candle ? "" : "candelabrum's "), (many ? "s'" : "'s"),
-                  (many ? "s are" : " is"));
+            pline("%s%s蜡烛%s火焰%s熄灭了。", Shk_Your(buf, otmp),
+                  (candle ? "" : "烛台的"), (many ? "的" : "的"),
+                  (many ? "都" : ""));
         end_burn(otmp, TRUE);
         return TRUE;
     }
@@ -1301,7 +1299,7 @@ struct obj *obj;
             || obj->otyp == BRASS_LANTERN || obj->otyp == POT_OIL) {
             (void) get_obj_location(obj, &x, &y, 0);
             if (obj->where == OBJ_MINVENT ? cansee(x, y) : !Blind)
-                pline("%s %s out!", Yname2(obj), otense(obj, "go"));
+                pline("%s灭了！", Yname2(obj));
             end_burn(obj, TRUE);
             return TRUE;
         }
@@ -1339,8 +1337,8 @@ struct obj *obj;
         if (carried(obj) && obj->unpaid && costly_spot(u.ux, u.uy)) {
             /* if it catches while you have it, then it's your tough luck */
             check_unpaid(obj);
-            verbalize("That's in addition to the cost of %s %s, of course.",
-                      yname(obj), obj->quan == 1L ? "itself" : "themselves");
+            verbalize("当然，这还得加上%s%s的费用。",
+                      yname(obj), obj->quan == 1L ? "本身" : "本身");
             bill_dummy_object(obj);
         }
         begin_burn(obj, FALSE);
@@ -1358,43 +1356,43 @@ struct obj *obj;
     if (obj->lamplit) {
         if (obj->otyp == OIL_LAMP || obj->otyp == MAGIC_LAMP
             || obj->otyp == BRASS_LANTERN)
-            pline("%slamp is now off.", Shk_Your(buf, obj));
+            pline("%s灯现在熄灭了。", Shk_Your(buf, obj));
         else
-            You("snuff out %s.", yname(obj));
+            You("吹灭了%s。", yname(obj));
         end_burn(obj, TRUE);
         return;
     }
     if (Underwater) {
-        pline(!Is_candle(obj) ? "This is not a diving lamp"
-                              : "Sorry, fire and water don't mix.");
+        pline(!Is_candle(obj) ? "这不是潜水灯"
+                              : "抱歉，火和水不能共存。");
         return;
     }
     /* magic lamps with an spe == 0 (wished for) cannot be lit */
     if ((!Is_candle(obj) && obj->age == 0)
         || (obj->otyp == MAGIC_LAMP && obj->spe == 0)) {
         if (obj->otyp == BRASS_LANTERN)
-            Your("lamp has run out of power.");
+            Your("灯没有能量了。");
         else
-            pline("This %s has no oil.", xname(obj));
+            pline("这个%s没有油了。", xname(obj));
         return;
     }
     if (obj->cursed && !rn2(2)) {
         if (!Blind)
-            pline("%s for a moment, then %s.", Tobjnam(obj, "flicker"),
+            pline("%s闪烁了一下，然后%s。", Tobjnam(obj, "flicker"),
                   otense(obj, "die"));
     } else {
         if (obj->otyp == OIL_LAMP || obj->otyp == MAGIC_LAMP
             || obj->otyp == BRASS_LANTERN) {
             check_unpaid(obj);
-            pline("%slamp is now on.", Shk_Your(buf, obj));
+            pline("%s灯现在亮了。", Shk_Your(buf, obj));
         } else { /* candle(s) */
-            pline("%s flame%s %s%s", s_suffix(Yname2(obj)), plur(obj->quan),
-                  otense(obj, "burn"), Blind ? "." : " brightly!");
+            pline("%s火焰%s%s%s", s_suffix(Yname2(obj)), plur(obj->quan),
+                  otense(obj, "burn"), Blind ? "。" : "很明亮！");
             if (obj->unpaid && costly_spot(u.ux, u.uy)
                 && obj->age == 20L * (long) objects[obj->otyp].oc_cost) {
                 const char *ithem = (obj->quan > 1L) ? "them" : "it";
 
-                verbalize("You burn %s, you bought %s!", ithem, ithem);
+                verbalize("你烧了%s，就得付%s的钱！", ithem, ithem);
                 bill_dummy_object(obj);
             }
         }
@@ -1416,7 +1414,7 @@ struct obj **optr;
     }
 
     if (obj->lamplit) {
-        You("snuff the lit potion.");
+        You("吹灭了点燃的药水。");
         end_burn(obj, TRUE);
         /*
          * Free & add to re-merge potion.  This will average the
@@ -1427,7 +1425,7 @@ struct obj **optr;
         *optr = addinv(obj);
         return;
     } else if (Underwater) {
-        There("is not enough oxygen to sustain a fire.");
+        There("没有足够的氧气来维持火焰。");
         return;
     }
 
@@ -1435,15 +1433,15 @@ struct obj **optr;
     if (split1off)
         obj = splitobj(obj, 1L);
 
-    You("light %spotion.%s", shk_your(buf, obj),
-        Blind ? "" : "  It gives off a dim light.");
+    You("点燃%s药水。%s", shk_your(buf, obj),
+        Blind ? "" : "  它发出微弱的光。");
 
     if (obj->unpaid && costly_spot(u.ux, u.uy)) {
         /* Normally, we shouldn't both partially and fully charge
          * for an item, but (Yendorian Fuel) Taxes are inevitable...
          */
         check_unpaid(obj);
-        verbalize("That's in addition to the cost of the potion, of course.");
+        verbalize("当然，这还得加上药水的费用。");
         bill_dummy_object(obj);
     }
     makeknown(obj->otyp);
@@ -1452,7 +1450,7 @@ struct obj **optr;
     if (split1off) {
         obj_extract_self(obj); /* free from inv */
         obj->nomerge = 1;
-        obj = hold_another_object(obj, "You drop %s!", doname(obj),
+        obj = hold_another_object(obj, "你掉落了%s！", doname(obj),
                                   (const char *) 0);
         if (obj)
             obj->nomerge = 0;
@@ -1472,7 +1470,7 @@ dorub()
             use_stone(obj);
             return 1;
         } else {
-            pline("Sorry, I don't know how to use that.");
+            pline("抱歉，我不知道怎么使用那个。");
             return 0;
         }
     }
@@ -1498,13 +1496,13 @@ dorub()
             makeknown(MAGIC_LAMP);
             update_inventory();
         } else if (rn2(2)) {
-            You("%s smoke.", !Blind ? "see a puff of" : "smell");
+            You("%s烟雾。", !Blind ? "看见一股" : "闻到");
         } else
             pline1(nothing_happens);
     } else if (obj->otyp == BRASS_LANTERN) {
         /* message from Adventure */
-        pline("Rubbing the electric lamp is not particularly rewarding.");
-        pline("Anyway, nothing exciting happens.");
+        pline("摩擦电灯没什么特别的回报。");
+        pline("总之，没什么激动人心的事发生。");
     } else
         pline1(nothing_happens);
     return 1;
@@ -1568,19 +1566,19 @@ boolean showmsg;
          * horse.  After all, what shape is the knight piece in chess?
          */
         if (showmsg)
-            pline("Illegal move!");
+            pline("非法移动！");
         return FALSE;
     } else if (distu(x, y) > (magic ? 6 + magic * 3 : 9)) {
         if (showmsg)
-            pline("Too far!");
+            pline("太远了！");
         return FALSE;
     } else if (!isok(x, y)) {
         if (showmsg)
-            You("cannot jump there!");
+            You("不能跳到那里！");
         return FALSE;
     } else if (!cansee(x, y)) {
         if (showmsg)
-            You("cannot see where to land!");
+            You("看不见落点！");
         return FALSE;
     } else {
         coord uc, tc;
@@ -1612,14 +1610,14 @@ boolean showmsg;
             && (traj == jDiag
                 || ((traj & jHorz) != 0) == (lev->horizontal != 0))) {
             if (showmsg)
-                You_cant("jump diagonally out of a doorway.");
+                You_cant("从门口对角跳出去。");
             return FALSE;
         }
         uc.x = u.ux, uc.y = u.uy;
         tc.x = x, tc.y = y; /* target */
         if (!walk_path(&uc, &tc, check_jump, (genericptr_t) &traj)) {
             if (showmsg)
-                There("is an obstacle preventing that jump.");
+                There("有障碍物阻挡了那次跳跃。");
             return FALSE;
         }
     }
@@ -1678,10 +1676,10 @@ int magic; /* 0=Physical, otherwise skill level */
     if (!magic && (nolimbs(youmonst.data) || slithy(youmonst.data))) {
         /* normally (nolimbs || slithy) implies !Jumping,
            but that isn't necessarily the case for knights */
-        You_cant("jump; you have no legs!");
+        You_cant("跳；你没有腿！");
         return 0;
     } else if (!magic && !Jumping) {
-        You_cant("jump very far.");
+        You_cant("跳得很远。");
         return 0;
     /* if steed is immobile, can't do physical jump but can do spell one */
     } else if (!magic && u.usteed && stucksteed(FALSE)) {
@@ -1689,42 +1687,42 @@ int magic; /* 0=Physical, otherwise skill level */
         return 0;
     } else if (u.uswallow) {
         if (magic) {
-            You("bounce around a little.");
+            You("弹来弹去了一会儿。");
             return 1;
         }
-        pline("You've got to be kidding!");
+        pline("你一定是在开玩笑！");
         return 0;
     } else if (u.uinwater) {
         if (magic) {
-            You("swish around a little.");
+            You("游来游去了一会儿。");
             return 1;
         }
-        pline("This calls for swimming, not jumping!");
+        pline("这需要的是游泳，不是跳跃！");
         return 0;
     } else if (u.ustuck) {
         if (u.ustuck->mtame && !Conflict && !u.ustuck->mconf) {
-            You("pull free from %s.", mon_nam(u.ustuck));
+            You("从%s挣脱了。", mon_nam(u.ustuck));
             u.ustuck = 0;
             return 1;
         }
         if (magic) {
-            You("writhe a little in the grasp of %s!", mon_nam(u.ustuck));
+            You("在%s的抓握中扭动了一会儿！", mon_nam(u.ustuck));
             return 1;
         }
-        You("cannot escape from %s!", mon_nam(u.ustuck));
+        You("无法从%s逃脱！", mon_nam(u.ustuck));
         return 0;
     } else if (Levitation || Is_airlevel(&u.uz) || Is_waterlevel(&u.uz)) {
         if (magic) {
-            You("flail around a little.");
+            You("胡乱挥舞了一会儿。");
             return 1;
         }
-        You("don't have enough traction to jump.");
+        You("没有足够的摩擦力来跳跃。");
         return 0;
     } else if (!magic && near_capacity() > UNENCUMBERED) {
-        You("are carrying too much to jump!");
+        You("负重太多，无法跳跃！");
         return 0;
     } else if (!magic && (u.uhunger <= 100 || ACURR(A_STR) < 6)) {
-        You("lack the strength to jump!");
+        You("没有足够的力量跳跃！");
         return 0;
     } else if (!magic && Wounded_legs) {
         long wl = (Wounded_legs & BOTH_SIDES);
@@ -1733,24 +1731,24 @@ int magic; /* 0=Physical, otherwise skill level */
         if (wl == BOTH_SIDES)
             bp = makeplural(bp);
         if (u.usteed)
-            pline("%s is in no shape for jumping.", Monnam(u.usteed));
+            pline("%s的状态不适合跳跃。", Monnam(u.usteed));
         else
-            Your("%s%s %s in no shape for jumping.",
-                 (wl == LEFT_SIDE) ? "left " : (wl == RIGHT_SIDE) ? "right "
+            Your("%s%s%s不适合跳跃。",
+                 (wl == LEFT_SIDE) ? "左" : (wl == RIGHT_SIDE) ? "右"
                                                                   : "",
-                 bp, (wl == BOTH_SIDES) ? "are" : "is");
+                 bp, (wl == BOTH_SIDES) ? "" : "");
         return 0;
     } else if (u.usteed && u.utrap) {
-        pline("%s is stuck in a trap.", Monnam(u.usteed));
+        pline("%s被困在陷阱里了。", Monnam(u.usteed));
         return 0;
     }
 
-    pline("Where do you want to jump?");
+    pline("你想跳到哪里？");
     cc.x = u.ux;
     cc.y = u.uy;
     jumping_is_magic = magic;
     getpos_sethilite(display_jump_positions, get_valid_jump_position);
-    if (getpos(&cc, TRUE, "the desired position") < 0)
+    if (getpos(&cc, TRUE, "目标位置") < 0)
         return 0; /* user pressed ESC */
     if (!is_valid_jump_pos(cc.x, cc.y, magic, TRUE)) {
         return 0;
@@ -1763,30 +1761,30 @@ int magic; /* 0=Physical, otherwise skill level */
             case TT_BEARTRAP: {
                 long side = rn2(3) ? LEFT_SIDE : RIGHT_SIDE;
 
-                You("rip yourself free of the bear trap!  Ouch!");
-                losehp(Maybe_Half_Phys(rnd(10)), "jumping out of a bear trap",
+                You("从捕兽夹中挣脱了！哎哟！");
+                losehp(Maybe_Half_Phys(rnd(10)), "跳出捕兽夹",
                        KILLED_BY);
                 set_wounded_legs(side, rn1(1000, 500));
                 break;
             }
             case TT_PIT:
-                You("leap from the pit!");
+                You("从坑中跃出！");
                 break;
             case TT_WEB:
-                You("tear the web apart as you pull yourself free!");
+                You("撕开蛛网，挣脱了出来！");
                 deltrap(t_at(u.ux, u.uy));
                 break;
             case TT_LAVA:
-                You("pull yourself above the %s!", hliquid("lava"));
+                You("把自己拉到%s之上！", hliquid("lava"));
                 reset_utrap(TRUE);
                 return 1;
             case TT_BURIEDBALL:
             case TT_INFLOOR:
-                You("strain your %s, but you're still %s.",
+                You("你用力拉扯%s，但仍然%s。",
                     makeplural(body_part(LEG)),
                     (u.utraptype == TT_INFLOOR)
-                        ? "stuck in the floor"
-                        : "attached to the buried ball");
+                        ? "卡在地板里"
+                        : "连着埋藏的球");
                 set_wounded_legs(LEFT_SIDE, rn1(10, 11));
                 set_wounded_legs(RIGHT_SIDE, rn1(10, 11));
                 return 1;
@@ -1844,13 +1842,13 @@ struct obj *obj;
      * moves, we've got to deal with decaying corpses...
      */
     if (obj->spe <= 0) {
-        You("seem to be out of tins.");
+        You("似乎没罐头了。");
         return;
     }
     if (!(corpse = floorfood("tin", 2)))
         return;
     if (corpse->oeaten) {
-        You("cannot tin %s which is partly eaten.", something);
+        You("无法将%s制成罐头，它已经被吃过了。", something);
         return;
     }
     if (touch_petrifies(&mons[corpse->corpsenm]) && !Stone_resistance
@@ -1858,31 +1856,31 @@ struct obj *obj;
         char kbuf[BUFSZ];
 
         if (poly_when_stoned(youmonst.data))
-            You("tin %s without wearing gloves.",
+            You("没有戴手套就制作%s的罐头。",
                 an(mons[corpse->corpsenm].mname));
         else {
-            pline("Tinning %s without wearing gloves is a fatal mistake...",
+            pline("没有戴手套就制作%s的罐头是一个致命的错误……",
                   an(mons[corpse->corpsenm].mname));
-            Sprintf(kbuf, "trying to tin %s without gloves",
+            Sprintf(kbuf, "尝试没有戴手套制作%s的罐头",
                     an(mons[corpse->corpsenm].mname));
         }
         instapetrify(kbuf);
     }
     if (is_rider(&mons[corpse->corpsenm])) {
         if (revive_corpse(corpse))
-            verbalize("Yes...  But War does not preserve its enemies...");
+            verbalize("是的……但战争不会保全它的敌人……");
         else
-            pline_The("corpse evades your grasp.");
+            pline_The("尸体从你手中滑脱了。");
         return;
     }
     if (mons[corpse->corpsenm].cnutrit == 0) {
-        pline("That's too insubstantial to tin.");
+        pline("那太虚无缥缈，无法制成罐头。");
         return;
     }
     consume_obj_charge(obj, TRUE);
 
     if ((can = mksobj(TIN, FALSE, FALSE)) != 0) {
-        static const char you_buy_it[] = "You tin it, you bought it!";
+        static const char you_buy_it[] = "你制了它，就得买下它！";
 
         can->corpsenm = corpse->corpsenm;
         can->cursed = obj->cursed;
@@ -1900,10 +1898,10 @@ struct obj *obj;
                 verbalize(you_buy_it);
             useupf(corpse, 1L);
         }
-        (void) hold_another_object(can, "You make, but cannot pick up, %s.",
+        (void) hold_another_object(can, "你制作了%s，但无法捡起它。",
                                    doname(can), (const char *) 0);
     } else
-        impossible("Tinning failed.");
+        impossible("制罐失败。");
 }
 
 void
@@ -1930,8 +1928,8 @@ struct obj *obj;
             break;
         case 2:
             if (!Confusion)
-                You("suddenly feel %s.",
-                    Hallucination ? "trippy" : "confused");
+                You("突然感到%s。",
+                    Hallucination ? "飘飘然" : "混乱");
             make_confused((HConfusion & TIMEOUT) + lcount, TRUE);
             break;
         case 3:
@@ -1946,7 +1944,7 @@ struct obj *obj;
             break;
         case 6:
             if (Deaf) /* make_deaf() won't give feedback when already deaf */
-                pline("Nothing seems to happen.");
+                pline("似乎什么也没发生。");
             make_deaf((HDeaf & TIMEOUT) + lcount, TRUE);
             break;
         }
@@ -2077,12 +2075,12 @@ struct obj *obj;
     if (did_attr || did_prop)
         context.botl = TRUE;
     if (did_attr)
-        pline("This makes you feel %s!",
+        pline("这让你感觉%s！",
               (did_prop + did_attr) == (trouble_count + unfixable_trbl)
-                  ? "great"
-                  : "better");
+                  ? "很棒"
+                  : "好多了");
     else if (!did_prop)
-        pline("Nothing seems to happen.");
+        pline("似乎什么也没发生。");
 
 #undef PROP_COUNT
 #undef ATTR_COUNT
@@ -2152,19 +2150,19 @@ long timeout;
         switch (figurine->where) {
         case OBJ_INVENT:
             if (Blind || suppress_see)
-                You_feel("%s %s from your pack!", something,
+                You_feel("%s从你的背包里%s！", something,
                          locomotion(mtmp->data, "drop"));
             else
-                You_see("%s %s out of your pack%s!", monnambuf,
+                You_see("%s从你的背包里%s了出来%s！", monnambuf,
                         locomotion(mtmp->data, "drop"), and_vanish);
             break;
 
         case OBJ_FLOOR:
             if (cansee_spot && !silent) {
                 if (suppress_see)
-                    pline("%s suddenly vanishes!", an(xname(figurine)));
+                    pline("%s突然消失了！", an(xname(figurine)));
                 else
-                    You_see("a figurine transform into %s%s!", monnambuf,
+                    You_see("一个雕像变成了%s%s！", monnambuf,
                             and_vanish);
                 redraw = TRUE; /* update figurine's map location */
             }
@@ -2178,13 +2176,13 @@ long timeout;
                 /* figurine carrying monster might be invisible */
                 if (canseemon(figurine->ocarry)
                     && (!mon->wormno || cansee(mon->mx, mon->my)))
-                    Sprintf(carriedby, "%s pack", s_suffix(a_monnam(mon)));
+                    Sprintf(carriedby, "%s背包", s_suffix(a_monnam(mon)));
                 else if (is_pool(mon->mx, mon->my))
-                    Strcpy(carriedby, "empty water");
+                    Strcpy(carriedby, "空水中");
                 else
-                    Strcpy(carriedby, "thin air");
-                You_see("%s %s out of %s%s!", monnambuf,
-                        locomotion(mtmp->data, "drop"), carriedby,
+                    Strcpy(carriedby, "空气中");
+                You_see("%s从%s中%s了出来%s！", monnambuf,
+                        carriedby, locomotion(mtmp->data, "drop"),
                         and_vanish);
             }
             break;
@@ -2194,7 +2192,7 @@ long timeout;
 #endif
 
         default:
-            impossible("figurine came to life where? (%d)",
+            impossible("雕像在哪里复活了？(%d)",
                        (int) figurine->where);
             break;
         }
@@ -2220,27 +2218,27 @@ boolean quietly;
 
     if (carried(obj) && u.uswallow) {
         if (!quietly)
-            You("don't have enough room in here.");
+            You("这里没有足够的空间。");
         return FALSE;
     }
     x = cc ? cc->x : u.ux;
     y = cc ? cc->y : u.uy;
     if (!isok(x, y)) {
         if (!quietly)
-            You("cannot put the figurine there.");
+            You("不能把雕像放在那里。");
         return FALSE;
     }
     if (IS_ROCK(levl[x][y].typ)
         && !(passes_walls(&mons[obj->corpsenm]) && may_passwall(x, y))) {
         if (!quietly)
-            You("cannot place a figurine in %s!",
-                IS_TREE(levl[x][y].typ) ? "a tree" : "solid rock");
+            You("不能把雕像放在%s里！",
+                IS_TREE(levl[x][y].typ) ? "树" : "坚硬的岩石");
         return FALSE;
     }
     if (sobj_at(BOULDER, x, y) && !passes_walls(&mons[obj->corpsenm])
         && !throws_rocks(&mons[obj->corpsenm])) {
         if (!quietly)
-            You("cannot fit the figurine on the boulder.");
+            You("不能把雕像放在巨石上。");
         return FALSE;
     }
     return TRUE;
@@ -2270,14 +2268,14 @@ struct obj **optr;
     /* Passing FALSE arg here will result in messages displayed */
     if (!figurine_location_checks(obj, &cc, FALSE))
         return;
-    You("%s and it %stransforms.",
-        (u.dx || u.dy) ? "set the figurine beside you"
+    You("%s，它%s变形了。",
+        (u.dx || u.dy) ? "把雕像放在你身边"
                        : (Is_airlevel(&u.uz) || Is_waterlevel(&u.uz)
                           || is_pool(cc.x, cc.y))
-                             ? "release the figurine"
-                             : (u.dz < 0 ? "toss the figurine into the air"
-                                         : "set the figurine on the ground"),
-        Blind ? "supposedly " : "");
+                             ? "松开雕像"
+                             : (u.dz < 0 ? "把雕像抛向空中"
+                                         : "把雕像放在地上"),
+        Blind ? " supposedly " : "");
     (void) make_familiar(obj, cc.x, cc.y, FALSE);
     (void) stop_timer(FIG_TRANSFORM, obj_to_any(obj));
     useup(obj);
@@ -2295,7 +2293,7 @@ struct obj *obj;
     struct obj *otmp;
 
     if (Glib) {
-        pline("%s from your %s.", Tobjnam(obj, "slip"),
+        pline("%s从你的%s滑落了。", Tobjnam(obj, "slip"),
               fingers_or_gloves(FALSE));
         dropx(obj);
         return;
@@ -2307,7 +2305,7 @@ struct obj *obj;
         if ((obj->cursed || Fumbling) && !rn2(2)) {
             consume_obj_charge(obj, TRUE);
 
-            pline("%s from your %s.", Tobjnam(obj, "slip"),
+            pline("%s从你的%s滑落了。", Tobjnam(obj, "slip"),
                   fingers_or_gloves(FALSE));
             dropx(obj);
             return;
@@ -2321,22 +2319,22 @@ struct obj *obj;
 
         oldglib = (int) (Glib & TIMEOUT);
         if (otmp != &zeroobj) {
-            You("cover %s with a thick layer of grease.", yname(otmp));
+            You("在%s上涂了一层厚厚的油脂。", yname(otmp));
             otmp->greased = 1;
             if (obj->cursed && !nohands(youmonst.data)) {
                 make_glib(oldglib + rn1(6, 10)); /* + 10..15 */
-                pline("Some of the grease gets all over your %s.",
+                pline("一些油脂沾满了你的%s。",
                       fingers_or_gloves(TRUE));
             }
         } else {
             make_glib(oldglib + rn1(11, 5)); /* + 5..15 */
-            You("coat your %s with grease.", fingers_or_gloves(TRUE));
+            You("在你的%s上涂上油脂。", fingers_or_gloves(TRUE));
         }
     } else {
         if (obj->known)
-            pline("%s empty.", Tobjnam(obj, "are"));
+            pline("%s空的。", Tobjnam(obj, "are"));
         else
-            pline("%s to be empty.", Tobjnam(obj, "seem"));
+            pline("%s似乎是空的。", Tobjnam(obj, "seem"));
     }
     update_inventory();
 }
@@ -2346,7 +2344,7 @@ STATIC_OVL void
 use_stone(tstone)
 struct obj *tstone;
 {
-    static const char scritch[] = "\"scritch, scritch\"";
+    static const char scritch[] = "\"嘎吱，嘎吱\"";
     static const char allowall[3] = { COIN_CLASS, ALL_CLASSES, 0 };
     static const char coins_gems[3] = { COIN_CLASS, GEM_CLASS, 0 };
     struct obj *obj;
@@ -2369,7 +2367,7 @@ struct obj *tstone;
         return;
 
     if (obj == tstone && obj->quan == 1L) {
-        You_cant("rub %s on itself.", the(xname(obj)));
+        You_cant("在%s自己身上摩擦。", the(xname(obj)));
         return;
     }
 
@@ -2377,12 +2375,12 @@ struct obj *tstone;
         && obj->oclass == GEM_CLASS && !is_graystone(obj)
         && !obj_resists(obj, 80, 100)) {
         if (Blind)
-            pline("You feel something shatter.");
+            pline("你感觉有什么东西碎了。");
         else if (Hallucination)
-            pline("Oh, wow, look at the pretty shards.");
+            pline("哦，哇，看看这些漂亮的碎片。");
         else
-            pline("A sharp crack shatters %s%s.",
-                  (obj->quan > 1L) ? "one of " : "", the(xname(obj)));
+            pline("一声尖锐的碎裂声打碎了%s%s。",
+                  (obj->quan > 1L) ? "其中一颗" : "", the(xname(obj)));
         useup(obj);
         return;
     }
@@ -2391,7 +2389,7 @@ struct obj *tstone;
         pline(scritch);
         return;
     } else if (Hallucination) {
-        pline("Oh wow, man: Fractals!");
+        pline("哦哇，伙计：分形！");
         return;
     }
 
@@ -2431,13 +2429,13 @@ struct obj *tstone;
     default:
         switch (objects[obj->otyp].oc_material) {
         case CLOTH:
-            pline("%s a little more polished now.", Tobjnam(tstone, "look"));
+            pline("%s现在更有光泽了。", Tobjnam(tstone, "look"));
             return;
         case LIQUID:
             if (!obj->known) /* note: not "whetstone" */
-                You("must think this is a wetstone, do you?");
+                You("一定以为这是湿石，对吧？");
             else
-                pline("%s a little wetter now.", Tobjnam(tstone, "are"));
+                pline("%s现在更湿了。", Tobjnam(tstone, "are"));
             return;
         case WAX:
             streak_color = "waxy";
@@ -2468,11 +2466,11 @@ struct obj *tstone;
 
     Sprintf(stonebuf, "stone%s", plur(tstone->quan));
     if (do_scratch)
-        You("make %s%sscratch marks on the %s.",
-            streak_color ? streak_color : (const char *) "",
-            streak_color ? " " : "", stonebuf);
+        You("在%s上留下了%s%s划痕。",
+            stonebuf, streak_color ? streak_color : (const char *) "",
+            streak_color ? "" : "");
     else if (streak_color)
-        You_see("%s streaks on the %s.", streak_color, stonebuf);
+        You_see("%s上有%s的条纹。", stonebuf, streak_color);
     else
         pline(scritch);
     return;
@@ -2501,43 +2499,43 @@ struct obj *otmp;
     const char *what = (char *) 0;
     char buf[BUFSZ];
     int levtyp = levl[u.ux][u.uy].typ;
-    const char *occutext = "setting the trap";
+    const char *occutext = "设置陷阱";
 
     if (nohands(youmonst.data))
-        what = "without hands";
+        what = "没有手";
     else if (Stunned)
-        what = "while stunned";
+        what = "在眩晕状态下";
     else if (u.uswallow)
         what =
-            is_animal(u.ustuck->data) ? "while swallowed" : "while engulfed";
+            is_animal(u.ustuck->data) ? "在被吞下的状态下" : "在被 engulfed 的状态下";
     else if (Underwater)
-        what = "underwater";
+        what = "在水下";
     else if (Levitation)
-        what = "while levitating";
+        what = "在漂浮状态下";
     else if (is_pool(u.ux, u.uy))
-        what = "in water";
+        what = "在水里";
     else if (is_lava(u.ux, u.uy))
-        what = "in lava";
+        what = "在岩浆里";
     else if (On_stairs(u.ux, u.uy))
-        what = (u.ux == xdnladder || u.ux == xupladder) ? "on the ladder"
-                                                        : "on the stairs";
+        what = (u.ux == xdnladder || u.ux == xupladder) ? "在梯子上"
+                                                        : "在楼梯上";
     else if (IS_FURNITURE(levtyp) || IS_ROCK(levtyp)
              || closed_door(u.ux, u.uy) || t_at(u.ux, u.uy))
-        what = "here";
+        what = "在这里";
     else if (Is_airlevel(&u.uz) || Is_waterlevel(&u.uz))
         what = (levtyp == AIR)
-                   ? "in midair"
+                   ? "在半空中"
                    : (levtyp == CLOUD)
-                         ? "in a cloud"
-                         : "in this place"; /* Air/Water Plane catch-all */
+                         ? "在云中"
+                         : "在这个地方"; /* Air/Water Plane catch-all */
     if (what) {
-        You_cant("set a trap %s!", what);
+        You_cant("%s设置陷阱！", what);
         reset_trapset();
         return;
     }
     ttyp = (otmp->otyp == LAND_MINE) ? LANDMINE : BEAR_TRAP;
     if (otmp == trapinfo.tobj && u.ux == trapinfo.tx && u.uy == trapinfo.ty) {
-        You("resume setting %s%s.", shk_your(buf, otmp),
+        You("继续设置%s%s。", shk_your(buf, otmp),
             defsyms[trap_to_defsym(what_trap(ttyp, rn2))].explanation);
         set_occupation(set_trap, occutext, 0);
         return;
@@ -2561,8 +2559,8 @@ struct obj *otmp;
             chance = (rnl(10) > 3);
         else
             chance = (rnl(10) > 5);
-        You("aren't very skilled at reaching from %s.", mon_nam(u.usteed));
-        Sprintf(buf, "Continue your attempt to set %s?",
+        You("不太擅长从%s上伸手。", mon_nam(u.usteed));
+        Sprintf(buf, "继续尝试设置%s？",
                 the(defsyms[trap_to_defsym(what_trap(ttyp, rn2))]
                     .explanation));
         if (yn(buf) == 'y') {
@@ -2574,7 +2572,7 @@ struct obj *otmp;
                     break;
                 case BEAR_TRAP: /* drop it without arming it */
                     reset_trapset();
-                    You("drop %s!",
+                    You("掉落了%s！",
                         the(defsyms[trap_to_defsym(what_trap(ttyp, rn2))]
                                 .explanation));
                     dropx(otmp);
@@ -2586,7 +2584,7 @@ struct obj *otmp;
             return;
         }
     }
-    You("begin setting %s%s.", shk_your(buf, otmp),
+    You("开始设置%s%s。", shk_your(buf, otmp),
         defsyms[trap_to_defsym(what_trap(ttyp, rn2))].explanation);
     set_occupation(set_trap, occutext, 0);
     return;
@@ -2619,7 +2617,7 @@ set_trap()
             add_damage(u.ux, u.uy, 0L); /* schedule removal */
         }
         if (!trapinfo.force_bungle)
-            You("finish arming %s.",
+            You("完成了%s的布置。",
                 the(defsyms[trap_to_defsym(what_trap(ttyp, rn2))].explanation));
         if (((otmp->cursed || Fumbling) && (rnl(10) > 5))
             || trapinfo.force_bungle)
@@ -2627,7 +2625,7 @@ set_trap()
                    (unsigned) (trapinfo.force_bungle ? FORCEBUNGLE : 0));
     } else {
         /* this shouldn't happen */
-        Your("trap setting attempt fails.");
+        Your("陷阱设置尝试失败了。");
     }
     useup(otmp);
     reset_trapset();
@@ -2642,8 +2640,8 @@ struct obj *obj;
     struct monst *mtmp;
     struct obj *otmp;
     int rx, ry, proficient, res = 0;
-    const char *msg_slipsfree = "The bullwhip slips free.";
-    const char *msg_snap = "Snap!";
+    const char *msg_slipsfree = "牛鞭滑脱了。";
+    const char *msg_snap = "啪！";
 
     if (obj != uwep) {
         if (!wield_tool(obj, "lash"))
@@ -2664,7 +2662,7 @@ struct obj *obj;
         rx = u.ux + u.dx;
         ry = u.uy + u.dy;
         if (!isok(rx, ry)) {
-            You("miss.");
+            You("没打中。");
             return res;
         }
         mtmp = m_at(rx, ry);
@@ -2686,20 +2684,20 @@ struct obj *obj;
         proficient = 0;
 
     if (u.uswallow && attack(u.ustuck)) {
-        There("is not enough room to flick your bullwhip.");
+        There("这里没有足够的空间挥舞你的牛鞭。");
 
     } else if (Underwater) {
-        There("is too much resistance to flick your bullwhip.");
+        There("阻力太大，无法挥舞牛鞭。");
 
     } else if (u.dz < 0) {
-        You("flick a bug off of the %s.", ceiling(u.ux, u.uy));
+        You("从%s上弹掉了一只虫子。", ceiling(u.ux, u.uy));
 
     } else if ((!u.dx && !u.dy) || (u.dz > 0)) {
         int dam;
 
         /* Sometimes you hit your steed by mistake */
         if (u.usteed && !rn2(proficient + 2)) {
-            You("whip %s!", mon_nam(u.usteed));
+            You("鞭打了%s！", mon_nam(u.usteed));
             kick_steed();
             return 1;
         }
@@ -2707,12 +2705,12 @@ struct obj *obj;
             /* Have a shot at snaring something on the floor */
             otmp = level.objects[u.ux][u.uy];
             if (otmp && otmp->otyp == CORPSE && otmp->corpsenm == PM_HORSE) {
-                pline("Why beat a dead horse?");
+                pline("为什么要鞭打死马？");
                 return 1;
             }
             if (otmp && proficient) {
-                You("wrap your bullwhip around %s on the %s.",
-                    an(singular(otmp, xname)), surface(u.ux, u.uy));
+                You("用牛鞭卷起了%s上的%s。",
+                    surface(u.ux, u.uy), an(singular(otmp, xname)));
                 if (rnl(6) || pickup_object(otmp, 1L, TRUE) < 1)
                     pline1(msg_slipsfree);
                 return 1;
@@ -2721,13 +2719,13 @@ struct obj *obj;
         dam = rnd(2) + dbon() + obj->spe;
         if (dam <= 0)
             dam = 1;
-        You("hit your %s with your bullwhip.", body_part(FOOT));
-        Sprintf(buf, "killed %sself with %s bullwhip", uhim(), uhis());
+        You("用牛鞭打到了你的%s。", body_part(FOOT));
+        Sprintf(buf, "用%s牛鞭%s死了自己", uhis(), uhim());
         losehp(Maybe_Half_Phys(dam), buf, NO_KILLER_PREFIX);
         return 1;
 
     } else if ((Fumbling || Glib) && !rn2(5)) {
-        pline_The("bullwhip slips out of your %s.", body_part(HAND));
+        pline_The("牛鞭从你%s滑脱了。", body_part(HAND));
         dropx(obj);
 
     } else if (u.utrap && u.utraptype == TT_PIT) {
@@ -2770,10 +2768,10 @@ struct obj *obj;
 
             cc.x = rx;
             cc.y = ry;
-            You("wrap your bullwhip around %s.", wrapped_what);
+            You("用牛鞭卷住了%s。", wrapped_what);
             if (proficient && rn2(proficient + 2)) {
                 if (!mtmp || enexto(&cc, rx, ry, youmonst.data)) {
-                    You("yank yourself out of the pit!");
+                    You("把自己从坑中拉了出来！");
                     teleds(cc.x, cc.y, TRUE);
                     reset_utrap(TRUE);
                     vision_full_recalc = 1;
@@ -2788,7 +2786,7 @@ struct obj *obj;
 
     } else if (mtmp) {
         if (!canspotmon(mtmp) && !glyph_is_invisible(levl[rx][ry].glyph)) {
-            pline("A monster is there that you couldn't see.");
+            pline("那里有你看不见的怪物。");
             map_invisible(rx, ry);
         }
         otmp = MON_WEP(mtmp); /* can be null */
@@ -2805,10 +2803,10 @@ struct obj *obj;
             } else
                 mon_hand = 0; /* lint suppression */
 
-            You("wrap your bullwhip around %s.", yname(otmp));
+            You("用牛鞭卷住了%s。", yname(otmp));
             if (gotit && mwelded(otmp)) {
-                pline("%s welded to %s %s%c",
-                      (otmp->quan == 1L) ? "It is" : "They are", mhis(mtmp),
+                pline("%s焊在%s%s上%c",
+                      (otmp->quan == 1L) ? "它" : "它们", mhis(mtmp),
                       mon_hand, !otmp->bknown ? '!' : '.');
                 set_bknown(otmp, 1);
                 gotit = FALSE; /* can't pull it free */
@@ -2821,7 +2819,7 @@ struct obj *obj;
                 switch (rn2(proficient + 1)) {
                 case 2:
                     /* to floor near you */
-                    You("yank %s to the %s!", yname(otmp),
+                    You("把%s拉到了%s！", yname(otmp),
                         surface(u.ux, u.uy));
                     place_object(otmp, u.ux, u.uy);
                     stackobj(otmp);
@@ -2847,7 +2845,7 @@ struct obj *obj;
                     }
 #endif /* 0 */
                     /* right into your inventory */
-                    You("snatch %s!", yname(otmp));
+                    You("夺走了%s！", yname(otmp));
                     if (otmp->otyp == CORPSE
                         && touch_petrifies(&mons[otmp->corpsenm]) && !uarmg
                         && !Stone_resistance
@@ -2857,16 +2855,15 @@ struct obj *obj;
 
                         Sprintf(kbuf, "%s corpse",
                                 an(mons[otmp->corpsenm].mname));
-                        pline("Snatching %s is a fatal mistake.", kbuf);
+                        pline("夺取%s是一个致命的错误。", kbuf);
                         instapetrify(kbuf);
                     }
-                    (void) hold_another_object(otmp, "You drop %s!",
+                    (void) hold_another_object(otmp, "你掉落了%s！",
                                                doname(otmp), (const char *) 0);
                     break;
                 default:
                     /* to floor beneath mon */
-                    You("yank %s from %s %s!", the(onambuf),
-                        s_suffix(mon_nam(mtmp)), mon_hand);
+                    You("从%s%s夺走了%s！", s_suffix(mon_nam(mtmp)), mon_hand, the(onambuf));
                     obj_no_longer_held(otmp);
                     place_object(otmp, mtmp->mx, mtmp->my);
                     stackobj(otmp);
@@ -2881,7 +2878,7 @@ struct obj *obj;
                 && !sensemon(mtmp))
                 stumble_onto_mimic(mtmp);
             else
-                You("flick your bullwhip towards %s.", mon_nam(mtmp));
+                You("朝%s挥动牛鞭。", mon_nam(mtmp));
             if (proficient) {
                 if (attack(mtmp))
                     return 1;
@@ -2892,7 +2889,7 @@ struct obj *obj;
 
     } else if (Is_airlevel(&u.uz) || Is_waterlevel(&u.uz)) {
         /* it must be air -- water checked above */
-        You("snap your whip through thin air.");
+        You("在空气中抽响了鞭子。");
 
     } else {
         pline1(msg_snap);
@@ -3047,15 +3044,15 @@ struct obj *obj;
         cc.y = hitm->my;
     }
     getpos_sethilite(display_polearm_positions, get_valid_polearm_position);
-    if (getpos(&cc, TRUE, "the spot to hit") < 0)
+    if (getpos(&cc, TRUE, "要击打的位置") < 0)
         return res; /* ESC; uses turn iff polearm became wielded */
 
     glyph = glyph_at(cc.x, cc.y);
     if (distu(cc.x, cc.y) > max_range) {
-        pline("Too far!");
+        pline("太远了！");
         return res;
     } else if (distu(cc.x, cc.y) < min_range) {
-        pline("Too close!");
+        pline("太近了！");
         return res;
     } else if (!cansee(cc.x, cc.y) && !glyph_is_monster(glyph)
                && !glyph_is_invisible(glyph) && !glyph_is_statue(glyph)) {
@@ -3091,13 +3088,13 @@ struct obj *obj;
                Note:  we only do this when a statue is displayed here,
                because the player is probably attempting to attack it;
                other statues obscured by anything are just ignored. */
-            pline("Thump!  Your blow bounces harmlessly off the statue.");
+            pline("砰！你的攻击无害地从雕像上弹开了。");
             wake_nearto(bhitpos.x, bhitpos.y, 25);
         }
     } else {
         /* no monster here and no statue seen or remembered here */
         (void) unmap_invisible(bhitpos.x, bhitpos.y);
-        You("miss; there is no one there to hit.");
+        You("没打中；那里没有人可以打。");
     }
     u_wipe_engr(2); /* same as for melee or throwing */
     return 1;
@@ -3116,20 +3113,20 @@ struct obj *obj;
         obj = splitobj(obj, 1L);
     }
     if (Hallucination)
-        You("give yourself a facial.");
+        You("给自己做了一次面部护理。");
     else
-        pline("You immerse your %s in %s%s.", body_part(FACE),
-              several ? "one of " : "",
+        pline("你把%s浸入了%s%s。", body_part(FACE),
+              several ? "其中一块" : "",
               several ? makeplural(the(xname(obj))) : the(xname(obj)));
     if (can_blnd((struct monst *) 0, &youmonst, AT_WEAP, obj)) {
         int blindinc = rnd(25);
         u.ucreamed += blindinc;
         make_blinded(Blinded + (long) blindinc, FALSE);
         if (!Blind || (Blind && wasblind))
-            pline("There's %ssticky goop all over your %s.",
-                  wascreamed ? "more " : "", body_part(FACE));
+            pline("你的%s上%s粘糊糊的污垢。",
+                  body_part(FACE), wascreamed ? "有更多" : "全是");
         else /* Blind  && !wasblind */
-            You_cant("see through all the sticky goop on your %s.",
+            You_cant("透过%s上所有黏糊糊的污垢看见东西。",
                      body_part(FACE));
     }
 
@@ -3168,7 +3165,7 @@ struct obj *obj;
     pline(where_to_hit);
     cc.x = u.ux;
     cc.y = u.uy;
-    if (getpos(&cc, TRUE, "the spot to hit") < 0)
+    if (getpos(&cc, TRUE, "要击打的位置") < 0)
         return res; /* ESC; uses turn iff grapnel became wielded */
 
     /* Calculate range; unlike use_pole(), there's no minimum for range */
@@ -3180,7 +3177,7 @@ struct obj *obj;
     else
         max_range = 8;
     if (distu(cc.x, cc.y) > max_range) {
-        pline("Too far!");
+        pline("太远了！");
         return res;
     } else if (!cansee(cc.x, cc.y)) {
         You(cant_see_spot);
@@ -3202,17 +3199,17 @@ struct obj *obj;
         any.a_int = 1; /* use index+1 (cant use 0) as identifier */
         start_menu(tmpwin);
         any.a_int++;
-        Sprintf(buf, "an object on the %s", surface(cc.x, cc.y));
+        Sprintf(buf, "%s上的一个物品", surface(cc.x, cc.y));
         add_menu(tmpwin, NO_GLYPH, &any, 0, 0, ATR_NONE, buf,
                  MENU_UNSELECTED);
         any.a_int++;
-        add_menu(tmpwin, NO_GLYPH, &any, 0, 0, ATR_NONE, "a monster",
+        add_menu(tmpwin, NO_GLYPH, &any, 0, 0, ATR_NONE, "一个怪物",
                  MENU_UNSELECTED);
         any.a_int++;
-        Sprintf(buf, "the %s", surface(cc.x, cc.y));
+        Sprintf(buf, "%s", surface(cc.x, cc.y));
         add_menu(tmpwin, NO_GLYPH, &any, 0, 0, ATR_NONE, buf,
                  MENU_UNSELECTED);
-        end_menu(tmpwin, "Aim for what?");
+        end_menu(tmpwin, "瞄准什么？");
         tohit = rn2(4);
         if (select_menu(tmpwin, PICK_ONE, &selected) > 0
             && rn2(P_SKILL(typ) > P_SKILLED ? 20 : 2))
@@ -3233,7 +3230,7 @@ struct obj *obj;
         break;
     case 1: /* Object */
         if ((otmp = level.objects[cc.x][cc.y]) != 0) {
-            You("snag an object from the %s!", surface(cc.x, cc.y));
+            You("从%s上钩到了一个物品！", surface(cc.x, cc.y));
             (void) pickup_object(otmp, 1L, FALSE);
             /* If pickup fails, leave it alone */
             newsym(cc.x, cc.y);
@@ -3252,7 +3249,7 @@ struct obj *obj;
             (void) attack_checks(mtmp, uwep);
             flags.confirm = save_confirm;
             check_caitiff(mtmp); /* despite fact there's no damage */
-            You("pull in %s!", mon_nam(mtmp));
+            You("把%s拉了进来！", mon_nam(mtmp));
             mtmp->mundetected = 0;
             rloc_to(mtmp, cc.x, cc.y);
             return 1;
@@ -3268,16 +3265,16 @@ struct obj *obj;
     /*FALLTHRU*/
     case 3: /* Surface */
         if (IS_AIR(levl[cc.x][cc.y].typ) || is_pool(cc.x, cc.y))
-            pline_The("hook slices through the %s.", surface(cc.x, cc.y));
+            pline_The("钩子穿过了%s。", surface(cc.x, cc.y));
         else {
-            You("are yanked toward the %s!", surface(cc.x, cc.y));
+            You("被拉向%s！", surface(cc.x, cc.y));
             hurtle(sgn(cc.x - u.ux), sgn(cc.y - u.uy), 1, FALSE);
             spoteffects(TRUE);
         }
         return 1;
     default: /* Yourself (oops!) */
         if (P_SKILL(typ) <= P_BASIC) {
-            You("hook yourself!");
+            You("钩到了自己！");
             losehp(Maybe_Half_Phys(rn1(10, 10)), "a grappling hook",
                    KILLED_BY);
             return 1;
@@ -3295,7 +3292,7 @@ STATIC_OVL int
 do_break_wand(obj)
 struct obj *obj;
 {
-    static const char nothing_else_happens[] = "But nothing else happens...";
+    static const char nothing_else_happens[] = "但什么也没发生……";
     register int i, x, y;
     register struct monst *mon;
     int dmg, damage;
@@ -3308,19 +3305,19 @@ struct obj *obj;
 
     if (!paranoid_query(ParanoidBreakwand,
                        safe_qbuf(confirm,
-                                 "Are you really sure you want to break ",
+                                 "你真的确定要折断",
                                  "?", obj, yname, ysimple_name, "the wand")))
         return 0;
 
     if (nohands(youmonst.data)) {
-        You_cant("break %s without hands!", yname(obj));
+        You_cant("没有手无法折断%s！", yname(obj));
         return 0;
     } else if (ACURR(A_STR) < (is_fragile ? 5 : 10)) {
-        You("don't have the strength to break %s!", yname(obj));
+        You("没有足够的力量折断%s！", yname(obj));
         return 0;
     }
-    pline("Raising %s high above your %s, you %s it in two!", yname(obj),
-          body_part(HEAD), is_fragile ? "snap" : "break");
+    pline("将%s高高举过你的%s，你把它%s成两半！", yname(obj),
+          body_part(HEAD), is_fragile ? "啪地折断" : "折断");
 
     /* [ALI] Do this first so that wand is removed from bill. Otherwise,
      * the freeinv() below also hides it from setpaid() which causes problems.
@@ -3382,7 +3379,7 @@ struct obj *obj;
         goto discard_broken_wand;
     case WAN_STRIKING:
         /* we want this before the explosion instead of at the very end */
-        pline("A wall of force smashes down around you!");
+        pline("一堵力场墙在你周围砸了下来！");
         dmg = d(1 + obj->spe, 6); /* normally 2d12 */
         /*FALLTHRU*/
     case WAN_CANCELLATION:
@@ -3602,11 +3599,11 @@ doapply()
         } else if (!ublindf) {
             Blindf_on(obj);
         } else {
-            You("are already %s.", ublindf->otyp == TOWEL
-                                       ? "covered by a towel"
+            You("已经%s了。", ublindf->otyp == TOWEL
+                                       ? "被毛巾遮住了"
                                        : ublindf->otyp == BLINDFOLD
-                                             ? "wearing a blindfold"
-                                             : "wearing lenses");
+                                             ? "戴着眼罩"
+                                             : "戴着镜片");
         }
         break;
     case CREAM_PIE:
@@ -3754,7 +3751,7 @@ doapply()
             res = use_pick_axe(obj);
             break;
         }
-        pline("Sorry, I don't know how to use that.");
+        pline("抱歉，我不知道怎么使用那个。");
         nomul(0);
         return 0;
     }

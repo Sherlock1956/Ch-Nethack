@@ -463,7 +463,7 @@ boolean force_it;
             yelp(mtmp);
             return FALSE;
         } else {
-            Your("leash goes slack.");
+            Your("皮带松了。");
  release_it:
             m_unleash(mtmp, FALSE);
             return TRUE;
@@ -493,30 +493,30 @@ struct obj *scroll;
     /* Disable teleportation in stronghold && Vlad's Tower */
     if (level.flags.noteleport) {
         if (!wizard) {
-            pline("A mysterious force prevents you from teleporting!");
+            pline("一股神秘的力量阻止了你传送！");
             return TRUE;
         }
     }
 
-    /* don't show trap if "Sorry..." */
+    /* don't show trap if "抱歉……" */
     if (!Blinded)
         make_blinded(0L, FALSE);
 
     if ((u.uhave.amulet || On_W_tower_level(&u.uz)) && !rn2(3)) {
-        You_feel("disoriented for a moment.");
+        You_feel("一时迷失了方向。");
         if (!wizard || yn("Override?") != 'y')
             return FALSE;
     }
     if ((Teleport_control && !Stunned) || wizard) {
         if (unconscious()) {
-            pline("Being unconscious, you cannot control your teleport.");
+            pline("处于昏迷状态，你无法控制你的传送。");
         } else {
             char whobuf[BUFSZ];
 
             Strcpy(whobuf, "you");
             if (u.usteed)
                 Sprintf(eos(whobuf), " and %s", mon_nam(u.usteed));
-            pline("Where do %s want to be teleported?", whobuf);
+            pline("%s想被传送到哪里？", whobuf);
             cc.x = u.ux;
             cc.y = u.uy;
             if (getpos(&cc, TRUE, "the desired position") < 0)
@@ -530,7 +530,7 @@ struct obj *scroll;
                 teleds(cc.x, cc.y, FALSE);
                 return TRUE;
             }
-            pline("Sorry...");
+            pline("抱歉……");
             result = TRUE;
         }
     } else if (scroll && scroll->blessed) {
@@ -676,7 +676,7 @@ boolean break_the_rules; /* True: wizard mode ^T */
     if (trap) {
         trap_once = trap->once; /* trap may get deleted, save this */
         if (trap->once) {
-            pline("This is a vault teleport, usable once only.");
+            pline("这是宝库传送，只能使用一次。");
             if (yn("Jump in?") == 'n') {
                 trap = 0;
             } else {
@@ -685,7 +685,7 @@ boolean break_the_rules; /* True: wizard mode ^T */
             }
         }
         if (trap)
-            You("%s onto the teleportation trap.",
+            You("%s到了传送陷阱上。",
                 locomotion(youmonst.data, "jump"));
     }
     if (!trap) {
@@ -791,7 +791,7 @@ level_tele()
         goto random_levtport;
     if ((u.uhave.amulet || In_endgame(&u.uz) || In_sokoban(&u.uz))
         && !wizard) {
-        You_feel("very disoriented for a moment.");
+        You_feel("very 一时迷失了方向。");
         return;
     }
     if ((Teleport_control && !Stunned) || wizard) {
@@ -819,14 +819,14 @@ level_tele()
             getlin(qbuf, buf);
             if (!strcmp(buf, "\033")) { /* cancelled */
                 if (Confusion && rnl(5)) {
-                    pline("Oops...");
+                    pline("呎呎……");
                     goto random_levtport;
                 }
                 return;
             } else if (!strcmp(buf, "*")) {
                 goto random_levtport;
             } else if (Confusion && rnl(5)) {
-                pline("Oops...");
+                pline("呎呎……");
                 goto random_levtport;
             }
             if (wizard && !strcmp(buf, "?")) {
@@ -867,18 +867,18 @@ level_tele()
                 goto random_levtport;
             if (ynq("Go to Nowhere.  Are you sure?") != 'y')
                 return;
-            You("%s in agony as your body begins to warp...",
+            You("你的身体开始扭曲，%s痛苦不堪……",
                 is_silent(youmonst.data) ? "writhe" : "scream");
             display_nhwindow(WIN_MESSAGE, FALSE);
-            You("cease to exist.");
+            You("停止了存在。");
             if (invent)
-                Your("possessions land on the %s with a thud.",
+                Your("你的物品砰的一声落在了%s上。",
                      surface(u.ux, u.uy));
             killer.format = NO_KILLER_PREFIX;
             Strcpy(killer.name, "committed suicide");
             done(DIED);
-            pline("An energized cloud of dust begins to coalesce.");
-            Your("body rematerializes%s.",
+            pline("一团充满能量的尘埃开始凝聚。");
+            Your("身体重新物质化%s。",
                  invent ? ", and you gather up all your possessions" : "");
             return;
         }
@@ -943,16 +943,16 @@ level_tele()
             in_mklev = FALSE;
         }
         if (newlev <= -10) {
-            You("arrive in heaven.");
-            verbalize("Thou art early, but we'll admit thee.");
+            You("来到了天堂。");
+            verbalize("汝来早了，但我们会接纳汝。");
             killer.format = NO_KILLER_PREFIX;
             Strcpy(killer.name, "went to heaven prematurely");
         } else if (newlev == -9) {
-            You_feel("deliriously happy.");
-            pline("(In fact, you're on Cloud 9!)");
+            You_feel("狂喜不已。");
+            pline("（事实上，你在九天之上！）");
             display_nhwindow(WIN_MESSAGE, FALSE);
         } else
-            You("are now high above the clouds...");
+            You("现在在云层之上……");
 
         if (killer.name[0]) {
             ; /* arrival in heaven is pending */
@@ -961,8 +961,8 @@ level_tele()
         } else if (Flying) {
             escape_by_flying = "fly down to the ground";
         } else {
-            pline("Unfortunately, you don't know how to fly.");
-            You("plummet a few thousand feet to your death.");
+            pline("不幸的是，你不知道怎么飞。");
+            You("从几千英尺高处坠落而死。");
             Sprintf(killer.name,
                     "teleported out of the dungeon and fell to %s death",
                     uhis());
@@ -1006,7 +1006,7 @@ level_tele()
                           + dunlevs_in_dungeon(&u.uz) - 1)) {
             newlev = dungeons[u.uz.dnum].depth_start
                      + dunlevs_in_dungeon(&u.uz) - 2;
-            pline("Sorry...");
+            pline("抱歉……");
         }
         /* no teleporting out of quest dungeon */
         if (In_quest(&u.uz) && newlev < depth(&qstart_level))
@@ -1044,14 +1044,14 @@ register struct trap *ttmp;
     if (!on_level(&u.uz, &u.uz0))
         return;
 
-    You("activated a magic portal!");
+    You("激活了一个魔法传送门！");
 
     /* prevent the poor shnook, whose amulet was stolen while in
      * the endgame, from accidently triggering the portal to the
      * next level, and thus losing the game
      */
     if (In_endgame(&u.uz) && !u.uhave.amulet) {
-        You_feel("dizzy for a moment, but nothing happens...");
+        You_feel("晕眩了一会儿，但什么也没发生……");
         return;
     }
 
@@ -1068,7 +1068,7 @@ struct trap *trap;
     if (In_endgame(&u.uz) || Antimagic) {
         if (Antimagic)
             shieldeff(u.ux, u.uy);
-        You_feel("a wrenching sensation.");
+        You_feel("一阵撕裂般的感觉。");
     } else if (!next_to_u()) {
         You1(shudder_for_moment);
     } else if (trap->once) {
@@ -1092,19 +1092,19 @@ unsigned trflags;
         Sprintf(verbbuf, "%s onto",
                 Levitation ? (const char *) "float"
                            : locomotion(youmonst.data, "step"));
-    You("%s a level teleport trap!", verbbuf);
+    You("%s一个楼层传送陷阱！", verbbuf);
 
     if (Antimagic) {
         shieldeff(u.ux, u.uy);
     }
     if (Antimagic || In_endgame(&u.uz)) {
-        You_feel("a wrenching sensation.");
+        You_feel("一阵撕裂般的感觉。");
         return;
     }
     if (!Blind)
-        You("are momentarily blinded by a flash of light.");
+        You("被一道闪光暂时致盲了。");
     else
-        You("are momentarily disoriented.");
+        You("一时迷失了方向。");
     deltrap(trap);
     newsym(u.ux, u.uy); /* get rid of trap symbol */
     level_tele();
@@ -1295,7 +1295,7 @@ struct monst *mon;
 {
     if (level.flags.noteleport) {
         if (canseemon(mon))
-            pline("A mysterious force prevents %s from teleporting!",
+            pline("一股神秘的力量阻止了%s传送！",
                   mon_nam(mon));
         return TRUE;
     }
@@ -1327,9 +1327,9 @@ int in_sight;
 
         if (in_sight) {
             if (canseemon(mtmp))
-                pline("%s seems disoriented.", monname);
+                pline("%s似乎迷失了方向。", monname);
             else
-                pline("%s suddenly disappears!", monname);
+                pline("%s突然消失了！", monname);
             seetrap(trap);
         }
     }
@@ -1356,7 +1356,7 @@ int in_sight;
                 assign_level(&tolevel, &valley_level);
             } else if (Is_botlevel(&u.uz)) {
                 if (in_sight && trap->tseen)
-                    pline("%s avoids the %s.", Monnam(mtmp),
+                    pline("%s避开了%s。", Monnam(mtmp),
                           (tt == HOLE) ? "hole" : "trap");
                 return 0;
             } else {
@@ -1367,7 +1367,7 @@ int in_sight;
                                       || is_home_elemental(mtmp->data)
                                       || rn2(7))) {
                 if (in_sight && mtmp->data->mlet != S_ELEMENTAL) {
-                    pline("%s seems to shimmer for a moment.", Monnam(mtmp));
+                    pline("%s似乎闪烁了一会儿。", Monnam(mtmp));
                     seetrap(trap);
                 }
                 return 0;
@@ -1385,7 +1385,7 @@ int in_sight;
                    currently inside his or her own special room */
                 || (tt == NO_TRAP && onscary(0, 0, mtmp))) {
                 if (in_sight)
-                    pline("%s seems very disoriented for a moment.",
+                    pline("%s seems very 一时迷失了方向。",
                           Monnam(mtmp));
                 return 0;
             }
@@ -1399,7 +1399,7 @@ int in_sight;
                 nlev = random_teleport_level();
                 if (nlev == depth(&u.uz)) {
                     if (in_sight)
-                        pline("%s shudders for a moment.", Monnam(mtmp));
+                        pline("%s颤抖了一会儿。", Monnam(mtmp));
                     return 0;
                 }
                 get_level(&tolevel, nlev);
@@ -1410,7 +1410,7 @@ int in_sight;
         }
 
         if (in_sight) {
-            pline("Suddenly, %s disappears out of sight.", mon_nam(mtmp));
+            pline("突然，%s消失在了视线之外。", mon_nam(mtmp));
             if (trap)
                 seetrap(trap);
         }
@@ -1566,11 +1566,11 @@ boolean give_feedback;
 
     if (mtmp->ispriest && *in_rooms(mtmp->mx, mtmp->my, TEMPLE)) {
         if (give_feedback)
-            pline("%s resists your magic!", Monnam(mtmp));
+            pline("%s抵抗了你的魔法！", Monnam(mtmp));
         return FALSE;
     } else if (level.flags.noteleport && u.uswallow && mtmp == u.ustuck) {
         if (give_feedback)
-            You("are no longer inside %s!", mon_nam(mtmp));
+            You("不再在%s里面了！", mon_nam(mtmp));
         unstuck(mtmp);
         (void) rloc(mtmp, TRUE);
     } else if (is_rider(mtmp->data) && rn2(13)

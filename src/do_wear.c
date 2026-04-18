@@ -59,7 +59,7 @@ off_msg(otmp)
 struct obj *otmp;
 {
     if (flags.verbose)
-        You("were wearing %s.", doname(otmp));
+        You("之前穿着 %s。", doname(otmp));
 }
 
 /* for items that involve no delay */
@@ -76,7 +76,7 @@ struct obj *otmp;
         how[0] = '\0';
         if (otmp->otyp == TOWEL)
             Sprintf(how, " around your %s", body_part(HEAD));
-        You("are now wearing %s%s.",
+        You("现在穿上了 %s%s。",
             obj_is_pname(otmp) ? the(otmp_name) : an(otmp_name), how);
     }
 }
@@ -107,13 +107,13 @@ boolean on;
 
         if (on) {
             if (!is_boots(obj))
-                You("move very quietly.");
+                You("移动得非常安静。");
             else if (Levitation || Flying)
-                You("float imperceptibly.");
+                You("几乎察觉不到地漂浮着。");
             else
-                You("walk very quietly.");
+                You("走得很安静。");
         } else {
-            You("sure are noisy.");
+            You("确实很吵。");
         }
     }
 }
@@ -148,7 +148,7 @@ boolean on;
                 || Detect_monsters))) {
         makeknown(obj->otyp);
 
-        You_feel("that monsters%s have difficulty pinpointing your location.",
+        You_feel("怪物%s 很难确定你的位置。",
                  on ? "" : " no longer");
     }
 }
@@ -183,7 +183,7 @@ Boots_on(VOID_ARGS)
         /* though not better than potion speed */
         if (!oldprop && !(HFast & TIMEOUT)) {
             makeknown(uarmf->otyp);
-            You_feel("yourself speed up%s.",
+            You_feel("自己加速了%s。",
                      (oldprop || HFast) ? " a bit more" : "");
         }
         break;
@@ -233,7 +233,7 @@ Boots_off(VOID_ARGS)
     case SPEED_BOOTS:
         if (!Very_fast && !context.takeoff.cancelled_don) {
             makeknown(otyp);
-            You_feel("yourself slow down%s.", Fast ? " a bit" : "");
+            You_feel("自己减速了%s。", Fast ? " a bit" : "");
         }
         break;
     case WATER_WALKING_BOOTS:
@@ -303,7 +303,7 @@ Cloak_on(VOID_ARGS)
         /* Note: it's already being worn, so we have to cheat here. */
         if ((HInvis || EInvis) && !Blind) {
             newsym(u.ux, u.uy);
-            You("can %s!", See_invisible ? "no longer see through yourself"
+            You("可以 %s！", See_invisible ? "no longer see through yourself"
                                          : see_yourself);
         }
         break;
@@ -313,12 +313,12 @@ Cloak_on(VOID_ARGS)
         if (!oldprop && !HInvis && !Blind) {
             makeknown(uarmc->otyp);
             newsym(u.ux, u.uy);
-            pline("Suddenly you can%s yourself.",
+            pline("突然你%s 能看清自己了。",
                   See_invisible ? " see through" : "not see");
         }
         break;
     case OILSKIN_CLOAK:
-        pline("%s very tightly.", Tobjnam(uarmc, "fit"));
+        pline("%s 非常紧。", Tobjnam(uarmc, "fit"));
         break;
     /* Alchemy smock gives poison _and_ acid resistance */
     case ALCHEMY_SMOCK:
@@ -360,7 +360,7 @@ Cloak_off(VOID_ARGS)
     case MUMMY_WRAPPING:
         if (Invis && !Blind) {
             newsym(u.ux, u.uy);
-            You("can %s.", See_invisible ? "see through yourself"
+            You("可以 %s。", See_invisible ? "see through yourself"
                                          : "no longer see yourself");
         }
         break;
@@ -368,7 +368,7 @@ Cloak_off(VOID_ARGS)
         if (!oldprop && !HInvis && !Blind) {
             makeknown(CLOAK_OF_INVISIBILITY);
             newsym(u.ux, u.uy);
-            pline("Suddenly you can %s.",
+            pline("突然你 %s。",
                   See_invisible ? "no longer see through yourself"
                                 : see_yourself);
         }
@@ -422,17 +422,17 @@ Helmet_on(VOID_ARGS)
     case DUNCE_CAP:
         if (uarmh && !uarmh->cursed) {
             if (Blind)
-                pline("%s for a moment.", Tobjnam(uarmh, "vibrate"));
+                pline("%s 了一会儿。", Tobjnam(uarmh, "vibrate"));
             else
-                pline("%s %s for a moment.", Tobjnam(uarmh, "glow"),
+                pline("%s %s 了一会儿。", Tobjnam(uarmh, "glow"),
                       hcolor(NH_BLACK));
             curse(uarmh);
         }
         context.botl = 1; /* reveal new alignment or INT & WIS */
         if (Hallucination) {
-            pline("My brain hurts!"); /* Monty Python's Flying Circus */
+            pline("我的脑子好痛！"); /* Monty Python's Flying Circus */
         } else if (uarmh && uarmh->otyp == DUNCE_CAP) {
-            You_feel("%s.", /* track INT change; ignore WIS */
+            You_feel("%s。", /* track INT change; ignore WIS */
                      ACURR(A_INT)
                              <= (ABASE(A_INT) + ABON(A_INT) + ATEMP(A_INT))
                          ? "like sitting in a corner"
@@ -538,7 +538,7 @@ boolean voluntary; /* taking gloves off on purpose? */
         return;
 
     if (touch_petrifies(&mons[obj->corpsenm]) && !Stone_resistance) {
-        You("now wield %s in your bare %s.",
+        You("现在将 %s 握在赤裸的 %s 上。",
             corpse_xname(obj, (const char *) 0, CXN_ARTICLE),
             makeplural(body_part(HAND)));
         Sprintf(kbuf, "%s gloves while wielding %s",
@@ -756,14 +756,14 @@ Amulet_on()
         /* Don't use same message as polymorph */
         if (orig_sex != poly_gender()) {
             makeknown(AMULET_OF_CHANGE);
-            You("are suddenly very %s!",
+            You("突然变得非常 %s！",
                 flags.female ? "feminine" : "masculine");
             context.botl = 1;
         } else
             /* already polymorphed into single-gender monster; only
                changed the character's base sex */
-            You("don't feel like yourself.");
-        pline_The("amulet disintegrates!");
+            You("感觉不像自己了。");
+        pline_The("护身符解体了！");
         if (orig_sex == poly_gender() && uamul->dknown
             && !objects[AMULET_OF_CHANGE].oc_name_known
             && !objects[AMULET_OF_CHANGE].oc_uname)
@@ -776,7 +776,7 @@ Amulet_on()
             makeknown(AMULET_OF_STRANGULATION);
             Strangled = 6L;
             context.botl = TRUE;
-            pline("It constricts your throat!");
+            pline("它勒住了你的喉咙！");
         }
         break;
     case AMULET_OF_RESTFUL_SLEEP: {
@@ -817,7 +817,7 @@ Amulet_off()
             setworn((struct obj *) 0, W_AMUL);
             if (!breathless(youmonst.data) && !amphibious(youmonst.data)
                 && !Swimming) {
-                You("suddenly inhale an unhealthy amount of %s!",
+                You("突然吸入了大量不健康的 %s！",
                     hliquid("water"));
                 (void) drown();
             }
@@ -829,9 +829,9 @@ Amulet_off()
             Strangled = 0L;
             context.botl = TRUE;
             if (Breathless)
-                Your("%s is no longer constricted!", body_part(NECK));
+                Your("%s 不再被勒住了！", body_part(NECK));
             else
-                You("can breathe more easily!");
+                You("呼吸更顺畅了！");
         }
         break;
     case AMULET_OF_RESTFUL_SLEEP:
@@ -934,7 +934,7 @@ register struct obj *obj;
 
         if (Invis && !oldprop && !HSee_invisible && !Blind) {
             newsym(u.ux, u.uy);
-            pline("Suddenly you are transparent, but there!");
+            pline("突然你变得透明了，但你还在那里！");
             learnring(obj, TRUE);
         }
         break;
@@ -1048,14 +1048,14 @@ boolean gone;
 
         if (Invisible && !Blind) {
             newsym(u.ux, u.uy);
-            pline("Suddenly you cannot see yourself.");
+            pline("突然你看不见自己了。");
             learnring(obj, TRUE);
         }
         break;
     case RIN_INVISIBILITY:
         if (!Invis && !BInvis && !Blind) {
             newsym(u.ux, u.uy);
-            Your("body seems to unfade%s.",
+            Your("身体似乎不再消退%s。",
                  See_invisible ? " completely" : "..");
             learnring(obj, TRUE);
         }
@@ -1149,10 +1149,10 @@ struct obj *otmp;
             /* this can only happen by putting on the Eyes of the Overworld;
                that shouldn't actually produce a permanent cure, but we
                can't let the "blind from birth" conduct remain intact */
-            pline("For the first time in your life, you can see!");
+            pline("这是你有生以来第一次能看见！");
             u.uroleplay.blind = FALSE;
         } else
-            You("can see!");
+            You("能看见了！");
     }
     if (changed) {
         toggle_blindness(); /* potion.c */
@@ -1178,7 +1178,7 @@ struct obj *otmp;
             /* "still cannot see" makes no sense when removing lenses
                since they can't have been the cause of your blindness */
             if (otmp->otyp != LENSES)
-                You("still cannot see.");
+                You("仍然看不见。");
         } else {
             changed = TRUE; /* !was_blind */
             /* "You were wearing the Eyes of the Overworld." */
@@ -1190,7 +1190,7 @@ struct obj *otmp;
     } else if (was_blind) {
         if (!gulp_blnd_check()) {
             changed = TRUE; /* !Blind */
-            You("can see again.");
+            You("又能看见了。");
         }
     }
     if (changed) {
@@ -1443,7 +1443,7 @@ armor_or_accessory_off(obj)
 struct obj *obj;
 {
     if (!(obj->owornmask & (W_ARMOR | W_ACCESSORY))) {
-        You("are not wearing that.");
+        You("你没穿那个。");
         return 0;
     }
     if (obj == uskin
@@ -1509,12 +1509,12 @@ dotakeoff()
     if (!Narmorpieces && !Naccessories) {
         /* assert( GRAY_DRAGON_SCALES > YELLOW_DRAGON_SCALE_MAIL ); */
         if (uskin)
-            pline_The("%s merged with your skin!",
+            pline_The("%s 与你的皮肤融合了！",
                       uskin->otyp >= GRAY_DRAGON_SCALES
                           ? "dragon scales are"
                           : "dragon scale mail is");
         else
-            pline("Not wearing any armor or accessories.");
+            pline("没有穿戴任何护甲或饰品。");
         return 0;
     }
     if (Narmorpieces != 1 || ParanoidRemove)
@@ -1533,7 +1533,7 @@ doremring()
 
     count_worn_stuff(&otmp, TRUE);
     if (!Naccessories && !Narmorpieces) {
-        pline("Not wearing any accessories or armor.");
+        pline("没有穿戴任何饰品或护甲。");
         return 0;
     }
     if (Naccessories != 1 || ParanoidRemove)
@@ -1563,10 +1563,10 @@ struct obj *otmp;
             /* for weapon, we'll only get here via 'A )' */
             && (uarmg ? (otmp == uwep)
                       : ((otmp->owornmask & (W_WEP | W_RING)) != 0)))
-            pline("Despite your slippery %s, you can't.",
+            pline("尽管你的 %s 很滑，你还是做不到。",
                   fingers_or_gloves(TRUE));
         else
-            You("can't.  %s cursed.", use_plural ? "They are" : "It is");
+            You("做不到。%s 被诅咒了。", use_plural ? "They are" : "It is");
         set_bknown(otmp, 1);
         return 1;
     }
@@ -1662,7 +1662,7 @@ STATIC_OVL void
 already_wearing(cc)
 const char *cc;
 {
-    You("are already wearing %s%c", cc, (cc == c_that_) ? '!' : '.');
+    You("已经穿着 %s%c", cc, (cc == c_that_) ? '!' : '.');
 }
 
 STATIC_OVL void
@@ -1692,7 +1692,7 @@ boolean noisy;
        in case we get here via 'P' (doputon) */
     if (verysmall(youmonst.data) || nohands(youmonst.data)) {
         if (noisy)
-            You("can't wear any armor in your current form.");
+            You("以你当前的形态无法穿戴任何护甲。");
         return 0;
     }
 
@@ -1708,7 +1708,7 @@ boolean noisy;
         && (which != c_cloak || youmonst.data->msize != MZ_SMALL)
         && (racial_exception(&youmonst, otmp) < 1)) {
         if (noisy)
-            pline_The("%s will not fit on your body.", which);
+            pline_The("%s 不适合你的身体。", which);
         return 0;
     } else if (otmp->owornmask & W_ARMOR) {
         if (noisy)
@@ -1718,7 +1718,7 @@ boolean noisy;
 
     if (welded(uwep) && bimanual(uwep) && (is_suit(otmp) || is_shirt(otmp))) {
         if (noisy)
-            You("cannot do that while holding your %s.",
+            You("拿着 %s 的时候做不到。",
                 is_sword(uwep) ? c_sword : c_weapon);
         return 0;
     }
@@ -1731,7 +1731,7 @@ boolean noisy;
         } else if (Upolyd && has_horns(youmonst.data) && !is_flimsy(otmp)) {
             /* (flimsy exception matches polyself handling) */
             if (noisy)
-                pline_The("%s won't fit over your horn%s.",
+                pline_The("%s 无法套在你的角%s 上。",
                           helm_simple_name(otmp),
                           plur(num_horns(youmonst.data)));
             err++;
@@ -1744,14 +1744,14 @@ boolean noisy;
             err++;
         } else if (uwep && bimanual(uwep)) {
             if (noisy)
-                You("cannot wear a shield while wielding a two-handed %s.",
+                You("手持双手%s 时无法装备盾牌。",
                     is_sword(uwep) ? c_sword : (uwep->otyp == BATTLE_AXE)
                                                    ? c_axe
                                                    : c_weapon);
             err++;
         } else if (u.twoweap) {
             if (noisy)
-                You("cannot wear a shield while wielding two weapons.");
+                You("手持两把武器时无法装备盾牌。");
             err++;
         } else
             *mask = W_ARMS;
@@ -1762,13 +1762,13 @@ boolean noisy;
             err++;
         } else if (Upolyd && slithy(youmonst.data)) {
             if (noisy)
-                You("have no feet..."); /* not body_part(FOOT) */
+                You("没有脚……"); /* not body_part(FOOT) */
             err++;
         } else if (Upolyd && youmonst.data->mlet == S_CENTAUR) {
             /* break_armor() pushes boots off for centaurs,
                so don't let dowear() put them back on... */
             if (noisy)
-                pline("You have too many hooves to wear %s.",
+                pline("你的蹄子太多了，穿不上 %s。",
                       c_boots); /* makeplural(body_part(FOOT)) yields
                                    "rear hooves" which sounds odd */
             err++;
@@ -1778,14 +1778,14 @@ boolean noisy;
                        || u.utraptype == TT_BURIEDBALL)) {
             if (u.utraptype == TT_BEARTRAP) {
                 if (noisy)
-                    Your("%s is trapped!", body_part(FOOT));
+                    Your("%s 被卡住了！", body_part(FOOT));
             } else if (u.utraptype == TT_INFLOOR || u.utraptype == TT_LAVA) {
                 if (noisy)
-                    Your("%s are stuck in the %s!",
+                    Your("%s 卡在 %s 里了！",
                          makeplural(body_part(FOOT)), surface(u.ux, u.uy));
             } else { /*TT_BURIEDBALL*/
                 if (noisy)
-                    Your("%s is attached to the buried ball!",
+                    Your("%s 被埋在地下的球缠住了！",
                          body_part(LEG));
             }
             err++;
@@ -1798,14 +1798,14 @@ boolean noisy;
             err++;
         } else if (welded(uwep)) {
             if (noisy)
-                You("cannot wear gloves over your %s.",
+                You("无法在 %s 上戴手套。",
                     is_sword(uwep) ? c_sword : c_weapon);
             err++;
         } else if (Glib) {
             /* prevent slippery bare fingers from transferring to
                gloved fingers */
             if (noisy)
-                Your("%s are too slippery to pull on %s.",
+                Your("%s 太滑了，穿不上 %s。",
                      fingers_or_gloves(FALSE), gloves_simple_name(otmp));
             err++;
         } else
@@ -1834,7 +1834,7 @@ boolean noisy;
     } else if (is_suit(otmp)) {
         if (uarmc) {
             if (noisy)
-                You("cannot wear armor over a %s.", cloak_simple_name(uarmc));
+                You("无法在 %s 外面穿护甲。", cloak_simple_name(uarmc));
             err++;
         } else if (uarm) {
             if (noisy)
@@ -1884,9 +1884,9 @@ struct obj *obj;
         if (obj->otyp == HELM_OF_OPPOSITE_ALIGNMENT
             && qstart_level.dnum == u.uz.dnum) { /* in quest */
             if (u.ualignbase[A_CURRENT] == u.ualignbase[A_ORIGINAL])
-                You("narrowly avoid losing all chance at your goal.");
+                You("险些失去了实现目标的全部机会。");
             else /* converted */
-                You("are suddenly overcome with shame and change your mind.");
+                You("突然感到羞耻，改变了主意。");
             u.ublessed = 0; /* lose your god's protection */
             makeknown(obj->otyp);
             context.botl = 1; /*for AC after zeroing u.ublessed */
@@ -1899,7 +1899,7 @@ struct obj *obj;
             int res = 0;
 
             if (nolimbs(youmonst.data)) {
-                You("cannot make the ring stick to your body.");
+                You("无法让戒指粘在你身上。");
                 return 0;
             }
             if (uleft && uright) {
@@ -1934,14 +1934,14 @@ struct obj *obj;
             }
             if (uarmg && Glib) {
                 Your(
-              "%s are too slippery to remove, so you cannot put on the ring.",
+              "%s 太滑了，脱不下来，所以无法戴上戒指。",
                      gloves_simple_name(uarmg));
                 return 1; /* always uses move */
             }
             if (uarmg && uarmg->cursed) {
                 res = !uarmg->bknown;
                 set_bknown(uarmg, 1);
-                You("cannot remove your %s to put on the ring.", c_gloves);
+                You("无法摘下 %s 来戴上戒指。", c_gloves);
                 return res; /* uses move iff we learned gloves are cursed */
             }
             if (uwep) {
@@ -1952,7 +1952,7 @@ struct obj *obj;
                     /* welded will set bknown */
                     if (bimanual(uwep))
                         hand = makeplural(hand);
-                    You("cannot free your weapon %s to put on the ring.",
+                    You("无法腾出武器 %s 来戴上戒指。",
                         hand);
                     return res; /* uses move iff we learned weapon is cursed */
                 }
@@ -1965,7 +1965,7 @@ struct obj *obj;
         } else if (eyewear) {
             if (ublindf) {
                 if (ublindf->otyp == TOWEL)
-                    Your("%s is already covered by a towel.",
+                    Your("%s 已经被毛巾盖住了。",
                          body_part(FACE));
                 else if (ublindf->otyp == BLINDFOLD) {
                     if (obj->otyp == LENSES)
@@ -2072,13 +2072,13 @@ dowear()
     /* cantweararm() checks for suits of armor, not what we want here;
        verysmall() or nohands() checks for shields, gloves, etc... */
     if (verysmall(youmonst.data) || nohands(youmonst.data)) {
-        pline("Don't even bother.");
+        pline("别费心了。");
         return 0;
     }
     if (uarm && uarmu && uarmc && uarmh && uarms && uarmg && uarmf
         && uleft && uright && uamul && ublindf) {
         /* 'W' message doesn't mention accessories */
-        You("are already wearing a full complement of armor.");
+        You("已经穿戴了全套护甲。");
         return 0;
     }
     otmp = getobj(clothes, "wear");
@@ -2094,7 +2094,7 @@ doputon()
     if (uleft && uright && uamul && ublindf
         && uarm && uarmu && uarmc && uarmh && uarms && uarmg && uarmf) {
         /* 'P' message doesn't mention armor */
-        Your("%s%s are full, and you're already wearing an amulet and %s.",
+        Your("%s%s 满了，而且你已经戴了护身符和 %s。",
              humanoid(youmonst.data) ? "ring-" : "",
              fingers_or_gloves(FALSE),
              (ublindf->otyp == LENSES) ? "some lenses" : "a blindfold");
@@ -2164,7 +2164,7 @@ glibr()
     rightfall = (uright && !uright->cursed && (!welded(uwep)));
     if (!uarmg && (leftfall || rightfall) && !nolimbs(youmonst.data)) {
         /* changed so cursed rings don't fall off, GAN 10/30/86 */
-        Your("%s off your %s.",
+        Your("%s 从你的 %s 上脱了下来。",
              (leftfall && rightfall) ? "rings slip" : "ring slips",
              (leftfall && rightfall) ? fingers_or_gloves(FALSE)
                                      : body_part(FINGER));
@@ -2193,7 +2193,7 @@ glibr()
             otherwep = makeplural(otherwep);
         hand = body_part(HAND);
         which = "left ";
-        Your("%s %s%s from your %s%s.", otherwep, xfl ? "also " : "",
+        Your("%s %s%s 从你的 %s%s 上。", otherwep, xfl ? "also " : "",
              otense(otmp, "slip"), which, hand);
         xfl++;
         wastwoweap = TRUE;
@@ -2226,7 +2226,7 @@ glibr()
             hand = makeplural(hand);
         else if (wastwoweap)
             which = "right "; /* preceding msg was about left */
-        pline("%s %s%s %s%s from your %s%s.",
+        pline("%s %s%s %s%s 从你的 %s%s 上。",
               !strncmp(thiswep, "corpse", 6) ? "The" : "Your",
               otherwep ? "other " : "", thiswep, xfl ? "also " : "",
               otense(otmp, "slip"), which, hand);
@@ -2323,7 +2323,7 @@ register struct obj *otmp;
         struct obj glibdummy;
 
         if (nolimbs(youmonst.data)) {
-            pline_The("ring is stuck.");
+            pline_The("戒指卡住了。");
             return 0;
         }
         glibdummy = zeroobj;
@@ -2337,7 +2337,7 @@ register struct obj *otmp;
             why = !Glib ? uarmg : &glibdummy;
         }
         if (why) {
-            You("cannot %s to remove the ring.", buf);
+            You("无法 %s 来摘下戒指。", buf);
             set_bknown(why, 1);
             return 0;
         }
@@ -2345,12 +2345,12 @@ register struct obj *otmp;
     /* special glove checks */
     if (otmp == uarmg) {
         if (welded(uwep)) {
-            You("are unable to take off your %s while wielding that %s.",
+            You("手持 %s 时无法脱下 %s。",
                 c_gloves, is_sword(uwep) ? c_sword : c_weapon);
             set_bknown(uwep, 1);
             return 0;
         } else if (Glib) {
-            pline("%s %s are too slippery to take off.",
+            pline("%s %s 太滑了，脱不下来。",
                   uarmg->unpaid ? "The" : "Your", /* simplified Shk_Your() */
                   gloves_simple_name(uarmg));
             return 0;
@@ -2359,11 +2359,11 @@ register struct obj *otmp;
     /* special boot checks */
     if (otmp == uarmf) {
         if (u.utrap && u.utraptype == TT_BEARTRAP) {
-            pline_The("bear trap prevents you from pulling your %s out.",
+            pline_The("捕兽夹阻止你拔出 %s。",
                       body_part(FOOT));
             return 0;
         } else if (u.utrap && u.utraptype == TT_INFLOOR) {
-            You("are stuck in the %s, and cannot pull your %s out.",
+            You("被困在 %s 里，无法拔出 %s。",
                 surface(u.ux, u.uy), makeplural(body_part(FOOT)));
             return 0;
         }
@@ -2385,7 +2385,7 @@ register struct obj *otmp;
             why = uwep;
         }
         if (why) {
-            You("cannot %s to take off %s.", buf, the(xname(otmp)));
+            You("无法 %s 来脱下 %s。", buf, the(xname(otmp)));
             set_bknown(why, 1);
             return 0;
         }
@@ -2444,16 +2444,16 @@ do_takeoff()
     if (doff->what == W_WEP) {
         if (!cursed(uwep)) {
             setuwep((struct obj *) 0);
-            You("are empty %s.", body_part(HANDED));
+            You("是空的 %s。", body_part(HANDED));
             u.twoweap = FALSE;
         }
     } else if (doff->what == W_SWAPWEP) {
         setuswapwep((struct obj *) 0);
-        You("no longer have a second weapon readied.");
+        You("不再准备好副手武器。");
         u.twoweap = FALSE;
     } else if (doff->what == W_QUIVER) {
         setuqwep((struct obj *) 0);
-        You("no longer have ammunition readied.");
+        You("不再准备好弹药。");
     } else if (doff->what == WORN_ARMOR) {
         otmp = uarm;
         if (!cursed(otmp))
@@ -2535,7 +2535,7 @@ take_off(VOID_ARGS)
     doff->delay = 0;
 
     if (doff->what == 0L) {
-        You("finish %s.", doff->disrobing);
+        You("完成了 %s。", doff->disrobing);
         return 0;
     } else if (doff->what == W_WEP) {
         doff->delay = 1;
@@ -2612,12 +2612,12 @@ doddoremarm()
     int result = 0;
 
     if (context.takeoff.what || context.takeoff.mask) {
-        You("continue %s.", context.takeoff.disrobing);
+        You("继续 %s。", context.takeoff.disrobing);
         set_occupation(take_off, context.takeoff.disrobing, 0);
         return 0;
     } else if (!uwep && !uswapwep && !uquiver && !uamul && !ublindf && !uleft
                && !uright && !wearing_armor()) {
-        You("are not wearing anything.");
+        You("什么也没穿。");
         return 0;
     }
 
@@ -2711,44 +2711,44 @@ register struct obj *atmp;
     if (DESTROY_ARM(uarmc)) {
         if (donning(otmp))
             cancel_don();
-        Your("%s crumbles and turns to dust!", cloak_simple_name(uarmc));
+        Your("%s 碎裂并化为尘土！", cloak_simple_name(uarmc));
         (void) Cloak_off();
         useup(otmp);
     } else if (DESTROY_ARM(uarm)) {
         if (donning(otmp))
             cancel_don();
-        Your("armor turns to dust and falls to the %s!", surface(u.ux, u.uy));
+        Your("护甲化为尘土，掉落在 %s 上！", surface(u.ux, u.uy));
         (void) Armor_gone();
         useup(otmp);
     } else if (DESTROY_ARM(uarmu)) {
         if (donning(otmp))
             cancel_don();
-        Your("shirt crumbles into tiny threads and falls apart!");
+        Your("衬衫碎成细线，分崩离析！");
         (void) Shirt_off();
         useup(otmp);
     } else if (DESTROY_ARM(uarmh)) {
         if (donning(otmp))
             cancel_don();
-        Your("%s turns to dust and is blown away!", helm_simple_name(uarmh));
+        Your("%s 化为尘土，被吹走了！", helm_simple_name(uarmh));
         (void) Helmet_off();
         useup(otmp);
     } else if (DESTROY_ARM(uarmg)) {
         if (donning(otmp))
             cancel_don();
-        Your("gloves vanish!");
+        Your("手套消失了！");
         (void) Gloves_off();
         useup(otmp);
         selftouch("You");
     } else if (DESTROY_ARM(uarmf)) {
         if (donning(otmp))
             cancel_don();
-        Your("boots disintegrate!");
+        Your("靴子瓦解了！");
         (void) Boots_off();
         useup(otmp);
     } else if (DESTROY_ARM(uarms)) {
         if (donning(otmp))
             cancel_don();
-        Your("shield crumbles away!");
+        Your("盾牌碎裂了！");
         (void) Shield_off();
         useup(otmp);
     } else {

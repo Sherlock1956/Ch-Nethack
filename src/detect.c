@@ -378,7 +378,7 @@ register struct obj *sobj;
     /* only under me - no separate display required */
     if (stale)
         docrt();
-    You("notice some gold between your %s.", makeplural(body_part(FOOT)));
+    You("注意到你的%s之间有一些金币。", makeplural(body_part(FOOT)));
     return 0;
 
  outgoldmap:
@@ -436,7 +436,7 @@ register struct obj *sobj;
         newsym(u.ux, u.uy);
         ter_typ |= TER_MON; /* so autodescribe will recognize hero */
     }
-    You_feel("very greedy, and sense gold!");
+    You_feel("非常贪婪，并感知到了金币！");
     exercise(A_WIS, TRUE);
 
     browse_map(ter_typ, "gold");
@@ -489,10 +489,10 @@ register struct obj *sobj;
         known = stale && !confused;
         if (stale) {
             docrt();
-            You("sense a lack of %s nearby.", what);
+            You("感觉到附近缺少%s。", what);
             if (sobj && sobj->blessed) {
                 if (!u.uedibility)
-                    Your("%s starts to tingle.", body_part(NOSE));
+                    Your("%s开始刺痛。", body_part(NOSE));
                 u.uedibility = 1;
             }
         } else if (sobj) {
@@ -518,7 +518,7 @@ register struct obj *sobj;
         You("%s %s nearby.", sobj ? "smell" : "sense", what);
         if (sobj && sobj->blessed) {
             if (!u.uedibility)
-                pline("Your %s starts to tingle.", body_part(NOSE));
+                pline("Your %s开始刺痛。", body_part(NOSE));
             u.uedibility = 1;
         }
     } else {
@@ -551,13 +551,13 @@ register struct obj *sobj;
         }
         if (sobj) {
             if (sobj->blessed) {
-                Your("%s %s to tingle and you smell %s.", body_part(NOSE),
+                Your("%s%s开始刺痛，你闻到了%s。", body_part(NOSE),
                      u.uedibility ? "continues" : "starts", what);
                 u.uedibility = 1;
             } else
-                Your("%s tingles and you smell %s.", body_part(NOSE), what);
+                Your("%s刺痛着，你闻到了%s。", body_part(NOSE), what);
         } else
-            You("sense %s.", what);
+            You("感知到了%s。", what);
         exercise(A_WIS, TRUE);
 
         browse_map(ter_typ, "food");
@@ -670,7 +670,7 @@ int class;            /* an object class, 0 for all */
             return 1;
         }
 
-        You("sense %s nearby.", stuff);
+        You("感知到附近有%s。", stuff);
         return 0;
     }
 
@@ -757,7 +757,7 @@ int class;            /* an object class, 0 for all */
         newsym(u.ux, u.uy);
         ter_typ |= TER_MON;
     }
-    You("detect the %s of %s.", ct ? "presence" : "absence", stuff);
+    You("探测到了%s的%s。", ct ? "presence" : "absence", stuff);
 
     if (!ct)
         display_nhwindow(WIN_MAP, TRUE);
@@ -827,9 +827,9 @@ int mclass;                /* monster class, 0 for all */
         }
         if (!swallowed)
             display_self();
-        You("sense the presence of monsters.");
+        You("感知到了怪物的存在。");
         if (woken)
-            pline("Monsters sense the presence of you.");
+            pline("怪物感知到了你的存在。");
 
         if ((otmp && otmp->blessed) && !unconstrained) {
             /* persistent detection--just show updated map */
@@ -992,7 +992,7 @@ struct obj *sobj; /* null if crystal ball, *scroll if gold detection scroll */
         return 1;
     }
     /* traps exist, but only under me - no separate display required */
-    Your("%s itch.", makeplural(body_part(TOE)));
+    Your("%s发痒。", makeplural(body_part(TOE)));
     return 0;
 
  outtrapmap:
@@ -1100,32 +1100,32 @@ struct obj **optr;
     struct obj *obj = *optr;
 
     if (Blind) {
-        pline("Too bad you can't see %s.", the(xname(obj)));
+        pline("可惜你看不见%s。", the(xname(obj)));
         return;
     }
     oops = (rnd(20) > ACURR(A_INT) || obj->cursed);
     if (oops && (obj->spe > 0)) {
         switch (rnd(obj->oartifact ? 4 : 5)) {
         case 1:
-            pline("%s too much to comprehend!", Tobjnam(obj, "are"));
+            pline("%s太多了，无法理解！", Tobjnam(obj, "are"));
             break;
         case 2:
-            pline("%s you!", Tobjnam(obj, "confuse"));
+            pline("%s了你！", Tobjnam(obj, "confuse"));
             make_confused((HConfusion & TIMEOUT) + (long) rnd(100), FALSE);
             break;
         case 3:
             if (!resists_blnd(&youmonst)) {
-                pline("%s your vision!", Tobjnam(obj, "damage"));
+                pline("%s了你的视野！", Tobjnam(obj, "damage"));
                 make_blinded((Blinded & TIMEOUT) + (long) rnd(100), FALSE);
                 if (!Blind)
                     Your1(vision_clears);
             } else {
-                pline("%s your vision.", Tobjnam(obj, "assault"));
-                You("are unaffected!");
+                pline("%s了你的视野。", Tobjnam(obj, "assault"));
+                You("没有受到影响！");
             }
             break;
         case 4:
-            pline("%s your mind!", Tobjnam(obj, "zap"));
+            pline("%s了你的心灵！", Tobjnam(obj, "zap"));
             (void) make_hallucinated(
                 (HHallucination & TIMEOUT) + (long) rnd(100), FALSE, 0L);
             break;
@@ -1145,18 +1145,18 @@ struct obj **optr;
 
     if (Hallucination) {
         if (!obj->spe) {
-            pline("All you see is funky %s haze.", hcolor((char *) 0));
+            pline("你只看到古怪的%s迷雾。", hcolor((char *) 0));
         } else {
             switch (rnd(6)) {
             case 1:
-                You("grok some groovy globs of incandescent lava.");
+                You("领悟了一些灼热的熔岩团。");
                 break;
             case 2:
-                pline("Whoa!  Psychedelic colors, %s!",
+                pline("哇！迷幻的颜色，%s！",
                       poly_gender() == 1 ? "babe" : "dude");
                 break;
             case 3:
-                pline_The("crystal pulses with sinister %s light!",
+                pline_The("水晶闪烁着邪恶的%s光芒！",
                           hcolor((char *) 0));
                 break;
             case 4:
@@ -1167,7 +1167,7 @@ struct obj **optr;
                     "tiny snowflakes spinning around a miniature farmhouse.");
                 break;
             default:
-                pline("Oh wow... like a kaleidoscope!");
+                pline("哦哇……像万花筒一样！");
                 break;
             }
             consume_obj_charge(obj, TRUE);
@@ -1177,7 +1177,7 @@ struct obj **optr;
 
     /* read a single character */
     if (flags.verbose)
-        You("may look for an object or monster symbol.");
+        You("可以寻找一个物品或怪物符号。");
     ch = yn_function("What do you look for?", (char *) 0, '\0');
     /* Don't filter out ' ' here; it has a use */
     if ((ch != def_monsyms[S_GHOST].sym) && index(quitchars, ch)) {
@@ -1185,12 +1185,12 @@ struct obj **optr;
             pline1(Never_mind);
         return;
     }
-    You("peer into %s...", the(xname(obj)));
+    You("凝视着%s……", the(xname(obj)));
     nomul(-rnd(10));
     multi_reason = "gazing into a crystal ball";
     nomovemsg = "";
     if (obj->spe <= 0) {
-        pline_The("vision is unclear.");
+        pline_The("视野不清晰。");
     } else {
         int class, i;
         int ret = 0;
@@ -1228,7 +1228,7 @@ struct obj **optr;
             if (!rn2(100)) /* make them nervous */
                 You_see("the Wizard of Yendor gazing out at you.");
             else
-                pline_The("vision is unclear.");
+                pline_The("视野不清晰。");
         }
     }
     return;
@@ -1398,7 +1398,7 @@ struct obj *sobj; /* scroll--actually fake spellbook--object */
         /* the getpos() prompt from browse_map() is only shown when
            flags.verbose is set, but make this unconditional so that
            not-verbose users become aware of the prompting situation */
-        You("sense your surroundings.");
+        You("感知到了周围的环境。");
         if (extended || glyph_is_monster(glyph_at(u.ux, u.uy)))
             ter_typ |= TER_MON;
         browse_map(ter_typ, "anything of interest");
@@ -1534,7 +1534,7 @@ genericptr_t num;
             if (distu(zx, zy) < 3)
                 b_trapped("door", 0);
             else
-                Norep("You %s an explosion!",
+                Norep("你%s了一场爆炸！",
                       cansee(zx, zy) ? "see" : (!Deaf ? "hear"
                                                       : "feel the shock of"));
             wake_nearto(zx, zy, 11 * 11);
@@ -1590,9 +1590,9 @@ openit()
     if (u.uswallow) {
         if (is_animal(u.ustuck->data)) {
             if (Blind)
-                pline("Its mouth opens!");
+                pline("它的嘴张开了！");
             else
-                pline("%s opens its mouth!", Monnam(u.ustuck));
+                pline("%s张开了它的嘴！", Monnam(u.ustuck));
         }
         expels(u.ustuck, u.ustuck->data, TRUE);
         return -1;
@@ -1634,7 +1634,7 @@ struct trap *trap;
         cleared = TRUE;
     }
 
-    You("find %s.", an(defsyms[trap_to_defsym(tt)].explanation));
+    You("找到了%s。", an(defsyms[trap_to_defsym(tt)].explanation));
 
     if (cleared) {
         display_nhwindow(WIN_MAP, TRUE); /* wait */
@@ -1664,7 +1664,7 @@ boolean via_warning;
                                   || hides_under(mtmp->data)
                                   || mtmp->data->mlet == S_EEL)) {
             if (via_warning) {
-                Your("warning senses cause you to take a second %s.",
+                Your("预警直觉让你再次%s。",
                      Blind ? "to check nearby" : "look close by");
                 display_nhwindow(WIN_MESSAGE, FALSE); /* flush messages */
             }
@@ -1683,9 +1683,9 @@ boolean via_warning;
         exercise(A_WIS, TRUE);
         if (!canspotmon(mtmp)) {
             map_invisible(x, y);
-            You_feel("an unseen monster!");
+            You_feel("一个看不见的怪物！");
         } else if (!sensemon(mtmp)) {
-            You("find %s.", mtmp->mtame ? y_monnam(mtmp) : a_monnam(mtmp));
+            You("找到了%s。", mtmp->mtame ? y_monnam(mtmp) : a_monnam(mtmp));
         }
         return 1;
     }
@@ -1711,7 +1711,7 @@ register int aflag; /* intrinsic autosearch vs explicit searching */
 
     if (u.uswallow) {
         if (!aflag)
-            pline("What are you looking for?  The exit?");
+            pline("你在找什么？出口吗？");
     } else {
         int fund = (uwep && uwep->oartifact
                     && spec_ability(uwep, SPFX_SEARCH)) ? uwep->spe : 0;
@@ -1736,7 +1736,7 @@ register int aflag; /* intrinsic autosearch vs explicit searching */
                     exercise(A_WIS, TRUE);
                     nomul(0);
                     feel_location(x, y); /* make sure it shows up */
-                    You("find a hidden door.");
+                    You("找到了一扇隐藏的门。");
                 } else if (levl[x][y].typ == SCORR) {
                     if (rnl(7 - fund))
                         continue;
@@ -1745,7 +1745,7 @@ register int aflag; /* intrinsic autosearch vs explicit searching */
                     exercise(A_WIS, TRUE);
                     nomul(0);
                     feel_newsym(x, y); /* make sure it shows up */
-                    You("find a hidden passage.");
+                    You("找到了一条隐藏的通道。");
                 } else {
                     /* Be careful not to find anything in an SCORR or SDOOR */
                     if ((mtmp = m_at(x, y)) != 0 && !aflag) {
@@ -1973,7 +1973,7 @@ int full; /* wizard|explore modes allow player to request full map */
 int which_subset; /* when not full, whether to suppress objs and/or traps */
 {
     if ((Hallucination || Stunned || Confusion) && !full) {
-        You("are too disoriented for this.");
+        You("太迷失方向了，无法这么做。");
     } else {
         int x, y, glyph, default_glyph;
         char buf[BUFSZ];
@@ -2012,7 +2012,7 @@ int which_subset; /* when not full, whether to suppress objs and/or traps */
                 Sprintf(eos(buf), "%s and monsters",
                         (keep_traps || keep_objs) ? "," : "");
         }
-        pline("Showing %s only...", buf);
+        pline("只显示%s……", buf);
 
         /* allow player to move cursor around and get autodescribe feedback
            based on what is visible now rather than what is on 'real' map */

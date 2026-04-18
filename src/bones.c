@@ -378,7 +378,7 @@ struct obj *corpse;
                 if (delete_bonesfile(&u.uz))
                     goto make_bones;
                 else
-                    pline("Cannot unlink old bones.");
+                    pline("无法删除旧骨骼文件。");
             }
         }
         /* compression can change the file's name, so must
@@ -553,7 +553,7 @@ struct obj *corpse;
         bflush(fd);
         if (bytes_counted > freediskspace(bones)) { /* not enough room */
             if (wizard)
-                pline("Insufficient space to create bones file.");
+                pline("空间不足，无法创建骨骼文件。");
             (void) nhclose(fd);
             cancel_bonesfile();
             return;
@@ -598,7 +598,7 @@ getbones()
 
     if (validate(fd, bones) != 0) {
         if (!wizard)
-            pline("Discarding unusable bones; no need to panic...");
+            pline("正在丢弃无法使用的骨骼；不需要惊慌……");
         ok = FALSE;
     } else {
         ok = TRUE;
@@ -675,7 +675,7 @@ getbones()
          * So no point in a mysterious message for a normal event
          * -- just generate a new level for those N-1 games.
          */
-        /* pline("Cannot unlink bones."); */
+        /* pline("无法删除骨骼文件。"); */
         return 0;
     }
     return ok;

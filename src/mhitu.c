@@ -39,7 +39,7 @@ struct attack *mattk;
     /* If same gender, "engagingly" for nymph, normal msg for others */
     if ((compat = could_seduce(mtmp, &youmonst, mattk)) != 0
         && !mtmp->mcan && !mtmp->mspec_used) {
-        pline("%s %s you %s.", Monst_name,
+        pline("%s %s 你 %s。", Monst_name,
               !Blind ? "smiles at" : !Deaf ? "talks to" : "touches",
               (compat == 2) ? "engagingly" : "seductively");
     } else {
@@ -48,7 +48,7 @@ struct attack *mattk;
             pfmt = "%s bites!";
             break;
         case AT_KICK:
-            pline("%s kicks%c", Monst_name,
+            pline("%s 踢%c", Monst_name,
                   thick_skinned(youmonst.data) ? '.' : '!');
             break;
         case AT_STNG:
@@ -87,9 +87,9 @@ struct attack *mattk;
         map_invisible(mtmp->mx, mtmp->my);
 
     if (could_seduce(mtmp, &youmonst, mattk) && !mtmp->mcan)
-        pline("%s pretends to be friendly.", Monnam(mtmp));
+        pline("%s假装很友善。", Monnam(mtmp));
     else
-        pline("%s %smisses!", Monnam(mtmp),
+        pline("%s %s没打中！", Monnam(mtmp),
               (nearmiss && flags.verbose) ? "just " : "");
 
     stop_occupation();
@@ -132,9 +132,9 @@ u_slow_down()
 {
     HFast = 0L;
     if (!Fast)
-        You("slow down.");
+        You("你慢了下来。");
     else /* speed boots */
-        Your("quickness feels less natural.");
+        Your("你的敏捷感觉不那么自然了。");
     exercise(A_DEX, FALSE);
 }
 
@@ -168,34 +168,34 @@ struct attack *mattk;
                                  : "swings";
 
         if (compat)
-            pline("%s tries to touch you and misses!", Monst_name);
+            pline("%s试图触碰你但没打中！", Monst_name);
         else
             switch (rn2(3)) {
             case 0:
-                pline("%s %s wildly and misses!", Monst_name, swings);
+                pline("%s 疯狂地 %s 但没打中！", Monst_name, swings);
                 break;
             case 1:
-                pline("%s attacks a spot beside you.", Monst_name);
+                pline("%s攻击了你旁边的一个位置。", Monst_name);
                 break;
             case 2:
-                pline("%s strikes at %s!", Monst_name,
+                pline("%s朝%s猛击！", Monst_name,
                       (levl[mtmp->mux][mtmp->muy].typ == WATER)
                         ? "empty water"
                         : "thin air");
                 break;
             default:
-                pline("%s %s wildly!", Monst_name, swings);
+                pline("%s 疯狂地 %s！", Monst_name, swings);
                 break;
             }
 
     } else if (Displaced) {
         /* give 'displaced' message even if hero is Blind */
         if (compat)
-            pline("%s smiles %s at your %sdisplaced image...", Monst_name,
+            pline("%s%s对着你%s位移的影像微笑……", Monst_name,
                   (compat == 2) ? "engagingly" : "seductively",
                   Invis ? "invisible " : "");
         else
-            pline("%s strikes at your %sdisplaced image and misses you!",
+            pline("%s朝着你%s位移的影像攻击，没打中你！",
                   /* Note:  if you're both invisible and displaced, only
                    * monsters which see invisible will attack your displaced
                    * image, since the displaced image is also invisible. */
@@ -205,9 +205,9 @@ struct attack *mattk;
         /* monsters may miss especially on water level where
            bubbles shake the player here and there */
         if (compat)
-            pline("%s reaches towards your distorted image.", Monst_name);
+            pline("%s朝着你扭曲的影像伸去。", Monst_name);
         else
-            pline("%s is fooled by water reflections and misses!",
+            pline("%s被水面倒影骗了，没打中！",
                   Monst_name);
 
     } else
@@ -223,7 +223,7 @@ boolean message;
 {
     if (message) {
         if (is_animal(mdat)) {
-            You("get regurgitated!");
+            You("你被反刍了出来！");
         } else {
             char blast[40];
             struct attack *attk = attacktype_fordmg(mdat, AT_ENGL, AD_ANY);
@@ -244,7 +244,7 @@ boolean message;
                 } else {
                     Strcpy(blast, " with a squelch");
                 }
-                You("get expelled from %s%s!", mon_nam(mtmp), blast);
+                You("你被从%s%s里排了出来！", mon_nam(mtmp), blast);
             }
         }
     }
@@ -254,7 +254,7 @@ boolean message;
     spoteffects(TRUE);
     /* to cover for a case where mtmp is not in a next square */
     if (um_dist(mtmp->mx, mtmp->my, 1))
-        pline("Brrooaa...  You land hard at some distance.");
+        pline("布鲁阿……你在不远处重重着陆。");
 }
 
 /* select a monster's next attack, possibly substituting for its usual one */
@@ -425,7 +425,7 @@ register struct monst *mtmp;
             coord cc; /* maybe we need a unexto() function? */
             struct obj *obj;
 
-            You("fall from the %s!", ceiling(u.ux, u.uy));
+            You("你从%s上摔了下来！", ceiling(u.ux, u.uy));
             /* take monster off map now so that its location
                is eligible for placing hero; we assume that a
                removed monster remembers its old spot <mx,my> */
@@ -443,7 +443,7 @@ register struct monst *mtmp;
                    so mtmp's next move will be a regular attack */
                 place_monster(mtmp, mtmp->mx, mtmp->my); /* put back */
                 newsym(u.ux, u.uy); /* u.uundetected was toggled */
-                pline("%s draws back as you drop!", Monnam(mtmp));
+                pline("%s在你掉落时退了回去！", Monnam(mtmp));
                 return 0;
             }
 
@@ -466,23 +466,23 @@ register struct monst *mtmp;
 
             obj = which_armor(mtmp, WORN_HELMET);
             if (obj && is_metallic(obj)) {
-                Your("blow glances off %s %s.", s_suffix(mon_nam(mtmp)),
+                Your("你的攻击从%s %s上擦过。", s_suffix(mon_nam(mtmp)),
                      helm_simple_name(obj));
             } else {
                 if (3 + find_mac(mtmp) <= rnd(20)) {
-                    pline("%s is hit by a falling piercer (you)!",
+                    pline("%s被掉落的穿刺者（你）击中了！",
                           Monnam(mtmp));
                     if ((mtmp->mhp -= d(3, 6)) < 1)
                         killed(mtmp);
                 } else
-                    pline("%s is almost hit by a falling piercer (you)!",
+                    pline("%s差点被掉落的穿刺者（你）击中！",
                           Monnam(mtmp));
             }
 
         } else {
             /* surface hider */
             if (!youseeit) {
-                pline("It tries to move where you are hiding.");
+                pline("它试图移动到你躲藏的地方。");
             } else {
                 /* Ugly kludge for eggs.  The message is phrased so as
                  * to be directed at the monster, not the player,
@@ -506,12 +506,10 @@ register struct monst *mtmp;
                        what we want when message is from mtmp's perspective */
                     if (youmonst.data->mlet == S_EEL
                         || u.umonnum == PM_TRAPPER)
-                        pline(
-                             "Wait, %s!  There's a hidden %s named %s there!",
+                        pline("等等，%s！那里藏着一只叫%s的%s！",
                               m_monnam(mtmp), youmonst.data->mname, plname);
                     else
-                        pline(
-                          "Wait, %s!  There's a %s named %s hiding under %s!",
+                        pline("等等，%s！有一只叫%s的%s藏在%s下面！",
                               m_monnam(mtmp), youmonst.data->mname, plname,
                               doname(level.objects[u.ux][u.uy]));
                     if (obj)
@@ -532,9 +530,9 @@ register struct monst *mtmp;
         if (!canspotmon(mtmp))
             map_invisible(mtmp->mx, mtmp->my);
         if (sticky && !youseeit)
-            pline("It gets stuck on you.");
+            pline("它粘在了你身上。");
         else /* see note about m_monnam() above */
-            pline("Wait, %s!  That's a %s named %s!", m_monnam(mtmp),
+            pline("等等，%s！那是叫%s的%s！", m_monnam(mtmp),
                   youmonst.data->mname, plname);
         if (sticky)
             u.ustuck = mtmp;
@@ -549,12 +547,12 @@ register struct monst *mtmp;
         if (!canspotmon(mtmp))
             map_invisible(mtmp->mx, mtmp->my);
         if (!youseeit)
-            pline("%s %s!", Something, (likes_gold(mtmp->data)
+            pline("%s %s！", Something, (likes_gold(mtmp->data)
                                         && youmonst.mappearance == GOLD_PIECE)
                                            ? "tries to pick you up"
                                            : "disturbs you");
         else /* see note about m_monnam() above */
-            pline("Wait, %s!  That %s is really %s named %s!", m_monnam(mtmp),
+            pline("等等，%s！那个%s其实是叫%s的%s！", m_monnam(mtmp),
                   mimic_obj_name(&youmonst), an(mons[u.umonnum].mname),
                   plname);
         if (multi < 0) { /* this should always be the case */
@@ -609,23 +607,23 @@ register struct monst *mtmp;
             Strcpy(genericwere, "creature");
             numhelp = were_summon(mdat, FALSE, &numseen, genericwere);
             if (youseeit) {
-                pline("%s summons help!", Monnam(mtmp));
+                pline("%s召唤援军！", Monnam(mtmp));
                 if (numhelp > 0) {
                     if (numseen == 0)
-                        You_feel("hemmed in.");
+                        You_feel("被包围了。");
                 } else
-                    pline("But none comes.");
+                    pline("但没有人来。");
             } else {
                 const char *from_nowhere;
 
                 if (!Deaf) {
-                    pline("%s %s!", Something, makeplural(growl_sound(mtmp)));
+                    pline("%s %s！", Something, makeplural(growl_sound(mtmp)));
                     from_nowhere = "";
                 } else
                     from_nowhere = " from nowhere";
                 if (numhelp > 0) {
                     if (numseen < 1)
-                        You_feel("hemmed in.");
+                        You_feel("被包围了。");
                     else {
                         if (numseen == 1)
                             Sprintf(buf, "%s appears", an(genericwere));
@@ -642,13 +640,13 @@ register struct monst *mtmp;
     if (u.uinvulnerable) {
         /* monsters won't attack you */
         if (mtmp == u.ustuck) {
-            pline("%s loosens its grip slightly.", Monnam(mtmp));
+            pline("%s稍微松开了抓握。", Monnam(mtmp));
         } else if (!range2) {
             if (youseeit || sensemon(mtmp))
-                pline("%s starts to attack you, but pulls back.",
+                pline("%s开始攻击你，但又退了回去。",
                       Monnam(mtmp));
             else
-                You_feel("%s move nearby.", something);
+                You_feel("有%s在附近移动。", something);
         }
         return 0;
     }
@@ -726,10 +724,10 @@ register struct monst *mtmp;
                         missmu(mtmp, (tmp == j), mattk);
                     }
                 } else if (is_animal(mtmp->data)) {
-                    pline("%s gulps some air!", Monnam(mtmp));
+                    pline("%s大口吸了些空气！", Monnam(mtmp));
                 } else {
                     if (youseeit)
-                        pline("%s lunges forward and recoils!", Monnam(mtmp));
+                        pline("%s猛扑向前又缩了回去！", Monnam(mtmp));
                     else
                         You_hear("a %s nearby.",
                                  is_whirly(mtmp->data) ? "rushing noise"
@@ -818,7 +816,7 @@ diseasemu(mdat)
 struct permonst *mdat;
 {
     if (Sick_resistance) {
-        You_feel("a slight illness.");
+        You_feel("有点不舒服。");
         return FALSE;
     } else {
         make_sick(Sick ? Sick / 3L + 1L : (long) rn1(ACURR(A_CON), 20),
@@ -844,7 +842,7 @@ struct attack *mattk;
        protection might fail (33% chance) when the armor is cursed */
     if (obj && (obj->greased || obj->otyp == OILSKIN_CLOAK)
         && (!obj->cursed || rn2(3))) {
-        pline("%s %s your %s %s!", Monnam(mtmp),
+        pline("%s %s 你的 %s %s！", Monnam(mtmp),
               (mattk->adtyp == AD_WRAP) ? "slips off of"
                                         : "grabs you, but cannot hold onto",
               obj->greased ? "greased" : "slippery",
@@ -855,7 +853,7 @@ struct attack *mattk;
                   : cloak_simple_name(obj));
 
         if (obj->greased && !rn2(2)) {
-            pline_The("grease wears off.");
+            pline_The("油脂消失了。");
             obj->greased = 0;
             update_inventory();
         }
@@ -949,7 +947,7 @@ register struct attack *mattk;
                 else
                     what = doname(obj);
 
-                pline("%s was hidden under %s!", Amonnam(mtmp), what);
+                pline("%s藏在%s下面！", Amonnam(mtmp), what);
             }
             newsym(mtmp->mx, mtmp->my);
         }
@@ -977,11 +975,11 @@ register struct attack *mattk;
                     dmg = 0;
                 } else {
                     u.ustuck = mtmp;
-                    pline("%s grabs you!", Monnam(mtmp));
+                    pline("%s抓住了你！", Monnam(mtmp));
                 }
             } else if (u.ustuck == mtmp) {
                 exercise(A_STR, FALSE);
-                You("are being %s.", (mtmp->data == &mons[PM_ROPE_GOLEM])
+                You("你正被%s。", (mtmp->data == &mons[PM_ROPE_GOLEM])
                                          ? "choked"
                                          : "crushed");
             }
@@ -995,7 +993,7 @@ register struct attack *mattk;
                 if (otmp->otyp == CORPSE
                     && touch_petrifies(&mons[otmp->corpsenm])) {
                     dmg = 1;
-                    pline("%s hits you with the %s corpse.", Monnam(mtmp),
+                    pline("%s用%s的尸体打你。", Monnam(mtmp),
                           mons[otmp->corpsenm].mname);
                     if (!Stoned)
                         goto do_stone;
@@ -1013,7 +1011,7 @@ register struct attack *mattk;
                     break;
                 if (objects[otmp->otyp].oc_material == SILVER
                     && Hate_silver) {
-                    pline_The("silver sears your flesh!");
+                    pline_The("白银灼烧着你的肉体！");
                     exercise(A_CON, FALSE);
                 }
                 /* this redundancy necessary because you have
@@ -1037,7 +1035,7 @@ register struct attack *mattk;
                     context.botl = 1;
                     dmg = 0; /* don't inflict more damage below */
                     if (cloneu())
-                        You("divide as %s hits you!", mon_nam(mtmp));
+                        You("你在被%s击中时分裂了！", mon_nam(mtmp));
                 }
                 rustm(&youmonst, otmp);
             } else if (mattk->aatyp != AT_TUCH || dmg != 0
@@ -1053,14 +1051,14 @@ register struct attack *mattk;
     case AD_FIRE:
         hitmsg(mtmp, mattk);
         if (uncancelled) {
-            pline("You're %s!", on_fire(youmonst.data, mattk));
+            pline("你%s了！", on_fire(youmonst.data, mattk));
             if (completelyburns(youmonst.data)) { /* paper or straw golem */
-                You("go up in flames!");
+                You("你着火了！");
                 /* KMH -- this is okay with unchanging */
                 rehumanize();
                 break;
             } else if (Fire_resistance) {
-                pline_The("fire doesn't feel hot!");
+                pline_The("火不觉得烫！");
                 dmg = 0;
             }
             if ((int) mtmp->m_lev > rn2(20))
@@ -1076,9 +1074,9 @@ register struct attack *mattk;
     case AD_COLD:
         hitmsg(mtmp, mattk);
         if (uncancelled) {
-            pline("You're covered in frost!");
+            pline("你覆盖着霜！");
             if (Cold_resistance) {
-                pline_The("frost doesn't seem cold!");
+                pline_The("霜似乎不冷！");
                 dmg = 0;
             }
             if ((int) mtmp->m_lev > rn2(20))
@@ -1089,9 +1087,9 @@ register struct attack *mattk;
     case AD_ELEC:
         hitmsg(mtmp, mattk);
         if (uncancelled) {
-            You("get zapped!");
+            You("你被电击了！");
             if (Shock_resistance) {
-                pline_The("zap doesn't shock you!");
+                pline_The("电击没有电到你！");
                 dmg = 0;
             }
             if ((int) mtmp->m_lev > rn2(20))
@@ -1108,15 +1106,15 @@ register struct attack *mattk;
                 break;
             fall_asleep(-rnd(10), TRUE);
             if (Blind)
-                You("are put to sleep!");
+                You("你被催眠了！");
             else
-                You("are put to sleep by %s!", mon_nam(mtmp));
+                You("你被%s催眠了！", mon_nam(mtmp));
         }
         break;
     case AD_BLND:
         if (can_blnd(mtmp, &youmonst, mattk->aatyp, (struct obj *) 0)) {
             if (!Blind)
-                pline("%s blinds you!", Monnam(mtmp));
+                pline("%s使你失明了！", Monnam(mtmp));
             make_blinded(Blinded + (long) dmg, FALSE);
             if (!Blind)
                 Your1(vision_clears);
@@ -1142,7 +1140,7 @@ register struct attack *mattk;
     case AD_DRIN:
         hitmsg(mtmp, mattk);
         if (defends(AD_DRIN, uwep) || !has_head(youmonst.data)) {
-            You("don't seem harmed.");
+            You("你似乎没受伤。");
             /* Not clear what to do for green slimes */
             break;
         }
@@ -1151,7 +1149,7 @@ register struct attack *mattk;
 
         if (uarmh && rn2(8)) {
             /* not body_part(HEAD) */
-            Your("%s blocks the attack to your head.",
+            Your("%s挡住了对你头部的攻击。",
                  helm_simple_name(uarmh));
             break;
         }
@@ -1179,12 +1177,12 @@ register struct attack *mattk;
         hitmsg(mtmp, mattk);
         if (uncancelled && multi >= 0 && !rn2(3)) {
             if (Free_action) {
-                You("momentarily stiffen.");
+                You("你暂时僵硬了。");
             } else {
                 if (Blind)
-                    You("are frozen!");
+                    You("你被冻住了！");
                 else
-                    You("are frozen by %s!", mon_nam(mtmp));
+                    You("你被%s冻住了！", mon_nam(mtmp));
                 nomovemsg = You_can_move_again;
                 nomul(-rnd(10));
                 multi_reason = "paralyzed by a monster";
@@ -1208,29 +1206,29 @@ register struct attack *mattk;
          * still _can_ attack you when you're flying or mounted.
          */
         if ((u.usteed || Levitation || Flying) && !is_flyer(mtmp->data)) {
-            pline("%s tries to reach your %s %s!", Monst_name, sidestr, leg);
+            pline("%s试图够到你的%s %s！", Monst_name, sidestr, leg);
             dmg = 0;
         } else if (mtmp->mcan) {
-            pline("%s nuzzles against your %s %s!", Monnam(mtmp),
+            pline("%s蹭着你的%s %s！", Monnam(mtmp),
                   sidestr, leg);
             dmg = 0;
         } else {
             if (uarmf) {
                 if (rn2(2) && (uarmf->otyp == LOW_BOOTS
                                || uarmf->otyp == IRON_SHOES)) {
-                    pline("%s pricks the exposed part of your %s %s!",
+                    pline("%s刺中了你%s %s暴露的部分！",
                           Monst_name, sidestr, leg);
                 } else if (!rn2(5)) {
-                    pline("%s pricks through your %s boot!", Monst_name,
+                    pline("%s刺穿了你的%s靴子！", Monst_name,
                           sidestr);
                 } else {
-                    pline("%s scratches your %s boot!", Monst_name,
+                    pline("%s抓破了你的%s靴子！", Monst_name,
                           sidestr);
                     dmg = 0;
                     break;
                 }
             } else
-                pline("%s pricks your %s %s!", Monst_name, sidestr, leg);
+                pline("%s刺中了你的%s %s！", Monst_name, sidestr, leg);
 
             set_wounded_legs(side, rnd(60 - ACURR(A_DEX)));
             exercise(A_STR, FALSE);
@@ -1280,7 +1278,7 @@ register struct attack *mattk;
                 if (u_slip_free(mtmp, mattk)) {
                     dmg = 0;
                 } else {
-                    pline("%s swings itself around you!", Monnam(mtmp));
+                    pline("%s用它自己缠住了你！", Monnam(mtmp));
                     u.ustuck = mtmp;
                 }
             } else if (u.ustuck == mtmp) {
@@ -1290,18 +1288,18 @@ register struct attack *mattk;
                                    && !Is_medusa_level(&u.uz)
                                    && !Is_waterlevel(&u.uz);
 
-                    pline("%s drowns you...", Monnam(mtmp));
+                    pline("%s淹死了你……", Monnam(mtmp));
                     killer.format = KILLED_BY_AN;
                     Sprintf(killer.name, "%s by %s",
                             moat ? "moat" : "pool of water",
                             an(mtmp->data->mname));
                     done(DROWNING);
                 } else if (mattk->aatyp == AT_HUGS)
-                    You("are being crushed.");
+                    You("你正被挤压。");
             } else {
                 dmg = 0;
                 if (flags.verbose)
-                    pline("%s brushes against your %s.", Monnam(mtmp),
+                    pline("%s擦过了你的%s。", Monnam(mtmp),
                           body_part(LEG));
             }
         } else
@@ -1311,7 +1309,7 @@ register struct attack *mattk;
         hitmsg(mtmp, mattk);
         if (uncancelled && !rn2(4) && u.ulycn == NON_PM
             && !Protection_from_shape_changers && !defends(AD_WERE, uwep)) {
-            You_feel("feverish.");
+            You_feel("发烧了。");
             exercise(A_CON, FALSE);
             set_ulycn(monsndx(mdat));
             retouch_equipment(2);
@@ -1345,7 +1343,7 @@ register struct attack *mattk;
                       is disabled, it would be changed to another damage
                       type, but when defending, it remains as-is */
                    || dmgtype(youmonst.data, AD_SSEX)) {
-            pline("%s %s.", Monnam(mtmp),
+            pline("%s %s。", Monnam(mtmp),
                   Deaf ? "says something but you can't hear it"
                        : mtmp->minvent
                       ? "brags about the goods some dungeon explorer provided"
@@ -1355,7 +1353,7 @@ register struct attack *mattk;
             return 3;
         } else if (mtmp->mcan) {
             if (!Blind)
-                pline("%s tries to %s you, but you seem %s.",
+                pline("%s试图%s你，但你似乎%s。",
                       Adjmonnam(mtmp, "plain"),
                       flags.female ? "charm" : "seduce",
                       flags.female ? "unaffected" : "uninterested");
@@ -1377,7 +1375,7 @@ register struct attack *mattk;
                 (void) rloc(mtmp, TRUE);
             if (is_animal(mtmp->data) && *buf) {
                 if (canseemon(mtmp))
-                    pline("%s tries to %s away with %s.", Monnam(mtmp),
+                    pline("%s试图带着%s%s逃跑。", Monnam(mtmp),
                           locomotion(mtmp->data, "run"), buf);
             }
             monflee(mtmp, 0, FALSE, FALSE);
@@ -1398,7 +1396,7 @@ register struct attack *mattk;
         hitmsg(mtmp, mattk);
         if (uncancelled) {
             if (flags.verbose)
-                Your("position suddenly seems %suncertain!",
+                Your("你的位置突然变得%s不确定！",
                      (Teleport_control && !Stunned && !unconscious()) ? ""
                      : "very ");
             tele();
@@ -1438,7 +1436,7 @@ register struct attack *mattk;
         if (mtmp->mcan)
             break;
         if (u.umonnum == PM_IRON_GOLEM) {
-            You("rust!");
+            You("生锈了！");
             /* KMH -- this is okay with unchanging */
             rehumanize();
             break;
@@ -1456,7 +1454,7 @@ register struct attack *mattk;
         if (mtmp->mcan)
             break;
         if (u.umonnum == PM_WOOD_GOLEM || u.umonnum == PM_LEATHER_GOLEM) {
-            You("rot!");
+            You("腐烂了！");
             /* KMH -- this is okay with unchanging */
             rehumanize();
             break;
@@ -1474,7 +1472,7 @@ register struct attack *mattk;
             && !uarms && !uarmg && !uarmf && !uarmh) {
             boolean goaway = FALSE;
 
-            pline("%s hits!  (I hope you don't mind.)", Monnam(mtmp));
+            pline("%s打中了！（希望你不介意。）", Monnam(mtmp));
             if (Upolyd) {
                 u.mh += rnd(7);
                 if (!rn2(7)) {
@@ -1517,7 +1515,7 @@ register struct attack *mattk;
         } else {
             if (Role_if(PM_HEALER)) {
                 if (!Deaf && !(moves % 5))
-                    verbalize("Doc, I can't help you unless you cooperate.");
+                    verbalize("医生，除非你配合，否则我帮不了你。");
                 dmg = 0;
             } else
                 hitmsg(mtmp, mattk);
@@ -1532,10 +1530,10 @@ register struct attack *mattk;
                 if (Blind)
                     You_hear("laughter.");
                 else
-                    pline("%s chuckles.", Monnam(mtmp));
+                    pline("%s咯咯笑了。", Monnam(mtmp));
             }
             if (u.umonnum == PM_CLAY_GOLEM) {
-                pline("Some writing vanishes from your head!");
+                pline("你脑海中的一些文字消失了！");
                 /* KMH -- this is okay with unchanging */
                 rehumanize();
                 break;
@@ -1554,11 +1552,11 @@ register struct attack *mattk;
         hitmsg(mtmp, mattk);
         if (!mtmp->mcan && !rn2(3))
             if (Acid_resistance) {
-                pline("You're covered in %s, but it seems harmless.",
-                      hliquid("acid"));
+                pline("你被%s覆盖着，但似乎无害。",
+                      hliquid("酸液"));
                 dmg = 0;
             } else {
-                pline("You're covered in %s!  It burns!", hliquid("acid"));
+                pline("你被%s覆盖了！好烫！", hliquid("酸液"));
                 exercise(A_STR, FALSE);
             }
         else
@@ -1580,18 +1578,18 @@ register struct attack *mattk;
         if (!mtmp->mcan && !rn2(4) && !mtmp->mspec_used) {
             mtmp->mspec_used = mtmp->mspec_used + (dmg + rn2(6));
             if (Confusion)
-                You("are getting even more confused.");
+                You("你变得更加困惑了。");
             else
-                You("are getting confused.");
+                You("你开始困惑了。");
             make_confused(HConfusion + dmg, FALSE);
         }
         dmg = 0;
         break;
     case AD_DETH:
-        pline("%s reaches out with its deadly touch.", Monnam(mtmp));
+        pline("%s伸出它致命的触摸。", Monnam(mtmp));
         if (is_undead(youmonst.data)) {
             /* Still does normal damage */
-            pline("Was that the touch of death?");
+            pline("那是死亡之触吗？");
             break;
         }
         switch (rn2(20)) {
@@ -1607,7 +1605,7 @@ register struct attack *mattk;
             }
             /*FALLTHRU*/
         default: /* case 16: ... case 5: */
-            You_feel("your life force draining away...");
+            You_feel("你的生命正在流逝……");
             permdmg = 1; /* actual damage done below */
             break;
         case 4:
@@ -1617,17 +1615,17 @@ register struct attack *mattk;
         case 0:
             if (Antimagic)
                 shieldeff(u.ux, u.uy);
-            pline("Lucky for you, it didn't work!");
+            pline("算你走运，它没有生效！");
             dmg = 0;
             break;
         }
         break;
     case AD_PEST:
-        pline("%s reaches out, and you feel fever and chills.", Monnam(mtmp));
+        pline("%s伸出手来，你感到发烧和发冷。", Monnam(mtmp));
         (void) diseasemu(mdat); /* plus the normal damage */
         break;
     case AD_FAMN:
-        pline("%s reaches out, and your body shrivels.", Monnam(mtmp));
+        pline("%s伸出手来，你的身体萎缩了。", Monnam(mtmp));
         exercise(A_CON, FALSE);
         if (!is_fainted())
             morehungry(rn1(40, 40));
@@ -1638,18 +1636,18 @@ register struct attack *mattk;
         if (!uncancelled)
             break;
         if (flaming(youmonst.data)) {
-            pline_The("slime burns away!");
+            pline_The("粘液烧掉了！");
             dmg = 0;
         } else if (Unchanging || noncorporeal(youmonst.data)
                    || youmonst.data == &mons[PM_GREEN_SLIME]) {
-            You("are unaffected.");
+            You("你没有受到影响。");
             dmg = 0;
         } else if (!Slimed) {
-            You("don't feel very well.");
+            You("你感觉不太舒服。");
             make_slimed(10L, (char *) 0);
             delayed_killer(SLIMED, KILLED_BY_AN, mtmp->data->mname);
         } else
-            pline("Yuck!");
+            pline("呸！");
         break;
     case AD_ENCH: /* KMH -- remove enchantment (disenchanter) */
         hitmsg(mtmp, mattk);
@@ -1679,7 +1677,7 @@ register struct attack *mattk;
                 }
             }
             if (drain_item(obj, FALSE)) {
-                pline("%s less effective.", Yobjnam2(obj, "seem"));
+                pline("%s效果降低了。", Yobjnam2(obj, "似乎"));
             }
         }
         break;
@@ -1811,16 +1809,16 @@ struct attack *mattk;
              * like horses for now :-)
              */
             Strcpy(buf, mon_nam(u.usteed));
-            pline("%s lunges forward and plucks you off %s!", Monnam(mtmp),
+            pline("%s猛扑向前把你从%s上拽了下来！", Monnam(mtmp),
                   buf);
             dismount_steed(DISMOUNT_ENGULFED);
         } else
-            pline("%s engulfs you!", Monnam(mtmp));
+            pline("%s吞噬了你！", Monnam(mtmp));
         stop_occupation();
         reset_occupations(); /* behave as if you had moved */
 
         if (u.utrap) {
-            You("are released from the %s!",
+            You("你从%s中被释放了！",
                 u.utraptype == TT_WEB ? "web" : "trap");
             reset_utrap(FALSE);
         }
@@ -1829,7 +1827,7 @@ struct attack *mattk;
         if (i > 0) {
             const char *s = (i > 1) ? "leashes" : "leash";
 
-            pline_The("%s %s loose.", s, vtense(s, "snap"));
+            pline("%s松了。", (i > 1) ? "皮带们" : "皮带");
             unleash_all();
         }
 
@@ -1895,12 +1893,12 @@ struct attack *mattk;
             u.uswldtim = 0;
             tmp = 0;
         } else if (u.uswldtim == 0) {
-            pline("%s totally digests you!", Monnam(mtmp));
+            pline("%s完全消化了你！", Monnam(mtmp));
             tmp = u.uhp;
             if (Half_physical_damage)
                 tmp *= 2; /* sorry */
         } else {
-            pline("%s%s digests you!", Monnam(mtmp),
+            pline("%s%s消化了你！", Monnam(mtmp),
                   (u.uswldtim == 2) ? " thoroughly"
                                     : (u.uswldtim == 1) ? " utterly" : "");
             exercise(A_STR, FALSE);
@@ -1909,7 +1907,7 @@ struct attack *mattk;
     case AD_PHYS:
         physical_damage = TRUE;
         if (mtmp->data == &mons[PM_FOG_CLOUD]) {
-            You("are laden with moisture and %s",
+            You("你满是水分并且%s",
                 flaming(youmonst.data)
                     ? "are smoldering out!"
                     : Breathless ? "find it mildly uncomfortable."
@@ -1920,19 +1918,19 @@ struct attack *mattk;
             if (Amphibious && !flaming(youmonst.data))
                 tmp = 0;
         } else {
-            You("are pummeled with debris!");
+            You("你被碎片猛击！");
             exercise(A_STR, FALSE);
         }
         break;
     case AD_ACID:
         if (Acid_resistance) {
-            You("are covered with a seemingly harmless goo.");
+            You("你被一种看似无害的粘液覆盖了。");
             tmp = 0;
         } else {
             if (Hallucination)
-                pline("Ouch!  You've been slimed!");
+                pline("哎哟！你被粘液击中了！");
             else
-                You("are covered in slime!  It burns!");
+                You("你被粘液覆盖了！好烫！");
             exercise(A_STR, FALSE);
         }
         break;
@@ -1954,10 +1952,10 @@ struct attack *mattk;
         break;
     case AD_ELEC:
         if (!mtmp->mcan && rn2(2)) {
-            pline_The("air around you crackles with electricity.");
+            pline_The("你周围的空气中噼啪作响着电火花。");
             if (Shock_resistance) {
                 shieldeff(u.ux, u.uy);
-                You("seem unhurt.");
+                You("你似乎没有受伤。");
                 ugolemeffects(AD_ELEC, tmp);
                 tmp = 0;
             }
@@ -1968,11 +1966,11 @@ struct attack *mattk;
         if (!mtmp->mcan && rn2(2)) {
             if (Cold_resistance) {
                 shieldeff(u.ux, u.uy);
-                You_feel("mildly chilly.");
+                You_feel("有点凉。");
                 ugolemeffects(AD_COLD, tmp);
                 tmp = 0;
             } else
-                You("are freezing to death!");
+                You("你快要冻死了！");
         } else
             tmp = 0;
         break;
@@ -1980,11 +1978,11 @@ struct attack *mattk;
         if (!mtmp->mcan && rn2(2)) {
             if (Fire_resistance) {
                 shieldeff(u.ux, u.uy);
-                You_feel("mildly hot.");
+                You_feel("有点热。");
                 ugolemeffects(AD_FIRE, tmp);
                 tmp = 0;
             } else
-                You("are burning to a crisp!");
+                You("你快要烧成灰了！");
             burn_away_slime();
         } else
             tmp = 0;
@@ -2015,7 +2013,7 @@ struct attack *mattk;
     if (!u.uswallow) {
         ; /* life-saving has already expelled swallowed hero */
     } else if (touch_petrifies(youmonst.data) && !resists_ston(mtmp)) {
-        pline("%s very hurriedly %s you!", Monnam(mtmp),
+        pline("%s非常匆忙地%s你！", Monnam(mtmp),
               is_animal(mtmp->data) ? "regurgitates" : "expels");
         expels(mtmp, mtmp->data, FALSE);
     } else if (!u.uswldtim || youmonst.data->msize >= MZ_HUGE) {
@@ -2023,11 +2021,11 @@ struct attack *mattk;
            expels now so the !u.uswldtim case is no longer possible;
            however, polymorphing into a huge form while already
            swallowed is still possible */
-        You("get %s!", is_animal(mtmp->data) ? "regurgitated" : "expelled");
+        You("你%s了！", is_animal(mtmp->data) ? "反刍的" : "排出");
         if (flags.verbose
             && (is_animal(mtmp->data)
                 || (dmgtype(mtmp->data, AD_DGST) && Slow_digestion)))
-            pline("Obviously %s doesn't like your taste.", mon_nam(mtmp));
+            pline("显然%s不喜欢你的味道。", mon_nam(mtmp));
         expels(mtmp, mtmp->data, FALSE);
     }
     return 1;
@@ -2046,7 +2044,7 @@ boolean ufound;
         return 0;
 
     if (!ufound) {
-        pline("%s explodes at a spot in %s!",
+        pline("%s在%s中的一个位置爆炸了！",
               canseemon(mtmp) ? Monnam(mtmp) : "It",
               levl[mtmp->mux][mtmp->muy].typ == WATER ? "empty water"
                                                       : "thin air");
@@ -2079,11 +2077,11 @@ boolean ufound;
 
             if (!not_affected) {
                 if (ACURR(A_DEX) > rnd(20)) {
-                    You("duck some of the blast.");
+                    You("你躲过了部分冲击。");
                     tmp = (tmp + 1) / 2;
                 } else {
                     if (flags.verbose)
-                        You("get blasted!");
+                        You("你被爆炸击中了！");
                 }
                 if (mattk->adtyp == AD_FIRE)
                     burn_away_slime();
@@ -2098,12 +2096,12 @@ boolean ufound;
             if (!not_affected) {
                 /* sometimes you're affected even if it's invisible */
                 if (mon_visible(mtmp) || (rnd(tmp /= 2) > u.ulevel)) {
-                    You("are blinded by a blast of light!");
+                    You("你被一道闪光致盲了！");
                     make_blinded((long) tmp, FALSE);
                     if (!Blind)
                         Your1(vision_clears);
                 } else if (flags.verbose)
-                    You("get the impression it was not terribly bright.");
+                    You("你得到的印象是它不太亮。");
             }
             break;
 
@@ -2114,13 +2112,13 @@ boolean ufound;
             if (!not_affected) {
                 boolean chg;
                 if (!Hallucination)
-                    You("are caught in a blast of kaleidoscopic light!");
+                    You("你被一阵万花筒般的强光笼罩了！");
                 /* avoid hallucinating the black light as it dies */
                 mondead(mtmp);    /* remove it from map now */
                 kill_agr = FALSE; /* already killed (maybe lifesaved) */
                 chg =
                     make_hallucinated(HHallucination + (long) tmp, FALSE, 0L);
-                You("%s.", chg ? "are freaked out" : "seem unaffected");
+                You("%s.", chg ? "吓坏了" : "似乎不受影响");
             }
             break;
 
@@ -2128,7 +2126,7 @@ boolean ufound;
             break;
         }
         if (not_affected) {
-            You("seem unaffected by it.");
+            You("你似乎没受到影响。");
             ugolemeffects((int) mattk->adtyp, tmp);
         }
     }
@@ -2171,7 +2169,7 @@ struct attack *mattk;
         if (cancelled || !mtmp->mcansee) {
             if (!canseemon(mtmp))
                 break; /* silently */
-            pline("%s %s.", Monnam(mtmp),
+            pline("%s %s。", Monnam(mtmp),
                   (mtmp->data == &mons[PM_MEDUSA] && mtmp->mcan)
                       ? "doesn't look all that ugly"
                       : "gazes ineffectually");
@@ -2191,13 +2189,12 @@ struct attack *mattk;
                 break;
             if (!m_canseeu(mtmp)) { /* probably you're invisible */
                 if (useeit)
-                    pline(
-                      "%s doesn't seem to notice that %s gaze was reflected.",
+                    pline("%s似乎没有注意到%s的目光被反射了。",
                           Monnam(mtmp), mhis(mtmp));
                 break;
             }
             if (useeit)
-                pline("%s is turned to stone!", Monnam(mtmp));
+                pline("%s变成了石头！", Monnam(mtmp));
             stoned = TRUE;
             killed(mtmp);
 
@@ -2207,11 +2204,11 @@ struct attack *mattk;
         }
         if (canseemon(mtmp) && couldsee(mtmp->mx, mtmp->my)
             && !Stone_resistance) {
-            You("meet %s gaze.", s_suffix(mon_nam(mtmp)));
+            You("你与%s对视。", s_suffix(mon_nam(mtmp)));
             stop_occupation();
             if (poly_when_stoned(youmonst.data) && polymon(PM_STONE_GOLEM))
                 break;
-            You("turn to stone...");
+            You("你变成了石头……");
             killer.format = KILLED_BY;
             Strcpy(killer.name, mtmp->data->mname);
             done(STONING);
@@ -2228,9 +2225,9 @@ struct attack *mattk;
 
                 mtmp->mspec_used = mtmp->mspec_used + (conf + rn2(6));
                 if (!Confusion)
-                    pline("%s gaze confuses you!", s_suffix(Monnam(mtmp)));
+                    pline("%s的目光使你困惑！", s_suffix(Monnam(mtmp)));
                 else
-                    You("are getting more and more confused.");
+                    You("你越来越困惑了。");
                 make_confused(HConfusion + conf, FALSE);
                 stop_occupation();
             }
@@ -2246,7 +2243,7 @@ struct attack *mattk;
                 int stun = d(2, 6);
 
                 mtmp->mspec_used = mtmp->mspec_used + (stun + rn2(6));
-                pline("%s stares piercingly at you!", Monnam(mtmp));
+                pline("%s刺骨地盯着你！", Monnam(mtmp));
                 make_stunned((HStun & TIMEOUT) + (long) stun, TRUE);
                 stop_occupation();
             }
@@ -2265,7 +2262,7 @@ struct attack *mattk;
             } else {
                 int blnd = d((int) mattk->damn, (int) mattk->damd);
 
-                You("are blinded by %s radiance!", s_suffix(mon_nam(mtmp)));
+                You("你被%s的光芒致盲了！", s_suffix(mon_nam(mtmp)));
                 make_blinded((long) blnd, FALSE);
                 stop_occupation();
                 /* not blind at this point implies you're wearing
@@ -2291,10 +2288,10 @@ struct attack *mattk;
             } else {
                 int dmg = d(2, 6), lev = (int) mtmp->m_lev;
 
-                pline("%s attacks you with a fiery gaze!", Monnam(mtmp));
+                pline("%s用炽热的目光攻击你！", Monnam(mtmp));
                 stop_occupation();
                 if (Fire_resistance) {
-                    pline_The("fire doesn't feel hot!");
+                    pline_The("火不觉得烫！");
                     dmg = 0;
                 }
                 burn_away_slime();
@@ -2318,7 +2315,7 @@ struct attack *mattk;
                 already = (mtmp->mfrozen != 0); /* can't happen... */
             } else {
                 fall_asleep(-rnd(10), TRUE);
-                pline("%s gaze makes you very sleepy...",
+                pline("%s的目光让你非常困倦……",
                       s_suffix(Monnam(mtmp)));
             }
         }
@@ -2346,7 +2343,7 @@ struct attack *mattk;
             react = rn2(SIZE(reactions));
         /* cancelled/hallucinatory feedback; monster might look "confused",
            "stunned",&c but we don't actually set corresponding attribute */
-        pline("%s looks %s%s.", Monnam(mtmp),
+        pline("%s 看起来 %s%s。", Monnam(mtmp),
               !rn2(3) ? "" : already ? "quite "
                                      : (!rn2(2) ? "a bit " : "somewhat "),
               reactions[react]);
@@ -2439,19 +2436,19 @@ struct monst *mon;
     char qbuf[QBUFSZ], Who[QBUFSZ];
 
     if (mon->mcan || mon->mspec_used) {
-        pline("%s acts as though %s has got a %sheadache.", Monnam(mon),
+        pline("%s表现得好像%s%s头疼。", Monnam(mon),
               mhe(mon), mon->mcan ? "severe " : "");
         return 0;
     }
     if (unconscious()) {
-        pline("%s seems dismayed at your lack of response.", Monnam(mon));
+        pline("%s似乎因你的毫无反应而沮丧。", Monnam(mon));
         return 0;
     }
     seewho = canseemon(mon);
     if (!seewho)
-        pline("Someone caresses you...");
+        pline("有人在抚摸你……");
     else
-        You_feel("very attracted to %s.", mon_nam(mon));
+        You_feel("对%s非常着迷。", mon_nam(mon));
     /* cache the seducer's name in a local buffer */
     Strcpy(Who, (!seewho ? (fem ? "She" : "He") : Monnam(mon)));
 
@@ -2483,7 +2480,7 @@ struct monst *mon;
                 if (yn(qbuf) == 'n')
                     continue;
             } else
-                pline("%s decides she'd like %s, and takes it.",
+                pline("%s觉得她想要%s，就把它拿走了。",
                       Who, yname(ring));
             makeknown(RIN_ADORNMENT);
             /* might be in left or right ring slot or weapon/alt-wep/quiver */
@@ -2513,17 +2510,17 @@ struct monst *mon;
                 if (yn(qbuf) == 'n')
                     continue;
             } else {
-                pline("%s decides you'd look prettier wearing %s,",
+                pline("%s觉得你戴上%s会更漂亮，",
                       Who, yname(ring));
-                pline("and puts it on your finger.");
+                pline("于是把它戴在了你的手指上。");
             }
             makeknown(RIN_ADORNMENT);
             if (!uright) {
-                pline("%s puts %s on your right %s.",
+                pline("%s把%s戴在了你的右%s上。",
                       Who, the(xname(ring)), body_part(HAND));
                 setworn(ring, RIGHT_RING);
             } else if (!uleft) {
-                pline("%s puts %s on your left %s.",
+                pline("%s把%s戴在了你的左%s上。",
                       Who, the(xname(ring)), body_part(HAND));
                 setworn(ring, LEFT_RING);
             } else if (uright && uright->otyp != RIN_ADORNMENT) {
@@ -2531,7 +2528,7 @@ struct monst *mon;
                    hero's location changes and the process gets interrupted,
                    but trying to figure that out in advance in order to use
                    alternate wording is not worth the effort */
-                pline("%s replaces %s with %s.",
+                pline("%s 用 %s 替换了 %s。",
                       Who, yname(uright), yname(ring));
                 Ring_gone(uright);
                 /* ring removal might cause loss of levitation which could
@@ -2541,7 +2538,7 @@ struct monst *mon;
                 setworn(ring, RIGHT_RING);
             } else if (uleft && uleft->otyp != RIN_ADORNMENT) {
                 /* see "replaces" note above */
-                pline("%s replaces %s with %s.",
+                pline("%s 用 %s 替换了 %s。",
                       Who, yname(uleft), yname(ring));
                 Ring_gone(uleft);
                 if (u.utotype || distu(mon->mx, mon->my) > 2)
@@ -2582,10 +2579,10 @@ struct monst *mon;
 
     if (uarm || uarmc) {
         if (!Deaf)
-            verbalize("You're such a %s; I wish...",
+            verbalize("你真是个%s；我希望……",
                       flags.female ? "sweet lady" : "nice guy");
         else if (seewho)
-            pline("%s appears to sigh.", Monnam(mon));
+            pline("%s似乎在叹气。", Monnam(mon));
         /* else no regret message if can't see or hear seducer */
 
         if (!tele_restrict(mon))
@@ -2596,7 +2593,7 @@ struct monst *mon;
         adjalign(1);
 
     /* by this point you have discovered mon's identity, blind or not... */
-    pline("Time stands still while you and %s lie in each other's arms...",
+    pline("时间静止了，当你和%s躺在彼此的怀抱中时……",
           noit_mon_nam(mon));
     /* 3.6.1: a combined total for charisma plus intelligence of 35-1
        used to guarantee successful outcome; now total maxes out at 32
@@ -2605,11 +2602,11 @@ struct monst *mon;
     attr_tot = ACURR(A_CHA) + ACURR(A_INT);
     if (rn2(35) > min(attr_tot, 32)) {
         /* Don't bother with mspec_used here... it didn't get tired! */
-        pline("%s seems to have enjoyed it more than you...",
+        pline("%s似乎比你更享受……",
               noit_Monnam(mon));
         switch (rn2(5)) {
         case 0:
-            You_feel("drained of energy.");
+            You_feel("精疲力竭。");
             u.uen = 0;
             u.uenmax -= rnd(Half_physical_damage ? 5 : 10);
             exercise(A_CON, FALSE);
@@ -2617,23 +2614,23 @@ struct monst *mon;
                 u.uenmax = 0;
             break;
         case 1:
-            You("are down in the dumps.");
+            You("你情绪低落。");
             (void) adjattrib(A_CON, -1, TRUE);
             exercise(A_CON, FALSE);
             context.botl = 1;
             break;
         case 2:
-            Your("senses are dulled.");
+            Your("你的感官变迟钝了。");
             (void) adjattrib(A_WIS, -1, TRUE);
             exercise(A_WIS, FALSE);
             context.botl = 1;
             break;
         case 3:
             if (!resists_drli(&youmonst)) {
-                You_feel("out of shape.");
+                You_feel("身体状况不佳。");
                 losexp("overexertion");
             } else {
-                You("have a curious feeling...");
+                You("你有一种奇怪的感觉……");
             }
             exercise(A_CON, FALSE);
             exercise(A_DEX, FALSE);
@@ -2642,7 +2639,7 @@ struct monst *mon;
         case 4: {
             int tmp;
 
-            You_feel("exhausted.");
+            You_feel("筋疲力竭。");
             exercise(A_STR, FALSE);
             tmp = rn1(10, 6);
             losehp(Maybe_Half_Phys(tmp), "exhaustion", KILLED_BY);
@@ -2651,32 +2648,32 @@ struct monst *mon;
         } /* switch */
     } else {
         mon->mspec_used = rnd(100); /* monster is worn out */
-        You("seem to have enjoyed it more than %s...", noit_mon_nam(mon));
+        You("你似乎比%s更享受……", noit_mon_nam(mon));
         switch (rn2(5)) {
         case 0:
-            You_feel("raised to your full potential.");
+            You_feel("发挥出了全部潜力。");
             exercise(A_CON, TRUE);
             u.uen = (u.uenmax += rnd(5));
             break;
         case 1:
-            You_feel("good enough to do it again.");
+            You_feel("感觉还能再来一次。");
             (void) adjattrib(A_CON, 1, TRUE);
             exercise(A_CON, TRUE);
             context.botl = 1;
             break;
         case 2:
-            You("will always remember %s...", noit_mon_nam(mon));
+            You("你将永远记住%s……", noit_mon_nam(mon));
             (void) adjattrib(A_WIS, 1, TRUE);
             exercise(A_WIS, TRUE);
             context.botl = 1;
             break;
         case 3:
-            pline("That was a very educational experience.");
+            pline("那是一次非常有教育意义的经历。");
             pluslvl(FALSE);
             exercise(A_WIS, TRUE);
             break;
         case 4:
-            You_feel("restored to health!");
+            You_feel("恢复了健康！");
             u.uhp = u.uhpmax;
             if (Upolyd)
                 u.mh = u.mhmax;
@@ -2689,10 +2686,10 @@ struct monst *mon;
     if (mon->mtame) { /* don't charge */
         ;
     } else if (rn2(20) < ACURR(A_CHA)) {
-        pline("%s demands that you pay %s, but you refuse...",
+        pline("%s要求你支付%s，但你拒绝了……",
               noit_Monnam(mon), noit_mhim(mon));
     } else if (u.umonnum == PM_LEPRECHAUN) {
-        pline("%s tries to take your money, but fails...", noit_Monnam(mon));
+        pline("%s试图拿走你的钱，但失败了……", noit_Monnam(mon));
     } else {
         long cost;
         long umoney = money_cnt(invent);
@@ -2709,9 +2706,9 @@ struct monst *mon;
         if (cost > umoney)
             cost = umoney;
         if (!cost) {
-            verbalize("It's on the house!");
+            verbalize("这顿我请了！");
         } else {
-            pline("%s takes %ld %s for services rendered!", noit_Monnam(mon),
+            pline("%s收取了%ld %s的服务费！", noit_Monnam(mon),
                   cost, currency(cost));
             money2mon(mon, cost);
             context.botl = 1;
@@ -2742,7 +2739,7 @@ const char *str;
 
     /* being deaf overrides confirmation prompt for high charisma */
     if (Deaf) {
-        pline("%s takes off your %s.", seducer, str);
+        pline("%s脱下了你的%s。", seducer, str);
     } else if (rn2(20) < ACURR(A_CHA)) {
         Sprintf(qbuf, "\"Shall I remove your %s, %s?\"", str,
                 (!rn2(2) ? "lover" : !rn2(2) ? "dear" : "sweetheart"));
@@ -2753,7 +2750,7 @@ const char *str;
 
         Sprintf(hairbuf, "let me run my fingers through your %s",
                 body_part(HAIR));
-        verbalize("Take off your %s; %s.", str,
+        verbalize("脱下你的%s；%s。", str,
                   (obj == uarm)
                      ? "let's get a little closer"
                      : (obj == uarmc || obj == uarms)
@@ -2809,13 +2806,13 @@ struct attack *mattk;
     switch (oldu_mattk->adtyp) {
     case AD_ACID:
         if (!rn2(2)) {
-            pline("%s is splashed by %s%s!", Monnam(mtmp),
+            pline("%s被%s%s溅到了！", Monnam(mtmp),
                   /* temporary? hack for sequencing issue:  "your acid"
                      looks strange coming immediately after player has
                      been told that hero has reverted to normal form */
-                  !Upolyd ? "" : "your ", hliquid("acid"));
+                  !Upolyd ? "" : "your ", hliquid("酸液"));
             if (resists_acid(mtmp)) {
-                pline("%s is not affected.", Monnam(mtmp));
+                pline("%s没有受到影响。", Monnam(mtmp));
                 tmp = 0;
             }
         } else
@@ -2842,7 +2839,7 @@ struct attack *mattk;
                 mon_to_stone(mtmp);
                 return 1;
             }
-            pline("%s turns to stone!", Monnam(mtmp));
+            pline("%s变成了石头！", Monnam(mtmp));
             stoned = 1;
             xkilled(mtmp, XKILL_NOMSG);
             if (!DEADMONSTER(mtmp))
@@ -2870,7 +2867,7 @@ struct attack *mattk;
         switch (oldu_mattk->adtyp) {
         case AD_PHYS:
             if (oldu_mattk->aatyp == AT_BOOM) {
-                You("explode!");
+                You("爆炸了！");
                 /* KMH, balance patch -- this is okay with unchanging */
                 rehumanize();
                 goto assess_dmg;
@@ -2885,19 +2882,19 @@ struct attack *mattk;
                 if (mtmp->mcansee && haseyes(mtmp->data) && rn2(3)
                     && (perceives(mtmp->data) || !Invis)) {
                     if (Blind)
-                        pline("As a blind %s, you cannot defend yourself.",
+                        pline("作为失明的%s，你无法自卫。",
                               youmonst.data->mname);
                     else {
                         if (mon_reflects(mtmp,
                                          "Your gaze is reflected by %s %s."))
                             return 1;
-                        pline("%s is frozen by your gaze!", Monnam(mtmp));
+                        pline("%s被你的目光冻住了！", Monnam(mtmp));
                         paralyze_monst(mtmp, tmp);
                         return 3;
                     }
                 }
             } else { /* gelatinous cube */
-                pline("%s is frozen by you.", Monnam(mtmp));
+                pline("%s被你冻住了。", Monnam(mtmp));
                 paralyze_monst(mtmp, tmp);
                 return 3;
             }
@@ -2905,12 +2902,12 @@ struct attack *mattk;
         case AD_COLD: /* Brown mold or blue jelly */
             if (resists_cold(mtmp)) {
                 shieldeff(mtmp->mx, mtmp->my);
-                pline("%s is mildly chilly.", Monnam(mtmp));
+                pline("%s微微发凉。", Monnam(mtmp));
                 golemeffects(mtmp, AD_COLD, tmp);
                 tmp = 0;
                 break;
             }
-            pline("%s is suddenly very cold!", Monnam(mtmp));
+            pline("%s突然变得非常冷！", Monnam(mtmp));
             u.mh += tmp / 2;
             if (u.mhmax < u.mh)
                 u.mhmax = u.mh;
@@ -2920,30 +2917,30 @@ struct attack *mattk;
         case AD_STUN: /* Yellow mold */
             if (!mtmp->mstun) {
                 mtmp->mstun = 1;
-                pline("%s %s.", Monnam(mtmp),
-                      makeplural(stagger(mtmp->data, "stagger")));
+                pline("%s %s。", Monnam(mtmp),
+                      makeplural(stagger(mtmp->data, "摇晃")));
             }
             tmp = 0;
             break;
         case AD_FIRE: /* Red mold */
             if (resists_fire(mtmp)) {
                 shieldeff(mtmp->mx, mtmp->my);
-                pline("%s is mildly warm.", Monnam(mtmp));
+                pline("%s微微温热。", Monnam(mtmp));
                 golemeffects(mtmp, AD_FIRE, tmp);
                 tmp = 0;
                 break;
             }
-            pline("%s is suddenly very hot!", Monnam(mtmp));
+            pline("%s突然变得非常热！", Monnam(mtmp));
             break;
         case AD_ELEC:
             if (resists_elec(mtmp)) {
                 shieldeff(mtmp->mx, mtmp->my);
-                pline("%s is slightly tingled.", Monnam(mtmp));
+                pline("%s微微发麻。", Monnam(mtmp));
                 golemeffects(mtmp, AD_ELEC, tmp);
                 tmp = 0;
                 break;
             }
-            pline("%s is jolted with your electricity!", Monnam(mtmp));
+            pline("%s被你的电流电击了！", Monnam(mtmp));
             break;
         default:
             tmp = 0;
@@ -2954,7 +2951,7 @@ struct attack *mattk;
 
  assess_dmg:
     if ((mtmp->mhp -= tmp) <= 0) {
-        pline("%s dies!", Monnam(mtmp));
+        pline("%s死了！", Monnam(mtmp));
         xkilled(mtmp, XKILL_NOMSG);
         if (!DEADMONSTER(mtmp))
             return 1;

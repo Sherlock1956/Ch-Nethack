@@ -351,11 +351,11 @@ doextcmd(VOID_ARGS)
 
         func = extcmdlist[idx].ef_funct;
         if (!wizard && (extcmdlist[idx].flags & WIZMODECMD)) {
-            You("can't do that.");
+            You("不能那么做。");
             return 0;
         }
         if (iflags.menu_requested && !accept_menu_prefix(func)) {
-            pline("'%s' prefix has no effect for the %s command.",
+            pline("'%s'前缀对%s命令无效。",
                   visctrl(Cmd.spkeys[NHKF_REQMENU]),
                   extcmdlist[idx].ef_txt);
             iflags.menu_requested = FALSE;
@@ -714,17 +714,17 @@ domonability(VOID_ARGS)
         use_unicorn_horn((struct obj *) 0);
         return 1;
     } else if (youmonst.data->msound == MS_SHRIEK) {
-        You("shriek.");
+        You("尖叫。");
         if (u.uburied)
-            pline("Unfortunately sound does not carry well through rock.");
+            pline("不幸的是，声音在岩石中传播不佳。");
         else
             aggravate();
     } else if (youmonst.data->mlet == S_VAMPIRE)
         return dopoly();
     else if (Upolyd)
-        pline("Any special ability you may have is purely reflexive.");
+        pline("你可能拥有的任何特殊能力都只是反射性的。");
     else
-        You("don't have a special ability in your normal form!");
+        You("你在正常形态下没有特殊能力！");
     return 0;
 }
 
@@ -732,29 +732,29 @@ int
 enter_explore_mode(VOID_ARGS)
 {
     if (wizard) {
-        You("are in debug mode.");
+        You("处于调试模式。");
     } else if (discover) {
-        You("are already in explore mode.");
+        You("已经在探索模式中了。");
     } else {
 #ifdef SYSCF
 #if defined(UNIX)
         if (!sysopt.explorers || !sysopt.explorers[0]
             || !check_user_string(sysopt.explorers)) {
-            You("cannot access explore mode.");
+            You("无法进入探索模式。");
             return 0;
         }
 #endif
 #endif
         pline(
-        "Beware!  From explore mode there will be no return to normal game.");
+        "小心！从探索模式返回后将无法回到正常游戏。");
         if (paranoid_query(ParanoidQuit,
                            "Do you want to enter explore mode?")) {
             clear_nhwindow(WIN_MESSAGE);
-            You("are now in non-scoring explore mode.");
+            You("现在处于不计分的探索模式。");
             discover = TRUE;
         } else {
             clear_nhwindow(WIN_MESSAGE);
-            pline("Resuming normal game.");
+            pline("恢复正常游戏。");
         }
     }
     return 0;
@@ -969,10 +969,10 @@ wiz_level_change(VOID_ARGS)
         return 0;
     }
     if (newlevel == u.ulevel) {
-        You("are already that experienced.");
+        You("已经那么有经验了。");
     } else if (newlevel < u.ulevel) {
         if (u.ulevel == 1) {
-            You("are already as inexperienced as you can get.");
+            You("已经是最没经验的状态了。");
             return 0;
         }
         if (newlevel < 1)
@@ -981,7 +981,7 @@ wiz_level_change(VOID_ARGS)
             losexp("#levelchange");
     } else {
         if (u.ulevel >= MAXULEV) {
-            You("are already as experienced as you can get.");
+            You("已经是最有经验的状态了。");
             return 0;
         }
         if (newlevel > MAXULEV)
@@ -1350,13 +1350,13 @@ wiz_smell(VOID_ARGS)
     cc.y = u.uy;
     mndx = 0; /* gcc -Wall lint */
     if (!olfaction(youmonst.data)) {
-        You("are incapable of detecting odors in your present form.");
+        You("以当前形态无法检测气味。");
         return 0;
     }
 
-    pline("You can move the cursor to a monster that you want to smell.");
+    pline("你可以将光标移到想要嗅的怪物上。");
     do {
-        pline("Pick a monster to smell.");
+        pline("选择一只怪物来嗅。");
         ans = getpos(&cc, TRUE, "a monster");
         if (ans < 0 || cc.x < 0) {
             return 0; /* done */
@@ -1370,9 +1370,9 @@ wiz_smell(VOID_ARGS)
         /* Is it a monster? */
         if (mndx) {
             if (!usmellmon(&mons[mndx]))
-                pline("That monster seems to give off no smell.");
+                pline("那只怪物似乎没有气味。");
         } else
-            pline("That is not a monster.");
+            pline("那不是怪物。");
     } while (TRUE);
     return 0;
 }
@@ -1495,7 +1495,7 @@ wiz_intrinsic(VOID_ARGS)
                 /*FALLTHRU*/
             default:
  def_feedback:
-                pline("Timeout for %s %s %d.", propertynames[i].prop_name,
+                pline("%s%s超时%d。", propertynames[i].prop_name,
                       oldtimeout ? "increased by" : "set to", amt);
                 if (p != GLIB)
                     incr_itimeout(&u.uprops[p].intrinsic, amt);
@@ -3229,7 +3229,7 @@ int msgflag;          /* for variant message phrasing */
         you_are(buf, "");
     } else {
         /* for dohide(), when player uses '#monster' command */
-        You("are %s %s.", msgflag ? "already" : "now", buf);
+        You("是%s%s。", msgflag ? "already" : "now", buf);
     }
 }
 
@@ -4470,7 +4470,7 @@ boolean condition;
     }
 
     /* not a real extended command */
-    raw_printf("Bad autocomplete: invalid extended command '%s'.",
+    raw_printf("自动补全错误：无效的扩展命令'%s'。",
                autocomplete);
     wait_synch();
 }
@@ -4927,7 +4927,7 @@ register char *cmd;
             Strcat(expcmd, visctrl(c)); /* add 1..4 chars plus terminator */
 
         if (!prefix_seen || !help_dir(c1, spkey, "Invalid direction key!"))
-            Norep("Unknown command '%s'.", expcmd);
+            Norep("未知命令'%s'。", expcmd);
     }
     /* didn't move */
     context.move = FALSE;
@@ -5057,7 +5057,7 @@ const char *s;
     if (in_doagain || *readchar_queue)
         dirsym = readchar();
     else
-        dirsym = yn_function((s && *s != '^') ? s : "In what direction?",
+        dirsym = yn_function((s && *s != '^') ? s : "哪个方向？",
                              (char *) 0, '\0');
     /* remove the prompt string so caller won't have to */
     clear_nhwindow(WIN_MESSAGE);
@@ -5085,7 +5085,7 @@ const char *s;
                     goto retry;
             }
             if (!did_help)
-                pline("What a strange direction!");
+                pline("多么奇怪的方向！");
         }
         return 0;
     } else if (is_mov && !dxdy_moveok()) {
@@ -5442,7 +5442,7 @@ int x, y;
         end_menu(win, "What do you want to do?");
         npick = select_menu(win, PICK_ONE, &picks);
     } else {
-        pline("No applicable actions.");
+        pline("没有可用的操作。");
         npick = 0;
     }
     destroy_nhwindow(win);
@@ -5983,7 +5983,7 @@ dotravel(VOID_ARGS)
         }
         iflags.getloc_filter = gf;
     } else {
-        pline("Where do you want to travel to?");
+        pline("你想要移动到哪里？");
         if (getpos(&cc, TRUE, "the desired destination") < 0) {
             /* user pressed ESC */
             iflags.getloc_travelmode = FALSE;

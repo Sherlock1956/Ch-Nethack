@@ -1365,7 +1365,7 @@ fumaroles()
         }
     }
     if (snd && !Deaf)
-        Norep("You hear a %swhoosh!", loud ? "loud " : "");  /* Deaf-aware */
+        Norep("你听到一声%s呼啨！", loud ? "loud " : "");  /* Deaf-aware */
 }
 
 /*
@@ -1564,7 +1564,7 @@ water_friction()
         eff = TRUE;
     }
     if (eff)
-        pline("Water turbulence affects your movements.");
+        pline("水流湊流影响了你的移动。");
 }
 
 void
@@ -1810,7 +1810,7 @@ boolean ini;
     if (!Is_airlevel(&u.uz) || !rn2(6)) {
         /* move bubble */
         if (dx < -1 || dx > 1 || dy < -1 || dy > 1) {
-            /* pline("mv_bubble: dx = %d, dy = %d", dx, dy); */
+            /* pline("移动气泡：dx = %d, dy = %d", dx, dy); */
             dx = sgn(dx);
             dy = sgn(dy);
         }
@@ -1829,20 +1829,20 @@ boolean ini;
             colli |= 1;
 
         if (b->x < bxmin) {
-            pline("bubble xmin: x = %d, xmin = %d", b->x, bxmin);
+            pline("气泡x最小值：x = %d, xmin = %d", b->x, bxmin);
             b->x = bxmin;
         }
         if (b->y < bymin) {
-            pline("bubble ymin: y = %d, ymin = %d", b->y, bymin);
+            pline("气泡y最小值：y = %d, ymin = %d", b->y, bymin);
             b->y = bymin;
         }
         if ((int) (b->x + b->bm[0] - 1) > bxmax) {
-            pline("bubble xmax: x = %d, xmax = %d", b->x + b->bm[0] - 1,
+            pline("气泡x最大值：x = %d, xmax = %d", b->x + b->bm[0] - 1,
                   bxmax);
             b->x = bxmax - b->bm[0] + 1;
         }
         if ((int) (b->y + b->bm[1] - 1) > bymax) {
-            pline("bubble ymax: y = %d, ymax = %d", b->y + b->bm[1] - 1,
+            pline("气泡y最大值：y = %d, ymax = %d", b->y + b->bm[1] - 1,
                   bymax);
             b->y = bymax - b->bm[1] + 1;
         }

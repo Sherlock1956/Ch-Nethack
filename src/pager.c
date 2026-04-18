@@ -565,7 +565,7 @@ char *supplemental_name;
 
     fp = dlb_fopen(DATAFILE, "r");
     if (!fp) {
-        pline("Cannot open 'data' file!");
+        pline("无法打开'data'文件！");
         return;
     }
     /* If someone passed us garbage, prevent fault. */
@@ -784,7 +784,7 @@ char *supplemental_name;
 
                 if (user_typed_name || without_asking || yes_to_moreinfo) {
                     if (dlb_fseek(fp, fseekoffset, SEEK_SET) < 0) {
-                        pline("? Seek error on 'data' file!");
+                        pline("‘data’文件寻址错误！");
                         goto checkfile_done;
                     }
                     datawin = create_nhwindow(NHW_MENU);
@@ -800,7 +800,7 @@ char *supplemental_name;
                     destroy_nhwindow(datawin), datawin = WIN_ERR;
                 }
             } else if (user_typed_name && pass == 0 && !pass1found_in_file)
-                pline("I don't have any information on those things.");
+                pline("我没有关于那些东西的信息。");
         }
     }
     goto checkfile_done; /* skip error feedback */
@@ -1300,10 +1300,10 @@ coord *click_cc;
         if (from_screen || clicklook) {
             if (from_screen) {
                 if (flags.verbose)
-                    pline("Please move the cursor to %s.",
+                    pline("请将光标移动到%s。",
                           what_is_an_unknown_object);
                 else
-                    pline("Pick an object.");
+                    pline("选择一个物品。");
 
                 ans = getpos(&cc, quick, what_is_an_unknown_object);
                 if (ans < 0 || cc.x < 0)
@@ -1350,7 +1350,7 @@ coord *click_cc;
                                          (boolean) (ans == LOOK_VERBOSE));
             }
         } else {
-            pline("I've never heard of such things.");
+            pline("我从未听说过这种东西。");
         }
     } while (from_screen && !quick && ans != LOOK_ONCE && !clicklook);
 
@@ -1440,7 +1440,7 @@ boolean do_mons; /* True => monsters, False => objects */
     if (count)
         display_nhwindow(win, TRUE);
     else
-        pline("No %s are currently shown %s.",
+        pline("当前没有%s显示%s。",
               do_mons ? "monsters" : "objects",
               nearby ? "nearby" : "on the map");
     destroy_nhwindow(win);
@@ -1566,7 +1566,7 @@ doidtrap()
         boolean chesttrap = trapped_chest_at(tt, x, y);
 
         if (chesttrap || trapped_door_at(tt, x, y)) {
-            pline("That is a trapped %s.", chesttrap ? "chest" : "door");
+            pline("那是一个有陷阱的%s。", chesttrap ? "chest" : "door");
             return 0; /* trap ID'd, but no time elapses */
         }
     }
@@ -1581,7 +1581,7 @@ doidtrap()
                     break;
             }
             tt = what_trap(tt, rn2_on_display_rng);
-            pline("That is %s%s%s.",
+            pline("那是%s%s%s。",
                   an(defsyms[trap_to_defsym(tt)].explanation),
                   !trap->madeby_u
                      ? ""
@@ -1596,7 +1596,7 @@ doidtrap()
                   !trap->madeby_u ? "" : " by you");
             return 0;
         }
-    pline("I can't see a trap there.");
+    pline("我在那里看不到陷阱。");
     return 0;
 }
 
@@ -1638,7 +1638,7 @@ whatdoes_help()
 
     fp = dlb_fopen(KEYHELP, "r");
     if (!fp) {
-        pline("Cannot open \"%s\" data file!", KEYHELP);
+        pline("无法打开%s数据文件！", KEYHELP);
         display_nhwindow(WIN_MESSAGE, TRUE);
         return;
     }
@@ -1814,7 +1814,7 @@ char *cbuf;
 #if 0
     fp = dlb_fopen(CMDHELPFILE, "r");
     if (!fp) {
-        pline("Cannot open \"%s\" data file!", CMDHELPFILE);
+        pline("无法打开%s数据文件！", CMDHELPFILE);
         return 0;
     }
 
@@ -1878,7 +1878,7 @@ dowhatdoes()
     char q, *reslt;
 
     if (!once) {
-        pline("Ask about '&' or '?' to get more info.%s",
+        pline("询问'&'或'?'以获取更多信息。%s",
 #ifdef ALTMETA
               iflags.altmeta ? "  (For ESC, type it twice.)" :
 #endif
@@ -1909,7 +1909,7 @@ dowhatdoes()
             whatdoes_help();
         pline("%s", reslt);
     } else {
-        pline("No such command '%s', char code %d (0%03o or 0x%02x).",
+        pline("没有这种命令'%s'，字符码%d (0%03o or 0x%02x)。",
               visctrl(q), (uchar) q, (uchar) q, (uchar) q);
     }
     return 0;

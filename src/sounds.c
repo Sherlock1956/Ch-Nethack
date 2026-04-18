@@ -156,14 +156,14 @@ dosounds()
 
                 switch (rn2(2) + hallu) {
                 case 0:
-                    You("suddenly realize it is unnaturally quiet.");
+                    You("突然意识到周围安静得不正常。");
                     break;
                 case 1:
-                    pline_The("%s on the back of your %s %s up.", hair,
+                    pline_The("%s你背上的%s%s了起来。", hair,
                               body_part(NECK), vtense(hair, "stand"));
                     break;
                 case 2:
-                    pline_The("%s on your %s %s to stand up.", hair,
+                    pline_The("%s你的%s站了起来。", hair,
                               body_part(HEAD), vtense(hair, "seem"));
                     break;
                 }
@@ -463,7 +463,7 @@ register struct monst *mtmp;
     else if (mtmp->data->msound >= MS_HUMANOID) {
         if (!canspotmon(mtmp))
             map_invisible(mtmp->mx, mtmp->my);
-        verbalize("I'm hungry.");
+        verbalize("我餓了。");
     }
 }
 
@@ -625,7 +625,7 @@ register struct monst *mtmp;
     } break;
     case MS_WERE:
         if (flags.moonphase == FULL_MOON && (night() ^ !rn2(13))) {
-            pline("%s throws back %s head and lets out a blood curdling %s!",
+            pline("%s仰起%s头发出了一声令人毛骨悚然的%s！",
                   Monnam(mtmp), mhis(mtmp),
                   ptr == &mons[PM_HUMAN_WERERAT] ? "shriek" : "howl");
             wake_nearto(mtmp->mx, mtmp->my, 11 * 11);
@@ -718,8 +718,8 @@ register struct monst *mtmp;
         pline_msg = "imitates you.";
         break;
     case MS_BONES:
-        pline("%s rattles noisily.", Monnam(mtmp));
-        You("freeze for a moment.");
+        pline("%s格格作响。", Monnam(mtmp));
+        You("僵住了一会儿。");
         nomul(-2);
         multi_reason = "scared by rattling";
         nomovemsg = 0;
@@ -754,7 +754,7 @@ register struct monst *mtmp;
         if (!mtmp->mpeaceful) {
             switch (rn2(4)) {
             case 0:
-                pline("%s boasts about %s gem collection.", Monnam(mtmp),
+                pline("%s吹號着%s的宝石收藏。", Monnam(mtmp),
                       mhis(mtmp));
                 break;
             case 1:
@@ -795,7 +795,7 @@ register struct monst *mtmp;
             pline_msg = "asks for a potion of healing.";
         else if (mtmp->mtame && !mtmp->isminion
                  && moves > EDOG(mtmp)->hungrytime)
-            verbl_msg = "I'm hungry.";
+            verbl_msg = "我餓了。";
         /* Specific monsters' interests */
         else if (is_elf(ptr))
             pline_msg = "curses orcs.";
@@ -862,7 +862,7 @@ register struct monst *mtmp;
     } break;
     case MS_ARREST:
         if (mtmp->mpeaceful)
-            verbalize("Just the facts, %s.", flags.female ? "Ma'am" : "Sir");
+            verbalize("只说事实，%s。", flags.female ? "Ma'am" : "Sir");
         else {
             static const char *const arrest_msg[3] = {
                 "Anything you say can be used against you.",
@@ -989,7 +989,7 @@ dochat()
     struct obj *otmp;
 
     if (is_silent(youmonst.data)) {
-        pline("As %s, you cannot speak.", an(youmonst.data->mname));
+        pline("作为%s，你无法说话。", an(youmonst.data->mname));
         return 0;
     }
     if (Strangled) {
@@ -997,15 +997,15 @@ dochat()
         return 0;
     }
     if (u.uswallow) {
-        pline("They won't hear you out there.");
+        pline("他们在那里听不见你。");
         return 0;
     }
     if (Underwater) {
-        Your("speech is unintelligible underwater.");
+        Your("在水下说话是听不清的。");
         return 0;
     }
     if (Deaf) {
-        pline("How can you hold a conversation when you cannot hear?");
+        pline("当你听不见时，怎么能进行对话？");
         return 0;
     }
 
@@ -1028,14 +1028,14 @@ dochat()
 
     if (u.usteed && u.dz > 0) {
         if (!u.usteed->mcanmove || u.usteed->msleeping) {
-            pline("%s seems not to notice you.", Monnam(u.usteed));
+            pline("%s似乎没有注意到你。", Monnam(u.usteed));
             return 1;
         } else
             return domonnoise(u.usteed);
     }
 
     if (u.dz) {
-        pline("They won't hear you %s there.", u.dz < 0 ? "up" : "down");
+        pline("他们在那里%s听不见你。", u.dz < 0 ? "up" : "down");
         return 0;
     }
 
@@ -1046,11 +1046,11 @@ dochat()
          * 2 helmets, 2 amulets, 3 pairs of gloves or 6 rings as a marilith,
          * etc...  --KAA
         if (u.umonnum == PM_ETTIN) {
-            You("discover that your other head makes boring conversation.");
+            You("发现你的另一个头说话很无聊。");
             return 1;
         }
          */
-        pline("Talking to yourself is a bad habit for a dungeoneer.");
+        pline("对自己说话是地下城探险者的坏习惯。");
         return 0;
     }
 
@@ -1066,7 +1066,7 @@ dochat()
         && (otmp = vobj_at(tx, ty)) != 0 && otmp->otyp == STATUE) {
         /* Talking to a statue */
         if (!Blind) {
-            pline_The("%s seems not to notice you.",
+            pline_The("%s似乎没有注意到你。",
                       /* if hallucinating, you can't tell it's a statue */
                       Hallucination ? rndmonnam((char *) 0) : "statue");
         }
@@ -1082,7 +1082,7 @@ dochat()
         /* If it is unseen, the player can't tell the difference between
            not noticing him and just not existing, so skip the message. */
         if (canspotmon(mtmp))
-            pline("%s seems not to notice you.", Monnam(mtmp));
+            pline("%s似乎没有注意到你。", Monnam(mtmp));
         return 0;
     }
 
@@ -1092,7 +1092,7 @@ dochat()
     if (mtmp->mtame && mtmp->meating) {
         if (!canspotmon(mtmp))
             map_invisible(mtmp->mx, mtmp->my);
-        pline("%s is eating noisily.", Monnam(mtmp));
+        pline("%s正在大声地吃东西。", Monnam(mtmp));
         return 0;
     }
 

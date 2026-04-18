@@ -133,7 +133,7 @@ boolean quietly;
         otmp2 = otmp->nobj;
         if (otmp->in_use) {
             if (!quietly)
-                pline("Finishing off %s...", xname(otmp));
+                pline("正在结束%s……", xname(otmp));
             useup(otmp);
         }
     }
@@ -551,7 +551,7 @@ unsigned int *stuckid, *steedid;
         && uid != (unsigned long) getuid()) { /* strange ... */
         /* for wizard mode, issue a reminder; for others, treat it
            as an attempt to cheat and refuse to restore this file */
-        pline("Saved game was not yours.");
+        pline("保存的游戏不是你的。");
         if (!wizard)
             return FALSE;
     }
@@ -619,7 +619,7 @@ unsigned int *stuckid, *steedid;
 #endif
     if (u.uhp <= 0 && (!Upolyd || u.mh <= 0)) {
         u.ux = u.uy = 0; /* affects pline() [hence You()] */
-        You("were not healthy enough to survive restoration.");
+        You("身体状况不佳，无法在恢复中存活。");
         /* wiz1_level.dlevel is used by mklev.c to see if lots of stuff is
          * uninitialized, so we only have to set it and not the other stuff.
          */
@@ -762,7 +762,7 @@ xchar ltmp;
         /* The savelev can't proceed because the size required
          * is greater than the available disk space.
          */
-        pline("Not enough space on `%s' to restore your game.", levels);
+        pline("`%s'上没有足够的空间来恢复你的游戏。", levels);
 
         /* Remove levels and bones that may have been created.
          */
@@ -787,7 +787,7 @@ xchar ltmp;
             return dorecover(fd);            /* 0 or 1 */
         }
 #endif /* ?AMIGA */
-        pline("Be seeing you...");
+        pline("再见……");
         nh_terminate(EXIT_SUCCESS);
     }
 #endif /* MFLOPPY */
@@ -846,7 +846,7 @@ register int fd;
         clear_nhwindow(WIN_MAP);
 #endif
     clear_nhwindow(WIN_MESSAGE);
-    You("return to level %d in %s%s.", depth(&u.uz),
+    You("回到了%s%s的第%d层。", depth(&u.uz),
         dungeons[u.uz.dnum].dname,
         flags.debug ? " while in debug mode"
                     : flags.explore ? " while in explore mode" : "");
@@ -1010,9 +1010,9 @@ void
 trickery(reason)
 char *reason;
 {
-    pline("Strange, this map is not as I remember it.");
-    pline("Somebody is trying some trickery here...");
-    pline("This game is void.");
+    pline("奇怪，这张地图和我记忆中的不一样。");
+    pline("有人在这里玩什么花招……");
+    pline("这个游戏无效。");
     Strcpy(killer.name, reason ? reason : "");
     done(TRICKED);
 }
@@ -1442,7 +1442,7 @@ const char *name;
     minit(); /* ZEROCOMP */
     if (rlen == 0) {
         if (verbose) {
-            pline("File \"%s\" is empty during save file feature check?",
+            pline("存档文件功能检查时文件%s为空？",
                   name);
             wait_synch();
         }
@@ -1454,7 +1454,7 @@ const char *name;
     if ((sfi.sfi1 & SFI1_ZEROCOMP) == SFI1_ZEROCOMP) {
         if ((compatible & SFI1_ZEROCOMP) != SFI1_ZEROCOMP) {
             if (verbose) {
-                pline("File \"%s\" has incompatible ZEROCOMP compression.",
+                pline("文件%s使用不兼容的ZEROCOMP压缩。",
                       name);
                 wait_synch();
             }
@@ -1467,7 +1467,7 @@ const char *name;
     if ((sfi.sfi1 & SFI1_EXTERNALCOMP) == SFI1_EXTERNALCOMP) {
         if ((compatible & SFI1_EXTERNALCOMP) != SFI1_EXTERNALCOMP) {
             if (verbose) {
-                pline("File \"%s\" lacks required internal compression.",
+                pline("文件%s缺少必需的内部压缩。",
                       name);
                 wait_synch();
             }
@@ -1483,7 +1483,7 @@ const char *name;
     if ((sfi.sfi1 & SFI1_RLECOMP) == SFI1_RLECOMP) {
         if ((compatible & SFI1_RLECOMP) != SFI1_RLECOMP) {
             if (verbose) {
-                pline("File \"%s\" has incompatible run-length compression.",
+                pline("文件%s使用不兼容的行长度压缩。",
                       name);
                 wait_synch();
             }
@@ -1638,7 +1638,7 @@ register unsigned int len;
             restoreprocs.mread_flags = -1;
             return;
         } else {
-            pline("Read %d instead of %u bytes.", rlen, len);
+            pline("读取了%d字节而不是%u字节。", rlen, len);
             if (restoring) {
                 (void) nhclose(fd);
                 (void) delete_savefile();

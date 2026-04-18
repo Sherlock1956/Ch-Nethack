@@ -140,7 +140,7 @@ NhRect *r;
 {
     if (rect_cnt >= MAXRECT) {
         if (wizard)
-            pline("MAXRECT may be too small.");
+            pline("MAXRECT可能太小。");
         return;
     }
     /* Check that this NhRect is not included in another one */

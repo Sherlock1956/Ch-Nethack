@@ -905,7 +905,7 @@ initoptions_finish()
      */
     if (!WINDOWPORT("safe-startup")) {
         if (iflags.hilite_delta && !wc2_supported("statushilites")) {
-            raw_printf("Status highlighting not supported for %s interface.",
+            raw_printf("状态高亮不支持%s界面。",
                        windowprocs.name);
             iflags.hilite_delta = 0;
         }
@@ -1032,9 +1032,9 @@ rejectoption(optname)
 const char *optname;
 {
 #ifdef MICRO
-    pline("\"%s\" settable only from %s.", optname, configfile);
+    pline("%s只能从%s设置。", optname, configfile);
 #else
-    pline("%s can be set only from NETHACKOPTIONS or %s.", optname,
+    pline("%s只能从NETHACKOPTIONS或%s设置。", optname,
           configfile);
 #endif
 }
@@ -1096,7 +1096,7 @@ bad_negation(optname, with_parameter)
 const char *optname;
 boolean with_parameter;
 {
-    pline_The("%s option may not %sbe negated.", optname,
+    pline_The("%s选项可能无法%s否定。", optname,
               with_parameter ? "both have a value and " : "");
 }
 
@@ -1216,7 +1216,7 @@ const char *optn;
         Sprintf(buf, "%lu.%lu.%lu", FEATURE_NOTICE_VER_MAJ,
                 FEATURE_NOTICE_VER_MIN, FEATURE_NOTICE_VER_PATCH);
         pline(
-          "Feature change alerts disabled for NetHack %s features and prior.",
+          "NetHack %s及更早版本的功能变更提示已禁用。",
               buf);
     }
     return 1;
@@ -2668,7 +2668,7 @@ boolean tinitial, tfrom_file;
                a new fruit; it can only be nonNull if no fruits have
                been created since the previous name was put in place */
             (void) fruitadd(pl_fruit, forig);
-            pline("Fruit is now \"%s\".", pl_fruit);
+            pline("水果现在是%s。", pl_fruit);
         }
         /* If initial, then initoptions is allowed to do it instead
          * of here (initoptions always has to do it even if there's
@@ -4279,7 +4279,7 @@ add_menu_cmd_alias(from_ch, to_ch)
 char from_ch, to_ch;
 {
     if (n_menu_mapped >= MAX_MENU_MAPPED_CMDS) {
-        pline("out of menu map space.");
+        pline("菜单地图空间不足。");
     } else {
         mapped_menu_cmds[n_menu_mapped] = from_ch;
         mapped_menu_op[n_menu_mapped] = to_ch;
@@ -4660,7 +4660,7 @@ doset() /* changing options via menu by Per Liboriussen */
 #ifdef STATUS_HILITES
             } else if (opt_indx == OPT_OTHER_STATHILITE) {
                 if (!status_hilite_menu()) {
-                    pline("Bad status hilite(s) specified.");
+                    pline("指定了错误的状态高亮。");
                 } else {
                     if (wc2_supported("hilite_status"))
                         preference_update("hilite_status");
@@ -5081,7 +5081,7 @@ boolean setinitial, setfromfile;
             destroy_nhwindow(tmpwin);
         } else
 #endif /* msg_window for tty or curses */
-            pline("'%s' option is not supported for '%s'.",
+            pline("‘%s’选项不支持‘%s’。",
                   optname, windowprocs.name);
     } else if (!strcmp("sortloot", optname)) {
         const char *sortl_name;
@@ -5214,7 +5214,7 @@ boolean setinitial, setfromfile;
                 && test_regex_pattern(mtbuf, (const char *)0)
                 && (mttyp = query_msgtype()) != -1
                 && !msgtype_add(mttyp, mtbuf)) {
-                pline("Error adding the message type.");
+                pline("添加消息类型时出错。");
                 wait_synch();
             }
             goto msgtypes_again;
@@ -5279,7 +5279,7 @@ boolean setinitial, setfromfile;
                player how to use them */
             else if (nmc > 0)
                 pline(
-    "To have menu colors become active, toggle 'menucolors' option to True.");
+    "要使菜单颜色生效，请将‘menucolors’选项切换为True。");
             return TRUE;
 
         } else if (opt_idx == 0) { /* add new */
@@ -5292,7 +5292,7 @@ boolean setinitial, setfromfile;
                 && (mcclr = query_color((char *) 0)) != -1
                 && (mcattr = query_attr((char *) 0)) != -1
                 && !add_menu_coloring_parsed(mcbuf, mcclr, mcattr)) {
-                pline("Error adding the menu color.");
+                pline("添加菜单颜色时出错。");
                 wait_synch();
             }
             goto menucolors_again;
@@ -5460,7 +5460,7 @@ boolean setinitial, setfromfile;
                     big_desc = thissize;
             }
             if (!setcount) {
-                pline("There are no appropriate %s symbol sets available.",
+                pline("没有可用的合适%s符号集。",
                       rogueflag ? "rogue level" : "primary");
                 return TRUE;
             }
@@ -5537,11 +5537,11 @@ boolean setinitial, setfromfile;
                 nothing_to_do = TRUE;
         } else if (!res) {
             /* The symbols file could not be accessed */
-            pline("Unable to access \"%s\" file.", SYMBOLS);
+            pline("无法访问%s文件。", SYMBOLS);
             return TRUE;
         } else if (!symset_list) {
             /* The symbols file was empty */
-            pline("There were no symbol sets found in \"%s\".", SYMBOLS);
+            pline("在%s中未找到符号集。", SYMBOLS);
             return TRUE;
         }
 
@@ -6000,7 +6000,7 @@ dotogglepickup()
     } else {
         Strcpy(buf, "OFF");
     }
-    pline("Autopickup: %s.", buf);
+    pline("自动拾取：%s。", buf);
     return 0;
 }
 

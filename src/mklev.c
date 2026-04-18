@@ -1752,7 +1752,7 @@ mkinvokearea()
         delay_output();
     }
 
-    You("are standing at the top of a stairwell leading down!");
+    You("正站在通往下方的楼梯井顶端！");
     mkstairs(u.ux, u.uy, 0, (struct mkroom *) 0); /* down */
     newsym(u.ux, u.uy);
     vision_full_recalc = 1; /* everything changed */

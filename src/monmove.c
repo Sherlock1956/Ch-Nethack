@@ -25,7 +25,7 @@ struct monst *mtmp;
 {
     if (flags.verbose) {
         if (cansee(mtmp->mx, mtmp->my) && !Unaware)
-            pline("KABOOM!!  You see a door explode.");
+            pline("轰！！你看见一扇门爆炸了。");
         else if (!Deaf)
             You_hear("a distant explosion.");
     }
@@ -63,7 +63,7 @@ const char *shout;
             /* Sidenote on "A watchman angrily waves her arms!"
              * Female being called watchman is correct (career name).
              */
-            pline("%s angrily %s %s %s!",
+            pline("%s愤怒地%s%s%s！",
                 Amonnam(mon),
                 nolimbs(mon->data) ? "shakes" : "waves",
                 mhis(mon),
@@ -71,7 +71,7 @@ const char *shout;
                                    : makeplural(mbodypart(mon, ARM)));
     } else {
         if (canspotmon(mon))
-            pline("%s yells:", Amonnam(mon));
+            pline("%s喊道：", Amonnam(mon));
         else
             You_hear("someone yell:");
         verbalize1(shout);
@@ -249,7 +249,7 @@ struct monst *mon;
             expels(mon, mon->data, TRUE);
         } else if (!sticks(youmonst.data)) {
             unstuck(mon); /* let go */
-            You("get released!");
+            You("被释放了！");
         }
     }
 }
@@ -295,15 +295,15 @@ boolean fleemsg;
                sleep and temporary paralysis, so both conditions
                receive the same alternate message */
             if (!mtmp->mcanmove || !mtmp->data->mmove) {
-                pline("%s seems to flinch.", Adjmonnam(mtmp, "immobile"));
+                pline("%s似乎退缩了。", Adjmonnam(mtmp, "immobile"));
             } else if (flees_light(mtmp)) {
                 if (rn2(10) || Deaf)
-                    pline("%s flees from the painful light of %s.",
+                    pline("%s逃离了%s刺眼的光芒。",
                           Monnam(mtmp), bare_artifactname(uwep));
                 else
-                    verbalize("Bright light!");
+                    verbalize("明亮的光芒！");
             } else
-                pline("%s turns to flee.", Monnam(mtmp));
+                pline("%s转身逃跑。", Monnam(mtmp));
         }
         mtmp->mflee = 1;
     }
@@ -469,7 +469,7 @@ register struct monst *mtmp;
     if (nearby && mdat->msound == MS_BRIBE && mtmp->mpeaceful && !mtmp->mtame
         && !u.uswallow) {
         if (mtmp->mux != u.ux || mtmp->muy != u.uy) {
-            pline("%s whispers at thin air.",
+            pline("%s对着空气低语。",
                   cansee(mtmp->mux, mtmp->muy) ? Monnam(mtmp) : "It");
 
             if (is_demon(youmonst.data)) {
@@ -479,7 +479,7 @@ register struct monst *mtmp;
             } else {
                 mtmp->minvis = mtmp->perminvis = 0;
                 /* Why?  For the same reason in real demon talk */
-                pline("%s gets angry!", Amonnam(mtmp));
+                pline("%s生气了！", Amonnam(mtmp));
                 mtmp->mpeaceful = 0;
                 set_malign(mtmp);
                 /* since no way is an image going to pay it off */
@@ -496,21 +496,21 @@ register struct monst *mtmp;
         struct monst *m2, *nmon = (struct monst *) 0;
 
         if (canseemon(mtmp))
-            pline("%s concentrates.", Monnam(mtmp));
+            pline("%s集中了注意力。", Monnam(mtmp));
         if (distu(mtmp->mx, mtmp->my) > BOLT_LIM * BOLT_LIM) {
-            You("sense a faint wave of psychic energy.");
+            You("感觉到一股微弱的心灵能量波动。");
             goto toofar;
         }
-        pline("A wave of psychic energy pours over you!");
+        pline("一股心灵能量的波浪涌向你！");
         if (mtmp->mpeaceful
             && (!Conflict || resist(mtmp, RING_CLASS, 0, 0))) {
-            pline("It feels quite soothing.");
+            pline("感觉很舒缓。");
         } else if (!u.uinvulnerable) {
             register boolean m_sen = sensemon(mtmp);
 
             if (m_sen || (Blind_telepat && rn2(2)) || !rn2(10)) {
                 int dmg;
-                pline("It locks on to your %s!",
+                pline("它锁定了你的%s！",
                       m_sen ? "telepathy" : Blind_telepat ? "latent telepathy"
                                                           : "mind");
                 dmg = rnd(15);
@@ -532,7 +532,7 @@ register struct monst *mtmp;
             if ((telepathic(m2->data) && (rn2(2) || m2->mblinded))
                 || !rn2(10)) {
                 if (cansee(m2->mx, m2->my))
-                    pline("It locks on to %s.", mon_nam(m2));
+                    pline("它锁定了%s。", mon_nam(m2));
                 m2->mhp -= rnd(15);
                 if (DEADMONSTER(m2))
                     monkilled(m2, "", AD_DRIN);
@@ -676,7 +676,7 @@ itsstuck(mtmp)
 register struct monst *mtmp;
 {
     if (sticks(youmonst.data) && mtmp == u.ustuck && !u.uswallow) {
-        pline("%s cannot escape from you!", Monnam(mtmp));
+        pline("%s无法从你这里逃脱！", Monnam(mtmp));
         return TRUE;
     }
     return FALSE;
@@ -880,7 +880,7 @@ register int after;
 #ifdef MAIL
     if (ptr == &mons[PM_MAIL_DAEMON]) {
         if (!Deaf && canseemon(mtmp))
-            verbalize("I'm late!");
+            verbalize("我迟到了！");
         mongone(mtmp);
         return 2;
     }
@@ -1322,7 +1322,7 @@ register int after;
                 if ((here->doormask & (D_LOCKED | D_CLOSED)) != 0
                     && amorphous(ptr)) {
                     if (flags.verbose && canseemon(mtmp))
-                        pline("%s %s under the door.", Monnam(mtmp),
+                        pline("%s%s从门下面。", Monnam(mtmp),
                               (ptr == &mons[PM_FOG_CLOUD]
                                || ptr->mlet == S_LIGHT) ? "flows" : "oozes");
                 } else if (here->doormask & D_LOCKED && can_unlock) {
@@ -1335,7 +1335,7 @@ register int after;
                     } else {
                         if (flags.verbose) {
                             if (observeit)
-                                pline("%s unlocks and opens a door.",
+                                pline("%s解锁并打开了一扇门。",
                                       Monnam(mtmp));
                             else if (canseeit)
                                 You_see("a door unlock and open.");
@@ -1356,7 +1356,7 @@ register int after;
                     } else {
                         if (flags.verbose) {
                             if (observeit)
-                                pline("%s opens a door.", Monnam(mtmp));
+                                pline("%s打开了一扇门。", Monnam(mtmp));
                             else if (canseeit)
                                 You_see("a door open.");
                             else if (!Deaf)
@@ -1377,7 +1377,7 @@ register int after;
                     } else {
                         if (flags.verbose) {
                             if (observeit)
-                                pline("%s smashes down a door.",
+                                pline("%s砸碎了一扇门。",
                                       Monnam(mtmp));
                             else if (canseeit)
                                 You_see("a door crash open.");
@@ -1400,11 +1400,11 @@ register int after;
                 if (!(levl[mtmp->mx][mtmp->my].wall_info & W_NONDIGGABLE)
                     && (dmgtype(ptr, AD_RUST) || dmgtype(ptr, AD_CORR))) {
                     if (canseemon(mtmp))
-                        pline("%s eats through the iron bars.", Monnam(mtmp));
+                        pline("%s胠穿了铁栅栏。", Monnam(mtmp));
                     dissolve_bars(mtmp->mx, mtmp->my);
                     return 3;
                 } else if (flags.verbose && canseemon(mtmp))
-                    Norep("%s %s %s the iron bars.", Monnam(mtmp),
+                    Norep("%s%s%s铁栅栏。", Monnam(mtmp),
                           /* pluralization fakes verb conjugation */
                           makeplural(locomotion(ptr, "pass")),
                           passes_walls(ptr) ? "through" : "between");
@@ -1723,7 +1723,7 @@ boolean domsg;
     }
 
     if (reslt && domsg) {
-        pline("You %s %s where %s was.",
+        pline("你%s%s%s所在的地方。",
               !canseemon(mon) ? "now detect" : "observe",
               noname_monnam(mon, ARTICLE_A), oldmtype);
         /* this message is given when it turns into a fog cloud

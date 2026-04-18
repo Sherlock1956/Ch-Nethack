@@ -61,7 +61,7 @@ struct monst *mon;
 
         if (uwep && uwep->oartifact == ART_DEMONBANE && is_demon(ptr)) {
             if (canseemon(mon))
-                pline("%s looks puzzled for a moment.", Monnam(mon));
+                pline("%s困惑了一会儿。", Monnam(mon));
             return 0;
         }
 
@@ -148,7 +148,7 @@ struct monst *mon;
                     (atyp != u.ualign.type) ^ !mtmp->mpeaceful;
             }
             if (is_demon(ptr) && canseemon(mtmp))
-                pline("%s appears in a cloud of smoke!", Amonnam(mtmp));
+                pline("%s在一团烟雾中出现了！", Amonnam(mtmp));
         }
         cnt--;
     }
@@ -209,13 +209,13 @@ boolean talk;
     if (mon) {
         if (talk) {
             if (!Deaf)
-                pline_The("voice of %s booms:", align_gname(alignment));
+                pline_The("%s的声音轰鸣道：", align_gname(alignment));
             else
-                You_feel("%s booming voice:",
+                You_feel("你听到了%s轰鸣的声音：",
                          s_suffix(align_gname(alignment)));
-            verbalize("Thou shalt pay for thine indiscretion!");
+            verbalize("汝将为汝之轻率付出代价！");
             if (canspotmon(mon))
-                pline("%s appears before you.", Amonnam(mon));
+                pline("%s出现在你面前。", Amonnam(mon));
             mon->mstrategy &= ~STRAT_APPEARMSG;
         }
         mon->mpeaceful = FALSE;
@@ -233,7 +233,7 @@ register struct monst *mtmp;
     long cash, demand, offer;
 
     if (uwep && uwep->oartifact == ART_EXCALIBUR) {
-        pline("%s looks very angry.", Amonnam(mtmp));
+        pline("%s看起来非常愤怒。", Amonnam(mtmp));
         mtmp->mpeaceful = mtmp->mtame = 0;
         set_malign(mtmp);
         newsym(mtmp->mx, mtmp->my);
@@ -256,7 +256,7 @@ register struct monst *mtmp;
 
         mtmp->minvis = mtmp->perminvis = 0;
         if (wasunseen && canspotmon(mtmp)) {
-            pline("%s appears before you.", Amonnam(mtmp));
+            pline("%s出现在你面前。", Amonnam(mtmp));
             mtmp->mstrategy &= ~STRAT_APPEARMSG;
         }
         newsym(mtmp->mx, mtmp->my);
@@ -266,7 +266,7 @@ register struct monst *mtmp;
             pline("%s says, \"Good hunting, %s.\"", Amonnam(mtmp),
                   flags.female ? "Sister" : "Brother");
         else if (canseemon(mtmp))
-            pline("%s says something.", Amonnam(mtmp));
+            pline("%s说了些什么。", Amonnam(mtmp));
         if (!tele_restrict(mtmp))
             (void) rloc(mtmp, TRUE);
         return 1;
@@ -292,21 +292,21 @@ register struct monst *mtmp;
             demand = cash + (long) rn1(1000, 125);
 
         if (!Deaf)
-            pline("%s demands %ld %s for safe passage.",
+            pline("%s要求%ld%s作为安全通行的代价。",
                   Amonnam(mtmp), demand, currency(demand));
         else if (canseemon(mtmp))
-            pline("%s seems to be demanding something.", Amonnam(mtmp));
+            pline("%s似乎在要求什么。", Amonnam(mtmp));
 
         offer = 0L;
         if (!Deaf && ((offer = bribe(mtmp)) >= demand)) {
-            pline("%s vanishes, laughing about cowardly mortals.",
+            pline("%s消失了，嘲笑着臆小的凡人。",
                   Amonnam(mtmp));
         } else if (offer > 0L
                    && (long) rnd(5 * ACURR(A_CHA)) > (demand - offer)) {
-            pline("%s scowls at you menacingly, then vanishes.",
+            pline("%s威胁地怒视着你，然后消失了。",
                   Amonnam(mtmp));
         } else {
-            pline("%s gets angry...", Amonnam(mtmp));
+            pline("%s生气了……", Amonnam(mtmp));
             mtmp->mpeaceful = 0;
             set_malign(mtmp);
             return 0;
@@ -331,16 +331,16 @@ struct monst *mtmp;
     /*Michael Paddon -- fix for negative offer to monster*/
     /*JAR880815 - */
     if (offer < 0L) {
-        You("try to shortchange %s, but fumble.", mon_nam(mtmp));
+        You("试图少给%s钱，但笨拙地失败了。", mon_nam(mtmp));
         return 0L;
     } else if (offer == 0L) {
-        You("refuse.");
+        You("拒绝了。");
         return 0L;
     } else if (offer >= umoney) {
-        You("give %s all your gold.", mon_nam(mtmp));
+        You("把全部金币都给了%s。", mon_nam(mtmp));
         offer = umoney;
     } else {
-        You("give %s %ld %s.", mon_nam(mtmp), offer, currency(offer));
+        You("给了%s%ld%s。", mon_nam(mtmp), offer, currency(offer));
     }
     (void) money2mon(mtmp, offer);
     context.botl = 1;
@@ -437,10 +437,10 @@ struct monst *mon; /* if null, angel hasn't been created yet */
     if (mon) {
         if (canspotmon(mon)) {
             if (!Deaf) {
-                pline("%s rebukes you, saying:", Monnam(mon));
-                verbalize("Since you desire conflict, have some more!");
+                pline("%s责备你，说道：", Monnam(mon));
+                verbalize("既然你渴望冲突，那就再来一些！");
             } else {
-                pline("%s vanishes!", Monnam(mon));
+                pline("%s消失了！", Monnam(mon));
             }
         }
         mongone(mon);
@@ -467,18 +467,18 @@ gain_guardian_angel()
                      message will be heard even if that fails) */
     if (Conflict) {
         if (!Deaf)
-            pline("A voice booms:");
+            pline("一个声音轰鸣道：");
         else
-            You_feel("a booming voice:");
-        verbalize("Thy desire for conflict shall be fulfilled!");
+            You_feel("你听到了轰鸣的声音：");
+        verbalize("汝对冲突的渴望将得到满足！");
         /* send in some hostile angels instead */
         lose_guardian_angel((struct monst *) 0);
     } else if (u.ualign.record > 8) { /* fervent */
         if (!Deaf)
-            pline("A voice whispers:");
+            pline("一个声音低语道：");
         else
-            You_feel("a soft voice:");
-        verbalize("Thou hast been worthy of me!");
+            You_feel("你听到了柔和的声音：");
+        verbalize("汝值得我！");
         mm.x = u.ux;
         mm.y = u.uy;
         if (enexto(&mm, mm.x, mm.y, &mons[PM_ANGEL])
@@ -494,9 +494,9 @@ gain_guardian_angel()
             /* for 'hilite_pet'; after making tame, before next message */
             newsym(mtmp->mx, mtmp->my);
             if (!Blind)
-                pline("An angel appears near you.");
+                pline("一个天使出现在你附近。");
             else
-                You_feel("the presence of a friendly angel near you.");
+                You_feel("一个友善的天使在你附近。");
             /* make him strong enough vs. endgame foes */
             mtmp->m_lev = rn1(8, 15);
             mtmp->mhp = mtmp->mhpmax =

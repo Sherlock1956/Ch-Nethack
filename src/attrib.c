@@ -124,7 +124,7 @@ int msgflg; /* positive => no message, zero => message, and */
 
     if ((ndx == A_INT || ndx == A_WIS) && uarmh && uarmh->otyp == DUNCE_CAP) {
         if (msgflg == 0)
-            Your("cap constricts briefly, then relaxes again.");
+            Your("帽子紧了一下，然后又松开了。");
         return FALSE;
     }
 
@@ -171,12 +171,12 @@ int msgflg; /* positive => no message, zero => message, and */
     if (ACURR(ndx) == old_acurr) {
         if (msgflg == 0 && flags.verbose) {
             if (ABASE(ndx) == old_abase && AMAX(ndx) == old_amax) {
-                pline("You're %s as %s as you can get.",
+                pline("你已经%s超级%s了。",
                       abonflg ? "currently" : "already", attrstr);
             } else {
                 /* current stayed the same but base value changed, or
                    base is at minimum and reduction caused max to drop */
-                Your("innate %s has %s.", attrname[ndx],
+                Your("天赋的%s已经%s。", attrname[ndx],
                      (incr > 0) ? "improved" : "declined");
             }
         }
@@ -292,7 +292,7 @@ boolean thrown_weapon; /* thrown weapons are less deadly */
     if (Poison_resistance) {
         if (!strcmp(reason, "blast"))
             shieldeff(u.ux, u.uy);
-        pline_The("poison doesn't seem to affect you.");
+        pline_The("毒药似乎对你没有影响。");
         return;
     }
 
@@ -961,7 +961,7 @@ int oldlevel, newlevel;
                 if (*(abil->losestr))
                     You_feel("%s!", abil->losestr);
                 else if (*(abil->gainstr))
-                    You_feel("less %s!", abil->gainstr);
+                    You_feel("不那么%s了！", abil->gainstr);
             }
         }
         if (prevabil != *(abil->ability)) /* it changed */
@@ -1151,15 +1151,15 @@ int reason; /* 0==conversion, 1==helm-of-OA on, 2==helm-of-OA off */
         /* worn helm of opposite alignment might block change */
         if (!uarmh || uarmh->otyp != HELM_OF_OPPOSITE_ALIGNMENT)
             u.ualign.type = u.ualignbase[A_CURRENT];
-        You("have a %ssense of a new direction.",
+        You("有一种%s新方向的感觉。",
             (u.ualign.type != oldalign) ? "sudden " : "");
     } else {
         /* putting on or taking off a helm of opposite alignment */
         u.ualign.type = (aligntyp) newalign;
         if (reason == 1)
-            Your("mind oscillates %s.", Hallucination ? "wildly" : "briefly");
+            Your("心灵%s振荡。", Hallucination ? "wildly" : "briefly");
         else if (reason == 2)
-            Your("mind is %s.", Hallucination
+            Your("心灵%s。", Hallucination
                                     ? "much of a muchness"
                                     : "back in sync with your body");
     }

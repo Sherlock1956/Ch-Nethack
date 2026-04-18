@@ -4,6 +4,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "hack.h"
+#include "zh_translate.h"
 #include "artifact.h"
 #include "artilist.h"
 #include "assert.h"
@@ -110,7 +111,7 @@ int artinum;
 {
     if (artinum <= 0 || artinum > NROFARTIFACTS)
         return "";
-    return artilist[artinum].name;
+    return zh_art_name(artilist[artinum].name);
 }
 
 /*
@@ -715,7 +716,7 @@ struct monst *mon;
 
         if (!yours)
             return 0;
-        You("are blasted by %s power!", s_suffix(the(xname(obj))));
+        You("被%s的力量轰击了！", s_suffix(the(xname(obj))));
         touch_blasted = TRUE;
         dmg = d((Antimagic ? 2 : 4), (self_willed ? 10 : 4));
         /* add half (maybe quarter) of the usual silver damage bonus */
@@ -730,9 +731,9 @@ struct monst *mon;
     if (badclass && badalign && self_willed) {
         if (yours) {
             if (!carried(obj))
-                pline("%s your grasp!", Tobjnam(obj, "evade"));
+                pline("%s你的握抚！", Tobjnam(obj, "evade"));
             else
-                pline("%s beyond your control!", Tobjnam(obj, "are"));
+                pline("%s超出了你的控制！", Tobjnam(obj, "are"));
         }
         return 0;
     }
@@ -1040,7 +1041,7 @@ char *hittee;              /* target's name: "you" or mon_nam(mdef) */
     verb = mb_verb[!!Hallucination][attack_indx];
     if (youattack || youdefend || vis) {
         result = TRUE;
-        pline_The("magic-absorbing blade %s %s!",
+        pline_The("吸魔之刃%s%s！",
                   vtense((const char *) 0, verb), hittee);
         /* assume probing has some sort of noticeable feedback
            even if it is being done by one monster to another */
@@ -1068,7 +1069,7 @@ char *hittee;              /* target's name: "you" or mon_nam(mdef) */
                     if (u.uen > 0)
                         u.uen--;
                     context.botl = TRUE;
-                    You("lose magical energy!");
+                    You("失去了魔法能量！");
                 }
             } else {
                 if (mdef->data == &mons[PM_CLAY_GOLEM])
@@ -1077,7 +1078,7 @@ char *hittee;              /* target's name: "you" or mon_nam(mdef) */
                     u.uenmax++;
                     u.uen++;
                     context.botl = TRUE;
-                    You("absorb magical energy!");
+                    You("吸收了魔法能量！");
                 }
             }
         }
@@ -1093,7 +1094,7 @@ char *hittee;              /* target's name: "you" or mon_nam(mdef) */
                 nomovemsg = "";
                 if (magr && magr == u.ustuck && sticks(youmonst.data)) {
                     u.ustuck = (struct monst *) 0;
-                    You("release %s!", mon_nam(magr));
+                    You("释放了%s！", mon_nam(magr));
                 }
             }
         } else {
@@ -1112,7 +1113,7 @@ char *hittee;              /* target's name: "you" or mon_nam(mdef) */
 
     case MB_INDEX_PROBE:
         if (youattack && (mb->spe == 0 || !rn2(3 * abs(mb->spe)))) {
-            pline_The("%s is insightful.", verb);
+            pline_The("%s很有洞察力。", verb);
             /* pre-damage status */
             probe_monster(mdef);
         }
@@ -1210,7 +1211,7 @@ int dieroll; /* needed for Magicbane and vorpal blades */
     /* the four basic attacks: fire, cold, shock and missiles */
     if (attacks(AD_FIRE, otmp)) {
         if (realizes_damage)
-            pline_The("fiery blade %s %s%c",
+            pline_The("烈火之刃%s%s%c",
                       !spec_dbon_applies
                           ? "hits"
                           : (mdef->data == &mons[PM_WATER_ELEMENTAL])
@@ -1229,7 +1230,7 @@ int dieroll; /* needed for Magicbane and vorpal blades */
     }
     if (attacks(AD_COLD, otmp)) {
         if (realizes_damage)
-            pline_The("ice-cold blade %s %s%c",
+            pline_The("寒冰之刃%s%s%c",
                       !spec_dbon_applies ? "hits" : "freezes", hittee,
                       !spec_dbon_applies ? '.' : '!');
         if (!rn2(4))
@@ -1238,7 +1239,7 @@ int dieroll; /* needed for Magicbane and vorpal blades */
     }
     if (attacks(AD_ELEC, otmp)) {
         if (realizes_damage)
-            pline_The("massive hammer hits%s %s%c",
+            pline_The("巨锤击中%s%s%c",
                       !spec_dbon_applies ? "" : "!  Lightning strikes",
                       hittee, !spec_dbon_applies ? '.' : '!');
         if (spec_dbon_applies)
@@ -1251,7 +1252,7 @@ int dieroll; /* needed for Magicbane and vorpal blades */
     }
     if (attacks(AD_MAGM, otmp)) {
         if (realizes_damage)
-            pline_The("imaginary widget hits%s %s%c",
+            pline_The("虚幻装置击中%s%s%c",
                       !spec_dbon_applies
                           ? ""
                           : "!  A hail of magic missiles strikes",
@@ -1277,7 +1278,7 @@ int dieroll; /* needed for Magicbane and vorpal blades */
             wepdesc = "The razor-sharp blade";
             /* not really beheading, but so close, why add another SPFX */
             if (youattack && u.uswallow && mdef == u.ustuck) {
-                You("slice %s wide open!", mon_nam(mdef));
+                You("将%s割开了一个大口子！", mon_nam(mdef));
                 *dmgptr = 2 * mdef->mhp + FATAL_DAMAGE_MODIFIER;
                 return TRUE;
             }
@@ -1288,20 +1289,20 @@ int dieroll; /* needed for Magicbane and vorpal blades */
 
                 if (bigmonst(mdef->data)) {
                     if (youattack)
-                        You("slice deeply into %s!", mon_nam(mdef));
+                        You("深深割入了%s！", mon_nam(mdef));
                     else if (vis)
-                        pline("%s cuts deeply into %s!", Monnam(magr),
+                        pline("%s深深割入了%s！", Monnam(magr),
                               hittee);
                     *dmgptr *= 2;
                     return TRUE;
                 }
                 *dmgptr = 2 * mdef->mhp + FATAL_DAMAGE_MODIFIER;
-                pline("%s cuts %s in half!", wepdesc, mon_nam(mdef));
+                pline("%s将%s切成两半！", wepdesc, mon_nam(mdef));
                 otmp->dknown = TRUE;
                 return TRUE;
             } else {
                 if (bigmonst(youmonst.data)) {
-                    pline("%s cuts deeply into you!",
+                    pline("%s深深割入了你！",
                           magr ? Monnam(magr) : wepdesc);
                     *dmgptr *= 2;
                     return TRUE;
@@ -1313,7 +1314,7 @@ int dieroll; /* needed for Magicbane and vorpal blades */
                  * damage does not prevent death.
                  */
                 *dmgptr = 2 * (Upolyd ? u.mh : u.uhp) + FATAL_DAMAGE_MODIFIER;
-                pline("%s cuts you in half!", wepdesc);
+                pline("%s将你切成两半！", wepdesc);
                 otmp->dknown = TRUE;
                 return TRUE;
             }
@@ -1328,14 +1329,14 @@ int dieroll; /* needed for Magicbane and vorpal blades */
             if (!youdefend) {
                 if (!has_head(mdef->data) || notonhead || u.uswallow) {
                     if (youattack)
-                        pline("Somehow, you miss %s wildly.", mon_nam(mdef));
+                        pline("某种程度上，你狂乱地错过了%s。", mon_nam(mdef));
                     else if (vis)
-                        pline("Somehow, %s misses wildly.", mon_nam(magr));
+                        pline("某种程度上，%s狂乱地错过了。", mon_nam(magr));
                     *dmgptr = 0;
                     return (boolean) (youattack || vis);
                 }
                 if (noncorporeal(mdef->data) || amorphous(mdef->data)) {
-                    pline("%s slices through %s %s.", wepdesc,
+                    pline("%s切开了%s的%s。", wepdesc,
                           s_suffix(mon_nam(mdef)), mbodypart(mdef, NECK));
                     return TRUE;
                 }
@@ -1343,18 +1344,18 @@ int dieroll; /* needed for Magicbane and vorpal blades */
                 pline(behead_msg[rn2(SIZE(behead_msg))], wepdesc,
                       mon_nam(mdef));
                 if (Hallucination && !flags.female)
-                    pline("Good job Henry, but that wasn't Anne.");
+                    pline("干得好，亨利，但那不是安妮。");
                 otmp->dknown = TRUE;
                 return TRUE;
             } else {
                 if (!has_head(youmonst.data)) {
-                    pline("Somehow, %s misses you wildly.",
+                    pline("某种程度上，%s狂乱地错过了你。",
                           magr ? mon_nam(magr) : wepdesc);
                     *dmgptr = 0;
                     return TRUE;
                 }
                 if (noncorporeal(youmonst.data) || amorphous(youmonst.data)) {
-                    pline("%s slices through your %s.", wepdesc,
+                    pline("%s切开了你的%s。", wepdesc,
                           body_part(NECK));
                     return TRUE;
                 }
@@ -1374,10 +1375,10 @@ int dieroll; /* needed for Magicbane and vorpal blades */
         if (!youdefend) {
             if (vis) {
                 if (otmp->oartifact == ART_STORMBRINGER)
-                    pline_The("%s blade draws the %s from %s!",
+                    pline_The("%s之刃吸取了%s的%s！",
                               hcolor(NH_BLACK), life, mon_nam(mdef));
                 else
-                    pline("%s draws the %s from %s!",
+                    pline("%s吸取了%s的%s！",
                           The(distant_name(otmp, xname)), life,
                           mon_nam(mdef));
             }
@@ -1398,15 +1399,15 @@ int dieroll; /* needed for Magicbane and vorpal blades */
             int oldhpmax = u.uhpmax;
 
             if (Blind)
-                You_feel("an %s drain your %s!",
+                You_feel("一个%s抽干了你的%s！",
                          (otmp->oartifact == ART_STORMBRINGER)
                             ? "unholy blade"
                             : "object",
                          life);
             else if (otmp->oartifact == ART_STORMBRINGER)
-                pline_The("%s blade drains your %s!", hcolor(NH_BLACK), life);
+                pline_The("%s之刃抽干了你的%s！", hcolor(NH_BLACK), life);
             else
-                pline("%s drains your %s!", The(distant_name(otmp, xname)),
+                pline("%s抽干了你的%s！", The(distant_name(otmp, xname)),
                       life);
             losexp("life drainage");
             if (magr && magr->mhp < magr->mhpmax) {
@@ -1459,7 +1460,7 @@ struct obj *obj;
         /* It's a special power, not "just" a property */
         if (obj->age > monstermoves) {
             /* the artifact is tired :-) */
-            You_feel("that %s %s ignoring you.", the(xname(obj)),
+            You_feel("%s%s忽视了你。", the(xname(obj)),
                      otense(obj, "are"));
             /* and just got more so; patience is essential... */
             obj->age += (long) d(3, 10);
@@ -1484,7 +1485,7 @@ struct obj *obj;
             if (Upolyd)
                 healamt = (u.mhmax + 1 - u.mh) / 2;
             if (healamt || Sick || Slimed || Blinded > creamed)
-                You_feel("better.");
+                You_feel("好多了。");
             else
                 goto nothing_special;
             if (healamt > 0) {
@@ -1512,7 +1513,7 @@ struct obj *obj;
             if (epboost) {
                 u.uen += epboost;
                 context.botl = TRUE;
-                You_feel("re-energized.");
+                You_feel("重新充满了能量。");
             } else
                 goto nothing_special;
             break;
@@ -1591,12 +1592,12 @@ struct obj *obj;
 
             if (u.uhave.amulet || In_endgame(&u.uz) || In_endgame(&newlev)
                 || newlev.dnum == u.uz.dnum || !next_to_u()) {
-                You_feel("very disoriented for a moment.");
+                You_feel("一时非常迷失方向。");
             } else {
                 if (!Blind)
-                    You("are surrounded by a shimmering sphere!");
+                    You("被一个闪烁的球体包围了！");
                 else
-                    You_feel("weightless for a moment.");
+                    You_feel("一时感觉没有重量。");
                 goto_level(&newlev, FALSE, FALSE, FALSE);
             }
             break;
@@ -1636,7 +1637,7 @@ struct obj *obj;
         if (on && obj->age > monstermoves) {
             /* the artifact is tired :-) */
             u.uprops[oart->inv_prop].extrinsic ^= W_ARTI;
-            You_feel("that %s %s ignoring you.", the(xname(obj)),
+            You_feel("%s%s忽视了你。", the(xname(obj)),
                      otense(obj, "are"));
             /* can't just keep repeatedly trying */
             obj->age += (long) d(3, 10);
@@ -1651,15 +1652,15 @@ struct obj *obj;
  nothing_special:
             /* you had the property from some other source too */
             if (carried(obj))
-                You_feel("a surge of power, but nothing seems to happen.");
+                You_feel("一股力量涌动，但似乎什么也没发生。");
             return 1;
         }
         switch (oart->inv_prop) {
         case CONFLICT:
             if (on)
-                You_feel("like a rabble-rouser.");
+                You_feel("像个骨干。");
             else
-                You_feel("the tension decrease around you.");
+                You_feel("周围的紧张气氛减弱了。");
             break;
         case LEVITATION:
             if (on) {
@@ -1673,10 +1674,10 @@ struct obj *obj;
                 goto nothing_special;
             newsym(u.ux, u.uy);
             if (on)
-                Your("body takes on a %s transparency...",
+                Your("身体变得%s透明……",
                      Hallucination ? "normal" : "strange");
             else
-                Your("body seems to unfade...");
+                Your("身体似乎正在恢复色彩……");
             break;
         }
     }
@@ -1926,7 +1927,7 @@ int orc_count; /* new count (warn_obj_cnt is old count); -1 is a flag value */
         if (orc_count == -1 && warn_obj_cnt > 0) {
             /* -1 means that blindness has just been toggled; give a
                'continue' message that eventual 'stop' message will match */
-            pline("%s is %s.", bare_artifactname(uwep),
+            pline("%s是%s。", bare_artifactname(uwep),
                   glow_verb(Blind ? 0 : warn_obj_cnt, TRUE));
         } else if (newstr > 0 && newstr != oldstr) {
             /* 'start' message */
@@ -1936,11 +1937,11 @@ int orc_count; /* new count (warn_obj_cnt is old count); -1 is a flag value */
                       glow_color(uwep->oartifact),
                       (newstr > oldstr) ? '!' : '.');
             else if (oldstr == 0) /* quivers */
-                pline("%s %s slightly.", bare_artifactname(uwep),
+                pline("%s%s轻微地。", bare_artifactname(uwep),
                       otense(uwep, glow_verb(0, FALSE)));
         } else if (orc_count == 0 && warn_obj_cnt > 0) {
             /* 'stop' message */
-            pline("%s stops %s.", bare_artifactname(uwep),
+            pline("%s停止了%s。", bare_artifactname(uwep),
                   glow_verb(Blind ? 0 : warn_obj_cnt, TRUE));
         }
     }
@@ -2006,7 +2007,7 @@ boolean loseit;    /* whether to drop it if hero can longer touch it */
         } else {
             /* dropx gives a message iff item lands on an altar */
             if (!IS_ALTAR(levl[u.ux][u.uy].typ))
-                pline("%s to the %s.", Tobjnam(obj, "fall"),
+                pline("%s到了%s。", Tobjnam(obj, "fall"),
                       surface(u.ux, u.uy));
             dropx(obj);
         }
@@ -2187,7 +2188,7 @@ mkot_trap_warn()
 
         if (ntraps != mkot_trap_warn_count) {
             idx = min(ntraps, SIZE(heat) - 1);
-            pline_The("Key feels %s%c", heat[idx], (ntraps > 3) ? '!' : '.');
+            pline_The("钥匙感觉%s%c", heat[idx], (ntraps > 3) ? '!' : '.');
         }
         mkot_trap_warn_count = ntraps;
     } else

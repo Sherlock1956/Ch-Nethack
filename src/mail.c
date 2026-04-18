@@ -127,7 +127,7 @@ getmailstatus()
 
     if (mailbox && stat(mailbox, &omstat)) {
 #ifdef PERMANENT_MAILBOX
-        pline("Cannot get status of MAIL=\"%s\".", mailbox);
+        pline("无法获取MAIL=\%s\的状态。", mailbox);
         free_maildata(); /* set 'mailbox' to Null */
 #else
         omstat.st_mtime = 0;
@@ -334,7 +334,7 @@ register int tx, ty; /* destination of mail daemon */
         if ((mon = m_at(fx, fy)) != 0) /* save monster at this position */
             verbalize1(md_exclamations());
         else if (fx == u.ux && fy == u.uy)
-            verbalize("Excuse me.");
+            verbalize("打扰一下。");
 
         if (mon)
             remove_monster(fx, fy);
@@ -362,7 +362,7 @@ register int tx, ty; /* destination of mail daemon */
         remove_monster(fx, fy);
         place_monster(md, fx, fy); /* display md with text below */
         newsym(fx, fy);
-        verbalize("This place's too crowded.  I'm outta here.");
+        verbalize("这里太挤了。我要走了。");
         remove_monster(fx, fy);
 
         if ((mon->mx != fx) || (mon->my != fy)) /* put mon back */
@@ -414,7 +414,7 @@ struct mail_info *info;
             new_omailcmd(obj, info->response_cmd);
 
         if (distu(md->mx, md->my) > 2)
-            verbalize("Catch!");
+            verbalize("接住！");
         display_nhwindow(WIN_MESSAGE, FALSE);
         obj = hold_another_object(obj, "Oops!", (const char *) 0,
                                   (const char *) 0);
@@ -430,7 +430,7 @@ struct mail_info *info;
  give_up:
     /* deliver some classes of messages even if no daemon ever shows up */
     if (!message_seen && info->message_typ == MSG_OTHER)
-        pline("Hark!  \"%s.\"", info->display_txt);
+        pline("听！%s。", info->display_txt);
 }
 
 #if !defined(UNIX) && !defined(VMS)
@@ -521,9 +521,9 @@ struct obj *otmp UNUSED;
         }
     }
     if (Blind) {
-        pline("Unfortunately you cannot see what it says.");
+        pline("不幸的是你看不到上面写了什么。");
     } else
-        pline("It reads:  \"%s\"", junk[rn2(SIZE(junk))]);
+        pline("上面写着：%s", junk[rn2(SIZE(junk))]);
 }
 
 #endif /* !UNIX && !VMS */
@@ -545,7 +545,7 @@ ckmailstatus()
     laststattime = moves;
     if (stat(mailbox, &nmstat)) {
 #ifdef PERMANENT_MAILBOX
-        pline("Cannot get status of MAIL=\"%s\" anymore.", mailbox);
+        pline("无法再获取MAIL=\%s\的状态。", mailbox);
         free_maildata();
 #else
         nmstat.st_mtime = 0;
@@ -608,7 +608,7 @@ boolean adminmsg;
             fl.l_type = F_UNLCK;
             fcntl (fileno(mb), F_UNLCK, &fl);
 #endif
-            pline("There is a%s message on this scroll.",
+            pline("这张卷轴上有一条%s信息。",
                   seen_one_already ? "nother" : "");
         }
         msg = strchr(curline, ':');
@@ -624,7 +624,7 @@ boolean adminmsg;
         if (adminmsg)
             verbalize(msg);
         else
-            pline("It reads: \"%s\".", msg);
+            pline("上面写着：%s。", msg);
 
         seen_one_already = TRUE;
 #ifdef SIMPLE_MAIL
@@ -651,7 +651,7 @@ boolean adminmsg;
  bail:
     /* bail out _professionally_ */
     if (!adminmsg)
-        pline("It appears to be all gibberish.");
+        pline("看起来全是乱七八糟的东西。");
 }
 #endif /* SIMPLE_MAIL */
 

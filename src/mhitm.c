@@ -146,7 +146,7 @@ register struct monst *mtmp;
             if (monnear(mtmp, mon->mx, mon->my)) {
                 if (!u.uswallow && (mtmp == u.ustuck)) {
                     if (!rn2(4)) {
-                        pline("%s releases you!", Monnam(mtmp));
+                        pline("%s释放了你！", Monnam(mtmp));
                         u.ustuck = 0;
                     } else
                         break;
@@ -240,7 +240,7 @@ boolean quietly;
                 return MM_HIT; /* no damage during the polymorph */
             }
             if (!quietly && canspotmon(magr))
-                pline("%s turns to stone!", Monnam(magr));
+                pline("%s变成了石头！", Monnam(magr));
             monstone(magr);
             if (!DEADMONSTER(magr))
                 return MM_HIT; /* lifesaved */
@@ -255,7 +255,7 @@ boolean quietly;
     place_monster(magr, tx, ty); /* put down at target spot */
     place_monster(mdef, fx, fy);
     if (vis && !quietly)
-        pline("%s moves %s out of %s way!", Monnam(magr), mon_nam(mdef),
+        pline("%s将%s移开了%s的路！", Monnam(magr), mon_nam(mdef),
               is_rider(pa) ? "the" : mhis(magr));
     newsym(fx, fy);  /* see it */
     newsym(tx, ty);  /*   all happen */
@@ -328,9 +328,9 @@ register struct monst *magr, *mdef;
                                                       : ARTICLE_NONE);
                 if (!justone)
                     montype = makeplural(montype);
-                You("dream of %s.", montype);
+                You("梦见了%s。", montype);
             } else
-                pline("Suddenly, you notice %s.", a_monnam(mdef));
+                pline("突然，你注意到了%s。", a_monnam(mdef));
         }
     }
 
@@ -419,7 +419,7 @@ register struct monst *magr, *mdef;
                             char buf[BUFSZ];
 
                             Strcpy(buf, Monnam(mdef));
-                            pline("%s divides as %s hits it!", buf,
+                            pline("%s被%s击中时分裂了！", buf,
                                   mon_nam(magr));
                         }
                         mintrap(mclone);
@@ -457,7 +457,7 @@ register struct monst *magr, *mdef;
         case AT_ENGL:
             if (mdef->data == &mons[PM_SHADE]) { /* no silver teeth... */
                 if (vis)
-                    pline("%s attempt to engulf %s is futile.",
+                    pline("%s吞噬%s的尝试失败了。",
                           s_suffix(Monnam(magr)), mon_nam(mdef));
                 strike = 0;
                 break;
@@ -660,7 +660,7 @@ struct attack *mattk;
     if (magr->mcan || !magr->mcansee || !mdef->mcansee
         || (magr->minvis && !perceives(mdef->data)) || mdef->msleeping) {
         if (vis && canspotmon(mdef))
-            pline("but nothing happens.");
+            pline("但什么也没发生。");
         return MM_MISS;
     }
     /* call mon_reflects 2x, first test, then, if visible, print message */
@@ -677,13 +677,13 @@ struct attack *mattk;
             if (mdef->minvis && !perceives(magr->data)) {
                 if (canseemon(magr)) {
                     pline(
-                      "%s doesn't seem to notice that %s gaze was reflected.",
+                      "%s似乎没有注意到%s的目光被反射了。",
                           Monnam(magr), mhis(magr));
                 }
                 return MM_MISS;
             }
             if (canseemon(magr))
-                pline("%s is turned to stone!", Monnam(magr));
+                pline("%s变成了石头！", Monnam(magr));
             monstone(magr);
             if (!DEADMONSTER(magr))
                 return MM_MISS;
@@ -755,10 +755,10 @@ register struct attack *mattk;
         if (vis) {
             /* 'it' -- previous form is no longer available and
                using that would be excessively verbose */
-            pline("%s expels %s.", Monnam(magr),
+            pline("%s吐出了%s。", Monnam(magr),
                   canspotmon(mdef) ? "it" : something);
             if (canspotmon(mdef))
-                pline("It turns into %s.", a_monnam(mdef));
+                pline("它变成了%s。", a_monnam(mdef));
         }
         return MM_HIT; /* bypass mdamagem() */
     }
@@ -803,7 +803,7 @@ register struct attack *mattk;
         newsym(dx, dy);
     } else {                           /* both alive, put them back */
         if (cansee(dx, dy))
-            pline("%s is regurgitated!", Monnam(mdef));
+            pline("%s被反吐了！", Monnam(mdef));
 
         remove_monster(dx,dy);
         place_monster(magr, ax, ay);
@@ -826,7 +826,7 @@ struct attack *mattk;
         return MM_MISS;
 
     if (cansee(magr->mx, magr->my))
-        pline("%s explodes!", Monnam(magr));
+        pline("%s爆炸了！", Monnam(magr));
     else
         noises(magr, mattk);
 
@@ -844,7 +844,7 @@ struct attack *mattk;
         /* mondead() -> m_detach() -> m_unleash() always suppresses
            the m_unleash() slack message, so deliver it here instead */
         if (was_leashed)
-            Your("leash falls slack.");
+            Your("皮带松了。");
     }
     if (magr->mtame) /* give this one even if it was visible */
         You(brief_feeling, "melancholy");
@@ -885,7 +885,7 @@ register struct attack *mattk;
                 return MM_HIT; /* no damage during the polymorph */
             }
             if (vis && canspotmon(magr))
-                pline("%s turns to stone!", Monnam(magr));
+                pline("%s变成了石头！", Monnam(magr));
             monstone(magr);
             if (!DEADMONSTER(magr))
                 return MM_HIT; /* lifesaved */
@@ -918,7 +918,7 @@ register struct attack *mattk;
             return MM_AGR_DIED;
         }
         if (flags.verbose && !Deaf)
-            verbalize("Burrrrp!");
+            verbalize("呜———！");
         tmp = mdef->mhp;
         /* Use up amulet of life saving */
         if (!!(obj = mlifesaver(mdef)))
@@ -1015,19 +1015,19 @@ register struct attack *mattk;
             pline("%s is %s!", Monnam(mdef), on_fire(pd, mattk));
         if (completelyburns(pd)) { /* paper golem or straw golem */
             if (vis && canseemon(mdef))
-                pline("%s burns completely!", Monnam(mdef));
+                pline("%s完全燃烧了！", Monnam(mdef));
             mondead(mdef); /* was mondied() but that dropped paper scrolls */
             if (!DEADMONSTER(mdef))
                 return 0;
             else if (mdef->mtame && !vis)
-                pline("May %s roast in peace.", mon_nam(mdef));
+                pline("愿%s安息地被烤熟。", mon_nam(mdef));
             return (MM_DEF_DIED | (grow_up(magr, mdef) ? 0 : MM_AGR_DIED));
         }
         tmp += destroy_mitem(mdef, SCROLL_CLASS, AD_FIRE);
         tmp += destroy_mitem(mdef, SPBOOK_CLASS, AD_FIRE);
         if (resists_fire(mdef)) {
             if (vis && canseemon(mdef))
-                pline_The("fire doesn't seem to burn %s!", mon_nam(mdef));
+                pline_The("火焰似乎烧不着%s！", mon_nam(mdef));
             shieldeff(mdef->mx, mdef->my);
             golemeffects(mdef, AD_FIRE, tmp);
             tmp = 0;
@@ -1041,10 +1041,10 @@ register struct attack *mattk;
             break;
         }
         if (vis && canseemon(mdef))
-            pline("%s is covered in frost!", Monnam(mdef));
+            pline("%s被霜雪覆盖了！", Monnam(mdef));
         if (resists_cold(mdef)) {
             if (vis && canseemon(mdef))
-                pline_The("frost doesn't seem to chill %s!", mon_nam(mdef));
+                pline_The("霜雪似乎冷不到%s！", mon_nam(mdef));
             shieldeff(mdef->mx, mdef->my);
             golemeffects(mdef, AD_COLD, tmp);
             tmp = 0;
@@ -1057,11 +1057,11 @@ register struct attack *mattk;
             break;
         }
         if (vis && canseemon(mdef))
-            pline("%s gets zapped!", Monnam(mdef));
+            pline("%s被电击了！", Monnam(mdef));
         tmp += destroy_mitem(mdef, WAND_CLASS, AD_ELEC);
         if (resists_elec(mdef)) {
             if (vis && canseemon(mdef))
-                pline_The("zap doesn't shock %s!", mon_nam(mdef));
+                pline_The("电击似乎电不到%s！", mon_nam(mdef));
             shieldeff(mdef->mx, mdef->my);
             golemeffects(mdef, AD_ELEC, tmp);
             tmp = 0;
@@ -1076,12 +1076,12 @@ register struct attack *mattk;
         }
         if (resists_acid(mdef)) {
             if (vis && canseemon(mdef))
-                pline("%s is covered in %s, but it seems harmless.",
+                pline("%s被%s覆盖了，但看起来无害。",
                       Monnam(mdef), hliquid("acid"));
             tmp = 0;
         } else if (vis && canseemon(mdef)) {
-            pline("%s is covered in %s!", Monnam(mdef), hliquid("acid"));
-            pline("It burns %s!", mon_nam(mdef));
+            pline("%s被%s覆盖了！", Monnam(mdef), hliquid("acid"));
+            pline("它烧伤了%s！", mon_nam(mdef));
         }
         if (!rn2(30))
             erode_armor(mdef, ERODE_CORRODE);
@@ -1093,12 +1093,12 @@ register struct attack *mattk;
             break;
         if (pd == &mons[PM_IRON_GOLEM]) {
             if (vis && canseemon(mdef))
-                pline("%s falls to pieces!", Monnam(mdef));
+                pline("%s散成了碎片！", Monnam(mdef));
             mondied(mdef);
             if (!DEADMONSTER(mdef))
                 return 0;
             else if (mdef->mtame && !vis)
-                pline("May %s rust in peace.", mon_nam(mdef));
+                pline("愿%s安息地生锈。", mon_nam(mdef));
             return (MM_DEF_DIED | (grow_up(magr, mdef) ? 0 : MM_AGR_DIED));
         }
         erode_armor(mdef, ERODE_RUST);
@@ -1117,12 +1117,12 @@ register struct attack *mattk;
             break;
         if (pd == &mons[PM_WOOD_GOLEM] || pd == &mons[PM_LEATHER_GOLEM]) {
             if (vis && canseemon(mdef))
-                pline("%s falls to pieces!", Monnam(mdef));
+                pline("%s散成了碎片！", Monnam(mdef));
             mondied(mdef);
             if (!DEADMONSTER(mdef))
                 return 0;
             else if (mdef->mtame && !vis)
-                pline("May %s rot in peace.", mon_nam(mdef));
+                pline("愿%s安息地腐烂。", mon_nam(mdef));
             return (MM_DEF_DIED | (grow_up(magr, mdef) ? 0 : MM_AGR_DIED));
         }
         erode_armor(mdef, ERODE_CORRODE);
@@ -1143,7 +1143,7 @@ register struct attack *mattk;
         }
         if (!resists_ston(mdef)) {
             if (vis && canseemon(mdef))
-                pline("%s turns to stone!", Monnam(mdef));
+                pline("%s变成了石头！", Monnam(mdef));
             monstone(mdef);
  post_stone:
             if (!DEADMONSTER(mdef))
@@ -1166,7 +1166,7 @@ register struct attack *mattk;
             mdef->mstrategy &= ~STRAT_WAITFORU;
             (void) rloc(mdef, TRUE);
             if (vis && wasseen && !canspotmon(mdef) && mdef != u.usteed)
-                pline("%s suddenly disappears!", mdef_Monnam);
+                pline("%s突然消失了！", mdef_Monnam);
             if (tmp >= mdef->mhp) { /* see hitmu(mhitu.c) */
                 if (mdef->mhp == 1)
                     ++mdef->mhp;
@@ -1179,7 +1179,7 @@ register struct attack *mattk;
             && sleep_monst(mdef, rnd(10), -1)) {
             if (vis && canspotmon(mdef)) {
                 Strcpy(buf, Monnam(mdef));
-                pline("%s is put to sleep by %s.", buf, mon_nam(magr));
+                pline("%s被%s催眠了。", buf, mon_nam(magr));
             }
             mdef->mstrategy &= ~STRAT_WAITFORU;
             slept_monst(mdef);
@@ -1189,7 +1189,7 @@ register struct attack *mattk;
         if (!cancelled && mdef->mcanmove) {
             if (vis && canspotmon(mdef)) {
                 Strcpy(buf, Monnam(mdef));
-                pline("%s is frozen by %s.", buf, mon_nam(magr));
+                pline("%s被%s冻住了。", buf, mon_nam(magr));
             }
             paralyze_monst(mdef, rnd(10));
         }
@@ -1201,7 +1201,7 @@ register struct attack *mattk;
             mon_adjust_speed(mdef, -1, (struct obj *) 0);
             mdef->mstrategy &= ~STRAT_WAITFORU;
             if (mdef->mspeed != oldspeed && vis && canspotmon(mdef))
-                pline("%s slows down.", Monnam(mdef));
+                pline("%s慢了下来。", Monnam(mdef));
         }
         break;
     case AD_CONF:
@@ -1211,7 +1211,7 @@ register struct attack *mattk;
          */
         if (!magr->mcan && !mdef->mconf && !magr->mspec_used) {
             if (vis && canseemon(mdef))
-                pline("%s looks confused.", Monnam(mdef));
+                pline("%s看起来很困惑。", Monnam(mdef));
             mdef->mconf = 1;
             mdef->mstrategy &= ~STRAT_WAITFORU;
         }
@@ -1221,7 +1221,7 @@ register struct attack *mattk;
             register unsigned rnd_tmp;
 
             if (vis && mdef->mcansee && canspotmon(mdef))
-                pline("%s is blinded.", Monnam(mdef));
+                pline("%s失明了。", Monnam(mdef));
             rnd_tmp = d((int) mattk->damn, (int) mattk->damd);
             if ((rnd_tmp += mdef->mblinded) > 127)
                 rnd_tmp = 127;
@@ -1251,9 +1251,9 @@ register struct attack *mattk;
                 were_change(mdef);
             if (pd == &mons[PM_CLAY_GOLEM]) {
                 if (vis && canseemon(mdef)) {
-                    pline("Some writing vanishes from %s head!",
+                    pline("%s头上的一些字迹消失了！",
                           s_suffix(mon_nam(mdef)));
-                    pline("%s is destroyed!", Monnam(mdef));
+                    pline("%s被毁灭了！", Monnam(mdef));
                 }
                 mondied(mdef);
                 if (!DEADMONSTER(mdef))
@@ -1267,7 +1267,7 @@ register struct attack *mattk;
                 if (!vis)
                     You_hear("laughter.");
                 else if (canseemon(magr))
-                    pline("%s chuckles.", Monnam(magr));
+                    pline("%s呱呱笑了。", Monnam(magr));
             }
         }
         break;
@@ -1289,20 +1289,20 @@ register struct attack *mattk;
         mdef->mstrategy &= ~STRAT_WAITFORU;
         if (vis && canseemon(mdef)) {
             Strcpy(buf, Monnam(magr));
-            pline("%s steals some gold from %s.", buf, mon_nam(mdef));
+            pline("%s从%s那里偷了一些金币。", buf, mon_nam(mdef));
         }
         if (!tele_restrict(magr)) {
             boolean couldspot = canspotmon(magr);
             (void) rloc(magr, TRUE);
             if (vis && couldspot && !canspotmon(magr))
-                pline("%s suddenly disappears!", buf);
+                pline("%s突然消失了！", buf);
         }
         break;
     case AD_DRLI:
         if (!cancelled && !rn2(3) && !resists_drli(mdef)) {
             tmp = d(2, 6);
             if (vis && canspotmon(mdef))
-                pline("%s suddenly seems weaker!", Monnam(mdef));
+                pline("%s突然变得更弱了！", Monnam(mdef));
             mdef->mhpmax -= tmp;
             if (mdef->m_lev == 0)
                 tmp = mdef->mhp;
@@ -1350,7 +1350,7 @@ register struct attack *mattk;
             (void) add_to_minv(magr, otmp);
             if (vis && canseemon(mdef)) {
                 Strcpy(buf, Monnam(magr));
-                pline("%s steals %s from %s!", buf, onambuf, mdefnambuf);
+                pline("%s从%s那里偷了%s！", buf, onambuf, mdefnambuf);
             }
             possibly_unwield(mdef, FALSE);
             mdef->mstrategy &= ~STRAT_WAITFORU;
@@ -1363,7 +1363,7 @@ register struct attack *mattk;
 
                 (void) rloc(magr, TRUE);
                 if (vis && couldspot && !canspotmon(magr))
-                    pline("%s suddenly disappears!", buf);
+                    pline("%s突然消失了！", buf);
             }
         }
         tmp = 0;
@@ -1379,11 +1379,11 @@ register struct attack *mattk;
     case AD_DRCO:
         if (!cancelled && !rn2(8)) {
             if (vis && canspotmon(magr))
-                pline("%s %s was poisoned!", s_suffix(Monnam(magr)),
+                pline("%s的%s被毒化了！", s_suffix(Monnam(magr)),
                       mpoisons_subj(magr, mattk));
             if (resists_poison(mdef)) {
                 if (vis && canspotmon(mdef) && canspotmon(magr))
-                    pline_The("poison doesn't seem to affect %s.",
+                    pline_The("毒药似乎对%s没有影响。",
                               mon_nam(mdef));
             } else {
                 if (rn2(10))
@@ -1399,7 +1399,7 @@ register struct attack *mattk;
     case AD_DRIN:
         if (notonhead || !has_head(pd)) {
             if (vis && canspotmon(mdef))
-                pline("%s doesn't seem harmed.", Monnam(mdef));
+                pline("%s似乎没有受伤。", Monnam(mdef));
             /* Not clear what to do for green slimes */
             tmp = 0;
             break;
@@ -1407,7 +1407,7 @@ register struct attack *mattk;
         if ((mdef->misc_worn_check & W_ARMH) && rn2(8)) {
             if (vis && canspotmon(magr) && canseemon(mdef)) {
                 Strcpy(buf, s_suffix(Monnam(mdef)));
-                pline("%s helmet blocks %s attack to %s head.", buf,
+                pline("%s的头盔挡住了%s对%s头部的攻击。", buf,
                       s_suffix(mon_nam(magr)), mhis(mdef));
             }
             break;
@@ -1532,7 +1532,7 @@ struct monst *mon;
 {
     if ((mon->msleeping || !mon->mcanmove) && mon == u.ustuck
         && !sticks(youmonst.data) && !u.uswallow) {
-        pline("%s grip relaxes.", s_suffix(Monnam(mon)));
+        pline("%s的握力松开了。", s_suffix(Monnam(mon)));
         unstuck(mon);
     }
 }
@@ -1609,11 +1609,11 @@ int mdead;
         if (mhit && !rn2(2)) {
             Strcpy(buf, Monnam(magr));
             if (canseemon(magr))
-                pline("%s is splashed by %s %s!", buf,
+                pline("%s被%s%s溅到了！", buf,
                       s_suffix(mon_nam(mdef)), hliquid("acid"));
             if (resists_acid(magr)) {
                 if (canseemon(magr))
-                    pline("%s is not affected.", Monnam(magr));
+                    pline("%s没有受到影响。", Monnam(magr));
                 tmp = 0;
             }
         } else
@@ -1655,7 +1655,7 @@ int mdead;
                         return (mdead | mhit);
                     Strcpy(buf, Monnam(magr));
                     if (canseemon(magr))
-                        pline("%s is frozen by %s gaze!", buf,
+                        pline("%s被%s的目光冻住了！", buf,
                               s_suffix(mon_nam(mdef)));
                     paralyze_monst(magr, tmp);
                     return (mdead | mhit);
@@ -1663,7 +1663,7 @@ int mdead;
             } else { /* gelatinous cube */
                 Strcpy(buf, Monnam(magr));
                 if (canseemon(magr))
-                    pline("%s is frozen by %s.", buf, mon_nam(mdef));
+                    pline("%s被%s冻住了。", buf, mon_nam(mdef));
                 paralyze_monst(magr, tmp);
                 return (mdead | mhit);
             }
@@ -1671,14 +1671,14 @@ int mdead;
         case AD_COLD:
             if (resists_cold(magr)) {
                 if (canseemon(magr)) {
-                    pline("%s is mildly chilly.", Monnam(magr));
+                    pline("%s感觉有点冷。", Monnam(magr));
                     golemeffects(magr, AD_COLD, tmp);
                 }
                 tmp = 0;
                 break;
             }
             if (canseemon(magr))
-                pline("%s is suddenly very cold!", Monnam(magr));
+                pline("%s突然变得非常冷！", Monnam(magr));
             mdef->mhp += tmp / 2;
             if (mdef->mhpmax < mdef->mhp)
                 mdef->mhpmax = mdef->mhp;
@@ -1697,26 +1697,26 @@ int mdead;
         case AD_FIRE:
             if (resists_fire(magr)) {
                 if (canseemon(magr)) {
-                    pline("%s is mildly warmed.", Monnam(magr));
+                    pline("%s感觉有点热。", Monnam(magr));
                     golemeffects(magr, AD_FIRE, tmp);
                 }
                 tmp = 0;
                 break;
             }
             if (canseemon(magr))
-                pline("%s is suddenly very hot!", Monnam(magr));
+                pline("%s突然变得非常烫！", Monnam(magr));
             break;
         case AD_ELEC:
             if (resists_elec(magr)) {
                 if (canseemon(magr)) {
-                    pline("%s is mildly tingled.", Monnam(magr));
+                    pline("%s感觉轻微发麻。", Monnam(magr));
                     golemeffects(magr, AD_ELEC, tmp);
                 }
                 tmp = 0;
                 break;
             }
             if (canseemon(magr))
-                pline("%s is jolted with electricity!", Monnam(magr));
+                pline("%s被电击了！", Monnam(magr));
             break;
         default:
             tmp = 0;
@@ -1744,7 +1744,7 @@ boolean givemsg;
             || attacktype(mon->data, AT_BREA))) {
         mon->mspec_used += d(2, 2);
         if (givemsg)
-            pline("%s seems lethargic.", Monnam(mon));
+            pline("%s似乎很懒惰。", Monnam(mon));
     }
 }
 

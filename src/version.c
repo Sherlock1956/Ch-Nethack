@@ -264,7 +264,7 @@ boolean complain;
 #endif
         ) {
         if (complain)
-            pline("Version mismatch for file \"%s\".", filename);
+            pline("文件\"%s\"版本不匹配。", filename);
         return FALSE;
     } else if (
 #ifndef IGNORED_FEATURES
@@ -277,7 +277,7 @@ boolean complain;
         || version_data->struct_sizes1 != VERSION_SANITY2
         || version_data->struct_sizes2 != VERSION_SANITY3) {
         if (complain)
-            pline("Configuration incompatibility for file \"%s\".", filename);
+            pline("文件\"%s\"配置不兼容。", filename);
         return FALSE;
     }
     return TRUE;

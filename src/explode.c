@@ -370,7 +370,7 @@ int expltype;
                             adj = "fried";
                             break;
                         }
-                        pline("%s gets %s!", Monnam(u.ustuck), adj);
+                        pline("%s变得%s！", Monnam(u.ustuck), adj);
                     } else {
                         switch (adtyp) {
                         case AD_FIRE:
@@ -398,12 +398,12 @@ int expltype;
                             adj = "fried";
                             break;
                         }
-                        pline("%s gets slightly %s!", Monnam(u.ustuck), adj);
+                        pline("%s变得有点%s！", Monnam(u.ustuck), adj);
                     }
                 } else if (cansee(i + x - 1, j + y - 1)) {
                     if (mtmp->m_ap_type)
                         seemimic(mtmp);
-                    pline("%s is caught in the %s!", Monnam(mtmp), str);
+                    pline("%s被%s围住了！", Monnam(mtmp), str);
                 }
 
                 idamres += destroy_mitem(mtmp, SCROLL_CLASS, (int) adtyp);
@@ -425,7 +425,7 @@ int expltype;
                     if (resist(mtmp, olet, 0, FALSE)) {
                         /* inside_engulfer: <i+x-1,j+y-1> == <u.ux,u.uy> */
                         if (cansee(i + x - 1, j + y - 1) || inside_engulfer)
-                            pline("%s resists the %s!", Monnam(mtmp), str);
+                            pline("%s抵抗了%s！", Monnam(mtmp), str);
                         mdam = (dam + 1) / 2;
                     }
                     /* if grabber is reaching into hero's spot and
@@ -489,7 +489,7 @@ int expltype;
                 } while (*hallu_buf != lowc(*hallu_buf));
                 str = hallu_buf;
             }
-            You("are caught in the %s!", str);
+            You("被%s围住了！", str);
             iflags.last_msg = PLNMSG_CAUGHT_IN_EXPLOSION;
         }
         /* do property damage first, in case we end up leaving bones */
@@ -497,7 +497,7 @@ int expltype;
             burn_away_slime();
         if (Invulnerable) {
             damu = 0;
-            You("are unharmed!");
+            You("毫发无伤！");
         } else if (adtyp == AD_PHYS || physical_dmg)
             damu = Maybe_Half_Phys(damu);
         if (adtyp == AD_FIRE)
@@ -547,9 +547,9 @@ int expltype;
                 }
                 if (iflags.last_msg == PLNMSG_CAUGHT_IN_EXPLOSION
                     || iflags.last_msg == PLNMSG_TOWER_OF_FLAME) /*seffects()*/
-                    pline("It is fatal.");
+                    pline("这是致命的。");
                 else
-                    pline_The("%s is fatal.", str);
+                    pline_The("%s是致命的。", str);
                 /* Known BUG: BURNING suppresses corpse in bones data,
                    but done does not handle killer reason correctly */
                 done((adtyp == AD_FIRE) ? BURNING : DIED);
@@ -623,7 +623,7 @@ struct obj *obj; /* only scatter this obj        */
     while ((otmp = (individual_object ? obj : level.objects[sx][sy])) != 0) {
         if (otmp == uball || otmp == uchain) {
             boolean waschain = (otmp == uchain);
-            pline_The("chain shatters!");
+            pline_The("链子碎裂了！");
             unpunish();
             if (waschain)
                 continue;
@@ -646,7 +646,7 @@ struct obj *obj; /* only scatter this obj        */
             && rn2(10)) {
             if (otmp->otyp == BOULDER) {
                 if (cansee(sx, sy))
-                    pline("%s apart.", Tobjnam(otmp, "break"));
+                    pline("%s分开。", Tobjnam(otmp, "break"));
                 else
                     You_hear("stone breaking.");
                 fracture_rock(otmp);

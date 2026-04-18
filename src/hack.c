@@ -121,14 +121,14 @@ moverock()
         if (Levitation || Is_airlevel(&u.uz)) {
             if (Blind)
                 feel_location(sx, sy);
-            You("don't have enough leverage to push %s.", the(xname(otmp)));
+            You("没有足够的杠杆作用来推%s。", the(xname(otmp)));
             /* Give them a chance to climb over it? */
             return -1;
         }
         if (verysmall(youmonst.data) && !u.usteed) {
             if (Blind)
                 feel_location(sx, sy);
-            pline("You're too small to push that %s.", xname(otmp));
+            pline("你太小了，推不动那个%s。", xname(otmp));
             goto cannot_push;
         }
         if (isok(rx, ry) && !IS_ROCK(levl[rx][ry].typ)
@@ -142,7 +142,7 @@ moverock()
             if (Sokoban && u.dx && u.dy) {
                 if (Blind)
                     feel_location(sx, sy);
-                pline("%s won't roll diagonally on this %s.",
+                pline("%s不会在这%s上斜着滚动。",
                       The(xname(otmp)), surface(sx, sy));
                 goto cannot_push;
             }
@@ -158,7 +158,7 @@ moverock()
                 if (Blind)
                     feel_location(sx, sy);
                 if (canspotmon(mtmp)) {
-                    pline("There's %s on the other side.", a_monnam(mtmp));
+                    pline("另一边有%s。", a_monnam(mtmp));
                     deliver_part1 = TRUE;
                 } else {
                     You_hear("a monster behind %s.", the(xname(otmp)));
@@ -171,7 +171,7 @@ moverock()
 
                     Strcpy(you_or_steed,
                            u.usteed ? y_monnam(u.usteed) : "you");
-                    pline("%s%s cannot move %s.",
+                    pline("%s%s无法移动%s。",
                           deliver_part1
                               ? "Perhaps that's why "
                               : "",
@@ -196,7 +196,7 @@ moverock()
                         obj_extract_self(otmp);
                         place_object(otmp, rx, ry);
                         newsym(sx, sy);
-                        pline("KAABLAMM!!!  %s %s land mine.",
+                        pline("轰！！！%s%s地雷。",
                               Tobjnam(otmp, "trigger"),
                               ttmp->madeby_u ? "your" : "a");
                         blow_up_landmine(ttmp);
@@ -224,7 +224,7 @@ moverock()
                 case HOLE:
                 case TRAPDOOR:
                     if (Blind)
-                        pline("Kerplunk!  You no longer feel %s.",
+                        pline("普通！你不再感觉%s。",
                               the(xname(otmp)));
                     else
                         pline("%s%s and %s a %s in the %s!",
@@ -255,10 +255,10 @@ moverock()
                             goto dopush;
                     }
                     if (u.usteed)
-                        pline("%s pushes %s and suddenly it disappears!",
+                        pline("%s推了%s，突然它消失了！",
                               upstart(y_monnam(u.usteed)), the(xname(otmp)));
                     else
-                        You("push %s and suddenly it disappears!",
+                        You("推了%s，突然它消失了！",
                             the(xname(otmp)));
                     if (ttmp->ttyp == TELEP_TRAP) {
                         (void) rloco(otmp);
@@ -302,13 +302,13 @@ moverock()
  dopush:
                 if (!u.usteed) {
                     if (moves > lastmovetime + 2 || moves < lastmovetime)
-                        pline("With %s effort you move %s.",
+                        pline("用%s努力你移动了%s。",
                               throws_rocks(youmonst.data) ? "little"
                                                           : "great",
                               the(xname(otmp)));
                     exercise(A_STR, TRUE);
                 } else
-                    pline("%s moves %s.", upstart(y_monnam(u.usteed)),
+                    pline("%s移动了%s。", upstart(y_monnam(u.usteed)),
                           the(xname(otmp)));
                 lastmovetime = moves;
             }
@@ -326,10 +326,10 @@ moverock()
         } else {
  nopushmsg:
             if (u.usteed)
-                pline("%s tries to move %s, but cannot.",
+                pline("%s试图移动%s，但没有成功。",
                       upstart(y_monnam(u.usteed)), the(xname(otmp)));
             else
-                You("try to move %s, but in vain.", the(xname(otmp)));
+                You("试图移动%s，但毫无效果。", the(xname(otmp)));
             if (Blind)
                 feel_location(sx, sy);
  cannot_push:
@@ -345,7 +345,7 @@ moverock()
                     willpickup = (canpickup && autopick_testobj(otmp, TRUE));
 
                 if (u.usteed && P_SKILL(P_RIDING) < P_BASIC) {
-                    You("aren't skilled enough to %s %s from %s.",
+                    You("技能不足，无法从%s%s%s。",
                         willpickup ? "pick up" : "push aside",
                         the(xname(otmp)), y_monnam(u.usteed));
                 } else {
@@ -354,7 +354,7 @@ moverock()
                      * canpickup:   you could easily pick it up
                      * otherwise:   you easily push it aside
                      */
-                    pline("However, you %seasily %s.",
+                    pline("然而，你%s轻松地%s。",
                           (willpickup || !canpickup) ? "" : "could ",
                           (willpickup || canpickup) ? "pick it up"
                                                     : "push it aside");
@@ -370,7 +370,7 @@ moverock()
                                             && IS_ROCK(levl[sx][u.uy].typ))))
                     || verysmall(youmonst.data))) {
                 pline(
-                   "However, you can squeeze yourself into a small opening.");
+                   "然而，你能挤进一个小小的开口。");
                 sokoban_guilt();
                 break;
             } else
@@ -402,7 +402,7 @@ xchar x, y;
         && ((IS_ROCK(lev->typ) && !may_dig(x, y))
             /* may_dig() checks W_NONDIGGABLE but doesn't handle iron bars */
             || (lev->typ == IRONBARS && (lev->wall_info & W_NONDIGGABLE)))) {
-        You("hurt your teeth on the %s.",
+        You("在%s上咬伤了牙齿。",
             (lev->typ == IRONBARS)
                 ? "bars"
                 : IS_TREE(lev->typ)
@@ -421,7 +421,7 @@ xchar x, y;
         /* solid rock takes more work & time to dig through */
         context.digging.effort =
             (IS_ROCK(lev->typ) && !IS_TREE(lev->typ) ? 30 : 60) + u.udaminc;
-        You("start chewing %s %s.",
+        You("开始咀嚼%s%s。",
             (boulder || IS_TREE(lev->typ) || lev->typ == IRONBARS)
                 ? "on a"
                 : "a hole in the",
@@ -438,7 +438,7 @@ xchar x, y;
         return 1;
     } else if ((context.digging.effort += (30 + u.udaminc)) <= 100) {
         if (flags.verbose)
-            You("%s chewing on the %s.",
+            You("%s咀嚼着%s。",
                 context.digging.chew ? "continue" : "begin",
                 boulder
                     ? "boulder"
@@ -460,7 +460,7 @@ xchar x, y;
 
     if (boulder) {
         delobj(boulder);         /* boulder goes bye-bye */
-        You("eat the boulder."); /* yum */
+        You("吃了巨石。"); /* yum */
 
         /*
          *  The location could still block because of
@@ -577,14 +577,14 @@ dosinkfall()
            be fatal; fortunately the fact that rings and boots
            are really still worn has no effect on bones data */
         ELevitation = HLevitation = 0L;
-        You("crash to the floor!");
+        You("撞到了地板上！");
         dmg = rn1(8, 25 - (int) ACURR(A_CON));
         losehp(Maybe_Half_Phys(dmg), fell_on_sink, NO_KILLER_PREFIX);
         exercise(A_DEX, FALSE);
         selftouch("Falling, you");
         for (obj = level.objects[u.ux][u.uy]; obj; obj = obj->nexthere)
             if (obj->oclass == WEAPON_CLASS || is_weptool(obj)) {
-                You("fell on %s.", doname(obj));
+                You("摘到了%s。", doname(obj));
                 losehp(Maybe_Half_Phys(rnd(3)), fell_on_sink,
                        NO_KILLER_PREFIX);
                 exercise(A_CON, FALSE);
@@ -734,7 +734,7 @@ int mode;
                so we won't get here, hence don't need to worry about
                "there" being somewhere the player isn't sure of */
             if (mode == DO_MOVE)
-                pline("There is an obstacle there.");
+                pline("那里有障碍物。");
             return FALSE;
         } else if (tmpr->typ == IRONBARS) {
             if ((dmgtype(youmonst.data, AD_RUST)
@@ -744,7 +744,7 @@ int mode;
             }
             if (!(Passes_walls || passes_bars(youmonst.data))) {
                 if (mode == DO_MOVE && iflags.mention_walls)
-                    You("cannot pass through the bars.");
+                    You("无法穿过栅栏。");
                 return FALSE;
             }
         } else if (tunnels(youmonst.data) && !needspick(youmonst.data)) {
@@ -760,13 +760,13 @@ int mode;
         } else {
             if (mode == DO_MOVE) {
                 if (is_db_wall(x, y))
-                    pline("That drawbridge is up!");
+                    pline("那座吊桥是升起的！");
                 /* sokoban restriction stays even after puzzle is solved */
                 else if (Passes_walls && !may_passwall(x, y)
                          && In_sokoban(&u.uz))
-                    pline_The("Sokoban walls resist your ability.");
+                    pline_The("萨科班墙壁抵抗了你的能力。");
                 else if (iflags.mention_walls)
-                    pline("It's %s.",
+                    pline("这是%s。",
                           (IS_WALL(tmpr->typ) || tmpr->typ == SDOOR) ? "a wall"
                           : IS_TREE(tmpr->typ) ? "a tree"
                           : "solid stone");
@@ -781,10 +781,10 @@ int mode;
                 ; /* do nothing */
             } else if (can_ooze(&youmonst)) {
                 if (mode == DO_MOVE)
-                    You("ooze under the door.");
+                    You("从门下渗了过去。");
             } else if (Underwater) {
                 if (mode == DO_MOVE)
-                    pline("There is an obstacle there.");
+                    pline("那里有障碍物。");
                 return FALSE;
             } else if (tunnels(youmonst.data) && !needspick(youmonst.data)) {
                 /* Eat the door. */
@@ -794,7 +794,7 @@ int mode;
                 if (mode == DO_MOVE) {
                     if (amorphous(youmonst.data))
                         You(
-   "try to ooze under the door, but can't squeeze your possessions through.");
+   "试图从门下渗过去，但无法将物品挤过去。");
                     if (flags.autoopen && !context.run && !Confusion
                         && !Stunned && !Fumbling) {
                         context.door_opened = context.move =
@@ -806,11 +806,11 @@ int mode;
                                 You_cant("lead %s through that closed door.",
                                          y_monnam(u.usteed));
                             } else {
-                                pline("Ouch!  You bump into a door.");
+                                pline("疼！你撞上了一扇门。");
                                 exercise(A_DEX, FALSE);
                             }
                         } else
-                            pline("That door is closed.");
+                            pline("那扇门是关着的。");
                     }
                 } else if (mode == TEST_TRAV || mode == TEST_TRAP)
                     goto testdiag;
@@ -837,15 +837,15 @@ int mode;
         switch (cant_squeeze_thru(&youmonst)) {
         case 3:
             if (mode == DO_MOVE)
-                You("cannot pass that way.");
+                You("不能走那条路。");
             return FALSE;
         case 2:
             if (mode == DO_MOVE)
-                You("are carrying too much to get through.");
+                You("携带的东西太多，无法通过。");
             return FALSE;
         case 1:
             if (mode == DO_MOVE)
-                Your("body is too large to fit through.");
+                Your("身体太大，无法通过。");
             return FALSE;
         default:
             break; /* can squeeze through */
@@ -853,7 +853,7 @@ int mode;
     } else if (dx && dy && worm_cross(ux, uy, x, y)) {
         /* consecutive long worm segments are at <ux,y> and <x,uy> */
         if (mode == DO_MOVE)
-            pline("%s is in your way.", Monnam(m_at(ux, y)));
+            pline("%s挡住了你的路。", Monnam(m_at(ux, y)));
         return FALSE;
     }
     /* Pick travel path that does not require crossing a trap.
@@ -887,7 +887,7 @@ int mode;
         if (!(Blind || Hallucination) && (context.run >= 2)
             && mode != TEST_TRAV) {
             if (mode == DO_MOVE && iflags.mention_walls)
-                pline("A boulder blocks your path.");
+                pline("一块巨石挡住了你的路。");
             return FALSE;
         }
         if (mode == DO_MOVE) {
@@ -1216,7 +1216,7 @@ struct trap *desttrap; /* nonnull if another trap at <x,y> */
             if (u.usteed)
                 Norep("%s is %s.", upstart(steedname), predicament);
             else
-                Norep("You are %s.", predicament);
+                Norep("你%s。", predicament);
         }
         /* [why does diagonal movement give quickest escape?] */
         if ((u.dx && u.dy) || !rn2(5))
@@ -1235,7 +1235,7 @@ struct trap *desttrap; /* nonnull if another trap at <x,y> */
         if (uwep && uwep->oartifact == ART_STING) {
             /* escape trap but don't move and don't destroy it */
             u.utrap = 0; /* caller will call reset_utrap() */
-            pline("Sting cuts through the web!");
+            pline("刺痛切开了蜘蛛网！");
             break;
         }
         if (--u.utrap) {
@@ -1244,13 +1244,13 @@ struct trap *desttrap; /* nonnull if another trap at <x,y> */
                 if (u.usteed)
                     Norep("%s is %s.", upstart(steedname), predicament);
                 else
-                    Norep("You are %s.", predicament);
+                    Norep("你%s。", predicament);
             }
         } else {
             if (u.usteed)
-                pline("%s breaks out of the web.", upstart(steedname));
+                pline("%s振脱了蜘蛛网。", upstart(steedname));
             else
-                You("disentangle yourself.");
+                You("解脱了出来。");
         }
         break;
     case TT_LAVA:
@@ -1259,17 +1259,17 @@ struct trap *desttrap; /* nonnull if another trap at <x,y> */
             if (u.usteed)
                 Norep("%s is %s.", upstart(steedname), predicament);
             else
-                Norep("You are %s.", predicament);
+                Norep("你%s。", predicament);
         }
         if (!is_lava(x, y)) {
             u.utrap--;
             if ((u.utrap & 0xff) == 0) {
                 u.utrap = 0;
                 if (u.usteed)
-                    You("lead %s to the edge of the %s.", steedname,
+                    You("带着%s来到了%s的边缘。", steedname,
                         hliquid("lava"));
                 else
-                    You("pull yourself to the edge of the %s.",
+                    You("爬到了%s的边缘。",
                         hliquid("lava"));
             }
         }
@@ -1291,7 +1291,7 @@ struct trap *desttrap; /* nonnull if another trap at <x,y> */
                    after this successful move would have its
                    can't-do-that message suppressed by Norep */
                 if (flags.verbose)
-                    Norep("You move within the chain's reach.");
+                    Norep("你在链子的范围内移动。");
                 return TRUE;
             }
         }
@@ -1306,21 +1306,21 @@ struct trap *desttrap; /* nonnull if another trap at <x,y> */
                 }
                 if (u.usteed) {
                     if (anchored)
-                        Norep("You and %s are %s %s.", steedname, predicament,
+                        Norep("你和%s%s%s。", steedname, predicament,
                               culprit);
                     else
                         Norep("%s is %s %s.", upstart(steedname), predicament,
                               culprit);
                 } else
-                    Norep("You are %s %s.", predicament, culprit);
+                    Norep("你%s%s。", predicament, culprit);
             }
         } else {
  wriggle_free:
             if (u.usteed)
-                pline("%s finally %s free.", upstart(steedname),
+                pline("%s终于%s自由了。", upstart(steedname),
                       !anchored ? "lurches" : "wrenches the ball");
             else
-                You("finally %s free.",
+                You("终于%s自由了。",
                     !anchored ? "wriggle" : "wrench the ball");
             if (anchored)
                 buried_ball_to_punishment();
@@ -1338,7 +1338,7 @@ boolean
 u_rooted()
 {
     if (!youmonst.data->mmove) {
-        You("are rooted %s.",
+        You("被固定住了%s。",
             Levitation || Is_airlevel(&u.uz) || Is_waterlevel(&u.uz)
                 ? "in place"
                 : "to the ground");
@@ -1388,10 +1388,10 @@ domove_core()
                         : (u.uhp < 10 && u.uhp != u.uhpmax))))
         && !Is_airlevel(&u.uz)) {
         if (wtcap < OVERLOADED) {
-            You("don't have enough stamina to move.");
+            You("没有足够的体力移动。");
             exercise(A_CON, FALSE);
         } else
-            You("collapse under your load.");
+            You("被负重压得崩溃了。");
         nomul(0);
         return;
     }
@@ -1404,14 +1404,14 @@ domove_core()
         if (Is_airlevel(&u.uz) && rn2(4) && !Levitation && !Flying) {
             switch (rn2(3)) {
             case 0:
-                You("tumble in place.");
+                You("在原地打滚。");
                 exercise(A_DEX, FALSE);
                 break;
             case 1:
                 You_cant("control your movements very well.");
                 break;
             case 2:
-                pline("It's hard to walk in thin air.");
+                pline("在空中行走很困难。");
                 exercise(A_DEX, TRUE);
                 break;
             }
@@ -1471,7 +1471,7 @@ domove_core()
                    doing so while encumbered is feasible; if in an aquatic
                    form, stressed or less is allowed; otherwise (magical
                    breathing), only burdened is allowed */
-                You("are carrying too much to climb out of the water.");
+                You("携带的东西太多，无法爬出水面。");
                 nomul(0);
                 return;
             }
@@ -1489,7 +1489,7 @@ domove_core()
                     else if (isok(u.ux, y))
                         dy = 0;
                 }
-                You("have already gone as far %s as possible.",
+                You("已经走到了%s最远的地方。",
                     directionname(xytod(dx, dy)));
             }
             nomul(0);
@@ -1503,10 +1503,10 @@ domove_core()
                     if (trap && trap->tseen) {
                         int tt = what_trap(trap->ttyp, rn2_on_display_rng);
 
-                        You("stop in front of %s.",
+                        You("在%s前停下了。",
                             an(defsyms[trap_to_defsym(tt)].explanation));
                     } else if (is_pool_or_lava(x,y) && levl[x][y].seenv) {
-                        You("stop at the edge of the %s.",
+                        You("在%s的边缘停下了。",
                             hliquid(is_pool(x,y) ? "water" : "lava"));
                     }
                 }
@@ -1525,7 +1525,7 @@ domove_core()
                 /* When polymorphed into a sticking monster,
                  * u.ustuck means it's stuck to you, not you to it.
                  */
-                You("release %s.", mon_nam(u.ustuck));
+                You("释放了%s。", mon_nam(u.ustuck));
                 u.ustuck = 0;
             } else {
                 /* If holder is asleep or paralyzed:
@@ -1542,7 +1542,7 @@ domove_core()
                 case 1:
                 case 2:
  pull_free:
-                    You("pull free from %s.", mon_nam(u.ustuck));
+                    You("从%s中拔了出来。", mon_nam(u.ustuck));
                     u.ustuck = 0;
                     break;
                 case 3:
@@ -1555,7 +1555,7 @@ domove_core()
                 default:
                     if (u.ustuck->mtame && !Conflict && !u.ustuck->mconf)
                         goto pull_free;
-                    You("cannot escape from %s!", mon_nam(u.ustuck));
+                    You("无法从%s逃脱！", mon_nam(u.ustuck));
                     nomul(0);
                     return;
                 }
@@ -1614,9 +1614,9 @@ domove_core()
                 stumble_onto_mimic(mtmp);
             else if (mtmp->mpeaceful && !Hallucination)
                 /* m_monnam(): "dog" or "Fido", no "invisible dog" or "it" */
-                pline("Pardon me, %s.", m_monnam(mtmp));
+                pline("抱歉，%s。", m_monnam(mtmp));
             else
-                You("move right into %s.", mon_nam(mtmp));
+                You("直接走进了%s。", mon_nam(mtmp));
             return;
         }
         if (context.forcefight || !mtmp->mundetected || sensemon(mtmp)
@@ -1815,7 +1815,7 @@ domove_core()
             u.ux = u.ux0, u.uy = u.uy0;
             if (u.usteed)
                 u.usteed->mx = u.ux, u.usteed->my = u.uy;
-            You("stop.  %s can't move diagonally.", upstart(y_monnam(mtmp)));
+            You("停下。%s不能斜着移动。", upstart(y_monnam(mtmp)));
         } else if (u_with_boulder
                     && !(verysmall(mtmp->data)
                          && (!mtmp->minvent || (curr_mon_load(mtmp) <= 600)))) {
@@ -1823,7 +1823,7 @@ domove_core()
             u.ux = u.ux0, u.uy = u.uy0; /* didn't move after all */
             if (u.usteed)
                 u.usteed->mx = u.ux, u.usteed->my = u.uy;
-            You("stop.  %s won't fit into the same spot that you're at.",
+            You("停下。%s无法进入你所在的位置。",
                  upstart(y_monnam(mtmp)));
         } else if (u.ux0 != x && u.uy0 != y && bad_rock(mtmp->data, x, u.uy0)
                    && bad_rock(mtmp->data, u.ux0, y)
@@ -1832,7 +1832,7 @@ domove_core()
             u.ux = u.ux0, u.uy = u.uy0; /* didn't move after all */
             if (u.usteed)
                 u.usteed->mx = u.ux, u.usteed->my = u.uy;
-            You("stop.  %s won't fit through.", upstart(y_monnam(mtmp)));
+            You("停下。%s无法通过。", upstart(y_monnam(mtmp)));
         } else {
             char pnambuf[BUFSZ];
 
@@ -1881,13 +1881,13 @@ domove_core()
                  * patron deity care at all, let alone enough to get mad?]
                  */
                 if (rn2(4)) {
-                    You_feel("guilty about losing your pet like this.");
+                    You_feel("为这种方式失去宠物而感到内疚。");
                     u.ugangr++;
                     adjalign(-15);
                 }
                 break;
             default:
-                pline("that's strange, unknown mintrap result!");
+                pline("真奇怪，未知的陷阱结果！");
                 break;
             }
         }
@@ -1987,7 +1987,7 @@ overexertion()
         if (*hp > 1) {
             *hp -= 1;
         } else {
-            You("pass out from exertion!");
+            You("因过度劳累而晕倒！");
             exercise(A_CON, FALSE);
             fall_asleep(-10, FALSE);
         }
@@ -2011,7 +2011,7 @@ invocation_message()
         else
             Sprintf(buf, "under your %s", makeplural(body_part(FOOT)));
 
-        You_feel("a strange vibration %s.", buf);
+        You_feel("一阵奇怪的震动%s。", buf);
         u.uevent.uvibrated = 1;
         if (otmp && otmp->spe == 7 && otmp->lamplit)
             pline("%s %s!", The(xname(otmp)),
@@ -2054,7 +2054,7 @@ switch_terrain()
            resuming it; that could be tracked so that this message could
            be adjusted to "resume flying", but isn't worth the effort...] */
         if (Flying)
-            You("start flying.");
+            You("开始飞行了。");
     }
     if ((!Levitation ^ was_levitating) || (!Flying ^ was_flying))
         context.botl = TRUE; /* update Lev/Fly status condition */
@@ -2073,20 +2073,20 @@ boolean newspot;             /* true if called by spoteffects */
 
         if (!is_pool(u.ux, u.uy)) {
             if (Is_waterlevel(&u.uz))
-                You("pop into an air bubble.");
+                You("进入了一个气泡中。");
             else if (is_lava(u.ux, u.uy))
-                You("leave the %s...", hliquid("water")); /* oops! */
+                You("离开了%s……", hliquid("water")); /* oops! */
             else
-                You("are on solid %s again.",
+                You("又回到了坚实的%s上。",
                     is_ice(u.ux, u.uy) ? "ice" : "land");
         } else if (Is_waterlevel(&u.uz)) {
             still_inwater = TRUE;
         } else if (Levitation) {
-            You("pop out of the %s like a cork!", hliquid("water"));
+            You("像软木塞一样从%s中弹了出来！", hliquid("water"));
         } else if (Flying) {
-            You("fly out of the %s.", hliquid("water"));
+            You("飞出了%s。", hliquid("water"));
         } else if (Wwalking) {
-            You("slowly rise above the surface.");
+            You("慢慢升到了水面之上。");
         } else {
             still_inwater = TRUE;
         }
@@ -2246,20 +2246,20 @@ boolean pick;
         mtmp->mundetected = mtmp->msleeping = 0;
         switch (mtmp->data->mlet) {
         case S_PIERCER:
-            pline("%s suddenly drops from the %s!", Amonnam(mtmp),
+            pline("%s突然从%s上掉了下来！", Amonnam(mtmp),
                   ceiling(u.ux, u.uy));
             if (mtmp->mtame) { /* jumps to greet you, not attack */
                 ;
             } else if (uarmh && is_metallic(uarmh)) {
-                pline("Its blow glances off your %s.",
+                pline("它的攻击从你的%s上滑过。",
                       helm_simple_name(uarmh));
             } else if (u.uac + 3 <= rnd(20)) {
-                You("are almost hit by %s!",
+                You("差点被%s击中！",
                     x_monnam(mtmp, ARTICLE_A, "falling", 0, TRUE));
             } else {
                 int dmg;
 
-                You("are hit by %s!",
+                You("被%s击中了！",
                     x_monnam(mtmp, ARTICLE_A, "falling", 0, TRUE));
                 dmg = d(4, 6);
                 if (Half_physical_damage)
@@ -2269,14 +2269,14 @@ boolean pick;
             break;
         default: /* monster surprises you. */
             if (mtmp->mtame)
-                pline("%s jumps near you from the %s.", Amonnam(mtmp),
+                pline("%s从%s跳到了你附近。", Amonnam(mtmp),
                       ceiling(u.ux, u.uy));
             else if (mtmp->mpeaceful) {
-                You("surprise %s!",
+                You("吓了%s一跳！",
                     Blind && !sensemon(mtmp) ? something : a_monnam(mtmp));
                 mtmp->mpeaceful = 0;
             } else
-                pline("%s attacks you by surprise!", Amonnam(mtmp));
+                pline("%s突然袭击了你！", Amonnam(mtmp));
             break;
         }
         mnexto(mtmp); /* have to move the monster */
@@ -2471,50 +2471,50 @@ register boolean newlev;
          * but everything else gives a message only the first time */
         switch (rt) {
         case ZOO:
-            pline("Welcome to David's treasure zoo!");
+            pline("欢迎来到戴维的宝藏动物园！");
             break;
         case SWAMP:
-            pline("It %s rather %s down here.", Blind ? "feels" : "looks",
+            pline("这里%s相当%s。", Blind ? "feels" : "looks",
                   Blind ? "humid" : "muddy");
             break;
         case COURT:
-            You("enter an opulent throne room!");
+            You("进入了一个华丽的王座室！");
             break;
         case LEPREHALL:
-            You("enter a leprechaun hall!");
+            You("进入了一个小妖精大厅！");
             break;
         case MORGUE:
             if (midnight()) {
                 const char *run = locomotion(youmonst.data, "Run");
-                pline("%s away!  %s away!", run, run);
+                pline("%s离开！%s离开！", run, run);
             } else
-                You("have an uncanny feeling...");
+                You("有一种莫名的感觉……");
             break;
         case BEEHIVE:
-            You("enter a giant beehive!");
+            You("进入了一个巨大的蜂巢！");
             break;
         case COCKNEST:
-            You("enter a disgusting nest!");
+            You("进入了一个恶心的巢穴！");
             break;
         case ANTHOLE:
-            You("enter an anthole!");
+            You("进入了一个蚂蚁洞！");
             break;
         case BARRACKS:
             if (monstinroom(&mons[PM_SOLDIER], roomno)
                 || monstinroom(&mons[PM_SERGEANT], roomno)
                 || monstinroom(&mons[PM_LIEUTENANT], roomno)
                 || monstinroom(&mons[PM_CAPTAIN], roomno))
-                You("enter a military barracks!");
+                You("进入了一个军营！");
             else
-                You("enter an abandoned barracks.");
+                You("进入了一个被遗弃的军营。");
             break;
         case DELPHI: {
             struct monst *oracle = monstinroom(&mons[PM_ORACLE], roomno);
             if (oracle) {
                 if (!oracle->mpeaceful)
-                    verbalize("You're in Delphi, %s.", plname);
+                    verbalize("你在德尔菲，%s。", plname);
                 else
-                    verbalize("%s, %s, welcome to Delphi!",
+                    verbalize("%s，%s，欢迎来到德尔菲！",
                               Hello((struct monst *) 0), plname);
             } else
                 msg_given = FALSE;
@@ -2584,10 +2584,10 @@ pickup_checks()
     if (u.uswallow) {
         if (!u.ustuck->minvent) {
             if (is_animal(u.ustuck->data)) {
-                You("pick up %s tongue.", s_suffix(mon_nam(u.ustuck)));
-                pline("But it's kind of slimy, so you drop it.");
+                You("拾起了%s的舌头。", s_suffix(mon_nam(u.ustuck)));
+                pline("但它有点黏糊糊的，所以你丢下了它。");
             } else
-                You("don't %s anything in here to pick up.",
+                You("这里没有什么%s可以拾起。",
                     Blind ? "feel" : "see");
             return 1;
         } else {
@@ -2597,7 +2597,7 @@ pickup_checks()
     if (is_pool(u.ux, u.uy)) {
         if (Wwalking || is_floater(youmonst.data) || is_clinger(youmonst.data)
             || (Flying && !Breathless)) {
-            You("cannot dive into the %s to pick things up.",
+            You("不能跹进%s去拾东西。",
                 hliquid("water"));
             return 0;
         } else if (!Underwater) {
@@ -2611,7 +2611,7 @@ pickup_checks()
             You_cant("reach the bottom to pick things up.");
             return 0;
         } else if (!likes_lava(youmonst.data)) {
-            You("would burn to a crisp trying to pick things up.");
+            You("试图拾东西会被烧成焦炭。");
             return 0;
         }
     }
@@ -2619,19 +2619,19 @@ pickup_checks()
         register struct rm *lev = &levl[u.ux][u.uy];
 
         if (IS_THRONE(lev->typ))
-            pline("It must weigh%s a ton!", lev->looted ? " almost" : "");
+            pline("它一定有%s一吨重！", lev->looted ? " almost" : "");
         else if (IS_SINK(lev->typ))
-            pline_The("plumbing connects it to the floor.");
+            pline_The("管道将它与地面连接在一起。");
         else if (IS_GRAVE(lev->typ))
-            You("don't need a gravestone.  Yet.");
+            You("还不需要墓碑。至少现在还不需要。");
         else if (IS_FOUNTAIN(lev->typ))
-            You("could drink the %s...", hliquid("water"));
+            You("可以喝下%s……", hliquid("water"));
         else if (IS_DOOR(lev->typ) && (lev->doormask & D_ISOPEN))
-            pline("It won't come off the hinges.");
+            pline("它从铠链上拆不下来。");
         else if (IS_ALTAR(lev->typ))
-            pline("Moving the altar would be a very bad idea.");
+            pline("移动祭坛是个很糟糕的主意。");
         else if (lev->typ == STAIRS)
-            pline_The("stairs are solidly fixed to the %s.",
+            pline_The("楼梯牢牢地固定在%s上。",
                       surface(u.ux, u.uy));
         else
             There("is nothing here to pick up.");
@@ -2641,14 +2641,14 @@ pickup_checks()
         struct trap *traphere = t_at(u.ux, u.uy);
         if (traphere
             && (uteetering_at_seen_pit(traphere) || uescaped_shaft(traphere)))
-            You("cannot reach the bottom of the %s.",
+            You("够不到%s的底部。",
                 is_pit(traphere->ttyp) ? "pit" : "abyss");
         else if (u.usteed && P_SKILL(P_RIDING) < P_BASIC)
             rider_cant_reach();
         else if (Blind && !can_reach_floor(TRUE))
-            You("cannot reach anything here.");
+            You("这里什么也够不到。");
         else
-            You("cannot reach the %s.", surface(u.ux, u.uy));
+            You("够不到%s。", surface(u.ux, u.uy));
         return 0;
     }
     return -1; /* can do normal pickup */
@@ -2690,7 +2690,7 @@ lookaround()
     /* Grid bugs stop if trying to move diagonal, even if blind.  Maybe */
     /* they polymorphed while in the middle of a long move. */
     if (NODIAG(u.umonnum) && u.dx && u.dy) {
-        You("cannot move diagonally.");
+        You("不能斜着移动。");
         nomul(0);
         return;
     }
@@ -2712,7 +2712,7 @@ lookaround()
                     || (x == u.ux + u.dx && y == u.uy + u.dy
                         && !context.travel)) {
                     if (iflags.mention_walls)
-                        pline("%s blocks your path.", upstart(a_monnam(mtmp)));
+                        pline("%s挡住了你的路。", upstart(a_monnam(mtmp)));
                     goto stop;
                 }
             }
@@ -2730,7 +2730,7 @@ lookaround()
                     continue;
                 if (context.run != 1) {
                     if (iflags.mention_walls)
-                        You("stop in front of the door.");
+                        You("在门前停下了。");
                     goto stop;
                 }
                 goto bcorr;
@@ -2761,7 +2761,7 @@ lookaround()
                     if (iflags.mention_walls) {
                         int tt = what_trap(trap->ttyp, rn2_on_display_rng);
 
-                        You("stop in front of %s.",
+                        You("在%s前停下了。",
                             an(defsyms[trap_to_defsym(tt)].explanation));
                     }
                     goto stop;
@@ -2778,7 +2778,7 @@ lookaround()
                      * into a pool and seeing if the game allowed it
                      */
                     if (iflags.mention_walls)
-                        You("stop at the edge of the %s.",
+                        You("在%s的边缘停下了。",
                             hliquid(is_pool(x,y) ? "water" : "lava"));
                     goto stop;
                 }
@@ -2801,7 +2801,7 @@ lookaround()
 
     if (corrct > 1 && context.run == 2) {
         if (iflags.mention_walls)
-            pline_The("corridor widens here.");
+            pline_The("走廊在这里变宽了。");
         goto stop;
     }
     if ((context.run == 1 || context.run == 3 || context.run == 8) && !noturn
@@ -2933,7 +2933,7 @@ const char *msg_override;
            if life-saved while poly'd and Unchanging (explore or wizard mode
            declining to die since can't be both Unchanging and Lifesaved) */
         if (Upolyd && !strncmpi(nomovemsg, "You survived that ", 18))
-            You("are %s.", an(mons[u.umonnum].mname)); /* (ignore Hallu) */
+            You("是%s。", an(mons[u.umonnum].mname)); /* (ignore Hallu) */
     }
     nomovemsg = 0;
     u.usleep = 0;
@@ -2968,7 +2968,7 @@ maybe_wail()
         who = (Role_if(PM_WIZARD) || Role_if(PM_VALKYRIE)) ? urole.name.m
                                                            : "Elf";
         if (u.uhp == 1) {
-            pline("%s is about to die.", who);
+            pline("%s快要死了。", who);
         } else {
             for (i = 0, powercnt = 0; i < SIZE(powers); ++i)
                 if (u.uprops[powers[i]].intrinsic & INTRINSIC)
@@ -3012,7 +3012,7 @@ boolean k_format;
         killer.format = k_format;
         if (killer.name != knam) /* the thing that killed you */
             Strcpy(killer.name, knam ? knam : "");
-        You("die...");
+        You("死了……");
         done(DIED);
     } else if (n > 0 && u.uhp * 10 < u.uhpmax) {
         maybe_wail();

@@ -305,11 +305,11 @@ struct obj *obj; /* item to make known if effect can be seen */
             /* mimic the player's petrification countdown; "slowing down"
                even if fast movement rate retained via worn speed boots */
             if (flags.verbose)
-                pline("%s is slowing down.", Monnam(mon));
+                pline("%s慢了下来。", Monnam(mon));
         } else if (adjust > 0 || mon->mspeed == MFAST)
-            pline("%s is suddenly moving %sfaster.", Monnam(mon), howmuch);
+            pline("%s突然移动得%s更快了。", Monnam(mon), howmuch);
         else
-            pline("%s seems to be moving %sslower.", Monnam(mon), howmuch);
+            pline("%s似乎移动得%s更慢了。", Monnam(mon), howmuch);
 
         /* might discover an object if we see the speed change happen */
         if (obj != 0)
@@ -619,10 +619,10 @@ outer_break:
                 Sprintf(buf, " removes %s and", distant_name(old, doname));
             else
                 buf[0] = '\0';
-            pline("%s%s puts on %s.", Monnam(mon), buf,
+            pline("%s%s穿上了%s。", Monnam(mon), buf,
                   distant_name(best, doname));
             if (autocurse)
-                pline("%s %s %s %s for a moment.", s_suffix(Monnam(mon)),
+                pline("%s%s%s了一会儿%s。", s_suffix(Monnam(mon)),
                       simpleonames(best), otense(best, "glow"),
                       hcolor(NH_BLACK));
         } /* can see it */
@@ -641,9 +641,9 @@ outer_break:
     /* if couldn't see it but now can, or vice versa, */
     if (!creation && (unseen ^ !canseemon(mon))) {
         if (mon->minvis && !See_invisible) {
-            pline("Suddenly you cannot see %s.", nambuf);
+            pline("突然你看不见%s了。", nambuf);
             makeknown(best->otyp);
-        } /* else if (!mon->minvis) pline("%s suddenly appears!",
+        } /* else if (!mon->minvis) pline("%s突然出现了！",
              Amonnam(mon)); */
     }
 }
@@ -845,7 +845,7 @@ boolean polyspot;
                      "the dragon merges with his scaly armor" is odd
                      and the monster's previous form is already gone */
             else if (vis)
-                pline("%s breaks out of %s armor!", Monnam(mon), ppronoun);
+                pline("%s振脱了%s的护甲！", Monnam(mon), ppronoun);
             else
                 You_hear("a cracking sound.");
             m_useup(mon, otmp);
@@ -853,14 +853,14 @@ boolean polyspot;
         if ((otmp = which_armor(mon, W_ARMC)) != 0) {
             if (otmp->oartifact) {
                 if (vis)
-                    pline("%s %s falls off!", s_suffix(Monnam(mon)),
+                    pline("%s%s掉了下来！", s_suffix(Monnam(mon)),
                           cloak_simple_name(otmp));
                 if (polyspot)
                     bypass_obj(otmp);
                 m_lose_armor(mon, otmp);
             } else {
                 if (vis)
-                    pline("%s %s tears apart!", s_suffix(Monnam(mon)),
+                    pline("%s%s撕裂了！", s_suffix(Monnam(mon)),
                           cloak_simple_name(otmp));
                 else
                     You_hear("a ripping sound.");
@@ -869,7 +869,7 @@ boolean polyspot;
         }
         if ((otmp = which_armor(mon, W_ARMU)) != 0) {
             if (vis)
-                pline("%s shirt rips to shreds!", s_suffix(Monnam(mon)));
+                pline("%s的衬衫撕成了碎片！", s_suffix(Monnam(mon)));
             else
                 You_hear("a ripping sound.");
             m_useup(mon, otmp);
@@ -877,7 +877,7 @@ boolean polyspot;
     } else if (sliparm(mdat)) {
         if ((otmp = which_armor(mon, W_ARM)) != 0) {
             if (vis)
-                pline("%s armor falls around %s!", s_suffix(Monnam(mon)),
+                pline("%s的护甲掉在了%s周围！", s_suffix(Monnam(mon)),
                       pronoun);
             else
                 You_hear("a thud.");
@@ -888,10 +888,10 @@ boolean polyspot;
         if ((otmp = which_armor(mon, W_ARMC)) != 0) {
             if (vis) {
                 if (is_whirly(mon->data))
-                    pline("%s %s falls, unsupported!", s_suffix(Monnam(mon)),
+                    pline("%s%s失去了支撑掉了下来！", s_suffix(Monnam(mon)),
                           cloak_simple_name(otmp));
                 else
-                    pline("%s shrinks out of %s %s!", Monnam(mon), ppronoun,
+                    pline("%s缩小了，从%s%s中滑了出来！", Monnam(mon), ppronoun,
                           cloak_simple_name(otmp));
             }
             if (polyspot)
@@ -901,10 +901,10 @@ boolean polyspot;
         if ((otmp = which_armor(mon, W_ARMU)) != 0) {
             if (vis) {
                 if (sliparm(mon->data))
-                    pline("%s seeps right through %s shirt!", Monnam(mon),
+                    pline("%s渗透了%s的衬衫！", Monnam(mon),
                           ppronoun);
                 else
-                    pline("%s becomes much too small for %s shirt!",
+                    pline("%s变得对%s的衬衫来说太小了！",
                           Monnam(mon), ppronoun);
             }
             if (polyspot)
@@ -916,7 +916,7 @@ boolean polyspot;
         /* [caller needs to handle weapon checks] */
         if ((otmp = which_armor(mon, W_ARMG)) != 0) {
             if (vis)
-                pline("%s drops %s gloves%s!", Monnam(mon), ppronoun,
+                pline("%s脱下了%s手套%s！", Monnam(mon), ppronoun,
                       MON_WEP(mon) ? " and weapon" : "");
             if (polyspot)
                 bypass_obj(otmp);
@@ -924,7 +924,7 @@ boolean polyspot;
         }
         if ((otmp = which_armor(mon, W_ARMS)) != 0) {
             if (vis)
-                pline("%s can no longer hold %s shield!", Monnam(mon),
+                pline("%s再也无法持握%s盾牌了！", Monnam(mon),
                       ppronoun);
             else
                 You_hear("a clank.");
@@ -938,7 +938,7 @@ boolean polyspot;
             /* flimsy test for horns matches polyself handling */
             && (handless_or_tiny || !is_flimsy(otmp))) {
             if (vis)
-                pline("%s helmet falls to the %s!", s_suffix(Monnam(mon)),
+                pline("%s的头盔掉到了%s！", s_suffix(Monnam(mon)),
                       surface(mon->mx, mon->my));
             else
                 You_hear("a clank.");
@@ -951,9 +951,9 @@ boolean polyspot;
         if ((otmp = which_armor(mon, W_ARMF)) != 0) {
             if (vis) {
                 if (is_whirly(mon->data))
-                    pline("%s boots fall away!", s_suffix(Monnam(mon)));
+                    pline("%s的靴子掉了！", s_suffix(Monnam(mon)));
                 else
-                    pline("%s boots %s off %s feet!", s_suffix(Monnam(mon)),
+                    pline("%s的靴子%s从%s脚上掉了下来！", s_suffix(Monnam(mon)),
                           verysmall(mdat) ? "slide" : "are pushed", ppronoun);
             }
             if (polyspot)
@@ -967,17 +967,17 @@ boolean polyspot;
                 bypass_obj(otmp);
             m_lose_armor(mon, otmp);
             if (vis)
-                pline("%s saddle falls off.", s_suffix(Monnam(mon)));
+                pline("%s的马鞍掉了下来。", s_suffix(Monnam(mon)));
         }
         if (mon == u.usteed)
             goto noride;
     } else if (mon == u.usteed && !can_ride(mon)) {
     noride:
-        You("can no longer ride %s.", mon_nam(mon));
+        You("再也不能骑%s了。", mon_nam(mon));
         if (touch_petrifies(u.usteed->data) && !Stone_resistance && rnl(3)) {
             char buf[BUFSZ];
 
-            You("touch %s.", mon_nam(u.usteed));
+            You("触碰了%s。", mon_nam(u.usteed));
             Sprintf(buf, "falling off %s", an(u.usteed->data->mname));
             instapetrify(buf);
         }

@@ -349,15 +349,15 @@ int trouble;
         break;
     case TROUBLE_STRANGLED:
         if (uamul && uamul->otyp == AMULET_OF_STRANGULATION) {
-            Your("amulet vanishes!");
+            Your("护身符消失了！");
             useup(uamul);
         }
-        You("can breathe again.");
+        You("又能呼吸了。");
         Strangled = 0;
         context.botl = 1;
         break;
     case TROUBLE_LAVA:
-        You("are back on solid ground.");
+        You("回到了坚实的地面上。");
         /* teleport should always succeed, but if not, just untrap them */
         if (!safe_teleds(FALSE))
             reset_utrap(TRUE);
@@ -366,12 +366,12 @@ int trouble;
         /* temporarily lost strength recovery now handled by init_uhunger() */
         /*FALLTHRU*/
     case TROUBLE_HUNGRY:
-        Your("%s feels content.", body_part(STOMACH));
+        Your("%s感到很满足。", body_part(STOMACH));
         init_uhunger();
         context.botl = 1;
         break;
     case TROUBLE_SICK:
-        You_feel("better.");
+        You_feel("好多了。");
         make_sick(0L, (char *) 0, FALSE, SICK_ALL);
         break;
     case TROUBLE_REGION:
@@ -382,7 +382,7 @@ int trouble;
         /* "fix all troubles" will keep trying if hero has
            5 or less hit points, so make sure they're always
            boosted to be more than that */
-        You_feel("much better.");
+        You_feel("好多了。");
         if (Upolyd) {
             u.mhmax += rnd(5);
             if (u.mhmax <= 5)
@@ -398,8 +398,8 @@ int trouble;
         break;
     case TROUBLE_COLLAPSING:
         /* override Fixed_abil; uncurse that if feasible */
-        You_feel("%sstronger.",
-                 (AMAX(A_STR) - ABASE(A_STR) > 6) ? "much " : "");
+        You_feel("%s更强壮了。",
+                 (AMAX(A_STR) - ABASE(A_STR) > 6) ? "非常" : "");
         ABASE(A_STR) = AMAX(A_STR);
         context.botl = 1;
         if (Fixed_abil) {
@@ -417,7 +417,7 @@ int trouble;
     case TROUBLE_STUCK_IN_WALL:
         /* no control, but works on no-teleport levels */
         if (safe_teleds(FALSE)) {
-            Your("surroundings change.");
+            Your("周围的环境变了。");
         } else {
             /* safe_teleds() couldn't find a safe place; perhaps the
                level is completely full.  As a last resort, confer
@@ -429,7 +429,7 @@ int trouble;
             set_itimeout(&HPasses_walls, (long) (d(4, 4) + 4)); /* 8..20 */
             /* how else could you move between packed rocks or among
                lattice forming "solid" rock? */
-            You_feel("much slimmer.");
+            You_feel("瘦了很多。");
         }
         break;
     case TROUBLE_CURSED_LEVITATION:
@@ -450,7 +450,7 @@ int trouble;
         }
         if (Upolyd && nohands(youmonst.data)) {
             if (!Unchanging) {
-                Your("shape becomes uncertain.");
+                Your("形态变得不确定了。");
                 rehumanize(); /* "You return to {normal} form." */
             } else if ((otmp = unchanger()) != 0 && otmp->cursed) {
                 /* otmp is an amulet of unchanging */
@@ -469,7 +469,7 @@ int trouble;
     /*
      */
     case TROUBLE_PUNISHED:
-        Your("chain disappears.");
+        Your("锁链消失了。");
         if (u.utrap && u.utraptype == TT_BURIEDBALL)
             buried_ball_to_freedom();
         else
@@ -496,7 +496,7 @@ int trouble;
         }
         if (otmp == uarmg && Glib) {
             make_glib(0);
-            Your("%s are no longer slippery.", gloves_simple_name(uarmg));
+            Your("%s不再滑了。", gloves_simple_name(uarmg));
             if (!otmp->cursed)
                 break;
         }
@@ -513,9 +513,9 @@ int trouble;
     case TROUBLE_POISONED:
         /* override Fixed_abil; ignore items which confer that */
         if (Hallucination)
-            pline("There's a tiger in your tank.");
+            pline("你的油箱里有只老虎。");
         else
-            You_feel("in good health again.");
+            You_feel("又恢复了健康。");
         for (i = 0; i < A_MAX; i++) {
             if (ABASE(i) < AMAX(i)) {
                 ABASE(i) = AMAX(i);
@@ -557,7 +557,7 @@ int trouble;
         make_confused(0L, TRUE);
         break;
     case TROUBLE_HALLUCINATION:
-        pline("Looks like you are back in Kansas.");
+        pline("看来你回到堪萨斯了。");
         (void) make_hallucinated(0L, FALSE, 0L);
         break;
     case TROUBLE_SADDLE:
@@ -584,10 +584,10 @@ aligntyp resp_god;
 {
     if (u.uswallow) {
         pline(
-          "Suddenly a bolt of lightning comes down at you from the heavens!");
-        pline("It strikes %s!", mon_nam(u.ustuck));
+          "突然，一道闪电从天而降击中了你！");
+        pline("它击中了%s！", mon_nam(u.ustuck));
         if (!resists_elec(u.ustuck)) {
-            pline("%s fries to a crisp!", Monnam(u.ustuck));
+            pline("%s被炸得焦脆！", Monnam(u.ustuck));
             /* Yup, you get experience.  It takes guts to successfully
              * pull off this trick on your god, anyway.
              * Other credit/blame applies (luck or alignment adjustments),
@@ -595,33 +595,33 @@ aligntyp resp_god;
              */
             xkilled(u.ustuck, XKILL_NOMSG | XKILL_NOCONDUCT);
         } else
-            pline("%s seems unaffected.", Monnam(u.ustuck));
+            pline("%s似乎不受影响。", Monnam(u.ustuck));
     } else {
-        pline("Suddenly, a bolt of lightning strikes you!");
+        pline("突然，一道闪电击中了你！");
         if (Reflecting) {
             shieldeff(u.ux, u.uy);
             if (Blind)
-                pline("For some reason you're unaffected.");
+                pline("由于某种原因，你没有受到影响。");
             else
                 (void) ureflects("%s reflects from your %s.", "It");
         } else if (Shock_resistance) {
             shieldeff(u.ux, u.uy);
-            pline("It seems not to affect you.");
+            pline("它似乎对你没有影响。");
         } else
             fry_by_god(resp_god, FALSE);
     }
 
-    pline("%s is not deterred...", align_gname(resp_god));
+    pline("%s并未退缩……", align_gname(resp_god));
     if (u.uswallow) {
-        pline("A wide-angle disintegration beam aimed at you hits %s!",
+        pline("一道瞄准你的广角分解光束击中了%s！",
               mon_nam(u.ustuck));
         if (!resists_disint(u.ustuck)) {
-            pline("%s disintegrates into a pile of dust!", Monnam(u.ustuck));
+            pline("%s分解成了一堆尘土！", Monnam(u.ustuck));
             xkilled(u.ustuck, XKILL_NOMSG | XKILL_NOCORPSE | XKILL_NOCONDUCT);
         } else
-            pline("%s seems unaffected.", Monnam(u.ustuck));
+            pline("%s似乎不受影响。", Monnam(u.ustuck));
     } else {
-        pline("A wide-angle disintegration beam hits you!");
+        pline("一道广角分解光束击中了你！");
 
         /* disintegrate shield and body armor before disintegrating
          * the impudent mortal, like black dragon breath -3.
@@ -640,16 +640,16 @@ aligntyp resp_god;
         if (!Disint_resistance) {
             fry_by_god(resp_god, TRUE);
         } else {
-            You("bask in its %s glow for a minute...", NH_BLACK);
+            You("在它的%s光芒中沐浴了片刻……", NH_BLACK);
             godvoice(resp_god, "I believe it not!");
         }
         if (Is_astralevel(&u.uz) || Is_sanctum(&u.uz)) {
             /* one more try for high altars */
-            verbalize("Thou cannot escape my wrath, mortal!");
+            verbalize("你无法逃脱我的愤怒，凡人！");
             summon_minion(resp_god, FALSE);
             summon_minion(resp_god, FALSE);
             summon_minion(resp_god, FALSE);
-            verbalize("Destroy %s, my servants!", uhim());
+            verbalize("毁灭%s，我的仆从们！", uhim());
         }
     }
 }
@@ -659,8 +659,8 @@ fry_by_god(resp_god, via_disintegration)
 aligntyp resp_god;
 boolean via_disintegration;
 {
-    You("%s!", !via_disintegration ? "fry to a crisp"
-                                   : "disintegrate into a pile of dust");
+    You("%s!", !via_disintegration ? "被炸得焦脆"
+                                   : "分解成一堆尘土");
     killer.format = KILLED_BY;
     Sprintf(killer.name, "the wrath of %s", align_gname(resp_god));
     done(DIED);
@@ -692,18 +692,18 @@ aligntyp resp_god;
     switch (rn2(maxanger)) {
     case 0:
     case 1:
-        You_feel("that %s is %s.", align_gname(resp_god),
-                 Hallucination ? "bummed" : "displeased");
+        You_feel("%s是%s。", align_gname(resp_god),
+                 Hallucination ? "郁闷" : "不满");
         break;
     case 2:
     case 3:
         godvoice(resp_god, (char *) 0);
-        pline("\"Thou %s, %s.\"",
+        pline("\"汝%s，%s。\"",
               (ugod_is_angry() && resp_god == u.ualign.type)
-                  ? "hast strayed from the path"
-                  : "art arrogant",
-              youmonst.data->mlet == S_HUMAN ? "mortal" : "creature");
-        verbalize("Thou must relearn thy lessons!");
+                  ? "已偏离正道"
+                  : "太傲慢了",
+              youmonst.data->mlet == S_HUMAN ? "凡人" : "生物");
+        verbalize("汝必须重新学习教训！");
         (void) adjattrib(A_WIS, -1, FALSE);
         losexp((char *) 0);
         break;
@@ -717,19 +717,19 @@ aligntyp resp_god;
     case 5:
         gods_angry(resp_god);
         if (!Blind && !Antimagic)
-            pline("%s glow surrounds you.", An(hcolor(NH_BLACK)));
+            pline("%s光芒笼罩了你。", An(hcolor(NH_BLACK)));
         rndcurse();
         break;
     case 7:
     case 8:
         godvoice(resp_god, (char *) 0);
-        verbalize("Thou durst %s me?",
+        verbalize("汝竟敢%s我？",
                   (on_altar() && (a_align(u.ux, u.uy) != resp_god))
-                      ? "scorn"
-                      : "call upon");
+                      ? "蔑视"
+                      : "召唤");
         /* [why isn't this using verbalize()?] */
-        pline("\"Then die, %s!\"",
-              (youmonst.data->mlet == S_HUMAN) ? "mortal" : "creature");
+        pline("\"那么去死吧，%s！\"",
+              (youmonst.data->mlet == S_HUMAN) ? "凡人" : "生物");
         summon_minion(resp_god, FALSE);
         break;
 
@@ -751,12 +751,12 @@ const char *str;
         str = Something;
     if (u.uswallow) {
         /* barrier between you and the floor */
-        pline("%s %s into %s %s.", str, vtense(str, "drop"),
+        pline("%s%s进了%s的%s。", str, vtense(str, "drop"),
               s_suffix(mon_nam(u.ustuck)), mbodypart(u.ustuck, STOMACH));
     } else {
-        pline("%s %s %s your %s!", str,
-              Blind ? "lands" : vtense(str, "appear"),
-              Levitation ? "beneath" : "at", makeplural(body_part(FOOT)));
+        pline("%s%s在你的%s%s！", str,
+              Blind ? "落在" : vtense(str, "appear"),
+              Levitation ? "下方" : "", makeplural(body_part(FOOT)));
     }
 }
 
@@ -796,24 +796,24 @@ gcrownu()
     switch (u.ualign.type) {
     case A_LAWFUL:
         u.uevent.uhand_of_elbereth = 1;
-        verbalize("I crown thee...  The Hand of Elbereth!");
+        verbalize("我加冕你……埃尔贝瑞丝之手！");
         break;
     case A_NEUTRAL:
         u.uevent.uhand_of_elbereth = 2;
         in_hand = (uwep && uwep->oartifact == ART_VORPAL_BLADE);
         already_exists =
             exist_artifact(LONG_SWORD, artiname(ART_VORPAL_BLADE));
-        verbalize("Thou shalt be my Envoy of Balance!");
+        verbalize("你将成为我的平衡使者！");
         break;
     case A_CHAOTIC:
         u.uevent.uhand_of_elbereth = 3;
         in_hand = (uwep && uwep->oartifact == ART_STORMBRINGER);
         already_exists =
             exist_artifact(RUNESWORD, artiname(ART_STORMBRINGER));
-        verbalize("Thou art chosen to %s for My Glory!",
+        verbalize("你被选中为我的荣耀而%s！",
                   ((already_exists && !in_hand)
-                   || class_gift != STRANGE_OBJECT) ? "take lives"
-                  : "steal souls");
+                   || class_gift != STRANGE_OBJECT) ? "取走生命"
+                  : "窃取灵魂");
         break;
     }
 
@@ -840,7 +840,7 @@ gcrownu()
             ; /* already got bonus above */
         } else if (obj && obj->otyp == LONG_SWORD && !obj->oartifact) {
             if (!Blind)
-                Your("sword shines brightly for a moment.");
+                Your("剑闪耀了片刻。");
             obj = oname(obj, artiname(ART_EXCALIBUR));
             if (obj && obj->oartifact == ART_EXCALIBUR)
                 u.ugifts++;
@@ -854,7 +854,7 @@ gcrownu()
         if (class_gift != STRANGE_OBJECT) {
             ; /* already got bonus above */
         } else if (obj && in_hand) {
-            Your("%s goes snicker-snack!", xname(obj));
+            Your("%s发出咔嚓声！", xname(obj));
             obj->dknown = TRUE;
         } else if (!already_exists) {
             obj = mksobj(LONG_SWORD, FALSE, FALSE);
@@ -876,7 +876,7 @@ gcrownu()
         if (class_gift != STRANGE_OBJECT) {
             ; /* already got bonus above */
         } else if (obj && in_hand) {
-            Your("%s hums ominously!", swordbuf);
+            Your("%s不祥地嗡嗡作响！", swordbuf);
             obj->dknown = TRUE;
         } else if (!already_exists) {
             obj = mksobj(RUNESWORD, FALSE, FALSE);
@@ -909,7 +909,7 @@ gcrownu()
         unrestrict_weapon_skill(weapon_type(obj));
     } else if (class_gift == STRANGE_OBJECT) {
         /* opportunity knocked, but there was nobody home... */
-        You_feel("unworthy.");
+        You_feel("不配。");
     }
     update_inventory();
 
@@ -927,12 +927,12 @@ aligntyp g_align;
     int trouble = in_trouble(); /* what's your worst difficulty? */
     int pat_on_head = 0, kick_on_butt;
 
-    You_feel("that %s is %s.", align_gname(g_align),
+    You_feel("%s是%s。", align_gname(g_align),
              (u.ualign.record >= DEVOUT)
-                 ? Hallucination ? "pleased as punch" : "well-pleased"
+                 ? Hallucination ? "高兴极了" : "非常满意"
                  : (u.ualign.record >= STRIDENT)
-                       ? Hallucination ? "ticklish" : "pleased"
-                       : Hallucination ? "full" : "satisfied");
+                       ? Hallucination ? "痒痒的" : "满意"
+                       : Hallucination ? "吃饱了" : "满足");
 
     /* not your deity */
     if (on_altar() && p_aligntyp != u.ualign.type) {
@@ -1031,19 +1031,19 @@ aligntyp g_align;
                               hcolor(NH_AMBER), repair_buf);
                         iflags.last_msg = PLNMSG_OBJ_GLOWS;
                     } else
-                        You_feel("the power of %s over %s.", u_gname(),
+                        You_feel("感受到了%s对%s的力量。", u_gname(),
                                  yname(uwep));
                     uncurse(uwep);
                     uwep->bknown = 1; /* ok to bypass set_bknown() */
                     *repair_buf = '\0';
                 } else if (!uwep->blessed) {
                     if (!Blind) {
-                        pline("%s with %s aura%s.",
+                        pline("%s带着%s光环%s。",
                               Yobjnam2(uwep, "softly glow"),
                               an(hcolor(NH_LIGHT_BLUE)), repair_buf);
                         iflags.last_msg = PLNMSG_OBJ_GLOWS;
                     } else
-                        You_feel("the blessing of %s over %s.", u_gname(),
+                        You_feel("感受到了%s对%s的祝福。", u_gname(),
                                  yname(uwep));
                     bless(uwep);
                     uwep->bknown = 1; /* ok to bypass set_bknown() */
@@ -1057,7 +1057,7 @@ aligntyp g_align;
                     /* only give this message if we didn't just bless
                        or uncurse (which has already given a message) */
                     if (*repair_buf)
-                        pline("%s as good as new!",
+                        pline("%s完好如新！",
                               Yobjnam2(uwep, Blind ? "feel" : "look"));
                 }
                 update_inventory();
@@ -1071,16 +1071,16 @@ aligntyp g_align;
             if (!u.uevent.uopened_dbridge && !u.uevent.gehennom_entered) {
                 if (u.uevent.uheard_tune < 1) {
                     godvoice(g_align, (char *) 0);
-                    verbalize("Hark, %s!", youmonst.data->mlet == S_HUMAN
-                                               ? "mortal"
-                                               : "creature");
+                    verbalize("听啊，%s！", youmonst.data->mlet == S_HUMAN
+                                               ? "凡人"
+                                               : "生物");
                     verbalize(
-                       "To enter the castle, thou must play the right tune!");
+                       "要进入城堡，你必须演奏正确的曲调！");
                     u.uevent.uheard_tune++;
                     break;
                 } else if (u.uevent.uheard_tune < 2) {
                     You_hear("a divine music...");
-                    pline("It sounds like:  \"%s\".", tune);
+                    pline("听起来像是：\"%s\"。", tune);
                     u.uevent.uheard_tune++;
                     break;
                 }
@@ -1088,7 +1088,7 @@ aligntyp g_align;
             /*FALLTHRU*/
         case 2:
             if (!Blind)
-                You("are surrounded by %s glow.", an(hcolor(NH_GOLDEN)));
+                You("被%s光芒包围了。", an(hcolor(NH_GOLDEN)));
             /* if any levels have been lost (and not yet regained),
                treat this effect like blessed full healing */
             if (u.ulevel < u.ulevelmax) {
@@ -1126,9 +1126,9 @@ aligntyp g_align;
             int any = 0;
 
             if (Blind)
-                You_feel("the power of %s.", u_gname());
+                You_feel("感受到了%s的力量。", u_gname());
             else
-                You("are surrounded by %s aura.", an(hcolor(NH_LIGHT_BLUE)));
+                You("被%s光环包围了。", an(hcolor(NH_LIGHT_BLUE)));
             for (otmp = invent; otmp; otmp = otmp->nobj) {
                 if (otmp->cursed
                     && (otmp != uarmh /* [see worst_cursed_item()] */
@@ -1155,15 +1155,15 @@ aligntyp g_align;
                      "Thou hast pleased me with thy progress,");
             if (!(HTelepat & INTRINSIC)) {
                 HTelepat |= FROMOUTSIDE;
-                pline(msg, "Telepathy");
+                pline(msg, "心灵感应");
                 if (Blind)
                     see_monsters();
             } else if (!(HFast & INTRINSIC)) {
                 HFast |= FROMOUTSIDE;
-                pline(msg, "Speed");
+                pline(msg, "速度");
             } else if (!(HStealth & INTRINSIC)) {
                 HStealth |= FROMOUTSIDE;
-                pline(msg, "Stealth");
+                pline(msg, "潜行");
             } else {
                 if (!(HProtection & INTRINSIC)) {
                     HProtection |= FROMOUTSIDE;
@@ -1171,9 +1171,9 @@ aligntyp g_align;
                         u.ublessed = rn1(3, 2);
                 } else
                     u.ublessed++;
-                pline(msg, "my protection");
+                pline(msg, "我的保护");
             }
-            verbalize("Use it wisely in my name!");
+            verbalize("以我的名义明智地使用它！");
             break;
         }
         case 7:
@@ -1250,10 +1250,10 @@ boolean bless_water;
             other = TRUE;
     }
     if (!Blind && changed) {
-        pline("%s potion%s on the altar glow%s %s for a moment.",
-              ((other && changed > 1L) ? "Some of the"
-                                       : (other ? "One of the" : "The")),
-              ((other || changed > 1L) ? "s" : ""), (changed > 1L ? "" : "s"),
+        pline("祭坛上的%s药水%s%s发光了%s片刻。",
+              ((other && changed > 1L) ? "一些"
+                                       : (other ? "其中一瓶" : "那瓶")),
+              ((other || changed > 1L) ? "" : ""), (changed > 1L ? "" : ""),
               (bless_water ? hcolor(NH_LIGHT_BLUE) : hcolor(NH_BLACK)));
     }
     return (boolean) (changed > 0L);
@@ -1271,7 +1271,7 @@ const char *words;
     else
         words = "";
 
-    pline_The("voice of %s %s: %s%s%s", align_gname(g_align),
+    pline_The("%s的声音%s：%s%s%s", align_gname(g_align),
               godvoices[rn2(SIZE(godvoices))], quot, words, quot);
 }
 
@@ -1301,21 +1301,21 @@ register struct obj *otmp;
     if (Hallucination)
         switch (rn2(3)) {
         case 0:
-            Your("sacrifice sprouts wings and a propeller and roars away!");
+            Your("祭品长出了翅膀和螺旋桨，轰鸣着飞走了！");
             break;
         case 1:
-            Your("sacrifice puffs up, swelling bigger and bigger, and pops!");
+            Your("祭品膨胀得越来越大，然后爆裂了！");
             break;
         case 2:
             Your(
-     "sacrifice collapses into a cloud of dancing particles and fades away!");
+     "祭品坍缩成一团舞动的微粒，随后消散殆尽！");
             break;
         }
     else if (Blind && u.ualign.type == A_LAWFUL)
-        Your("sacrifice disappears!");
+        Your("祭品消失了！");
     else
-        Your("sacrifice is consumed in a %s!",
-             u.ualign.type == A_LAWFUL ? "flash of light" : "burst of flame");
+        Your("祭品在%s中被吞噬了！",
+             u.ualign.type == A_LAWFUL ? "一道闪光" : "一团火焰");
     if (carried(otmp))
         useup(otmp);
     else
@@ -1334,7 +1334,7 @@ dosacrifice()
     aligntyp altaralign = a_align(u.ux, u.uy);
 
     if (!on_altar() || u.uswallow) {
-        You("are not standing on an altar.");
+        You("没有站在祭坛上。");
         return 0;
     }
     highaltar = ((Is_astralevel(&u.uz) || Is_sanctum(&u.uz))
@@ -1376,10 +1376,10 @@ dosacrifice()
 
         if (your_race(ptr)) {
             if (is_demon(youmonst.data)) {
-                You("find the idea very satisfying.");
+                You("觉得这个想法非常令人满意。");
                 exercise(A_WIS, TRUE);
             } else if (u.ualign.type != A_CHAOTIC) {
-                pline("You'll regret this infamous offense!");
+                pline("你会为这臭名昭著的冒犯感到后悔！");
                 exercise(A_WIS, FALSE);
             }
 
@@ -1388,7 +1388,7 @@ dosacrifice()
                 goto desecrate_high_altar;
             } else if (altaralign != A_CHAOTIC && altaralign != A_NONE) {
                 /* curse the lawful/neutral altar */
-                pline_The("altar is stained with %s blood.", urace.adj);
+                pline_The("祭坛被%s鲜血染红了。", urace.adj);
                 levl[u.ux][u.uy].altarmask = AM_CHAOTIC;
                 angry_priest();
             } else {
@@ -1399,7 +1399,7 @@ dosacrifice()
                 /* is equivalent to demon summoning */
                 if (altaralign == A_CHAOTIC && u.ualign.type != A_CHAOTIC) {
                     pline(
-                    "The blood floods the altar, which vanishes in %s cloud!",
+                    "鲜血淹没了祭坛，祭坛消失在%s云雾中！",
                           an(hcolor(NH_BLACK)));
                     levl[u.ux][u.uy].typ = ROOM;
                     levl[u.ux][u.uy].altarmask = 0;
@@ -1408,7 +1408,7 @@ dosacrifice()
                     demonless_msg = "cloud dissipates";
                 } else {
                     /* either you're chaotic or altar is Moloch's or both */
-                    pline_The("blood covers the altar!");
+                    pline_The("鲜血覆盖了祭坛！");
                     change_luck(altaralign == A_NONE ? -2 : 2);
                     demonless_msg = "blood coagulates";
                 }
@@ -1422,10 +1422,10 @@ dosacrifice()
                         Strcpy(dbuf, "something dreadful");
                     else
                         dmon->mstrategy &= ~STRAT_APPEARMSG;
-                    You("have summoned %s!", dbuf);
+                    You("召唤了%s！", dbuf);
                     if (sgn(u.ualign.type) == sgn(dmon->data->maligntyp))
                         dmon->mpeaceful = TRUE;
-                    You("are terrified, and unable to move.");
+                    You("吓坏了，动弹不得。");
                     nomul(-3);
                     multi_reason = "being terrified of a demon";
                     nomovemsg = 0;
@@ -1452,7 +1452,7 @@ dosacrifice()
                    && mtmp->mtame) {
                 /* mtmp is a temporary pointer to a tame monster's attributes,
                  * not a real monster */
-            pline("So this is how you repay loyalty?");
+            pline("这就是你回报忠诚的方式吗？");
             adjalign(-3);
             value = -1;
             HAggravate_monster |= FROMOUTSIDE;
@@ -1465,9 +1465,9 @@ dosacrifice()
             if (unicalign == altaralign) {
                 /* When same as altar, always a very bad action.
                  */
-                pline("Such an action is an insult to %s!",
-                      (unicalign == A_CHAOTIC) ? "chaos"
-                         : unicalign ? "law" : "balance");
+                pline("这种行为是对%s的侮辱！",
+                      (unicalign == A_CHAOTIC) ? "混沌"
+                         : unicalign ? "秩序" : "平衡");
                 (void) adjattrib(A_WIS, -1, TRUE);
                 value = -5;
             } else if (u.ualign.type == altaralign) {
@@ -1475,9 +1475,9 @@ dosacrifice()
                  * it's a very good action.
                  */
                 if (u.ualign.record < ALIGNLIM)
-                    You_feel("appropriately %s.", align_str(u.ualign.type));
+                    You_feel("适当地%s。", align_str(u.ualign.type));
                 else
-                    You_feel("you are thoroughly on the right path.");
+                    You_feel("你完全走在正确的道路上。");
                 adjalign(5);
                 value += 3;
             } else if (unicalign == u.ualign.type) {
@@ -1507,12 +1507,12 @@ dosacrifice()
             else
                 You_feel("%s.",
                          Hallucination
-                            ? "homesick"
+                            ? "想家了"
                             /* if on track, give a big hint */
                             : (altaralign == u.ualign.type)
-                               ? "an urge to return to the surface"
+                               ? "有一种返回地表的冲动"
                                /* else headed towards celestial disgrace */
-                               : "ashamed");
+                               : "感到羞愧");
             return 1;
         } else {
             /* The final Test.  Did you win? */
@@ -1523,20 +1523,20 @@ dosacrifice()
                 useup(otmp); /* well, it's gone now */
             else
                 useupf(otmp, 1L);
-            You("offer the Amulet of Yendor to %s...", a_gname());
+            You("将 Yendor 护身符献给了%s……", a_gname());
             if (altaralign == A_NONE) {
                 /* Moloch's high altar */
                 if (u.ualign.record > -99)
                     u.ualign.record = -99;
                 /*[apparently shrug/snarl can be sensed without being seen]*/
-                pline("%s shrugs and retains dominion over %s,", Moloch,
+                pline("%s耸了耸肩，保留了对%s的统治权，", Moloch,
                       u_gname());
-                pline("then mercilessly snuffs out your life.");
+                pline("然后无情地熄灭了你的生命。");
                 Sprintf(killer.name, "%s indifference", s_suffix(Moloch));
                 killer.format = KILLED_BY;
                 done(DIED);
                 /* life-saved (or declined to die in wizard/explore mode) */
-                pline("%s snarls and tries again...", Moloch);
+                pline("%s咆哮着再次尝试……", Moloch);
                 fry_by_god(A_NONE, TRUE); /* wrath of Moloch */
                 /* declined to die in wizard or explore mode */
                 pline(cloud_of_smoke, hcolor(NH_BLACK));
@@ -1545,23 +1545,23 @@ dosacrifice()
                 /* And the opposing team picks you up and
                    carries you off on their shoulders */
                 adjalign(-99);
-                pline("%s accepts your gift, and gains dominion over %s...",
+                pline("%s接受了你的礼物，并获得了对%s的统治权……",
                       a_gname(), u_gname());
-                pline("%s is enraged...", u_gname());
-                pline("Fortunately, %s permits you to live...", a_gname());
+                pline("%s被激怒了……", u_gname());
+                pline("幸运的是，%s允许你活下去……", a_gname());
                 pline(cloud_of_smoke, hcolor(NH_ORANGE));
                 done(ESCAPED);
             } else { /* super big win */
                 adjalign(10);
                 u.uachieve.ascended = 1;
                 pline(
-               "An invisible choir sings, and you are bathed in radiance...");
+               "无形的合唱团在歌唱，你沐浴在光辉中……");
                 godvoice(altaralign, "Mortal, thou hast done well!");
                 display_nhwindow(WIN_MESSAGE, FALSE);
                 verbalize(
-          "In return for thy service, I grant thee the gift of Immortality!");
-                You("ascend to the status of Demigod%s...",
-                    flags.female ? "dess" : "");
+          "作为对你服务的回报，我赐予你不朽的礼物！");
+                You("晋升为半神%s……",
+                    flags.female ? "女" : "");
                 done(ASCENDED);
             }
         }
@@ -1572,15 +1572,15 @@ dosacrifice()
             goto too_soon;
         You_hear("a nearby thunderclap.");
         if (!otmp->known) {
-            You("realize you have made a %s.",
-                Hallucination ? "boo-boo" : "mistake");
+            You("意识到你犯了一个%s。",
+                Hallucination ? "小错误" : "错误");
             otmp->known = TRUE;
             change_luck(-1);
             return 1;
         } else {
             /* don't you dare try to fool the gods */
             if (Deaf)
-                pline("Oh, no."); /* didn't hear thunderclap */
+                pline("哦，不。"); /* didn't hear thunderclap */
             change_luck(-3);
             adjalign(-1);
             u.ugangr += 3;
@@ -1599,8 +1599,8 @@ dosacrifice()
          * REAL BAD NEWS!!! High altars cannot be converted.  Even an attempt
          * gets the god who owns it truly pissed off.
          */
-        You_feel("the air around you grow charged...");
-        pline("Suddenly, you realize that %s has noticed you...", a_gname());
+        You_feel("周围的空气变得带电……");
+        pline("突然，你意识到%s已经注意到了你……", a_gname());
         godvoice(altaralign,
                  "So, mortal!  You dare desecrate my High Temple!");
         /* Throw everything we have at the player */
@@ -1620,10 +1620,10 @@ dosacrifice()
             if (ugod_is_angry() || (altaralign == A_NONE && Inhell)) {
                 if (u.ualignbase[A_CURRENT] == u.ualignbase[A_ORIGINAL]
                     && altaralign != A_NONE) {
-                    You("have a strong feeling that %s is angry...",
+                    You("强烈感觉到%s很生气……",
                         u_gname());
                     consume_offering(otmp);
-                    pline("%s accepts your allegiance.", a_gname());
+                    pline("%s接受了你的效忠。", a_gname());
 
                     uchangealign(altaralign, 0);
                     /* Beware, Conversion is costly */
@@ -1632,7 +1632,7 @@ dosacrifice()
                 } else {
                     u.ugangr += 3;
                     adjalign(-5);
-                    pline("%s rejects your sacrifice!", a_gname());
+                    pline("%s拒绝了你的祭品！", a_gname());
                     godvoice(altaralign, "Suffer, infidel!");
                     change_luck(-5);
                     (void) adjattrib(A_WIS, -2, TRUE);
@@ -1642,11 +1642,11 @@ dosacrifice()
                 return 1;
             } else {
                 consume_offering(otmp);
-                You("sense a conflict between %s and %s.", u_gname(),
+                You("感觉到%s和%s之间的冲突。", u_gname(),
                     a_gname());
                 if (rn2(8 + u.ulevel) > 5) {
                     struct monst *pri;
-                    You_feel("the power of %s increase.", u_gname());
+                    You_feel("%s的力量增强了。", u_gname());
                     exercise(A_WIS, TRUE);
                     change_luck(1);
                     /* Yes, this is supposed to be &=, not |= */
@@ -1656,7 +1656,7 @@ dosacrifice()
                         levl[u.ux][u.uy].altarmask
                         | (Align2amask(u.ualign.type));
                     if (!Blind)
-                        pline_The("altar glows %s.",
+                        pline_The("祭坛发出了%s光芒。",
                                   hcolor((u.ualign.type == A_LAWFUL)
                                             ? NH_WHITE
                                             : u.ualign.type
@@ -1671,7 +1671,7 @@ dosacrifice()
                         && !p_coaligned(pri))
                         angry_priest();
                 } else {
-                    pline("Unluckily, you feel the power of %s decrease.",
+                    pline("不幸的是，你感到%s的力量减弱了。",
                           u_gname());
                     change_luck(-1);
                     exercise(A_WIS, FALSE);
@@ -1692,24 +1692,24 @@ dosacrifice()
                 u.ugangr = 0;
             if (u.ugangr != saved_anger) {
                 if (u.ugangr) {
-                    pline("%s seems %s.", u_gname(),
-                          Hallucination ? "groovy" : "slightly mollified");
+                    pline("%s似乎%s。", u_gname(),
+                          Hallucination ? "酷毙了" : "稍微缓和了");
 
                     if ((int) u.uluck < 0)
                         change_luck(1);
                 } else {
-                    pline("%s seems %s.", u_gname(),
-                          Hallucination ? "cosmic (not a new fact)"
-                                        : "mollified");
+                    pline("%s似乎%s。", u_gname(),
+                          Hallucination ? "宇宙般的（这不是新事实）"
+                                        : "缓和了");
 
                     if ((int) u.uluck < 0)
                         u.uluck = 0;
                 }
             } else { /* not satisfied yet */
                 if (Hallucination)
-                    pline_The("gods seem tall.");
+                    pline_The("诸神似乎很高大。");
                 else
-                    You("have a feeling of inadequacy.");
+                    You("有一种不足之感。");
             }
         } else if (ugod_is_angry()) {
             if (value > MAXVALUE)
@@ -1717,7 +1717,7 @@ dosacrifice()
             if (value > -u.ualign.record)
                 value = -u.ualign.record;
             adjalign(value);
-            You_feel("partially absolved.");
+            You_feel("部分赦免了。");
         } else if (u.ublesscnt > 0) {
             u.ublesscnt -= ((value * (u.ualign.type == A_CHAOTIC ? 500 : 300))
                             / MAXVALUE);
@@ -1726,16 +1726,16 @@ dosacrifice()
             if (u.ublesscnt != saved_cnt) {
                 if (u.ublesscnt) {
                     if (Hallucination)
-                        You("realize that the gods are not like you and I.");
+                        You("意识到诸神不像你我。");
                     else
-                        You("have a hopeful feeling.");
+                        You("有一种充满希望的感觉。");
                     if ((int) u.uluck < 0)
                         change_luck(1);
                 } else {
                     if (Hallucination)
-                        pline("Overall, there is a smell of fried onions.");
+                        pline("总的来说，有一股炸洋葱的味道。");
                     else
-                        You("have a feeling of reconciliation.");
+                        You("有一种和解的感觉。");
                     if ((int) u.uluck < 0)
                         u.uluck = 0;
                 }
@@ -1778,12 +1778,12 @@ dosacrifice()
                 u.uluck = 0;
             if (u.uluck != saved_luck) {
                 if (Blind)
-                    You("think %s brushed your %s.", something,
+                    You("觉得%s擦过了你的%s。", something,
                         body_part(FOOT));
                 else
                     You(Hallucination
-                    ? "see crabgrass at your %s.  A funny thing in a dungeon."
-                            : "glimpse a four-leaf clover at your %s.",
+                    ? "在你的%s上看到了马唐草。在地牢里真是有趣。"
+                            : "在你的%s上瞥见了一株四叶草。",
                         makeplural(body_part(FOOT)));
             }
         }
@@ -1803,13 +1803,13 @@ boolean praying; /* false means no messages should be given */
 
     if (is_demon(youmonst.data) && (p_aligntyp != A_CHAOTIC)) {
         if (praying)
-            pline_The("very idea of praying to a %s god is repugnant to you.",
-                      p_aligntyp ? "lawful" : "neutral");
+            pline_The("向%s神明祈祷的想法令你厌恶。",
+                      p_aligntyp ? "守序的" : "中立的");
         return FALSE;
     }
 
     if (praying)
-        You("begin praying to %s.", align_gname(p_aligntyp));
+        You("开始向%s祈祷。", align_gname(p_aligntyp));
 
     if (u.ualign.type && u.ualign.type == -p_aligntyp)
         alignment = -u.ualign.record; /* Opposite alignment altar */
@@ -1875,7 +1875,7 @@ dopray()
     if (p_type == 3 && !Inhell) {
         /* if you've been true to your god you can't die while you pray */
         if (!Blind)
-            You("are surrounded by a shimmering light.");
+            You("被一道闪烁的光包围了。");
         u.uinvulnerable = TRUE;
     }
 
@@ -1893,7 +1893,7 @@ prayer_done() /* M. Stephenson (1.0.3b) */
                  (alignment == A_LAWFUL)
                     ? "Vile creature, thou durst call upon me?"
                     : "Walk no more, perversion of nature!");
-        You_feel("like you are falling apart.");
+        You_feel("好像你要散架了。");
         /* KMH -- Gods have mastery over unchanging */
         rehumanize();
         /* no Half_physical_damage adjustment here */
@@ -1902,7 +1902,7 @@ prayer_done() /* M. Stephenson (1.0.3b) */
         return 1;
     }
     if (Inhell) {
-        pline("Since you are in Gehennom, %s can't help you.",
+        pline("既然你在 Gehennom，%s无法帮助你。",
               align_gname(alignment));
         /* haltingly aligned is least likely to anger */
         if (u.ualign.record <= 0 || rnl(u.ualign.record))
@@ -1962,7 +1962,7 @@ doturn()
             else if (spl_book[sp_no].sp_id == SPE_TURN_UNDEAD)
                 return spelleffects(sp_no, FALSE);
         }
-        You("don't know how to turn undead!");
+        You("不知道如何超度亡灵！");
         return 0;
     }
     u.uconduct.gnostic++;
@@ -1971,8 +1971,8 @@ doturn()
     /* [What about needing free hands (does #turn involve any gesturing)?] */
     if (!can_chant(&youmonst)) {
         /* "evilness": "demons and undead" is too verbose and too precise */
-        You("are %s upon %s to turn aside evilness.",
-            Strangled ? "not able to call" : "incapable of calling", Gname);
+        You("被%s以%s来驱散邪恶。",
+            Strangled ? "无法呼唤" : "无力呼唤", Gname);
         /* violates agnosticism due to intent; conduct tracking is not
            supposed to affect play but we make an exception here:  use a
            move if this is the first time agnostic conduct has been broken */
@@ -1981,20 +1981,20 @@ doturn()
     if ((u.ualign.type != A_CHAOTIC
          && (is_demon(youmonst.data) || is_undead(youmonst.data)))
         || u.ugangr > 6) { /* "Die, mortal!" */
-        pline("For some reason, %s seems to ignore you.", Gname);
+        pline("由于某种原因，%s似乎无视了你。", Gname);
         aggravate();
         exercise(A_WIS, FALSE);
         return 1;
     }
     if (Inhell) {
-        pline("Since you are in Gehennom, %s %s help you.",
+        pline("既然你在 Gehennom，%s%s帮助你。",
               /* not actually calling upon Moloch but use alternate
                  phrasing anyway if hallucinatory feedback says it's him */
-              Gname, !strcmp(Gname, Moloch) ? "won't" : "can't");
+              Gname, !strcmp(Gname, Moloch) ? "不会" : "不能");
         aggravate();
         return 1;
     }
-    pline("Calling upon %s, you chant an arcane formula.", Gname);
+    pline("呼唤着%s，你吟唱了一段神秘的咒语。", Gname);
     exercise(A_WIS, TRUE);
 
     /* note: does not perform unturn_dead() on victims' inventories */
@@ -2018,7 +2018,7 @@ doturn()
             mtmp->msleeping = 0;
             if (Confusion) {
                 if (!once++)
-                    pline("Unfortunately, your voice falters.");
+                    pline("不幸的是，你的声音颤抖了。");
                 mtmp->mflee = 0;
                 mtmp->mfrozen = 0;
                 mtmp->mcanmove = 1;
@@ -2242,12 +2242,12 @@ register int x, y;
         (void) adjattrib(A_WIS, -1, FALSE);
         u.ualign.record--;
     } else {
-        pline("%s %s%s:",
-              !Deaf ? "A voice (could it be"
-                    : "Despite your deafness, you seem to hear",
+        pline("%s%s%s：",
+              !Deaf ? "一个声音（也许是"
+                    : "尽管你耳聋了，你似乎听到",
               align_gname(altaralign),
-              !Deaf ? "?) whispers" : " say");
-        verbalize("Thou shalt pay, infidel!");
+              !Deaf ? "？）低语" : "说");
+        verbalize("汝将付出代价，异教徒！");
         /* higher luck is more likely to be reduced; as it approaches -5
            the chance to lose another point drops down, eventually to 0 */
         if (Luck > -5 && rn2(Luck + 6))

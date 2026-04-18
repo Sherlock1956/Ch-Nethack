@@ -443,7 +443,7 @@ int xkill_flags, how;
             /* So, you didn't die */
             if (!e_survives_at(etmp, etmp->ex, etmp->ey)) {
                 if (enexto(&xy, etmp->ex, etmp->ey, etmp->edata)) {
-                    pline("A %s force teleports you away...",
+                    pline("一股%s力量将你传送走了……",
                           Hallucination ? "normal" : "strange");
                     teleds(xy.x, xy.y, FALSE);
                 }
@@ -574,7 +574,7 @@ struct entity *etmp;
 
     if (automiss(etmp) && e_survives_at(etmp, oldx, oldy)) {
         if (e_inview && (at_portcullis || IS_DRAWBRIDGE(crm->typ)))
-            pline_The("%s passes through %s!",
+            pline_The("%s穿过了%s！",
                       at_portcullis ? "portcullis" : "drawbridge",
                       e_nam(etmp));
         if (is_u(etmp))
@@ -583,7 +583,7 @@ struct entity *etmp;
     }
     if (e_missed(etmp, FALSE)) {
         if (at_portcullis) {
-            pline_The("portcullis misses %s!", e_nam(etmp));
+            pline_The("闸门错过了%s！", e_nam(etmp));
         } else {
             debugpline1("The drawbridge misses %s!", e_nam(etmp));
         }
@@ -603,7 +603,7 @@ struct entity *etmp;
                 Strcpy(killer.name,
                        "crushed to death underneath a drawbridge");
             }
-            pline("%s crushed underneath the drawbridge.",
+            pline("%s被吊桥压碎了。",
                   E_phrase(etmp, "are"));             /* no jump */
             e_died(etmp,
                    XKILL_NOCORPSE | (e_inview ? XKILL_GIVEMSG : XKILL_NOMSG),
@@ -619,7 +619,7 @@ struct entity *etmp;
                 debugpline0("Jump succeeds!");
             } else {
                 if (e_inview)
-                    pline("%s crushed by the falling portcullis!",
+                    pline("%s被落下的闸门压碎了！",
                           E_phrase(etmp, "are"));
                 else if (!Deaf)
                     You_hear("a crushing sound.");
@@ -707,13 +707,13 @@ struct entity *etmp;
 #endif
         if (e_inview) {
             if (is_u(etmp)) {
-                You("tumble towards the closed portcullis!");
+                You("向关闭的闸门跌去！");
                 if (automiss(etmp))
-                    You("pass through it!");
+                    You("穿过了它！");
                 else
-                    pline_The("drawbridge closes in...");
+                    pline_The("吊桥正在关闭……");
             } else
-                pline("%s behind the drawbridge.",
+                pline("%s在吊桥后面。",
                       E_phrase(etmp, "disappear"));
         }
         if (!e_survives_at(etmp, etmp->ex, etmp->ey)) {
@@ -731,7 +731,7 @@ struct entity *etmp;
         if (e_survives_at(etmp, etmp->ex, etmp->ey)) {
             if (e_inview && !is_flyer(etmp->edata)
                 && !is_floater(etmp->edata))
-                pline("%s from the bridge.", E_phrase(etmp, "fall"));
+                pline("%s从桥上%s。", E_phrase(etmp, "fall"));
             return;
         }
         debugpline1("%s cannot survive on the drawbridge square",
@@ -742,10 +742,10 @@ struct entity *etmp;
                 boolean lava = is_lava(etmp->ex, etmp->ey);
 
                 if (Hallucination)
-                    pline("%s the %s and disappears.",
+                    pline("%s%s，然后消失了。",
                           E_phrase(etmp, "drink"), lava ? "lava" : "moat");
                 else
-                    pline("%s into the %s.", E_phrase(etmp, "fall"),
+                    pline("%s进入了%s。", E_phrase(etmp, "fall"),
                           lava ? hliquid("lava") : "moat");
             }
         killer.format = NO_KILLER_PREFIX;
@@ -899,13 +899,13 @@ int x, y;
 
         if (lev1->typ == DRAWBRIDGE_UP) {
             if (cansee(x2, y2))
-                pline_The("portcullis of the drawbridge falls into the %s!",
+                pline_The("吊桥的闸门掉进了%s！",
                           lava ? hliquid("lava") : "moat");
             else if (!Deaf)
                 You_hear("a loud *SPLASH*!");
         } else {
             if (cansee(x, y))
-                pline_The("drawbridge collapses into the %s!",
+                pline_The("吊桥坍塌进了%s！",
                           lava ? hliquid("lava") : "moat");
             else if (!Deaf)
                 You_hear("a loud *SPLASH*!");
@@ -918,7 +918,7 @@ int x, y;
         }
     } else {
         if (cansee(x, y))
-            pline_The("drawbridge disintegrates!");
+            pline_The("吊桥瓦解了！");
         else
             You_hear("a loud *CRASH*!");
         lev1->typ = ((lev1->drawbridgemask & DB_ICE) ? ICE : ROOM);
@@ -955,7 +955,7 @@ int x, y;
         e_inview = e_canseemon(etmp2);
         if (!automiss(etmp2)) {
             if (e_inview)
-                pline("%s blown apart by flying debris.",
+                pline("%s被飞溅的碎片炸开了。",
                       E_phrase(etmp2, "are"));
             killer.format = KILLED_BY_AN;
             Strcpy(killer.name, "exploding drawbridge");
@@ -977,10 +977,10 @@ int x, y;
         } else {
             if (e_inview) {
                 if (!is_u(etmp1) && Hallucination)
-                    pline("%s into some heavy metal!",
+                    pline("%s撞上了某种重金属！",
                           E_phrase(etmp1, "get"));
                 else
-                    pline("%s hit by a huge chunk of metal!",
+                    pline("%s被一大块金属击中了！",
                           E_phrase(etmp1, "are"));
             } else {
                 if (!Deaf && !is_u(etmp1) && !is_pool(x, y)) {

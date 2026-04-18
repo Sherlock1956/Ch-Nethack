@@ -127,11 +127,11 @@ struct obj *bp;
 
     switch (rn2(lev)) {
     case 0:
-        You_feel("a wrenching sensation.");
+        You_feel("一阵扭曲的感觉。");
         tele(); /* teleport him */
         break;
     case 1:
-        You_feel("threatened.");
+        You_feel("感到威胁。");
         aggravate();
         break;
     case 2:
@@ -141,11 +141,11 @@ struct obj *bp;
         take_gold();
         break;
     case 4:
-        pline("These runes were just too much to comprehend.");
+        pline("这些符文太复杂了，无法理解。");
         make_confused(HConfusion + rn1(7, 16), FALSE);
         break;
     case 5:
-        pline_The("book was coated with contact poison!");
+        pline_The("书上涂有接触毒药！");
         if (uarmg) {
             erode_obj(uarmg, "gloves", ERODE_CORRODE, EF_GREASE | EF_VERBOSE);
             break;
@@ -161,9 +161,9 @@ struct obj *bp;
     case 6:
         if (Antimagic) {
             shieldeff(u.ux, u.uy);
-            pline_The("book %s, but you are unharmed!", explodes);
+            pline_The("书%s，但你没有受伤！", explodes);
         } else {
-            pline("As you read the book, it %s in your %s!", explodes,
+            pline("当你阅读这本书时，它在你的%s中%s！", explodes,
                   body_part(FACE));
             dmg = 2 * rnd(10) + 5;
             losehp(Maybe_Half_Phys(dmg), "exploding rune", KILLED_BY_AN);
@@ -186,16 +186,16 @@ struct obj *spellbook;
     if (!rn2(3) && spellbook->otyp != SPE_BOOK_OF_THE_DEAD) {
         spellbook->in_use = TRUE; /* in case called from learn */
         pline(
-         "Being confused you have difficulties in controlling your actions.");
+         "处于混乱状态，你难以控制自己的行动。");
         display_nhwindow(WIN_MESSAGE, FALSE);
-        You("accidentally tear the spellbook to pieces.");
+        You("不小心把法术书撕成了碎片。");
         if (!objects[spellbook->otyp].oc_name_known
             && !objects[spellbook->otyp].oc_uname)
             docall(spellbook);
         useup(spellbook);
         gone = TRUE;
     } else {
-        You("find yourself reading the %s line over and over again.",
+        You("发现自己一遍又一遍地读着第%s行。",
             spellbook == context.spbook.book ? "next" : "first");
     }
     return gone;
@@ -209,7 +209,7 @@ struct obj *book2;
     struct monst *mtmp, *mtmp2;
     coord mm;
 
-    You("turn the pages of the Book of the Dead...");
+    You("翻开了死亡之书的页面……");
     makeknown(SPE_BOOK_OF_THE_DEAD);
     /* KMH -- Need ->known to avoid "_a_ Book of the Dead" */
     book2->known = 1;
@@ -219,16 +219,16 @@ struct obj *book2;
                          arti_cursed = FALSE;
 
         if (book2->cursed) {
-            pline_The("runes appear scrambled.  You can't read them!");
+            pline_The("符文看起来是混乱的。你读不懂它们！");
             return;
         }
 
         if (!u.uhave.bell || !u.uhave.menorah) {
-            pline("A chill runs down your %s.", body_part(SPINE));
+            pline("一阵寒意从你的%s传来。", body_part(SPINE));
             if (!u.uhave.bell)
                 You_hear("a faint chime...");
             if (!u.uhave.menorah)
-                pline("Vlad's doppelganger is amused.");
+                pline("弗拉德的替身觉得很好笑。");
             return;
         }
 
@@ -250,8 +250,8 @@ struct obj *book2;
         }
 
         if (arti_cursed) {
-            pline_The("invocation fails!");
-            pline("At least one of your artifacts is cursed...");
+            pline_The("召唤失败了！");
+            pline("你至少有一件神器被诅咒了……");
         } else if (arti1_primed && arti2_primed) {
             unsigned soon =
                 (unsigned) d(2, 6); /* time til next intervene() */
@@ -265,7 +265,7 @@ struct obj *book2;
             if (!u.udg_cnt || u.udg_cnt > soon)
                 u.udg_cnt = soon;
         } else { /* at least one artifact not prepared properly */
-            You("have a feeling that %s is amiss...", something);
+            You("有一种感觉%s不对劲……", something);
             goto raise_dead;
         }
         return;
@@ -275,7 +275,7 @@ struct obj *book2;
     if (book2->cursed) {
     raise_dead:
 
-        You("raised the dead!");
+        You("召唤了死者！");
         /* first maybe place a dangerous adversary */
         if (!rn2(3) && ((mtmp = makemon(&mons[PM_MASTER_LICH], u.ux, u.uy,
                                         NO_MINVENT)) != 0
@@ -313,13 +313,13 @@ struct obj *book2;
     } else {
         switch (rn2(3)) {
         case 0:
-            Your("ancestors are annoyed with you!");
+            Your("祖先对你很不满！");
             break;
         case 1:
-            pline_The("headstones in the cemetery begin to move!");
+            pline_The("墓地里的墓碑开始移动了！");
             break;
         default:
-            pline("Oh my!  Your name appears in the book!");
+            pline("天啊！你的名字出现在了书中！");
         }
     }
     return;
@@ -382,15 +382,15 @@ learn(VOID_ARGS)
     } else if (spellid(i) == booktype) {
         /* normal book can be read and re-read a total of 4 times */
         if (book->spestudied > MAX_SPELL_STUDY) {
-            pline("This spellbook is too faint to be read any more.");
+            pline("这本法术书太淡了，再也读不了了。");
             book->otyp = booktype = SPE_BLANK_PAPER;
             /* reset spestudied as if polymorph had taken place */
             book->spestudied = rn2(book->spestudied);
         } else if (spellknow(i) > KEEN / 10) {
-            You("know %s quite well already.", splname);
+            You("已经很熟悉%s了。", splname);
             costly = FALSE;
         } else { /* spellknow(i) <= KEEN/10 */
-            Your("knowledge of %s is %s.", splname,
+            Your("对%s的了解%s。", splname,
                  spellknow(i) ? "keener" : "restored");
             incrnknow(i, 1);
             book->spestudied++;
@@ -405,7 +405,7 @@ learn(VOID_ARGS)
            one less reading is available than when re-learning */
         if (book->spestudied >= MAX_SPELL_STUDY) {
             /* pre-used due to being the product of polymorph */
-            pline("This spellbook is too faint to read even once.");
+            pline("这本法术书太淡了，连一次都读不了。");
             book->otyp = booktype = SPE_BLANK_PAPER;
             /* reset spestudied as if polymorph had taken place */
             book->spestudied = rn2(book->spestudied);
@@ -456,7 +456,7 @@ register struct obj *spellbook;
             eyes = body_part(EYE);
             if (eyecount(youmonst.data) > 1)
                 eyes = makeplural(eyes);
-            pline("This book is so dull that you can't keep your %s open.",
+            pline("这本书太无聊了，你都不能让你的%s一直张开。",
                   eyes);
             dullbook += rnd(2 * objects[booktype].oc_level);
             fall_asleep(-dullbook, TRUE);
@@ -468,12 +468,12 @@ register struct obj *spellbook;
         /* handle the sequence: start reading, get interrupted, have
            context.spbook.book become erased somehow, resume reading it */
         && booktype != SPE_BLANK_PAPER) {
-        You("continue your efforts to %s.",
+        You("继续努力%s。",
             (booktype == SPE_NOVEL) ? "read the novel" : "memorize the spell");
     } else {
         /* KMH -- Simplified this code */
         if (booktype == SPE_BLANK_PAPER) {
-            pline("This spellbook is all blank.");
+            pline("这本法术书全是空白的。");
             makeknown(booktype);
             return 1;
         }
@@ -561,7 +561,7 @@ register struct obj *spellbook;
             context.spbook.delay = 0;
             if (gone || !rn2(3)) {
                 if (!gone)
-                    pline_The("spellbook crumbles to dust!");
+                    pline_The("法术书碎成了尘土！");
                 if (!objects[spellbook->otyp].oc_name_known
                     && !objects[spellbook->otyp].oc_uname)
                     docall(spellbook);
@@ -581,7 +581,7 @@ register struct obj *spellbook;
         }
         spellbook->in_use = FALSE;
 
-        You("begin to %s the runes.",
+        You("开始%s符文。",
             spellbook->otyp == SPE_BOOK_OF_THE_DEAD ? "recite" : "memorize");
     }
 
@@ -642,10 +642,10 @@ rejectcasting()
 {
     /* rejections which take place before selecting a particular spell */
     if (Stunned) {
-        You("are too impaired to cast a spell.");
+        You("状态太差，无法施展法术。");
         return TRUE;
     } else if (!can_chant(&youmonst)) {
-        You("are unable to chant the incantation.");
+        You("无法吟诵咒语。");
         return TRUE;
     } else if (!freehand()) {
         /* Note: !freehand() occurs when weapon and shield (or two-handed
@@ -655,7 +655,7 @@ rejectcasting()
          * But why isn't lack of free arms (for gesturing) an issue when
          * poly'd hero has no limbs?
          */
-        Your("arms are not free to cast!");
+        Your("手臂没有空出来施展法术！");
         return TRUE;
     }
     return FALSE;
@@ -673,7 +673,7 @@ int *spell_no;
     char ilet, lets[BUFSZ], qbuf[QBUFSZ];
 
     if (spellid(0) == NO_SPELL) {
-        You("don't know any spells right now.");
+        You("现在什么法术都不会。");
         return FALSE;
     }
     if (rejectcasting())
@@ -705,7 +705,7 @@ int *spell_no;
 
             idx = spell_let_to_idx(ilet);
             if (idx < 0 || idx >= nspells) {
-                You("don't know that spell.");
+                You("不会那个法术。");
                 continue; /* ask again */
             }
             *spell_no = idx;
@@ -804,7 +804,7 @@ cast_protection()
             const char *hgolden = hcolor(NH_GOLDEN), *atmosphere;
 
             if (u.uspellprot) {
-                pline_The("%s haze around you becomes more dense.", hgolden);
+                pline_The("你周围的%s迷雾变得更浓了。", hgolden);
             } else {
                 rmtyp = levl[u.ux][u.uy].typ;
                 atmosphere = u.uswallow
@@ -824,7 +824,7 @@ cast_protection()
                                          : IS_STWALL(rmtyp)
                                             ? "stone"
                                             : "air");
-                pline_The("%s around you begins to shimmer with %s haze.",
+                pline_The("你周围的%s开始闪烁着%s迷雾。",
                           atmosphere, an(hgolden));
             }
         }
@@ -835,7 +835,7 @@ cast_protection()
             u.usptime = u.uspmtime;
         find_ac();
     } else {
-        Your("skin feels warm for a moment.");
+        Your("皮肤一时感到温暖。");
     }
 }
 
@@ -910,18 +910,18 @@ boolean atme;
      * decrement of spell knowledge is done every turn.
      */
     if (spellknow(spell) <= 0) {
-        Your("knowledge of this spell is twisted.");
-        pline("It invokes nightmarish images in your mind...");
+        Your("对这个法术的了解被扭曲了。");
+        pline("它在你脑海中召唤出噩梦般的影像……");
         spell_backfire(spell);
         return 1;
     } else if (spellknow(spell) <= KEEN / 200) { /* 100 turns left */
-        You("strain to recall the spell.");
+        You("努力回忆这个法术。");
     } else if (spellknow(spell) <= KEEN / 40) { /* 500 turns left */
-        You("have difficulty remembering the spell.");
+        You("难以记起这个法术。");
     } else if (spellknow(spell) <= KEEN / 20) { /* 1000 turns left */
-        Your("knowledge of this spell is growing faint.");
+        Your("对这个法术的了解正在淡化。");
     } else if (spellknow(spell) <= KEEN / 10) { /* 2000 turns left */
-        Your("recall of this spell is gradually fading.");
+        Your("对这个法术的记忆正在逐渐消退。");
     }
     /*
      *  Note: dotele() also calculates energy use and checks nutrition
@@ -930,10 +930,10 @@ boolean atme;
     energy = (spellev(spell) * 5); /* 5 <= energy <= 35 */
 
     if (u.uhunger <= 10 && spellid(spell) != SPE_DETECT_FOOD) {
-        You("are too hungry to cast that spell.");
+        You("太饿了，无法施展那个法术。");
         return 0;
     } else if (ACURR(A_STR) < 4 && spellid(spell) != SPE_RESTORE_ABILITY) {
-        You("lack the strength to cast spells.");
+        You("没有足够的力量来施展法术。");
         return 0;
     } else if (check_capacity(
                 "Your concentration falters while carrying so much stuff.")) {
@@ -946,7 +946,7 @@ boolean atme;
        the attempt may fail due to lack of energy after the draining, in
        which case a turn will be used up in addition to the energy loss */
     if (u.uhave.amulet && u.uen >= energy) {
-        You_feel("the amulet draining your energy away.");
+        You_feel("护身符正在抽干你的能量。");
         /* this used to be 'energy += rnd(2 * energy)' (without 'res'),
            so if amulet-induced cost was more than u.uen, nothing
            (except the "don't have enough energy" message) happened
@@ -961,7 +961,7 @@ boolean atme;
     }
 
     if (energy > u.uen) {
-        You("don't have enough energy to cast that spell.");
+        You("没有足够的能量来施展那个法术。");
         return res;
     } else {
         if (spellid(spell) != SPE_DETECT_FOOD) {
@@ -1016,7 +1016,7 @@ boolean atme;
 
     chance = percent_success(spell);
     if (confused || (rnd(100) > chance)) {
-        You("fail to cast the spell correctly.");
+        You("无法正确施展法术。");
         u.uen -= energy / 2;
         context.botl = 1;
         return 1;
@@ -1121,7 +1121,7 @@ boolean atme;
                  * spelleffects() is organized means that aborting with
                  * "nevermind" is not an option.
                  */
-                pline_The("magical energy is released!");
+                pline_The("魔法能量释放了！");
             }
             if (!u.dx && !u.dy && !u.dz) {
                 if ((damage = zapyourself(pseudo, TRUE)) != 0) {
@@ -1175,7 +1175,7 @@ boolean atme;
         break;
     case SPE_CURE_SICKNESS:
         if (Sick)
-            You("are no longer ill.");
+            You("不再生病了。");
         if (Slimed)
             make_slimed(0L, "The slime disappears!");
         healup(0, 0, TRUE, FALSE);
@@ -1190,7 +1190,7 @@ boolean atme;
             do_vicinity_map(pseudo);
         /* at present, only one thing blocks clairvoyance */
         } else if (uarmh && uarmh->otyp == CORNUTHAUM)
-            You("sense a pointy hat on top of your %s.", body_part(HEAD));
+            You("感觉到你的%s上有一顶尖尖的帽子。", body_part(HEAD));
         break;
     case SPE_PROTECTION:
         cast_protection();
@@ -1234,24 +1234,24 @@ throwspell()
     struct monst *mtmp;
 
     if (u.uinwater) {
-        pline("You're joking!  In this weather?");
+        pline("你在开玩笑吧！这种天气？");
         return 0;
     } else if (Is_waterlevel(&u.uz)) {
-        You("had better wait for the sun to come out.");
+        You("最好等到太阳出来。");
         return 0;
     }
 
-    pline("Where do you want to cast the spell?");
+    pline("你想在哪里施展法术？");
     cc.x = u.ux;
     cc.y = u.uy;
     if (getpos(&cc, TRUE, "the desired position") < 0)
         return 0; /* user pressed ESC */
     /* The number of moves from hero to where the spell drops.*/
     if (distmin(u.ux, u.uy, cc.x, cc.y) > 10) {
-        pline_The("spell dissipates over the distance!");
+        pline_The("法术在远处消散了！");
         return 0;
     } else if (u.uswallow) {
-        pline_The("spell is cut short!");
+        pline_The("法术被中断了！");
         exercise(A_WIS, FALSE); /* What were you THINKING! */
         u.dx = 0;
         u.dy = 0;
@@ -1259,7 +1259,7 @@ throwspell()
     } else if ((!cansee(cc.x, cc.y)
                 && (!(mtmp = m_at(cc.x, cc.y)) || !canspotmon(mtmp)))
                || IS_STWALL(levl[cc.x][cc.y].typ)) {
-        Your("mind fails to lock onto that location!");
+        Your("心灵无法锁定那个位置！");
         return 0;
     }
 
@@ -1600,7 +1600,7 @@ dovspell()
     struct spell spl_tmp;
 
     if (spellid(0) == NO_SPELL) {
-        You("don't know any spells right now.");
+        You("现在什么法术都不会。");
     } else {
         while (dospellmenu("Currently known spells",
                            SPELLMENU_VIEW, &splnum)) {
